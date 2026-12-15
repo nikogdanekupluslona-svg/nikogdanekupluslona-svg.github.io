@@ -37,7 +37,7 @@ For each assigned page id (see `i18n/slugs.json`):
 - **Do not add** new facts, statistics, testimonials, case studies or claims. **Never name competing extensions or exporter apps.** Anthropic products (claude.ai, Claude Desktop, Claude Code, Settings → Privacy → Export data) may be named as the reader's existing tools.
 - **English keyword-variant passages.** Some English pages discuss English search spellings (e.g. "download Claude chat vs claude download chat", "Claude export conversation vs export Claude conversation"). Do not translate those literally. Rewrite them around the equivalent local phrasings listed below (e.g. in German: "Claude Chat exportieren" vs "Claude Unterhaltung exportieren"), or around "local phrasing vs the English phrasing people also type". Keep the same answer.
 - **Target keyword per page.** Each page gets its own local main keyword (table below, "page focus"). Put it in the title, H1, the first sentence of the lead, and one H2. Use it naturally — max about once per 150 words. Add the English phrasing once where the language table says searchers also type English.
-- Brand names stay in English: **Download Claude conversations** (extension name in the Chrome Web Store), **Chat Downloader** (site name), **Claude Chat Downloader**, **Claude**, **Chrome Web Store**, **Pro**.
+- Brand names stay in English: **Pik — Chat & Project Exporter for Claude** (extension name, **Pik** in navigation and localized text), **Chat Downloader** (site name), **Claude Chat Downloader**, **Claude**, **Chrome Web Store**, **Pro**.
 
 ### Extension and claude.ai interface labels
 

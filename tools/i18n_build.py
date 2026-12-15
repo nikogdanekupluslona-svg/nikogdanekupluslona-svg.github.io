@@ -155,7 +155,7 @@ def header(lang, pid, lb):
     <div class="header-left">
       <a class="logo" href="%s">
         <img src="/assets/icon.svg" alt="">
-        <span>Download Claude conversations</span>
+        <span>Pik</span>
       </a>
       <nav class="nav" id="site-nav">
         %s
@@ -184,7 +184,7 @@ def footer(lang, pid, lb):
     return """<footer class="site-footer">
   <div class="footer-inner">
     <div>
-      <a class="logo" href="%(home)s"><img src="/assets/icon.svg" alt=""><span>Download Claude conversations</span></a>
+      <a class="logo" href="%(home)s"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
       <p class="legal-note">%(tagline)s</p>
     </div>
     <div>
@@ -316,7 +316,7 @@ def build_404():
   if (!d) return;
   document.documentElement.lang = l;
   document.documentElement.dir = d.dir;
-  document.title = d.title + " — Download Claude conversations";
+  document.title = d.title + " — Pik";
   var h = document.querySelector("main h1"), p = document.querySelector("main .lead");
   if (h) h.textContent = d.title;
   if (p) p.innerHTML = d.lead;
