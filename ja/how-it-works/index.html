@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Claude会話エクスポートの仕組み｜ローカル処理</title>
-  <meta name="description" content="Download Claude conversationsの仕組み：全ファイルをブラウザ内で作成。大半は登録不要、ログインはPDF・一括・Proのみ。">
+  <meta name="description" content="Pikの仕組み：全ファイルをブラウザ内で作成。大半は登録不要、ログインはPDF・一括・Proのみ。">
   <link rel="canonical" href="https://chat-downloader.com/ja/how-it-works/">
   <!-- i18n:head -->
   <link rel="alternate" hreflang="en" href="https://chat-downloader.com/how-it-works/">
@@ -57,14 +57,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
   <!-- /i18n:head -->
   <meta property="og:title" content="Claude会話エクスポートの仕組み｜ローカル処理">
-  <meta property="og:description" content="Download Claude conversationsの仕組み：全ファイルをブラウザ内で作成。大半は登録不要、ログインはPDF・一括・Proのみ。">
+  <meta property="og:description" content="Pikの仕組み：全ファイルをブラウザ内で作成。大半は登録不要、ログインはPDF・一括・Proのみ。">
   <meta property="og:url" content="https://chat-downloader.com/ja/how-it-works/">
   <meta property="og:image" content="https://chat-downloader.com/assets/widget-guide.png">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Chat Downloader">
+  <meta property="og:site_name" content="Pik">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Claude会話エクスポートの仕組み｜ローカル処理">
-  <meta name="twitter:description" content="Download Claude conversationsの仕組み：全ファイルをブラウザ内で作成。大半は登録不要、ログインはPDF・一括・Proのみ。">
+  <meta name="twitter:description" content="Pikの仕組み：全ファイルをブラウザ内で作成。大半は登録不要、ログインはPDF・一括・Proのみ。">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -109,12 +109,12 @@
 <main id="main">
 <article class="band prose">
 <p class="article-meta"><time datetime="2026-09">2026年9月</time>更新 · 拡張機能 1.16.2</p>
-<h1 class="page-h1">Download Claude conversationsがChromeで動く仕組み</h1>
-<p class="lead">Download Claude conversationsの仕組みはこうです。コンテンツスクリプトが、タブにすでに表示されているclaude.aiのスレッドを読み取り、ブラウザの中でPDF、Markdown、JSON、テキスト、XML、CSV、PNGを作り、そのファイルをChromeに渡します。ほとんどのエクスポートにアカウントは要りません。Googleログインを求められるのはPDF、一括ZIP、Proのときだけで、送られるのはメールアドレスだけです。チャットの本文が私たちのサーバー（worker）に届くことはありません。ProはPaddle経由で月額$3.99または年額$26.99です。</p>
+<h1 class="page-h1">PikがChromeで動く仕組み</h1>
+<p class="lead">Pikの仕組みはこうです。コンテンツスクリプトが、タブにすでに表示されているclaude.aiのスレッドを読み取り、ブラウザの中でPDF、Markdown、JSON、テキスト、XML、CSV、PNGを作り、そのファイルをChromeに渡します。ほとんどのエクスポートにアカウントは要りません。Googleログインを求められるのはPDF、一括ZIP、Proのときだけで、送られるのはメールアドレスだけです。チャットの本文が私たちのサーバー（worker）に届くことはありません。ProはPaddle経由で月額$3.99または年額$26.99です。</p>
 <aside class="trust-badge" aria-label="拡張機能について">
   <span class="trophy" aria-hidden="true">🧩</span>
   <div>
-    <strong>Download Claude conversations — claude.ai用の無料Chrome拡張機能</strong>
+    <strong>Pik — claude.ai用の無料Chrome拡張機能</strong>
     <span>バージョン1.16.2（2026年9月）— Markdown、テキスト、JSON、XML、CSV、PNGのエクスポートはアカウント不要で無制限。PDFと一括ZIPは1日3回まで無料</span>
   </div>
 </aside>
@@ -150,7 +150,7 @@
 <p>claude.aiがスレッドを読み込んでしまえば、ファイルの生成に私たちのサーバーを待つことはありません。PDFと一括エクスポートでは、先に回数の確認が別に行われます。ほかの形式で1つのチャットをエクスポートする場合、この確認はありません。Chromeがclaude.aiからのダウンロードをブロックしている場合は許可してください。それはブラウザの設定で、解析の失敗ではありません。長いスレッドを途中までしかスクロールしていないと、DOMが不完全なので、やはり途中までのファイルになります。</p>
 <div class="expert-quote">
   <p>私たちはこの拡張機能の仕組みを、はっきりした線引きのもとに作りました。チャットの本文はタブの中にとどまります。サーバー（worker）が答えるのは「今日のPDFと一括エクスポートはあと何回か」と「このGoogleアカウントはProか」だけです。PDFもブラウザの中でレイアウトされ、印刷ダイアログもアップロードもありません。</p>
-  <footer>Download Claude conversations チーム</footer>
+  <footer>Pik チーム</footer>
 </div>
 <p>PNGは画像としてローカルで描画されます。PDFもローカルでレイアウトされます。JSON、XML、CSVは、同じツリーからローカルでシリアライズされます。これらのファイルを私たちがメールで送ることはありません。Anthropicの Settings → Privacy → Export data（claude.aiを日本語で表示している場合、ラベルは翻訳されていることがあります）は、Anthropicから時間をおいて届く別のZIPで、このローカルの処理とは関係ありません。</p>
 
@@ -246,7 +246,7 @@
 <p>この拡張機能はAnthropic, PBCとは提携していません。このClaudeチャットエクスポーターを使っても、Anthropicの利用規約は変わりません。「Claudeのエクスポーターは安全か」と気になる方は、上の表をご覧ください。サーバーが見るのは課金の状態で、チャットを見るのはブラウザです。形式の一覧：<a href="/ja/formats/">Claudeのチャットのエクスポート形式</a>。</p>
 <p>PDFも、ほかのすべての形式と同じようにブラウザの中で作られます：<a href="/ja/download-claude-chat-as-pdf/">ClaudeのチャットをPDFで保存</a>。モバイルブラウザとClaude Desktopは対象外です。パソコンのChromeでclaude.aiの会話を開いてから、エクスポートしてください。</p>
 
-<h2 id="faq">よくある質問：Download Claude conversationsの仕組み</h2>
+<h2 id="faq">よくある質問：Pikの仕組み</h2>
 <p>ここでは、この拡張機能の仕組みについての質問に答えます。ローカルのファイル、Googleログイン、Paddle、worker、Anthropicとの関係、1日の上限、Proについてです。どの回答もバージョン1.16.2の製品の事実に基づいています。ページのheadにあるFAQPageのJSON-LDは、このページの一覧と一致しています。</p>
 
 <h3>拡張機能は私のチャットを保存しますか？</h3>
