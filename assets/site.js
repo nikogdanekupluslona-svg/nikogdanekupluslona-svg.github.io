@@ -60,3 +60,55 @@
     });
   });
 })();
+
+(function () {
+  var menu = document.getElementById("site-nav");
+  var menuButton = document.getElementById("nav-toggle");
+  var languages = document.querySelector(".lang-switch");
+
+  function closeMenu() {
+    if (menu && menuButton) {
+      menu.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    }
+  }
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest("#nav-toggle")) closeMenu();
+    if (languages && !languages.contains(event.target)) languages.open = false;
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    if (languages && languages.open) {
+      languages.open = false;
+      languages.querySelector("summary").focus();
+    } else if (menu && menu.classList.contains("open")) {
+      closeMenu();
+      menuButton.focus();
+    }
+  });
+
+  // Keep the side illustration visible on wide screens. On small screens
+  // each control can be closed to return to the compact list.
+  var items = document.querySelectorAll(".update-item");
+  if (items.length) {
+    var wide = window.matchMedia("(min-width: 801px)");
+    items.forEach(function (item) {
+      item.querySelector("summary").addEventListener("click", function (event) {
+        if (item.open) {
+          if (wide.matches) event.preventDefault();
+          return;
+        }
+        items.forEach(function (other) { if (other !== item) other.open = false; });
+        if (!wide.matches) {
+          // Collapsing the previous example moves the next heading above the viewport.
+          requestAnimationFrame(function () {
+            if (item.open) item.scrollIntoView({ block: "start" });
+          });
+        }
+      });
+    });
+    wide.addEventListener("change", function () {
+      if (wide.matches && !document.querySelector(".update-item[open]")) items[0].open = true;
+    });
+  }
+})();
