@@ -473,14 +473,26 @@ h1.page-h1 {
 .update-item[open] summary::after { transform: translate(-2px,2px) rotate(225deg); }
 .update-item p { color: var(--muted); line-height: 1.62; margin: -5px 0 24px; padding-inline: 43px 16px; font-size: 17px; }
 .update-item figure { margin: 0; position: absolute; inset-block: 0; inset-inline-end: 0; width: 47%; background: radial-gradient(#8eb8e751 1.1px, transparent 1.1px) 0 0/19px 19px, linear-gradient(152deg,#dfedfc,#c6dff9); border-radius: 32px; display: grid; place-items: center; padding: 28px; }
-.update-item figure img { max-height: 460px; max-width: 100%; min-width: 0; border-radius: 18px; box-shadow: 0 16px 38px #20477423, 0 0 0 1px #254a7121; }
-/* English screenshots include the entire panel. Frame just the active controls. */
-:root:lang(en) .update-item figure img { object-fit: cover; width: min(100%, 412px); min-height: 0; }
-:root:lang(en) .update-item img[src$="/drive.png"] { aspect-ratio: 440/404; object-position: center 25%; }
+.update-item figure > * { max-width: 100%; min-width: 0; border-radius: 18px; box-shadow: 0 16px 38px #20477423, 0 0 0 1px #254a7121; }
+.update-item figure img { display: block; max-height: 460px; }
+.drive-window { overflow: hidden; }
+/* Only the English capture includes the Library. Keep its 796 × 780 dialog
+   at (56, 206) in the frame as the 880 × 1600 source scales. */
+.drive-window:lang(en) { position: relative; width: min(100%, 398px); aspect-ratio: 796 / 780; }
+.update-item .drive-window:lang(en) img {
+  position: absolute;
+  left: calc(-100% * 56 / 796);
+  top: calc(-100% * 206 / 780);
+  width: calc(100% * 880 / 796);
+  max-width: none;
+  max-height: none;
+}
+/* Frame the active controls in the other English screenshots. */
+:root:lang(en) .update-item figure > img { object-fit: cover; width: min(100%, 412px); min-height: 0; }
 :root:lang(en) .update-item img[src$="/project.png"] { aspect-ratio: 439/445; object-position: top; }
 :root:lang(en) .update-item img[src$="/pdf.png"] { aspect-ratio: 439/444; }
 :root:lang(en) .update-item figure img[src$="/library.png"] { width: min(100%, 310px); aspect-ratio: 439/645; object-position: top; }
-.update-item[open] figure img { animation: rise .3s ease-out; }
+.update-item[open] figure > * { animation: rise .3s ease-out; }
 @keyframes rise { from {opacity:.25; transform:translateY(7px)} to {opacity:1;transform:translateY(0)} }
 /* Preserve the guide copy while separating it from the install action. */
 .steps-band,.features-block,.value-band,.usecases-band,.pricing-band,.faq-band { padding-block: var(--space); }

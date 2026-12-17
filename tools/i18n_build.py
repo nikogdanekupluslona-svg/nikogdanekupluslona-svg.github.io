@@ -7,6 +7,7 @@ content and keep English internal links (/formats/, /#faq, ...). This script:
   * rewrites English internal links and absolute URLs to the localized slugs
   * regenerates the header and footer from i18n/labels/<lang>.json
   * sets <html lang dir>, hreflang alternates, og:locale, extra web fonts
+  * sets the Pik icons and localized social card from i18n/share.json
   * adds the language switcher to English pages
   * localizes the root 404.html by path prefix
   * rebuilds sitemap.xml with xhtml:link alternates
@@ -14,6 +15,7 @@ content and keep English internal links (/formats/, /#faq, ...). This script:
 
 Usage:
   python3 tools/i18n_build.py            # build everything (idempotent)
+  python3 tools/i18n_build.py --metadata # only refresh icons and social cards
   python3 tools/i18n_build.py --check    # validate, exit 1 on errors
 """
 import datetime
@@ -40,6 +42,7 @@ def load(rel):
 
 
 LOCALES = load("i18n/locales.json")
+SHARE = load("i18n/share.json")
 SLUGS = load("i18n/slugs.json")
 PAGES = SLUGS["pages"]
 PATH_TO_ID = {v: k for k, v in PAGES.items()}
@@ -230,6 +233,50 @@ def footer(lang, pid, lb):
 
 # ---------------------------------------------------------------- page passes
 
+IMAGE_TAGS = re.compile(
+    r'\n?[ \t]*<(?:meta (?:property="og:image|name="twitter:image)(?::[\w-]+)?"'
+    r'|link rel="(?:icon|apple-touch-icon)")[^>]*>')
+
+
+def put_metadata(s, lang):
+    head, end, body = s.partition("</head>")
+    # Remove inherited image tags before adding the current locale's card.
+    head = IMAGE_TAGS.sub("", head)
+    image = "%s/assets/pik/%s/share.png" % (SITE, lang)
+    separator = "" if lang in ("ja", "zh-hant") else " "
+    alt = esc("Pik — Claude · %s · PDF, ZIP, Google Drive" % separator.join(SHARE[lang]))
+    og = """
+  <meta property="og:image" content="%s">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="%s">""" % (image, alt)
+    twitter_icons = """
+  <meta name="twitter:image" content="%s">
+  <meta name="twitter:image:alt" content="%s">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">""" % (image, alt)
+    for anchor, tags in (('property="og:url"', og), ('name="twitter:description"', twitter_icons)):
+        match = re.search(r'<meta %s[^>]*>' % anchor, head)
+        pos = match.end() if match else len(head.rstrip())
+        head = head[:pos] + tags + head[pos:]
+    head = head.replace('"logo":"%s/assets/apple-touch-icon.png"' % SITE,
+                        '"logo":"%s/assets/pik/apple-touch-icon.png"' % SITE)
+    return head + end + body
+
+
+def metadata_pages():
+    for lang in LOCALES:
+        for pid in PAGES:
+            if exists(lang, pid):
+                yield lang, file_for(url_for(lang, pid))
+    for path in LEGAL:
+        yield "en", file_for(path)
+    yield "en", os.path.join(ROOT, "404.html")
+
+
 def localize_links(s, lang):
     def href(m):
         path, rest = m.group(2), m.group(3) or ""
@@ -270,7 +317,7 @@ def put_head(s, lang, pid):
 def build_localized(lang, pid):
     lb = labels(lang)
     p = file_for(url_for(lang, pid))
-    s = read(p)
+    s = put_metadata(read(p), lang)
     s = set_html_attrs(s, lang)
     s = localize_links(s, lang)
     s = tag_campaigns(s, lang)
@@ -285,7 +332,7 @@ def build_localized(lang, pid):
 def build_english(path, pid):
     lb = labels("en")
     p = file_for(path) if path != "/404.html" else os.path.join(ROOT, "404.html")
-    s = read(p)
+    s = put_metadata(read(p), "en")
     if pid is not None:
         s = put_head(s, "en", pid)
     s = strip_block(s, "switch")
@@ -367,6 +414,8 @@ def build_sitemap():
 
 def source_hash(pid):
     s = read(file_for(PAGES[pid]))
+    # Card translations and icons are generated independently of the page copy.
+    s = IMAGE_TAGS.sub("", s)
     for name in ("head", "switch", "langs", "404"):
         s = strip_block(s, name)
     return hashlib.sha1(s.encode("utf-8")).hexdigest()[:12]
@@ -398,6 +447,25 @@ def visible_text(s):
 
 def check():
     errors, warns = [], []
+    for asset in ("favicon.ico", "assets/icon.svg"):
+        if not os.path.isfile(os.path.join(ROOT, asset)):
+            errors.append("Missing icon: " + asset)
+    sizes = {"favicon-96.png": (96, 96), "apple-touch-icon.png": (180, 180)}
+    sizes.update({lang + "/share.png": (1200, 630) for lang in LOCALES})
+    for image, (width, height) in sizes.items():
+        path = os.path.join(ROOT, "assets", "pik", image)
+        if not os.path.isfile(path):
+            errors.append("Missing image: " + image)
+            continue
+        with open(path, "rb") as f:
+            header = f.read(24)
+        if (not header.startswith(b"\x89PNG\r\n\x1a\n") or
+                header[16:24] != width.to_bytes(4, "big") + height.to_bytes(4, "big")):
+            errors.append("%s: expected a %dx%d PNG" % (image, width, height))
+    for lang, path in metadata_pages():
+        s = read(path)
+        if put_metadata(s, lang) != s:
+            errors.append("%s: stale icon or social image metadata" % os.path.relpath(path, ROOT))
     sources = load("i18n/sources.json") if os.path.exists(os.path.join(ROOT, "i18n/sources.json")) else {}
     for lang in LANGS:
         have = [pid for pid in PAGES if exists(lang, pid)]
@@ -425,7 +493,7 @@ def check():
                         warns.append("%s: language switcher points to missing %s" % (tag, h))
             for m in re.finditer(r'href="(/[^"#?]*)', body):
                 h = m.group(1)
-                if h.startswith("/assets/") or h in LEGAL:
+                if h.startswith("/assets/") or h == "/favicon.ico" or h in LEGAL:
                     continue
                 if h in PATH_TO_ID and h != "/" and not h.startswith("/%s/" % lang):
                     errors.append("%s: English link left: %s" % (tag, h))
@@ -468,6 +536,10 @@ def check():
 def main():
     if "--check" in sys.argv:
         sys.exit(0 if check() else 1)
+    if "--metadata" in sys.argv:
+        changed = sum(write(path, put_metadata(read(path), lang)) for lang, path in metadata_pages())
+        print("%d files changed" % changed)
+        return
     changed = 0
     for lang in LANGS:
         if not labels(lang) or not os.path.exists(os.path.join(ROOT, "i18n/labels/%s.json" % lang)):
