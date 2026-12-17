@@ -61,7 +61,7 @@
   <p>Pik (formerly Claude Exporter) helps you save conversations and project materials from Claude.
     Pik creates downloads in your browser. The Library can keep a searchable copy of messages on this device.
     Sending a backup to Google Drive is optional. This notice covers existing installations and the features
-    in version 1.24.0. The controls available to you depend on your version.</p>
+    in version 1.24.1. The controls available to you depend on your version.</p>
 
   <h2>1. Claude conversations and exports</h2>
   <p>Pik uses your existing session on claude.ai to read the conversations and projects you can access.
@@ -73,7 +73,7 @@
     the exported content.</p>
 
   <h2>2. Message search and browser storage</h2>
-  <p><strong>Message search is on by default in version 1.24.0.</strong> After installation or an update,
+  <p><strong>Message search is on by default in version 1.24.1.</strong> After installation or an update,
     Pik can read available chats from Claude in the background, even if you have never opened the Library.
     It can refresh the index when Chrome starts and periodically while it runs. The search database,
     including message text and searchable artifact text, stays on this device.</p>
@@ -109,16 +109,25 @@
     to check access, including when you are signed out. When you sign in with Google through Chrome,
     Pik sends a temporary Google access token to the service, which checks it with Google. The service uses
     your verified email to check export eligibility and link or restore a subscription across devices.
-    These checks can repeat in the background. The status request can include the token in its URL.</p>
+    These checks can repeat in the background. From version 1.24.1, the extension sends the token in an
+    authorization header. Earlier releases can include the token in the status request URL.</p>
   <p>To enforce the one-time full project export limit, the service keeps a hashed form of your email
     address together with the reservation or usage status and time. This record excludes the project
     name and content.</p>
 
   <h2>5. Checkout and subscriptions</h2>
-  <p>When you start an upgrade from Pik, the checkout page receives the installation identifier,
-    selected plan and a temporary Google access token in the page URL. The page passes the identifier
-    and token to Paddle as checkout data so the purchase can be linked to your verified account.
-    URLs can appear in browser history or server logs. Please do not share your checkout URL.</p>
+  <p>When you start an upgrade in version 1.24.1, the licensing service creates a single-use
+    checkout reference linked to the verified account and installation. The page receives this reference
+    and your choice of plan. It clears the address before loading the payment form. Pik sends Paddle the
+    reference to link the purchase to your account. Pik does not send your Google access token to Paddle
+    in this flow. The reference is valid for one subscription created within two hours. To process
+    delayed payment notifications, the service schedules deletion of the temporary link between the
+    reference, account and installation for 72 hours after that window closes.</p>
+  <p>Earlier versions can open a checkout URL containing an installation identifier and a temporary
+    Google access token. The updated page clears these from the address bar and exchanges them with
+    the licensing service for a checkout reference. The original URL may appear in browser history or
+    hosting logs. Please do not share checkout links. Earlier purchases may have included the identifier
+    and a temporary token in checkout data held by Paddle.</p>
   <p>Paddle is the merchant of record. It processes your billing and payment details.
     Pik does not receive your full card number. Paddle sends subscription events to Pik’s licensing
     service, which uses account and subscription identifiers, status, paid period dates and event
