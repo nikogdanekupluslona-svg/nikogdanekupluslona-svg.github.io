@@ -45,6 +45,8 @@ LOCALES = load("i18n/locales.json")
 SHARE = load("i18n/share.json")
 SLUGS = load("i18n/slugs.json")
 PAGES = SLUGS["pages"]
+# These guides have no translations yet. Keep them out of locale switchers.
+ENGLISH_GUIDES = SLUGS["english_guides"]
 PATH_TO_ID = {v: k for k, v in PAGES.items()}
 LANGS = [l for l in LOCALES if l != "en"]
 CJK = ("ja", "ko", "zh-hant")  # shorter title/description limits
@@ -272,7 +274,7 @@ def metadata_pages():
         for pid in PAGES:
             if exists(lang, pid):
                 yield lang, file_for(url_for(lang, pid))
-    for path in LEGAL:
+    for path in LEGAL + ENGLISH_GUIDES:
         yield "en", file_for(path)
     yield "en", os.path.join(ROOT, "404.html")
 
@@ -402,7 +404,7 @@ def build_sitemap():
                 mtime = os.path.getmtime(file_for(url_for(l, pid)))
                 mod = datetime.date.fromtimestamp(mtime).isoformat()
             rows.append(entry(url_for(l, pid), mod, alts))
-    for path in LEGAL:
+    for path in LEGAL + ENGLISH_GUIDES:
         rows.append(entry(path, lastmod.get(path, datetime.date.today().isoformat()), []))
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
@@ -462,6 +464,12 @@ def check():
         if (not header.startswith(b"\x89PNG\r\n\x1a\n") or
                 header[16:24] != width.to_bytes(4, "big") + height.to_bytes(4, "big")):
             errors.append("%s: expected a %dx%d PNG" % (image, width, height))
+    sitemap = read(os.path.join(ROOT, "sitemap.xml"))
+    if set(ENGLISH_GUIDES) & set(PAGES.values()) or len(set(ENGLISH_GUIDES)) != len(ENGLISH_GUIDES):
+        errors.append("Duplicate guide route")
+    for route in ENGLISH_GUIDES:
+        if sitemap.count("<loc>%s%s</loc>" % (SITE, route)) != 1:
+            errors.append("Missing or duplicate guide in sitemap: " + route)
     for lang, path in metadata_pages():
         s = read(path)
         if put_metadata(s, lang) != s:
@@ -551,6 +559,9 @@ def main():
         changed += build_english(path, pid)
     for path in LEGAL:
         changed += build_english(path, None)
+    for path in ENGLISH_GUIDES:
+        p = file_for(path)
+        changed += write(p, put_metadata(read(p), "en"))
     changed += build_404()
     changed += build_sitemap()
     stamp_sources()

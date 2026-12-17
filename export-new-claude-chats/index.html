@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export Only New and Updated Claude Chats</title>
+<meta name="description" content="Make an incremental chat archive. Find new and revised conversations, check selected files and understand how export history affects the next batch.">
+<link rel="canonical" href="https://chat-downloader.com/export-new-claude-chats/">
+<link rel="alternate" hreflang="en" href="https://chat-downloader.com/export-new-claude-chats/">
+<link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/export-new-claude-chats/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Export Only New and Updated Claude Chats">
+<meta property="og:description" content="Make an incremental chat archive. Find new and revised conversations, check selected files and understand how export history affects the next batch.">
+<meta property="og:url" content="https://chat-downloader.com/export-new-claude-chats/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/en/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Export chats &amp; projects · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Export Only New and Updated Claude Chats">
+<meta name="twitter:description" content="Make an incremental chat archive. Find new and revised conversations, check selected files and understand how export history affects the next batch.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/en/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Export chats &amp; projects · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to export only new and updated Claude chats","description":"Make an incremental chat archive. Find new and revised conversations, check selected files and understand how export history affects the next batch.","inLanguage":"en","articleSection":"Library & troubleshooting","mainEntityOfPage":"https://chat-downloader.com/export-new-claude-chats/","url":"https://chat-downloader.com/export-new-claude-chats/","dateModified":"2026-12-17T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/en/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I download only messages added since yesterday?","acceptedAnswer":{"@type":"Answer","text":"The filter operates on conversations. For a few new exchanges, open the individual chat and use Select individual messages… to choose those turns yourself."}},{"@type":"Question","name":"Can I exclude updated chats and export only brand-new ones?","acceptedAnswer":{"@type":"Answer","text":"Pik groups both kinds under New / Updated. Sort by Created and select the conversations started after your cutoff. Check the dates before exporting."}},{"@type":"Question","name":"Why does an old chat show up as new?","acceptedAnswer":{"@type":"Answer","text":"Pik may have no saved export time for it in this profile. It also qualifies if Claude reports an update later than its last mark. The creation date can be years earlier."}},{"@type":"Question","name":"Can I filter new chats by project name?","acceptedAnswer":{"@type":"Answer","text":"Search projects and New / Updated are separate choices in the same menu. Open the project’s chats from the project page to keep a project restriction, then apply New / Updated and check for hidden selections."}},{"@type":"Question","name":"Does marking chats as new delete existing downloads?","acceptedAnswer":{"@type":"Answer","text":"No. It clears the last-export dates for visible conversations. Your existing files and the original Claude chats remain in place."}},{"@type":"Question","name":"Why do exported chats stay selected after filtering?","acceptedAnswer":{"@type":"Answer","text":"Export status and checkbox selection work independently. A completed chat can leave the filtered list while remaining checked. Clear hidden selections before starting the next batch."}},{"@type":"Question","name":"Can I use a Claude account export to restore Pik’s marks?","acceptedAnswer":{"@type":"Answer","text":"Pik’s import expects its own extension backup. Claude’s account export contains account and conversation data. Keep a separate Pik backup if you want to transfer your per-chat export history."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://chat-downloader.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://chat-downloader.com/guides/"},{"@type":"ListItem","position":3,"name":"Export Only New and Updated Claude Chats","item":"https://chat-downloader.com/export-new-claude-chats/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/how-to-download-claude-chat/">How to download</a><a href="/how-to-export-claude-chat/">Export</a><a href="/bulk/">Bulk</a><a href="/formats/">Formats</a><a href="/guides/">Guides</a><a href="/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&utm_medium=cta&utm_campaign=export-new-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Add to Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&utm_medium=cta&utm_campaign=export-new-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Add to Chrome</a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Export Only New and Updated Claude Chats</nav><main id="main"><article class="band prose">
+<p class="article-meta">Updated <time datetime="2026-12-17">December 2026</time> · Library &amp; troubleshooting · 10 min read</p>
+<h1 class="page-h1">How to export only new and updated Claude chats</h1>
+<p class="lead">To export Claude chats that have changed since your last download, open Pik’s <strong>Library</strong> → <strong>Chats</strong> and select <strong>New / Updated</strong> from <strong>Filter conversations</strong>. Check the rows and export count before downloading. Pik compares each conversation with its own export history, so an older chat can return after a new reply.</p>
+<aside class="trust-badge" aria-label="Guide scope"><img src="/assets/icon.svg" alt="" width="34" height="34"><div><strong>Pik 1.24.1 for desktop Chrome</strong><span>Using Download Claude conversations 1.16.2? Some features in this guide require a newer version. You can check your version in Chrome under Extensions → Manage extensions.</span></div></aside>
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#what-counts-as-a-new-or-updated-chat">What counts as a new or updated chat?</a></li><li><a href="#set-a-starting-point-for-the-first-run">Set a starting point for the first run</a></li><li><a href="#download-the-changes-since-your-last-export">Download the changes since your last export</a></li><li><a href="#read-the-export-button-before-you-click">Read the export button before you click</a></li><li><a href="#a-weekly-archive-with-one-returning-conversation">A weekly archive with one returning conversation</a></li><li><a href="#why-an-export-mark-can-differ-from-your-files">Why an export mark can differ from your files</a></li><li><a href="#how-to-reset-marks-and-undo-a-mistake">How to reset marks and undo a mistake</a></li><li><a href="#handle-skipped-chats-and-free-limits">Handle skipped chats and Free limits</a></li><li><a href="#back-up-the-history-separately-from-the-chats">Back up the history separately from the chats</a></li><li><a href="#faq">New and updated Claude chats FAQ</a></li></ol></nav>
+<h2 id="what-counts-as-a-new-or-updated-chat">What counts as a new or updated chat?</h2>
+<p>Pik keeps a last-export time for each conversation it marks. When you open the Library, it compares that time with the last update Claude reports for the conversation. A dot beside the title identifies a new or updated item.</p>
+<table>
+<thead>
+<tr>
+<th>What Pik knows about the conversation</th>
+<th>Where it appears</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>There’s no saved export time</td>
+<td>New / Updated</td>
+</tr>
+<tr>
+<td>Claude reports a change after the saved time</td>
+<td>New / Updated</td>
+</tr>
+<tr>
+<td>The latest update is at or before the saved time</td>
+<td>Previously exported</td>
+</tr>
+<tr>
+<td>You cleared its export time with <strong>Mark all as new</strong></td>
+<td>New / Updated</td>
+</tr>
+<tr>
+<td>You just used <strong>Mark all as exported</strong> on it</td>
+<td>Previously exported, until a later update</td>
+</tr>
+</tbody>
+</table>
+<p>This is an incremental export at the conversation level. If a chat had 30 messages when you saved it and you’ve since added two more, Pik can flag that chat for another export. With both sides included, a new Markdown transcript contains the current exchange, including the earlier messages. You won’t get a separate file containing just the two additions.</p>
+<p>The check uses the conversation’s update time. It doesn’t compare your existing files with Claude line by line. That distinction matters when you rename a file, move an archive, or delete an old download. Those actions leave the mark in Pik unchanged.</p>
+<h2 id="set-a-starting-point-for-the-first-run">Set a starting point for the first run</h2>
+<p>When you start on a fresh Chrome profile, Pik may have no export history. Chats from several years ago can appear alongside the ones you created today. Decide what you want the first run to cover.</p>
+<p><strong>For a new archive</strong>, save your starting set and verify it before relying on the filter. If you have a large history, the <a href="/bulk/">bulk export guide</a> covers selecting chats and organizing the first download. You can also start with one folder and work through the rest over time.</p>
+<p><strong>For an existing archive</strong>, check whether you have a Pik settings backup from the original profile. Importing it can bring your per-chat dates with you. If all you have are the download files, use them to verify a small group of conversations before marking that group as exported.</p>
+<p>Be careful with an old archive. Say you saved a set of chats in April and now it’s June. Marking those chats as exported today records a June date. It can hide changes made in May. Export a fresh copy of any conversation you can’t verify against the archive.</p>
+<h2 id="download-the-changes-since-your-last-export">Download the changes since your last export</h2>
+<ol>
+<li>Open claude.ai in Chrome and check the active workspace. Open Pik, choose <strong>Library</strong>, and switch to <strong>Chats</strong>.</li>
+<li>Start with <strong>All conversations</strong> and <strong>All folders</strong>. Clear any title search and project restriction unless you intend to keep them. Check for selected rows from earlier work.</li>
+<li>Open <strong>Filter conversations</strong> and select <strong>New / Updated</strong>. Review the titles and sort by <strong>Updated</strong> if you want to examine recent work first.</li>
+<li>Narrow the set with the folder menu or a title search if needed. Leave rows unchecked to export the visible list, or check specific conversations to create a smaller batch.</li>
+<li>Choose the format you use for the archive. For a readable text history, try <a href="/formats/markdown/">Markdown</a>. Under <strong>Advanced Options</strong>, keep <strong>Chats</strong> enabled to include the conversation itself. Choose whether to include artifacts inline or as separate files.</li>
+<li>Read the export button and check the count. If Pik reports hidden selections, clear them and reselect the intended rows before proceeding.</li>
+<li>Start the export and let it finish. For several conversations, open the downloaded ZIP and inspect its contents. A single chat can use the regular single-file download path.</li>
+<li>Review any skipped chats and verify a recently updated conversation against the original. Check that the newest reply made it into the file before you put the archive away.</li>
+</ol>
+<p>Keep each run in a dated folder. That way, two copies of a conversation with the same filename can coexist while you check what changed. If you only want the latest version in your working folder, replace the earlier copy after you’ve compared the files.</p>
+<h2 id="read-the-export-button-before-you-click">Read the export button before you click</h2>
+<p>The Library distinguishes a filtered list from an explicit selection. That difference is easy to miss if you check some boxes first and then change the filter.</p>
+<ul>
+<li><strong>Export shown</strong> uses the visible results when the list is narrowed and you have no checked rows. You’ll also see it for a single visible result.</li>
+<li><strong>Export All</strong> can appear when all loaded rows match and nothing is checked. On a first run, every conversation may qualify as new.</li>
+<li><strong>Export Selected</strong> uses every checked row, including any hidden by a later search or filter. The number on the button is the size of that selection.</li>
+</ul>
+<p>Watch for this especially if you entered the Library through <strong>All chats of this project</strong>. Pik starts that view with the project’s chats selected. Switching to <strong>New / Updated</strong> can hide the older rows while leaving them checked. Use <strong>Clear selection</strong> when the warning appears, then verify the visible set.</p>
+<p>The number of new or updated conversations in the Library header covers the loaded list. If a folder narrows your view to two of those chats, use the button count and the visible rows to check the scope of the next download.</p>
+<h2 id="a-weekly-archive-with-one-returning-conversation">A weekly archive with one returning conversation</h2>
+<p>Imagine you keep a folder called <strong>Workshop</strong> for a training course. Last Friday you exported <em>Room setup</em>, <em>Participant notes</em>, and <em>Opening exercise</em>. You checked all three files and saved the ZIP in a dated folder.</p>
+<p>On Monday you added a revised seating plan to <em>Room setup</em>. On Wednesday you opened a new chat called <em>Closing exercise</em>. You left the other two conversations untouched. On Friday, choose <strong>Workshop</strong> and <strong>New / Updated</strong> together.</p>
+<table>
+<thead>
+<tr>
+<th>Conversation</th>
+<th>What changed this week</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Room setup</td>
+<td>A later exchange about seating</td>
+<td>Included again</td>
+</tr>
+<tr>
+<td>Participant notes</td>
+<td>Nothing</td>
+<td>Left out</td>
+</tr>
+<tr>
+<td>Opening exercise</td>
+<td>Nothing</td>
+<td>Left out</td>
+</tr>
+<tr>
+<td>Closing exercise</td>
+<td>First created this week</td>
+<td>Included</td>
+</tr>
+</tbody>
+</table>
+<p>With no previous selections, those two matching chats are the ones to save. Keep Friday’s new copy of <em>Room setup</em> alongside the earlier version. The first file records what the venue originally agreed to, while the second shows the revision.</p>
+<p>Now suppose you used Pik’s <strong>Copy</strong> button on <em>Closing exercise</em> on Thursday to paste a passage into your notes. That can update the chat’s export mark. If the conversation hasn’t changed since, look under <strong>Previously exported</strong> and download a full copy separately. The copied passage alone won’t give you a transcript on disk.</p>
+<h2 id="why-an-export-mark-can-differ-from-your-files">Why an export mark can differ from your files</h2>
+<p>Pik uses one mark per conversation across formats. A Markdown download doesn’t leave the same conversation waiting in a separate PDF queue. If you need both formats, keep the same set of titles handy and export the second format explicitly.</p>
+<p>A successful Pik copy or an export of selected messages can also update the conversation’s mark. Chats included in a saved project archive can receive marks too. In an artifacts-only ZIP, a chat that contributes a file can count as exported even though the archive contains no transcript.</p>
+<p>For a recurring archive, choose a consistent format and set of options. If you often copy snippets between runs, keep a short list of conversations that still need full copies. Find those in <strong>All conversations</strong> or <strong>Previously exported</strong> and download them directly.</p>
+<p>There’s no need to reset your export history just to take a second copy. Open <strong>Chats</strong>, find the conversation, select it, and export it again. The existing mark won’t block a manual download.</p>
+<h2 id="how-to-reset-marks-and-undo-a-mistake">How to reset marks and undo a mistake</h2>
+<p>The Library’s three-dot <strong>Actions</strong> menu offers two ways to edit history. Both commands act on <strong>all conversations currently shown</strong>. Checking a single row in a long list doesn’t narrow the command to that row.</p>
+<ol>
+<li>Switch to <strong>Chats</strong> and use a title search, folder, or project filter to show only the conversations you want to change.</li>
+<li>Verify every visible row. If two titles are identical, narrow the list further or download the intended chat directly instead.</li>
+<li>Open <strong>Actions</strong> and choose <strong>Mark all as new</strong> to clear the visible chats’ dates. Choose <strong>Mark all as exported</strong> to record the current time without downloading anything.</li>
+<li>Read the number in the confirmation. Cancel if it differs from the intended count. Otherwise choose <strong>Mark</strong>.</li>
+<li>If you made a mistake, click <strong>Undo</strong> in the brief notification. It appears for about ten seconds, so use it promptly.</li>
+</ol>
+<p>Undo restores the earlier values for marks that still match the change you just made. A later export can supersede a manual mark. Once the notification disappears, applying the opposite command won’t reconstruct a mix of old dates. If those exact dates matter, save a settings backup before a large reset.</p>
+<p>After <strong>Mark all as new</strong>, Pik can select newly eligible rows in the current view. Check the active filter and selection again. A chat you reset while viewing <strong>Previously exported</strong> will move out of that view.</p>
+<h2 id="handle-skipped-chats-and-free-limits">Handle skipped chats and Free limits</h2>
+<p>For a multi-chat ZIP, Pik marks conversations that contributed at least one file. If some rows fail, the Library can show the number saved and list omitted titles with reasons. Review that report before starting another batch or closing the Library.</p>
+<ul>
+<li><strong>Claude denied access</strong> means you should check whether the original opens in the active workspace.</li>
+<li><strong>No artifacts</strong> can appear when you request artifacts alone from a chat with none. Enable <strong>Chats</strong> if you also want its transcript.</li>
+<li><strong>Export failed</strong> calls for checking the original conversation and trying the affected row separately.</li>
+</ul>
+<p>If no files make it into a ZIP, Pik skips the download and records no new marks for that batch. If a file did arrive but Pik reports a history update problem, check your saved copy first. A chat may still appear as new on the next run.</p>
+<p>Pik Free has a shared daily allowance of three for PDF and bulk exports. Each conversation included in a multi-chat ZIP uses one place. A batch that exceeds what you have left prompts you to reduce the selection when some allowance remains. Pik won’t silently shorten the batch. The allowance resets on the next local calendar day. A single ordinary Markdown download uses no place in that allowance.</p>
+<h2 id="back-up-the-history-separately-from-the-chats">Back up the history separately from the chats</h2>
+<p>Before changing Chrome profiles or reinstalling Pik, open <strong>Settings</strong> → <strong>Backup &amp; Restore</strong> → <strong>Export Backup</strong>. Keep the resulting JSON file with your private records. It carries export marks, folder assignments, and preferences. Store the downloaded transcripts and ZIP files separately.</p>
+<p>On the destination profile, choose <strong>Import Backup</strong>. <strong>Merge with current data</strong> keeps local records on overlap, even when the file contains a different date. <strong>Replace all current data</strong> can remove local records absent from the incoming backup. Save the destination’s current settings before choosing that option.</p>
+<p>Pik Pro’s scheduled Google Drive project backups cover project instructions and files. <strong>Full backup with chats</strong> is a separate manual action that ignores Library selections and filters. For a small update limited to your <a href="/organize-claude-chats-in-folders/">organized chat folders</a>, run <strong>New / Updated</strong> in the Library yourself.</p>
+<h2 id="faq">New and updated Claude chats FAQ</h2>
+<h3>Can I download only messages added since yesterday?</h3>
+<p>The filter operates on conversations. For a few new exchanges, open the individual chat and use <strong>Select individual messages…</strong> to choose those turns yourself.</p>
+<h3>Can I exclude updated chats and export only brand-new ones?</h3>
+<p>Pik groups both kinds under <strong>New / Updated</strong>. Sort by <strong>Created</strong> and select the conversations started after your cutoff. Check the dates before exporting.</p>
+<h3>Why does an old chat show up as new?</h3>
+<p>Pik may have no saved export time for it in this profile. It also qualifies if Claude reports an update later than its last mark. The creation date can be years earlier.</p>
+<h3>Can I filter new chats by project name?</h3>
+<p><strong>Search projects</strong> and <strong>New / Updated</strong> are separate choices in the same menu. Open the project’s chats from the project page to keep a project restriction, then apply <strong>New / Updated</strong> and check for hidden selections.</p>
+<h3>Does marking chats as new delete existing downloads?</h3>
+<p>No. It clears the last-export dates for visible conversations. Your existing files and the original Claude chats remain in place.</p>
+<h3>Why do exported chats stay selected after filtering?</h3>
+<p>Export status and checkbox selection work independently. A completed chat can leave the filtered list while remaining checked. Clear hidden selections before starting the next batch.</p>
+<h3>Can I use a Claude account export to restore Pik’s marks?</h3>
+<p>Pik’s import expects its own extension backup. <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Claude’s account export</a> contains account and conversation data. Keep a separate Pik backup if you want to transfer your per-chat export history.</p>
+<aside class="next" aria-label="Related reading"><p class="kicker">Related guides</p><ul><li><a href="/claude-chat-too-long/">Claude Chat Too Long? Continue in a New Conversation</a></li><li><a href="/claude-export-not-working/">Claude Export Not Working? Find the Cause in Chrome</a></li></ul><a href="/guides/">All Claude guides →</a></aside>
+</article></main>
+<section class="final-cta page-cta" aria-label="Install">
+  <div class="wrap">
+    <div class="final-cta-panel">
+      <p class="final-kicker">Pik</p>
+      <h2>Save your next Claude conversation with Pik</h2>
+      <p>Choose the replies you need and save them in Chrome as PDF, Markdown, JSON, text, CSV, XML or PNG.</p>
+      <a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&utm_medium=cta&utm_campaign=export-new-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Add to Chrome</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Chrome extension to download Claude.ai chats as PDF, Markdown, JSON, plain text, CSV, XML, or PNG.</p>
+    </div>
+    <div>
+      <h2>Install</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&utm_medium=cta&utm_campaign=footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome Extension</a>
+    </div>
+    <div>
+      <h2>Product</h2>
+      <a href="/features/">Features</a>
+      <a href="/formats/">Formats</a>
+      <a href="/bulk/">Bulk download</a>
+      <a href="/how-it-works/">How it works</a>
+    </div>
+    <div>
+      <h2>Guides</h2>
+      <a href="/guides/">All Pik guides</a>
+      <a href="/how-to-download-claude-chat/">How to download a Claude chat</a>
+      <a href="/how-to-export-claude-chat/">How to export a Claude chat</a>
+      <a href="/export-claude-chat/">Export Claude chat</a>
+      <a href="/claude-conversation-extractor/">Claude conversation extractor</a>
+      <a href="/claude-code-export/">Claude Code export</a>
+      <a href="/download-claude-chat-as-pdf/">Claude chat as PDF</a>
+      <a href="/export-claude-chat-to-pdf/">Export Claude chat to PDF</a>
+      <a href="/export-claude-desktop-chat/">Claude Desktop export</a>
+      <a href="/claude-export-conversation/">Claude export conversation</a>
+      <a href="/how-to-save-claude-conversation/">How to save a Claude conversation</a>
+      <a href="/download-claude-conversation/">Download Claude conversation</a>
+    </div>
+    <div>
+      <h2>Legal</h2>
+      <a href="/about/">About</a>
+      <a href="/about/#contact">Contact</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/refund/">Refunds</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. All rights reserved.</div>
+    <div>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Service</a>
+      <a href="/refund/">Refunds</a>
+    </div>
+  </div>
+
+  <p class="disclaimer">Google Drive backups are optional. Pik is an independent Chrome extension. Claude is a trademark of Anthropic, PBC. Support: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

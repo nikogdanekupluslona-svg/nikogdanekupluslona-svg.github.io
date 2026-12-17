@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save Claude Chats in Obsidian as Markdown Notes</title>
+<meta name="description" content="Move a chat into your Obsidian vault, link useful replies to research notes and check Markdown tables, code and images before importing a large batch.">
+<link rel="canonical" href="https://chat-downloader.com/claude-to-obsidian/">
+<link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-to-obsidian/">
+<link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-to-obsidian/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Save Claude Chats in Obsidian as Markdown Notes">
+<meta property="og:description" content="Move a chat into your Obsidian vault, link useful replies to research notes and check Markdown tables, code and images before importing a large batch.">
+<meta property="og:url" content="https://chat-downloader.com/claude-to-obsidian/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/en/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Export chats &amp; projects · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Save Claude Chats in Obsidian as Markdown Notes">
+<meta name="twitter:description" content="Move a chat into your Obsidian vault, link useful replies to research notes and check Markdown tables, code and images before importing a large batch.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/en/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Export chats &amp; projects · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to save Claude chats in Obsidian as Markdown notes","description":"Move a chat into your Obsidian vault, link useful replies to research notes and check Markdown tables, code and images before importing a large batch.","inLanguage":"en","articleSection":"Formats & integrations","mainEntityOfPage":"https://chat-downloader.com/claude-to-obsidian/","url":"https://chat-downloader.com/claude-to-obsidian/","dateModified":"2026-12-17T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/en/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need an Obsidian plugin?","acceptedAnswer":{"@type":"Answer","text":"No. Putting a Markdown file into an existing vault is enough for the basic workflow."}},{"@type":"Question","name":"Can Pik write into my vault automatically?","acceptedAnswer":{"@type":"Answer","text":"This guide uses a file download and a manual move. Pik’s Google Drive backup settings do not choose an Obsidian vault or keep a local note synchronized with a chat."}},{"@type":"Question","name":"Can I keep only the prompts?","acceptedAnswer":{"@type":"Answer","text":"Select Human under Messages. A prompts-only note works well for a reusable question list. Include a short explanation if a later prompt depends on an earlier answer."}},{"@type":"Question","name":"Will a link to claude.ai work for other vault readers?","acceptedAnswer":{"@type":"Answer","text":"A link back to your conversation can require account access. Check what someone can read from the Markdown itself before handing over the note."}},{"@type":"Question","name":"Can I keep notes private?","acceptedAnswer":{"@type":"Answer","text":"Check where your vault lives and which sync or sharing services use that folder. A note you move into a shared vault may be available to other people with access."}},{"@type":"Question","name":"What if I need a printable record too?","acceptedAnswer":{"@type":"Answer","text":"Keep the Markdown source for editing and save a separate PDF for the reviewed version. Give them the same base filename so the pair is easy to find."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://chat-downloader.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://chat-downloader.com/guides/"},{"@type":"ListItem","position":3,"name":"Save Claude Chats in Obsidian as Markdown Notes","item":"https://chat-downloader.com/claude-to-obsidian/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/how-to-download-claude-chat/">How to download</a><a href="/how-to-export-claude-chat/">Export</a><a href="/bulk/">Bulk</a><a href="/formats/">Formats</a><a href="/guides/">Guides</a><a href="/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&utm_medium=cta&utm_campaign=claude-to-obsidian" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Add to Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&utm_medium=cta&utm_campaign=claude-to-obsidian" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Add to Chrome</a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Save Claude Chats in Obsidian as Markdown Notes</nav><main id="main"><article class="band prose">
+<p class="article-meta">Updated <time datetime="2026-12-17">December 2026</time> · Formats &amp; integrations · 10 min read</p>
+<h1 class="page-h1">How to save Claude chats in Obsidian as Markdown notes</h1>
+<p class="lead">Choose <strong>Markdown</strong> in Pik, download a Claude chat, then move the resulting <code>.md</code> file into your Obsidian vault. Open it in Obsidian and check the headings and code blocks. For research you expect to revisit, keep the full transcript alongside a short note that links to it.</p>
+<aside class="trust-badge" aria-label="Guide scope"><img src="/assets/icon.svg" alt="" width="34" height="34"><div><strong>Pik 1.24.1 for desktop Chrome</strong><span>Using Download Claude conversations 1.16.2? Some features in this guide require a newer version. You can check your version in Chrome under Extensions → Manage extensions.</span></div></aside>
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#where-does-the-markdown-file-go-in-obsidian">Where does the Markdown file go in Obsidian?</a></li><li><a href="#how-to-export-a-conversation-for-an-obsidian-vault">How to export a conversation for an Obsidian vault</a></li><li><a href="#how-to-link-a-useful-answer-to-a-research-note">How to link a useful answer to a research note</a></li><li><a href="#what-happens-to-code-tables-and-pictures">What happens to code, tables and pictures?</a></li><li><a href="#how-to-add-several-chats-without-duplicating-notes">How to add several chats without duplicating notes</a></li><li><a href="#how-to-track-a-claim-from-a-chat-to-a-source">How to track a claim from a chat to a source</a></li><li><a href="#how-to-find-an-answer-when-you-forget-the-title">How to find an answer when you forget the title</a></li><li><a href="#build-a-starting-note-for-the-next-research-day">Build a starting note for the next research day</a></li><li><a href="#what-to-do-when-a-later-chat-changes-the-answer">What to do when a later chat changes the answer</a></li><li><a href="#faq">Claude to Obsidian FAQ</a></li></ol></nav>
+<h2 id="where-does-the-markdown-file-go-in-obsidian">Where does the Markdown file go in Obsidian?</h2>
+<p>An Obsidian vault is a folder containing notes. If you already use Obsidian, find the vault where the project belongs and make an inbox inside it. You can move the downloaded Markdown file there with your file manager. Obsidian <a href="https://obsidian.md/help/data-storage">detects changes to the files in a vault</a>.</p>
+<p>Suppose you’re researching the history of a local theater. A long chat may contain useful leads, interview questions, guesses and several corrections. A single catch-all note makes it hard to distinguish those. Start with a simple folder structure that separates the conversation from your conclusions.</p>
+<pre><code class="language-text">Theater research/
+  Sources/
+    Claude/
+      2026-04-14 — Opening night research.md
+  Notes/
+    Opening night — questions for the archive.md
+  Evidence/
+    Opening night — newspaper clipping.pdf
+</code></pre>
+<p>Here <strong>Theater research</strong> is the existing vault. The other folders are ordinary subfolders. You can start with one file in <strong>Sources</strong> and add folders later.</p>
+<h2 id="how-to-export-a-conversation-for-an-obsidian-vault">How to export a conversation for an Obsidian vault</h2>
+<ol>
+<li>Open the source conversation on claude.ai in Chrome and check the visible answer. If you tried several responses, keep the version that goes with your notes.</li>
+<li>Open Pik, choose <strong>This chat</strong> and set <strong>Format</strong> to <strong>Markdown</strong>.</li>
+<li>Choose <strong>All</strong> under <strong>Messages</strong> when the questions explain the answers. Select individual turns for a shorter excerpt. The <a href="/export-selected-claude-messages/">message selection guide</a> shows how to check the scope.</li>
+<li>Decide whether to include extra material. If a conversation contains a web search, you may want <strong>Include web search sources</strong> in Settings. Check those links yourself before citing them.</li>
+<li>Click <strong>Download</strong>, find the <code>.md</code> file and move it to the chosen folder in your vault.</li>
+<li>Open the note in Obsidian. Look for its title, a question you recognize and the final reply. Switch between the editor and reading view to inspect any tables or fenced code.</li>
+</ol>
+<p>The direct Markdown download has a conversation title and speaker headings. That makes navigation easier, but the title can also reveal information about the rest of the discussion. Read the opening lines before sharing an excerpt.</p>
+<h2 id="how-to-link-a-useful-answer-to-a-research-note">How to link a useful answer to a research note</h2>
+<p>A transcript typically has several headings named <strong>Claude</strong>. A link to an ambiguous heading is a poor way to identify the one answer you need. Give your own research note a specific name. Link to the source file, then record a short phrase you can search for inside it.</p>
+<p>For the theater project, the working note might look like this.</p>
+<pre><code class="language-markdown"># Opening night — questions for the archive
+
+Working hypothesis
+The preview and the public opening may have been on different dates.
+
+Conversation
+[[2026-04-14 — Opening night research]]
+
+Find the passage
+Search for “two dates on the playbill”.
+
+Check next
+- Compare the box-office notice with the review date.
+- Ask whether the invitation was for a private performance.
+</code></pre>
+<p>Obsidian supports <a href="https://obsidian.md/help/links">internal links in both Wikilink and Markdown form</a>. Using the note picker reduces the chance of linking to a file with a similar name. If your vault has two notes called “Opening night research,” choose the one in the intended folder.</p>
+<p>You can also put a new descriptive heading above a passage in a <strong>working copy</strong> of the transcript and link to that heading. Keep an untouched source if you need to show what was actually said. The new heading is your description of the exchange.</p>
+<h2 id="what-happens-to-code-tables-and-pictures">What happens to code, tables and pictures?</h2>
+<p>A Markdown viewer interprets familiar characters as formatting. This is helpful for lists and source code, but a reply about Markdown syntax can contain literal headings, fences or links. Check one complex answer against the original before importing a large collection.</p>
+<table>
+<thead>
+<tr>
+<th>What you notice</th>
+<th>What to check</th>
+<th>Practical fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The rest of the note appears as code</td>
+<td>The closing backticks of the last snippet</td>
+<td>Repair the fence in your working copy.</td>
+</tr>
+<tr>
+<td>A table has an extra column</td>
+<td>A pipe character inside a cell</td>
+<td>Compare the raw line with the source and escape the literal pipe.</td>
+</tr>
+<tr>
+<td>A picture is missing</td>
+<td>Whether the file contains a link, an embedded value or just a caption</td>
+<td>Save the available original separately and attach it to the note.</td>
+</tr>
+<tr>
+<td>A title looks unrelated</td>
+<td>Which answer or branch you exported</td>
+<td>Reopen the original thread and compare one exact sentence.</td>
+</tr>
+</tbody>
+</table>
+<p>Pik offers <strong>Embed images in Markdown</strong> in Settings. It attempts to include available images as data URLs. A long encoded value can make a note unwieldy, and rendering depends on the viewer. Test one image before deciding whether to use that option throughout your vault.</p>
+<h2 id="how-to-add-several-chats-without-duplicating-notes">How to add several chats without duplicating notes</h2>
+<p>For a research collection, choose a small group in the Library and export it as a Markdown ZIP. Extract that ZIP <strong>outside</strong> the vault first. Review the filenames and remove items already in the vault. Move just the files you want to keep into your inbox.</p>
+<p>Consider what should happen when a conversation changes. If you regularly annotate the transcript itself, replacing it could discard your work. A separate linked research note lets you keep those annotations while updating the source. If an earlier version matters, date both files and say which version the working note uses.</p>
+<p>For future downloads, the <a href="/export-new-claude-chats/">new and updated chats guide</a> covers Pik’s export history. That history cannot tell whether you later moved, renamed or edited a file in Obsidian. Your vault remains the place to verify what you have.</p>
+<h2 id="how-to-track-a-claim-from-a-chat-to-a-source">How to track a claim from a chat to a source</h2>
+<p>Imagine you’ve come home from the archive with a scan of a newspaper clipping. The chat suggested that the theater held a private preview before its public opening. Your scan contains a box-office advertisement and a review. How much of the story can you now put in the article?</p>
+<p>Start a note in <strong>Notes</strong> called <code>Opening night — evidence.md</code>. Put the question you need to settle at the top. Give each piece of evidence its own heading so you can link to it from your draft. Here’s a worked example using an imaginary theater and a three-page scan.</p>
+<pre><code class="language-markdown"># Opening night — evidence
+
+Did the public opening follow a private preview?
+
+## How the question came up
+
+[[2026-04-14 — Opening night research]]
+Find “two dates on the playbill” in the conversation.
+
+## Box-office notice
+
+Page 2 advertises tickets for Friday, May 8.
+The notice establishes the advertised date.
+
+![[Opening night — newspaper clipping.pdf#page=2]]
+
+## Review
+
+Page 3 describes Friday’s performance.
+The reviewer mentions an earlier gathering for invited guests.
+
+## Still to check
+
+- [ ] Ask the archive for the guest invitation.
+- [ ] Check whether the invitation mentions a performance.
+- [ ] Look for a dated program from the earlier gathering.
+</code></pre>
+<p>In your own note, replace the observations with what you can actually read in the scan. Add the publication name, issue date, printed page number and archive reference while you have them in front of you. The second page of your PDF might be page 17 of the newspaper. Keeping both numbers will help a reader who has access to a different scan.</p>
+<p>The line starting with <code>!</code> displays the PDF at the page you specified. Put the PDF in <strong>Evidence</strong> first and check the filename. Obsidian’s <a href="https://obsidian.md/help/embeds">file embedding guide</a> shows how the page number works. If you have a one-page clipping, remove <code>#page=2</code> from the example.</p>
+<p>Now open the article draft. You can point to the exact section of the evidence note using a heading link.</p>
+<pre><code class="language-markdown">The theater advertised tickets for Friday, May 8.
+[[Opening night — evidence#Box-office notice]]
+
+An earlier gathering appears in the review.
+[[Opening night — evidence#Review]]
+</code></pre>
+<p>At this point, calling the earlier event a private performance would go beyond the evidence. Leave that claim in the question list. If the archivist later finds an invitation to a reception, you’ll know exactly which sentence needs attention and why the first idea sounded plausible.</p>
+<h2 id="how-to-find-an-answer-when-you-forget-the-title">How to find an answer when you forget the title</h2>
+<p>Months later you might remember a phrase about the playbill and have no idea which conversation it came from. Open Search in Obsidian’s left sidebar. Try each of the following searches separately, replacing the folder names if your vault uses a different structure.</p>
+<pre><code class="language-text">path:"Sources/Claude" "two dates on the playbill"
+</code></pre>
+<p>The quotes look for that exact phrase. Limiting the search to the transcript folder keeps your working notes out of the results. This matters when you’ve copied an interesting passage into several drafts.</p>
+<p>If the exact wording escapes you, look for two words within the same section.</p>
+<pre><code class="language-text">path:"Sources/Claude" section:(invitation preview)
+</code></pre>
+<p>Open a result and read the prompt above it. A match in a reply to a request for possible explanations carries a different weight from a match in a transcription of a document. If the terms occur on opposite sides of a speaker heading, broaden the search to <code>path:"Sources/Claude" invitation preview</code> to find notes containing both words anywhere.</p>
+<p>Before your next archive visit, find the unfinished items you wrote down.</p>
+<pre><code class="language-text">path:"Notes" task-todo:invitation
+</code></pre>
+<p>That search finds unchecked tasks mentioning the invitation. Once you’ve seen the document, record what you learned in the evidence note and check off the task. Try the search again. The completed item should drop out of the results. Obsidian’s <a href="https://obsidian.md/help/plugins/search">Search reference</a> covers exact phrases, folder paths, sections and task searches.</p>
+<h2 id="build-a-starting-note-for-the-next-research-day">Build a starting note for the next research day</h2>
+<p>When you have several conversations about one story, make a note called <code>Theater research — start here.md</code>. Think about what you’ll want to know when you sit down next week. Which question is still open? Where did you leave the most useful source? What could you do in the next fifteen minutes?</p>
+<p>Here’s a starting note you can copy and adapt.</p>
+<pre><code class="language-markdown"># Theater research — start here
+
+## Current question
+
+Was the invitation for a reception or a performance?
+
+## Open these first
+
+- [[Opening night — evidence#Review]]
+- [[Opening night — questions for the archive]]
+
+## Conversations worth revisiting
+
+- [[2026-04-14 — Opening night research]] — two possible dates
+
+## Next visit
+
+- [ ] Bring the clipping reference and a copy of the playbill.
+- [ ] Ask for the invitation file under the theater’s former name.
+
+## Where I stopped
+
+I checked the advertisement and the review.
+The Friday performance is ready to describe in the draft.
+I still need the invitation before describing the earlier event.
+</code></pre>
+<p>Keep the last paragraph short enough to read before opening a single transcript. When a new conversation changes your next step, add its link with a few words about what changed. You can leave the rest of the archive in <strong>Sources</strong> until you need it.</p>
+<h2 id="what-to-do-when-a-later-chat-changes-the-answer">What to do when a later chat changes the answer</h2>
+<p>Suppose the invitation turns up. You return to the same Claude thread and ask how to revise the paragraph. This time you want to keep both the original suggestion and the correction. Save the updated conversation under a second dated name and add this entry to your working note.</p>
+<pre><code class="language-markdown">## Revision after the archive visit
+
+Earlier suggestion — [[2026-04-14 — Opening night research]]
+Follow-up — [[2026-04-21 — Opening night research]]
+Source — [[Guest invitation.pdf]]
+
+The invitation describes a reception. I removed the reference
+to a private performance from the opening paragraph.
+</code></pre>
+<p>Use dates consistently. In this example they identify the days you saved the two copies. The event date belongs in the evidence note. If the transcript includes a separate conversation date, keep it with the original title and other details.</p>
+<p>Open each link from the working note and check the last exchange. The first file should end before the invitation arrived. The second should include the correction. If you accidentally linked to the same copy twice, fixing the links now saves a confusing comparison later.</p>
+<h2 id="faq">Claude to Obsidian FAQ</h2>
+<h3>Do I need an Obsidian plugin?</h3>
+<p>No. Putting a Markdown file into an existing vault is enough for the basic workflow.</p>
+<h3>Can Pik write into my vault automatically?</h3>
+<p>This guide uses a file download and a manual move. Pik’s Google Drive backup settings do not choose an Obsidian vault or keep a local note synchronized with a chat.</p>
+<h3>Can I keep only the prompts?</h3>
+<p>Select <strong>Human</strong> under <strong>Messages</strong>. A prompts-only note works well for a reusable question list. Include a short explanation if a later prompt depends on an earlier answer.</p>
+<h3>Will a link to claude.ai work for other vault readers?</h3>
+<p>A link back to your conversation can require account access. Check what someone can read from the Markdown itself before handing over the note.</p>
+<h3>Can I keep notes private?</h3>
+<p>Check where your vault lives and which sync or sharing services use that folder. A note you move into a shared vault may be available to other people with access.</p>
+<h3>What if I need a printable record too?</h3>
+<p>Keep the <a href="/formats/markdown/">Markdown source</a> for editing and save a separate PDF for the reviewed version. Give them the same base filename so the pair is easy to find.</p>
+<aside class="next" aria-label="Related reading"><p class="kicker">Related guides</p><ul><li><a href="/claude-to-notion/">Export Claude Chats to Notion Pages and Databases</a></li><li><a href="/formats/csv/">Export Claude Chats to CSV for Excel or Google Sheets</a></li></ul><a href="/guides/">All Claude guides →</a></aside>
+</article></main>
+<section class="final-cta page-cta" aria-label="Install">
+  <div class="wrap">
+    <div class="final-cta-panel">
+      <p class="final-kicker">Pik</p>
+      <h2>Save your next Claude conversation with Pik</h2>
+      <p>Choose the replies you need and save them in Chrome as PDF, Markdown, JSON, text, CSV, XML or PNG.</p>
+      <a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&utm_medium=cta&utm_campaign=claude-to-obsidian" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Add to Chrome</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Chrome extension to download Claude.ai chats as PDF, Markdown, JSON, plain text, CSV, XML, or PNG.</p>
+    </div>
+    <div>
+      <h2>Install</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&utm_medium=cta&utm_campaign=footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome Extension</a>
+    </div>
+    <div>
+      <h2>Product</h2>
+      <a href="/features/">Features</a>
+      <a href="/formats/">Formats</a>
+      <a href="/bulk/">Bulk download</a>
+      <a href="/how-it-works/">How it works</a>
+    </div>
+    <div>
+      <h2>Guides</h2>
+      <a href="/guides/">All Pik guides</a>
+      <a href="/how-to-download-claude-chat/">How to download a Claude chat</a>
+      <a href="/how-to-export-claude-chat/">How to export a Claude chat</a>
+      <a href="/export-claude-chat/">Export Claude chat</a>
+      <a href="/claude-conversation-extractor/">Claude conversation extractor</a>
+      <a href="/claude-code-export/">Claude Code export</a>
+      <a href="/download-claude-chat-as-pdf/">Claude chat as PDF</a>
+      <a href="/export-claude-chat-to-pdf/">Export Claude chat to PDF</a>
+      <a href="/export-claude-desktop-chat/">Claude Desktop export</a>
+      <a href="/claude-export-conversation/">Claude export conversation</a>
+      <a href="/how-to-save-claude-conversation/">How to save a Claude conversation</a>
+      <a href="/download-claude-conversation/">Download Claude conversation</a>
+    </div>
+    <div>
+      <h2>Legal</h2>
+      <a href="/about/">About</a>
+      <a href="/about/#contact">Contact</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/refund/">Refunds</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. All rights reserved.</div>
+    <div>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Service</a>
+      <a href="/refund/">Refunds</a>
+    </div>
+  </div>
+
+  <p class="disclaimer">Google Drive backups are optional. Pik is an independent Chrome extension. Claude is a trademark of Anthropic, PBC. Support: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

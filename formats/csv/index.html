@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export Claude Chats to CSV for Excel or Google Sheets</title>
+<meta name="description" content="Download a seven-column CSV, keep multiline replies together and count prompts in a spreadsheet. Includes a small working example and formulas.">
+<link rel="canonical" href="https://chat-downloader.com/formats/csv/">
+<link rel="alternate" hreflang="en" href="https://chat-downloader.com/formats/csv/">
+<link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/formats/csv/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Export Claude Chats to CSV for Excel or Google Sheets">
+<meta property="og:description" content="Download a seven-column CSV, keep multiline replies together and count prompts in a spreadsheet. Includes a small working example and formulas.">
+<meta property="og:url" content="https://chat-downloader.com/formats/csv/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/en/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Export chats &amp; projects · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Export Claude Chats to CSV for Excel or Google Sheets">
+<meta name="twitter:description" content="Download a seven-column CSV, keep multiline replies together and count prompts in a spreadsheet. Includes a small working example and formulas.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/en/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Export chats &amp; projects · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Export a Claude chat to CSV for Excel or Google Sheets","description":"Download a seven-column CSV, keep multiline replies together and count prompts in a spreadsheet. Includes a small working example and formulas.","inLanguage":"en","articleSection":"Formats & integrations","mainEntityOfPage":"https://chat-downloader.com/formats/csv/","url":"https://chat-downloader.com/formats/csv/","dateModified":"2026-12-17T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/en/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I download an Excel workbook directly?","acceptedAnswer":{"@type":"Answer","text":"Pik downloads CSV. Open the file in Excel and save a separate workbook if you want to retain multiple tabs, column widths, charts or formatting."}},{"@type":"Question","name":"Can a Claude reply span several lines in CSV?","acceptedAnswer":{"@type":"Answer","text":"Yes. A CSV reader treats a quoted multiline value as a single field. Splitting the raw file at every line break can produce extra apparent records."}},{"@type":"Question","name":"Why are several source URLs in one cell?","acceptedAnswer":{"@type":"Answer","text":"The row represents one message. Pik groups the sources for that message in a single field. Keep a row identifier if you split sources into a second table for review."}},{"@type":"Question","name":"Where are the files named in the artifacts column?","acceptedAnswer":{"@type":"Answer","text":"The column identifies artifacts associated with the reply. Follow the Claude artifact download guide for the files themselves."}},{"@type":"Question","name":"Can I combine many Claude chats into one spreadsheet?","acceptedAnswer":{"@type":"Answer","text":"A bulk download can give you multiple conversation files. Import each CSV with its filename or a conversation label before appending the rows. The seven standard columns do not include a dedicated conversation ID."}},{"@type":"Question","name":"Is CSV export free in Pik?","acceptedAnswer":{"@type":"Answer","text":"Yes for an individual chat. Downloading several chats through a bulk ZIP uses the daily allowance shared by PDF and bulk ZIP exports, even when CSV is the format inside that ZIP."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://chat-downloader.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://chat-downloader.com/guides/"},{"@type":"ListItem","position":3,"name":"Export Claude Chats to CSV for Excel or Google Sheets","item":"https://chat-downloader.com/formats/csv/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/how-to-download-claude-chat/">How to download</a><a href="/how-to-export-claude-chat/">Export</a><a href="/bulk/">Bulk</a><a href="/formats/">Formats</a><a href="/guides/">Guides</a><a href="/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&utm_medium=cta&utm_campaign=formats-csv" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Add to Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&utm_medium=cta&utm_campaign=formats-csv" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Add to Chrome</a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Export Claude Chats to CSV for Excel or Google Sheets</nav><main id="main"><article class="band prose">
+<p class="article-meta">Updated <time datetime="2026-12-17">December 2026</time> · Formats &amp; integrations · 5 min read</p>
+<h1 class="page-h1">Export a Claude chat to CSV for Excel or Google Sheets</h1>
+<p class="lead">Open a conversation on claude.ai in Chrome and choose <strong>This chat</strong> in Pik. Set <strong>Format</strong> to <strong>CSV</strong>, choose whose messages you want, and click <strong>Download</strong>. Each exported message becomes one spreadsheet record. Choose CSV when you want to filter replies, count prompts, or review dates across a conversation.</p>
+<aside class="trust-badge" aria-label="Guide scope"><img src="/assets/icon.svg" alt="" width="34" height="34"><div><strong>Pik 1.24.1 for desktop Chrome</strong><span>Using Download Claude conversations 1.16.2? Some features in this guide require a newer version. You can check your version in Chrome under Extensions → Manage extensions.</span></div></aside>
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#what-does-a-claude-chat-csv-contain">What does a Claude chat CSV contain?</a></li><li><a href="#how-to-export-only-the-rows-you-need">How to export only the rows you need</a></li><li><a href="#how-to-open-a-claude-csv-in-excel">How to open a Claude CSV in Excel</a></li><li><a href="#how-to-review-the-same-csv-in-google-sheets">How to review the same CSV in Google Sheets</a></li><li><a href="#how-to-count-prompts-and-answers-correctly">How to count prompts and answers correctly</a></li><li><a href="#faq">Common Claude CSV questions</a></li></ol></nav>
+<h2 id="what-does-a-claude-chat-csv-contain">What does a Claude chat CSV contain?</h2>
+<p>Pik exports seven columns in a fixed order. The first three give you enough information to reconstruct the sequence of messages you selected. The other four can carry additional information when available and included. A blank cell in one of those columns can be a perfectly valid result.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What you will see</th>
+<th>Useful check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timestamp</code></td>
+<td>A date and time in UTC if available</td>
+<td>An ending <code>Z</code> means UTC, which may fall on a different day locally.</td>
+</tr>
+<tr>
+<td><code>sender</code></td>
+<td><code>user</code> or <code>assistant</code></td>
+<td>Filter on <code>user</code> to count your own prompts.</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>The written content of the message</td>
+<td>A long response can contain several paragraphs in one cell.</td>
+</tr>
+<tr>
+<td><code>thinking</code></td>
+<td>Available thinking content if included</td>
+<td>Leave Thinking off if you only need the exchange.</td>
+</tr>
+<tr>
+<td><code>artifacts</code></td>
+<td>Available artifact names or titles</td>
+<td>A title does not contain the underlying file.</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>Names of included tool steps</td>
+<td>Several names can appear in the same cell.</td>
+</tr>
+<tr>
+<td><code>sources</code></td>
+<td>Included web source URLs</td>
+<td>Check the reply in context before relying on a URL.</td>
+</tr>
+</tbody>
+</table>
+<p>Imagine you asked Claude to compare two draft headlines, then asked for a shorter version. A small illustrative export might begin like this.</p>
+<pre><code class="language-csv">timestamp,sender,text,thinking,artifacts,tools,sources
+2026-03-04T10:00:00.000Z,user,"Compare the titles, please.",,,,
+2026-03-04T10:00:14.000Z,assistant,The second title names the audience.,,,,
+2026-03-04T10:01:00.000Z,user,Can you shorten it?,,,,
+2026-03-04T10:01:05.000Z,assistant,An editor's guide to headlines.,,,,
+</code></pre>
+<p>There are four message records. The comma in the first prompt sits inside quotation marks. A spreadsheet that separates that prompt into two columns has interpreted the delimiter incorrectly. Correct the import settings before drawing conclusions from the data.</p>
+<h2 id="how-to-export-only-the-rows-you-need">How to export only the rows you need</h2>
+<ol>
+<li>Open the conversation and check the version of the response you want. If you tried several alternatives, confirm the answer visible in Claude before exporting.</li>
+<li>Open Pik and choose <strong>This chat</strong>. The <strong>Library</strong> is useful for a collection of conversations. Start with one chat when testing a spreadsheet workflow.</li>
+<li>Under <strong>Messages</strong>, select <strong>All</strong> for a transcript, <strong>Human</strong> for your prompts, or <strong>Assistant</strong> for the answers. For a smaller sample, use <strong>Select individual messages…</strong> and check the count.</li>
+<li>Choose <strong>CSV</strong>. Decide whether you need <strong>Thinking</strong>. Review the settings for web sources and tool steps if your analysis depends on those columns.</li>
+<li>Click <strong>Download</strong>. Keep the original file unchanged and make an analysis copy. Give it a name that will still make sense next month, such as <code>headline-test-march.csv</code>.</li>
+</ol>
+<p>Pik follows the current conversation branch. Selecting only the assistant’s answers preserves their order but removes the prompts that explain them. For a review of response quality, take <strong>All</strong> first, then filter the spreadsheet. The person reviewing a weak answer may need to know what you originally asked.</p>
+<h2 id="how-to-open-a-claude-csv-in-excel">How to open a Claude CSV in Excel</h2>
+<p>If accents look wrong or an entire line lands in column A, close the file without saving over it. In Excel, use <strong>Data → Get Data → From File → From Text/CSV</strong> where available. Select the CSV, confirm UTF-8 and a comma delimiter, then examine the preview. <a href="https://support.microsoft.com/en-us/excel/opening-csv-utf-8-files-correctly-in-excel">Microsoft’s UTF-8 CSV instructions</a> describe this import route.</p>
+<p>Keep the timestamp column as text initially if you need the exact UTC values. A spreadsheet may display a date in a shorter local format or hide fractions of a second. Put converted dates in a separate column so you can compare them with the original values.</p>
+<p>Turn on text wrapping for <strong>text</strong>. Widening that column helps you read a reply while keeping sender and date nearby. A long code sample may still be awkward to read in a spreadsheet. Keep a <a href="/formats/markdown/">Markdown copy of the chat</a> alongside your CSV when you need the code.</p>
+<h2 id="how-to-review-the-same-csv-in-google-sheets">How to review the same CSV in Google Sheets</h2>
+<p>Use a spreadsheet you control. Importing a CSV into a cloud spreadsheet places a copy of the selected messages there, so check the sheet’s sharing settings first. For a shared project, consider using a short sample of the relevant messages.</p>
+<p>In Google Sheets, open a blank spreadsheet and choose <strong>File → Import</strong>. Pick the CSV from your computer and import it into a new sheet. Check the first row for all seven headers. If the import dialog offers automatic conversion of text to numbers, dates and formulas, leave it off for a first review of conversation text.</p>
+<p>Keep one tab as the original import. On a working tab, add a sequence column with consecutive numbers before sorting. Sort the whole range together so each timestamp stays with its sender and message. To return to the conversation, sort on your sequence column.</p>
+<h2 id="how-to-count-prompts-and-answers-correctly">How to count prompts and answers correctly</h2>
+<p>For a simple count, put the following formulas in a separate summary tab, assuming the imported tab is named <strong>Chat</strong> and sender is column B.</p>
+<pre><code class="language-text">=COUNTIF(Chat!B:B,"user")
+=COUNTIF(Chat!B:B,"assistant")
+</code></pre>
+<p>The illustrative file above gives two prompts and two answers. A question with three paragraphs still counts as one prompt. A conversation that ends with an unanswered question can have a different count on each side.</p>
+<p>A metadata-enabled export may append a blank line and rows beginning with <code>metadata_name</code> or <code>metadata_model</code>. Count the sender values for chat records. Counting every line of the file can include metadata and split multiline messages.</p>
+<h2 id="faq">Common Claude CSV questions</h2>
+<h3>Can I download an Excel workbook directly?</h3>
+<p>Pik downloads CSV. Open the file in Excel and save a separate workbook if you want to retain multiple tabs, column widths, charts or formatting.</p>
+<h3>Can a Claude reply span several lines in CSV?</h3>
+<p>Yes. A CSV reader treats a quoted multiline value as a single field. Splitting the raw file at every line break can produce extra apparent records.</p>
+<h3>Why are several source URLs in one cell?</h3>
+<p>The row represents one message. Pik groups the sources for that message in a single field. Keep a row identifier if you split sources into a second table for review.</p>
+<h3>Where are the files named in the artifacts column?</h3>
+<p>The column identifies artifacts associated with the reply. Follow the <a href="/download-claude-artifacts/">Claude artifact download guide</a> for the files themselves.</p>
+<h3>Can I combine many Claude chats into one spreadsheet?</h3>
+<p>A <a href="/bulk/">bulk download</a> can give you multiple conversation files. Import each CSV with its filename or a conversation label before appending the rows. The seven standard columns do not include a dedicated conversation ID.</p>
+<h3>Is CSV export free in Pik?</h3>
+<p>Yes for an individual chat. Downloading several chats through a bulk ZIP uses the daily allowance shared by PDF and bulk ZIP exports, even when CSV is the format inside that ZIP.</p>
+<aside class="next" aria-label="Related reading"><p class="kicker">Related guides</p><ul><li><a href="/formats/text/">Save a Claude Conversation as a Plain Text File</a></li><li><a href="/export-claude-to-word/">Export Claude Chats to Word or Google Docs</a></li></ul><a href="/guides/">All Claude guides →</a></aside>
+</article></main>
+<section class="final-cta page-cta" aria-label="Install">
+  <div class="wrap">
+    <div class="final-cta-panel">
+      <p class="final-kicker">Pik</p>
+      <h2>Save your next Claude conversation with Pik</h2>
+      <p>Choose the replies you need and save them in Chrome as PDF, Markdown, JSON, text, CSV, XML or PNG.</p>
+      <a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&utm_medium=cta&utm_campaign=formats-csv" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Add to Chrome</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Chrome extension to download Claude.ai chats as PDF, Markdown, JSON, plain text, CSV, XML, or PNG.</p>
+    </div>
+    <div>
+      <h2>Install</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&utm_medium=cta&utm_campaign=footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome Extension</a>
+    </div>
+    <div>
+      <h2>Product</h2>
+      <a href="/features/">Features</a>
+      <a href="/formats/">Formats</a>
+      <a href="/bulk/">Bulk download</a>
+      <a href="/how-it-works/">How it works</a>
+    </div>
+    <div>
+      <h2>Guides</h2>
+      <a href="/guides/">All Pik guides</a>
+      <a href="/how-to-download-claude-chat/">How to download a Claude chat</a>
+      <a href="/how-to-export-claude-chat/">How to export a Claude chat</a>
+      <a href="/export-claude-chat/">Export Claude chat</a>
+      <a href="/claude-conversation-extractor/">Claude conversation extractor</a>
+      <a href="/claude-code-export/">Claude Code export</a>
+      <a href="/download-claude-chat-as-pdf/">Claude chat as PDF</a>
+      <a href="/export-claude-chat-to-pdf/">Export Claude chat to PDF</a>
+      <a href="/export-claude-desktop-chat/">Claude Desktop export</a>
+      <a href="/claude-export-conversation/">Claude export conversation</a>
+      <a href="/how-to-save-claude-conversation/">How to save a Claude conversation</a>
+      <a href="/download-claude-conversation/">Download Claude conversation</a>
+    </div>
+    <div>
+      <h2>Legal</h2>
+      <a href="/about/">About</a>
+      <a href="/about/#contact">Contact</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/refund/">Refunds</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. All rights reserved.</div>
+    <div>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Service</a>
+      <a href="/refund/">Refunds</a>
+    </div>
+  </div>
+
+  <p class="disclaimer">Google Drive backups are optional. Pik is an independent Chrome extension. Claude is a trademark of Anthropic, PBC. Support: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
