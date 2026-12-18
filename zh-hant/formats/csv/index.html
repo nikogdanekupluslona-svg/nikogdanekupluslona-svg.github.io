@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>將 Claude 對話匯出成 CSV，方便在 Excel 中分析</title>
+<meta name="description" content="下載含 7 個欄位的 CSV，參考範例和公式，將多行回覆保留在同一個儲存格，並在 Excel 或 Google 試算表統計提示詞數量。">
+<link rel="canonical" href="https://chat-downloader.com/zh-hant/formats/csv/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/formats/csv/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/formate/csv/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/formats/csv/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/formatos/csv/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/formati/csv/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/formatos/csv/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/formaten/csv/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/format/csv/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/formater/csv/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/formater/csv/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/formaatit/csv/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/formaty/csv/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/formaty/csv/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/formaty/csv/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/formatumok/csv/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/formate/csv/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/formats/csv/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/formatlar/csv/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/formats/csv/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/formats/csv/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/formats/csv/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/formats/csv/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/formats/csv/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/formats/csv/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="將 Claude 對話匯出成 CSV，方便在 Excel 中分析">
+<meta property="og:description" content="下載含 7 個欄位的 CSV，參考範例和公式，將多行回覆保留在同一個儲存格，並在 Excel 或 Google 試算表統計提示詞數量。">
+<meta property="og:url" content="https://chat-downloader.com/zh-hant/formats/csv/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="將 Claude 對話匯出成 CSV，方便在 Excel 中分析">
+<meta name="twitter:description" content="下載含 7 個欄位的 CSV，參考範例和公式，將多行回覆保留在同一個儲存格，並在 Excel 或 Google 試算表統計提示詞數量。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"將 Claude 對話匯出成 CSV，方便在 Excel 中分析","description":"下載含 7 個欄位的 CSV，參考範例和公式，將多行回覆保留在同一個儲存格，並在 Excel 或 Google 試算表統計提示詞數量。","inLanguage":"zh-Hant","articleSection":"格式與應用程式整合","mainEntityOfPage":"https://chat-downloader.com/zh-hant/formats/csv/","url":"https://chat-downloader.com/zh-hant/formats/csv/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/zh-hant/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"我可以直接下載 Excel 工作簿嗎？","acceptedAnswer":{"@type":"Answer","text":"Pik 會下載 CSV 檔案。如果您想要保留多個工作表、列寬、圖表或格式，請在 Excel 中開啟該檔案並儲存為單獨的工作簿。"}},{"@type":"Question","name":"Claude 回覆可以在 CSV 檔案中跨越多行嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。 CSV 讀取器會將引號的多行值視為單一欄位。在每個換行符號處拆分原始檔案可能會產生額外的記錄。"}},{"@type":"Question","name":"為什麼一個儲存格中會有多個來源 URL？","acceptedAnswer":{"@type":"Answer","text":"該行代表一則訊息。 Pik 會將該訊息的來源分組到一個欄位中。如果您將來源拆分到第二個表格中進行查看，請保留行標識符。"}},{"@type":"Question","name":"「工件」列中所列的檔案名稱在哪裡？","acceptedAnswer":{"@type":"Answer","text":"此欄位標識與回復關聯的工件。請依照Claude文物下載指南取得文件。"}},{"@type":"Question","name":"我可以將多個Claude聊天記錄合併到一個電子表格中嗎？","acceptedAnswer":{"@type":"Answer","text":"批量下載可以產生多個對話檔。匯入每個CSV檔案時，請使用檔案名稱或對話標籤，然後再新增一行。七個標準列不包含專用的對話ID。"}},{"@type":"Question","name":"Pik匯出CSV檔案是免費的嗎？","acceptedAnswer":{"@type":"Answer","text":"單一聊天記錄匯出是免費的。透過批次ZIP檔案下載多個聊天記錄會佔用PDF和批次ZIP匯出共享的每日流量，即使ZIP檔案中包含的是CSV格式。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chat-downloader.com/zh-hant/"},{"@type":"ListItem","position":2,"name":"教學","item":"https://chat-downloader.com/zh-hant/guides/"},{"@type":"ListItem","position":3,"name":"將 Claude 對話匯出成 CSV，方便在 Excel 中分析","item":"https://chat-downloader.com/zh-hant/formats/csv/"}]}</script>
+</head><body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/zh-hant/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/zh-hant/how-to-download-claude-chat/">下載教學</a><a href="/zh-hant/how-to-export-claude-chat/">匯出</a><a href="/zh-hant/bulk/">批次</a><a href="/zh-hant/formats/">格式</a><a href="/zh-hant/guides/">教學</a><a href="/zh-hant/#faq">常見問題</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-formats-csv" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-formats-csv" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="語言: 繁體中文"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span><span class="lang-code" aria-hidden="true">zh</span></summary><ul><li><a href="/formats/csv/" hreflang="en" lang="en">English</a></li><li><a href="/de/formate/csv/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/formats/csv/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/formatos/csv/" hreflang="es" lang="es">Español</a></li><li><a href="/it/formati/csv/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/formatos/csv/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/formaten/csv/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/format/csv/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/formater/csv/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/formater/csv/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/formaatit/csv/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/formaty/csv/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/formaty/csv/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/formaty/csv/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/formatumok/csv/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/formate/csv/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/formats/csv/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/formatlar/csv/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/formats/csv/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/formats/csv/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/formats/csv/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="/he/formats/csv/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/formats/csv/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="導覽路徑" class="crumbs"><a href="/zh-hant/">首頁</a> / <a href="/zh-hant/guides/">教學</a> / 將 Claude 對話匯出成 CSV，方便在 Excel 中分析</nav><main id="main"><article class="band prose">
+<p class="article-meta">上次更新 <time datetime="2026-12-18">2026 年 12 月</time> · 格式與應用程式整合 · 閱讀時間約 5 分鐘</p>
+<h1 class="page-h1">將 Claude 對話匯出成 CSV，方便在 Excel 中分析</h1>
+<p class="lead">在 Chrome 瀏覽器中開啟 claude.ai 上的對話，然後在 Pik 中選擇 <strong lang="en">This chat</strong>。將 <strong lang="en">Format</strong> 設定為 <strong>CSV</strong>，選擇要匯出的訊息對象，然後點選 <strong lang="en">Download</strong>。每個匯出的訊息都會成為一筆電子表格記錄。如果需要篩選回覆、統計提示次數或查看對話中的日期，請選擇 CSV 格式。</p>
+<aside aria-label="電腦版 Chrome 適用的 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>電腦版 Chrome 適用的 Pik 1.24.1</strong><span>你正在使用 Download Claude conversations 1.16.2 嗎？這篇教學中的部分功能需要較新的版本。你可以在 Chrome 的「擴充功能」→「管理擴充功能」查看版本。</span></div></aside>
+<nav aria-label="本頁內容" class="toc"><p>本頁內容</p><ol><li><a href="#what-does-a-claude-chat-csv-contain">Claude 聊天記錄的 CSV 檔案包含哪些內容？</a></li><li><a href="#how-to-export-only-the-rows-you-need">如何只匯出所需行</a></li><li><a href="#how-to-open-a-claude-csv-in-excel">如何在 Excel 中開啟 Claude CSV 文件</a></li><li><a href="#how-to-review-the-same-csv-in-google-sheets">如何在 Google 試算表中檢視同一個 CSV 文件</a></li><li><a href="#how-to-count-prompts-and-answers-correctly">如何正確統計提示與回覆的數量</a></li><li><a href="#faq">Claude CSV 常見問題</a></li></ol></nav>
+<h2 id="what-does-a-claude-chat-csv-contain">Claude 聊天記錄的 CSV 檔案包含哪些內容？</h2>
+<p>Pik 會以固定順序匯出七列。前三列提供的資訊足以幫助您重建所選訊息的順序。後四列可以包含其他資訊（如有）。其中一列中的空白儲存格也可能是完全有效的結果。</p>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>您將看到的內容</th>
+<th>有用的檢查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timestamp</code></td>
+<td>如果可用，則顯示 UTC 日期和時間</td>
+<td>以 <code>Z</code> 結尾表示 UTC 時間，這可能與本地日期不同。</td>
+</tr>
+<tr>
+<td><code>sender</code></td>
+<td><code>user</code> 或 <code>assistant</code></td>
+<td>篩選 <code>user</code> 以統計您自己的提示。</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>訊息的文字內容</td>
+<td>較長的回應可以在一個儲存格中包含多個段落。</td>
+</tr>
+<tr>
+<td><code>thinking</code></td>
+<td>可用的思考內容（如果包含）</td>
+<td>如果您只需要溝通內容，請關閉「思考」選項。</td>
+</tr>
+<tr>
+<td><code>artifacts</code></td>
+<td>可用的工件名稱或標題</td>
+<td>標題不包含底層檔案。</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>包含的工具步驟名稱</td>
+<td>在同一個儲存格中可以出現多個名稱。</td>
+</tr>
+<tr>
+<td><code>sources</code></td>
+<td>包含的 Web 來源 URL</td>
+<td>在依賴 URL 之前，請結合上下文檢查回覆。</td>
+</tr>
+</tbody>
+</table>
+<p>假設您請 Claude 比較兩個標題草稿，然後又要求他提供一個較短的版本。一個簡單的範例導出可能如下所示。</p>
+<pre dir="ltr"><code class="language-csv">timestamp,sender,text,thinking,artifacts,tools,sources
+2026-03-04T10:00:00.000Z,user,"Compare the titles, please.",,,,
+2026-03-04T10:00:14.000Z,assistant,The second title names the audience.,,,,
+2026-03-04T10:01:00.000Z,user,Can you shorten it?,,,,
+2026-03-04T10:01:05.000Z,assistant,An editor's guide to headlines.,,,,
+</code></pre>
+<p>共有四筆訊息記錄。第一個提示中的逗號位於引號內。將該提示分成兩列的電子表格錯誤地解釋了分隔符號。在根據資料得出結論之前，請更正導入設定。</p>
+<h2 id="how-to-export-only-the-rows-you-need">如何只匯出所需行</h2>
+<ol>
+<li>開啟對話並檢查所需的回覆版本。如果您嘗試了多個選項，請在匯出之前確認 Claude 中顯示的答案。</li>
+<li>開啟 Pik 並選擇 <strong lang="en">This chat</strong>。 <strong lang="en">Library</strong> 適用於收集對話。測試電子表格工作流程時，請先從一個聊天開始。</li>
+<li>在 <strong lang="en">Messages</strong> 下，選擇 <strong lang="en">All</strong> 取得文字記錄，<strong lang="en">Human</strong> 取得提示，或 <strong lang="en">Assistant</strong> 取得答案。對於較小的樣本，請使用 <strong lang="en">Select individual messages…</strong> 並檢查計數。</li>
+<li>選擇 <strong>CSV</strong>。確定是否需要 <strong lang="en">Thinking</strong>。如果您的分析依賴這些列，請檢查 Web 來源和工具步驟的設定。</li>
+<li>點選 <strong lang="en">Download</strong>。保持原始文件不變，並建立分析副本。給它一個下個月仍然有意義的名字，例如 <code>headline-test-march.csv</code>。</li>
+</ol>
+<p>Pik 會跟隨目前的對話分支。僅選擇助手的回答會保留它們的順序，但會移除解釋這些答案的提示。若要檢查回覆品質，請先選擇 <strong lang="en">All</strong>，然後篩選電子表格。審核品質較差的回答的人可能需要知道你最初的問題是什麼。</p>
+<h2 id="how-to-open-a-claude-csv-in-excel">如何在 Excel 中開啟 Claude CSV 文件</h2>
+<p>如果重音符號顯示錯誤或整行都出現在 A 列，請關閉文件，不要覆蓋儲存。在 Excel 中，如果可用，請使用 <strong lang="en">Data → Get Data → From File → From Text/CSV</strong>。選擇 CSV 文件，確認 UTF-8 編碼和逗號分隔符，然後查看預覽。 <a href="https://support.microsoft.com/en-us/excel/opening-csv-utf-8-files-correctly-in-excel">微軟的 UTF-8 CSV 說明</a> 描述了這種導入方法。</p>
+<p>如果您需要精確的 UTC 時間，請先將時間戳記列設定為文字格式。電子表格可能會以較短的本機格式顯示日期，或隱藏秒的小數部分。請將轉換後的日期放在單獨的欄位中，以便與原始值進行比較。</p>
+<p>為文字列啟用自動換行。加寬此列有助於您閱讀回复，同時保持寄件者和日期清晰可見。即使如此，在電子表格中閱讀較長的程式碼範例仍然可能不太方便。需要查看程式碼時，請將<a href="/zh-hant/formats/markdown/">聊天記錄的 Markdown 版本</a>與 CSV 檔案放在一起。</p>
+<h2 id="how-to-review-the-same-csv-in-google-sheets">如何在 Google 試算表中檢視同一個 CSV 文件</h2>
+<p>使用您可控制的電子表格。將 CSV 檔案匯入雲端電子表格會將所選訊息的副本複製到該電子表格中，因此請先檢查表格的共用設定。對於共享項目，請考慮使用相關訊息的簡短範例。</p>
+<p>在 Google 表格中，開啟一個空白電子表格，然後選擇 <strong lang="en">File → Import</strong>。從您的電腦中選擇 CSV 檔案並將其匯入到新工作表中。檢查第一行是否包含所有七個標題。如果匯入對話方塊提供將文字自動轉換為數字、日期和公式的功能，請在首次檢視對話文字時將其關閉。</p>
+<p>保留一個工作表作為原始導入。在工作標籤頁中，新增一個包含連續編號的序列列，然後再進行排序。對整個範圍進行排序，確保每個時間戳與其發送者和訊息保持對應關係。若要返回對話，請按序列列排序。</p>
+<h2 id="how-to-count-prompts-and-answers-correctly">如何正確統計提示與回覆的數量</h2>
+<p>對於簡單的計數，請將下列公式放在單獨的總計標籤頁中，假設匯入的標籤頁名為 <strong lang="en">Chat</strong>，發送者位於B列。</p>
+<pre dir="ltr"><code class="language-text">=COUNTIF(Chat!B:B,"user")
+=COUNTIF(Chat!B:B,"assistant")
+</code></pre>
+<p>上面的範例文件提供了兩個提示和兩個回應。一個包含三個段落的問題仍然算是提示。以未解答的問題結束的對話，雙方的計數可能不同。</p>
+<p>啟用元資料的匯出可能會附加一個空白行以及以 <code>metadata_name</code> 或 <code>metadata_model</code> 開頭的行。統計聊天記錄的發送者值。統計文件中的每一行可能會包含元數據，並且可能會拆分多行訊息。</p>
+<h2 id="faq">Claude CSV 常見問題</h2>
+<h3>我可以直接下載 Excel 工作簿嗎？</h3>
+<p>Pik 會下載 CSV 檔案。如果您想要保留多個工作表、列寬、圖表或格式，請在 Excel 中開啟該檔案並儲存為單獨的工作簿。</p>
+<h3>Claude 回覆可以在 CSV 檔案中跨越多行嗎？</h3>
+<p>可以。 CSV 讀取器會將引號的多行值視為單一欄位。在每個換行符號處拆分原始檔案可能會產生額外的記錄。</p>
+<h3>為什麼一個儲存格中會有多個來源 URL？</h3>
+<p>該行代表一則訊息。 Pik 會將該訊息的來源分組到一個欄位中。如果您將來源拆分到第二個表格中進行查看，請保留行標識符。</p>
+<h3>「工件」列中所列的檔案名稱在哪裡？</h3>
+<p>此欄位標識與回復關聯的工件。請依照<a href="/zh-hant/download-claude-artifacts/">Claude文物下載指南</a>取得文件。</p>
+<h3>我可以將多個Claude聊天記錄合併到一個電子表格中嗎？</h3>
+<p><a href="/zh-hant/bulk/">批量下載</a>可以產生多個對話檔。匯入每個CSV檔案時，請使用檔案名稱或對話標籤，然後再新增一行。七個標準列不包含專用的對話ID。</p>
+<h3>Pik匯出CSV檔案是免費的嗎？</h3>
+<p>單一聊天記錄匯出是免費的。透過批次ZIP檔案下載多個聊天記錄會佔用PDF和批次ZIP匯出共享的每日流量，即使ZIP檔案中包含的是CSV格式。</p>
+<aside aria-label="相關教學" class="next"><p class="kicker">相關教學</p><ul><li><a href="/zh-hant/formats/text/">將 Claude 對話儲存為純文字檔</a></li><li><a href="/zh-hant/export-claude-to-word/">將 Claude 對話匯出到 Word 或 Google 文件</a></li></ul><a href="/zh-hant/guides/">所有 Pik 教學 →</a></aside>
+</article></main>
+<section aria-label="安裝" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>用 Pik 儲存你與 Claude 的下一段對話</h2>
+<p>選取需要的回覆，在 Chrome 中以 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 格式儲存。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-formats-csv" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> 加到 Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/zh-hant/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">把 Claude.ai 聊天下載成 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 的 Chrome 擴充功能。</p>
+    </div>
+    <div>
+      <h2>安裝</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 擴充功能</a>
+    </div>
+    <div>
+      <h2>產品</h2>
+      <a href="/zh-hant/features/">功能</a>
+      <a href="/zh-hant/formats/">格式</a>
+      <a href="/zh-hant/bulk/">批次下載</a>
+      <a href="/zh-hant/how-it-works/">運作方式</a>
+    </div>
+    <div>
+      <h2>教學</h2>
+      <a href="/zh-hant/guides/">所有 Pik 教學</a>
+      <a href="/zh-hant/how-to-download-claude-chat/">如何下載 Claude 聊天</a>
+      <a href="/zh-hant/how-to-export-claude-chat/">如何匯出 Claude 聊天</a>
+      <a href="/zh-hant/export-claude-chat/">匯出 Claude 聊天</a>
+      <a href="/zh-hant/claude-conversation-extractor/">Claude 對話擷取工具</a>
+      <a href="/zh-hant/claude-code-export/">Claude Code 匯出</a>
+      <a href="/zh-hant/download-claude-chat-as-pdf/">Claude 聊天存成 PDF</a>
+      <a href="/zh-hant/export-claude-chat-to-pdf/">Claude 聊天匯出 PDF</a>
+      <a href="/zh-hant/export-claude-desktop-chat/">Claude Desktop 匯出</a>
+      <a href="/zh-hant/claude-export-conversation/">Claude 對話匯出</a>
+      <a href="/zh-hant/how-to-save-claude-conversation/">如何儲存 Claude 對話</a>
+      <a href="/zh-hant/download-claude-conversation/">下載 Claude 對話</a>
+    </div>
+    <div>
+      <h2>法律資訊</h2>
+      <a href="/zh-hant/about/">關於我們</a>
+      <a href="/zh-hant/about/#contact">聯絡我們</a>
+      <a href="/privacy/" hreflang="en">隱私權 （英文）</a>
+      <a href="/terms/" hreflang="en">條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 保留所有權利。</div>
+    <div>
+      <a href="/privacy/" hreflang="en">隱私權政策 （英文）</a>
+      <a href="/terms/" hreflang="en">服務條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/formats/csv/" hreflang="en" lang="en">English</a> <a href="/de/formate/csv/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/formats/csv/" hreflang="fr" lang="fr">Français</a> <a href="/es/formatos/csv/" hreflang="es" lang="es">Español</a> <a href="/it/formati/csv/" hreflang="it" lang="it">Italiano</a> <a href="/pt/formatos/csv/" hreflang="pt" lang="pt">Português</a> <a href="/nl/formaten/csv/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/format/csv/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/formater/csv/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/formater/csv/" hreflang="da" lang="da">Dansk</a> <a href="/fi/formaatit/csv/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/formaty/csv/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/formaty/csv/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/formaty/csv/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/formatumok/csv/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/formate/csv/" hreflang="ro" lang="ro">Română</a> <a href="/el/formats/csv/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/formatlar/csv/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/formats/csv/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/formats/csv/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/formats/csv/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/formats/csv/" hreflang="he" lang="he">עברית</a> <a href="/ar/formats/csv/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">你可以自行選擇是否備份到 Google 雲端硬碟。Pik 是獨立開發的 Chrome 擴充功能。Claude 是 Anthropic, PBC 的商標。客服： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何開啟 Claude 匯出的資料並找出對話</title>
+<meta name="description" content="申請匯出帳戶資料，分別解壓縮各個 ZIP 檔，在本機搜尋對話，並排查檔案遺失或未收到匯出郵件的原因。">
+<link rel="canonical" href="https://chat-downloader.com/zh-hant/how-to-open-claude-data-export/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-datenexport-oeffnen/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/ouvrir-export-donnees-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/abrir-datos-exportados-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/aprire-dati-esportati-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/abrir-dados-exportados-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-gegevensexport-openen/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/oppna-dataexport-claude/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/apne-dataeksport-fra-claude/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/aabn-dataeksport-fra-claude/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/avaa-claude-vientitiedosto/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/otwieranie-eksportu-danych-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/otevreni-exportu-dat-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/otvorenie-exportu-udajov-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-adatexport-megnyitasa/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/deschidere-export-date-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-veri-arsivini-acma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/how-to-open-claude-data-export/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="如何開啟 Claude 匯出的資料並找出對話">
+<meta property="og:description" content="申請匯出帳戶資料，分別解壓縮各個 ZIP 檔，在本機搜尋對話，並排查檔案遺失或未收到匯出郵件的原因。">
+<meta property="og:url" content="https://chat-downloader.com/zh-hant/how-to-open-claude-data-export/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何開啟 Claude 匯出的資料並找出對話">
+<meta name="twitter:description" content="申請匯出帳戶資料，分別解壓縮各個 ZIP 檔，在本機搜尋對話，並排查檔案遺失或未收到匯出郵件的原因。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"如何開啟 Claude 匯出的資料並找出對話","description":"申請匯出帳戶資料，分別解壓縮各個 ZIP 檔，在本機搜尋對話，並排查檔案遺失或未收到匯出郵件的原因。","inLanguage":"zh-Hant","articleSection":"帳戶與隱私權","mainEntityOfPage":"https://chat-downloader.com/zh-hant/how-to-open-claude-data-export/","url":"https://chat-downloader.com/zh-hant/how-to-open-claude-data-export/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/zh-hant/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Claude導出連結的有效期限是多久？","acceptedAnswer":{"@type":"Answer","text":"Anthropic提供的連結有效期限為24小時，且可能只能使用一次。請盡快下載所有可用部分。您可以稍後查看已儲存的文件。"}},{"@type":"Question","name":"為什麼我收到了多個ZIP檔案？","acceptedAnswer":{"@type":"Answer","text":"一些較新的對話或大型項目清單的部分內容可能會單獨發送。請保留每個部分，並將其分別解壓縮到各自的目錄中，即使檔案名稱看起來相同。"}},{"@type":"Question","name":"如果匯出連結已過期怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"對於有效的個人帳戶，請重新提交匯出請求。如果收到此郵件是因為您的個人帳戶已關閉，Anthropic表示您無法重新提交該請求。 請盡快聯絡客服，以便他們可能仍能提供協助。"}},{"@type":"Question","name":"為什麼 ZIP 檔案打不開？","acceptedAnswer":{"@type":"Answer","text":"請確認下載完成，並檢查您的儲存空間是否足夠。嘗試使用作業系統內建的 ZIP 工具解壓縮檔案。保留原始文件並記錄任何錯誤訊息。"}},{"@type":"Question","name":"我需要將匯出的檔案上傳到 JSON 檢視器嗎？","acceptedAnswer":{"@type":"Answer","text":"不需要。桌面文字編輯器即可開啟 JSON 文件，而本機資料夾搜尋功能可以跨多個文件尋找相符的文字。該壓縮包可能包含不相關的私人對話，因此請勿將其上傳到公共轉換網站。"}},{"@type":"Question","name":"為什麼同一個短語出現多次？","acceptedAnswer":{"@type":"Answer","text":"回覆可能引用提示，或多個草稿可能重複使用同一段文字。在將匹配項計為單獨的對話之前，請檢查周圍的記錄和來源路徑。"}},{"@type":"Question","name":"我可以使用 ZIP 檔案將我的聊天記錄轉移到另一個帳戶嗎？","acceptedAnswer":{"@type":"Answer","text":"Claude 不提供個人帳戶導入功能。如果您需要在其他地方繼續處理特定工作，帳戶轉移指南 會說明您可以轉移哪些內容。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chat-downloader.com/zh-hant/"},{"@type":"ListItem","position":2,"name":"教學","item":"https://chat-downloader.com/zh-hant/guides/"},{"@type":"ListItem","position":3,"name":"如何開啟 Claude 匯出的資料並找出對話","item":"https://chat-downloader.com/zh-hant/how-to-open-claude-data-export/"}]}</script>
+</head><body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/zh-hant/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/zh-hant/how-to-download-claude-chat/">下載教學</a><a href="/zh-hant/how-to-export-claude-chat/">匯出</a><a href="/zh-hant/bulk/">批次</a><a href="/zh-hant/formats/">格式</a><a href="/zh-hant/guides/">教學</a><a href="/zh-hant/#faq">常見問題</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-how-to-open-claude-data-export" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-how-to-open-claude-data-export" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="語言: 繁體中文"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span><span class="lang-code" aria-hidden="true">zh</span></summary><ul><li><a href="/how-to-open-claude-data-export/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-datenexport-oeffnen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/ouvrir-export-donnees-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/abrir-datos-exportados-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/aprire-dati-esportati-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/abrir-dados-exportados-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-gegevensexport-openen/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/oppna-dataexport-claude/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/apne-dataeksport-fra-claude/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/aabn-dataeksport-fra-claude/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/avaa-claude-vientitiedosto/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/otwieranie-eksportu-danych-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/otevreni-exportu-dat-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/otvorenie-exportu-udajov-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-adatexport-megnyitasa/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/deschidere-export-date-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/how-to-open-claude-data-export/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-veri-arsivini-acma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/how-to-open-claude-data-export/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/how-to-open-claude-data-export/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/how-to-open-claude-data-export/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="/he/how-to-open-claude-data-export/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/how-to-open-claude-data-export/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="導覽路徑" class="crumbs"><a href="/zh-hant/">首頁</a> / <a href="/zh-hant/guides/">教學</a> / 如何開啟 Claude 匯出的資料並找出對話</nav><main id="main"><article class="band prose">
+<p class="article-meta">上次更新 <time datetime="2026-12-18">2026 年 12 月</time> · 帳戶與隱私權 · 閱讀時間約 9 分鐘</p>
+<h1 class="page-h1">如何開啟 Claude 匯出的資料並找出對話</h1>
+<p class="lead">從 Claude 的匯出郵件下載所有 ZIP 文件，並將每個文件解壓縮到各自的資料夾中。在桌面編輯器中開啟解壓縮後的文字或 JSON 文件，並蒐索對話中的一個特定短語。請保留原始 ZIP 文件，以便在文件混淆時可以重新開始。</p>
+<aside aria-label="電腦版 Chrome 適用的 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>電腦版 Chrome 適用的 Pik 1.24.1</strong><span>你正在使用 Download Claude conversations 1.16.2 嗎？這篇教學中的部分功能需要較新的版本。你可以在 Chrome 的「擴充功能」→「管理擴充功能」查看版本。</span></div></aside>
+<nav aria-label="本頁內容" class="toc"><p>本頁內容</p><ol><li><a href="#request-your-official-claude-data-export">申請您的官方 Claude 資料匯出</a></li><li><a href="#if-the-claude-export-email-hasn-t-arrived">如果未收到 Claude 匯出郵件</a></li><li><a href="#find-the-zip-files-on-your-computer">在您的電腦上尋找 ZIP 檔案。</a></li><li><a href="#extract-each-archive-into-a-separate-folder">將每個壓縮包解壓縮到單獨的資料夾。</a></li><li><a href="#what-to-do-if-you-already-overwrote-a-file">如果您已經覆蓋了某個文件該怎麼辦</a></li><li><a href="#understand-what-you-re-looking-at">了解您正在查看的內容</a></li><li><a href="#search-a-large-export-locally">在本地搜尋大型匯出文件</a></li><li><a href="#a-hypothetical-example-of-finding-one-reply">找出一個回覆的假設範例</a></li><li><a href="#check-for-missing-chats-files-and-artifacts">檢查是否有缺少的聊天記錄、文件和工件</a></li><li><a href="#faq">Claude資料匯出常見問題解答</a></li></ol></nav>
+<h2 id="request-your-official-claude-data-export">申請您的官方 Claude 資料匯出</h2>
+<p>使用個人 Claude 帳戶，透過網頁應用程式或 Claude Desktop 申請您的資料。如果您已經收到郵件，請直接下載檔案。連結可能會在您閱讀壓縮檔案之前失效。</p>
+<ol>
+<li>開啟 Claude，並查看您正在使用的帳戶和組織。選擇包含所需對話的帳戶。</li>
+<li>開啟 <strong lang="en">Settings</strong> → <strong lang="en">Privacy</strong>，然後選擇 <strong lang="en">Export data</strong>。</li>
+<li>檢查與該帳號關聯的電子郵件地址。請耐心等待 Claude 準備下載。</li>
+<li>在您將用於下載的瀏覽器中登入同一個 Claude 帳戶。</li>
+<li>開啟匯出郵件，查看可用的下載次數。在連結有效期間保存所有部分。</li>
+</ol>
+<p>根據 <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Anthropic 的資料匯出說明</a>，下載連結會在建立後 24 小時失效，且可能只能使用一次。時間從連結建立時開始計時。稍後開啟郵件可能會導致可用時間大幅減少。</p>
+<p>您無法透過 Claude 的 iOS 或 Android 應用程式啟動此匯出。在團隊版和企業版套餐中，組織所有者可以為成員啟用個人匯出功能。主所有者擁有單獨的組織級導出流程。如果您只需要自己的聊天記錄，請在請求任何組織資料之前檢查匯出範圍。</p>
+<h2 id="if-the-claude-export-email-hasn-t-arrived">如果未收到 Claude 匯出郵件</h2>
+<p>首先，檢查哪個郵箱屬於請求匯出的帳戶。如果您使用一個地址用於工作，另一個地址用於私人聊天，請在申請第二個副本之前在 Claude 中查看帳戶詳細資料。</p>
+<p>從請求當天開始，搜尋所有包含 <strong>Claude</strong>、<strong>Anthropic</strong>和<strong>export</strong>的郵件。分別嘗試搜尋每個關鍵字。檢查垃圾郵件、已過濾資料夾以及任何歸檔自動郵件的收件匣規則。對於託管郵箱，請諮詢您的郵件管理員，確認郵件是否已暫存以待審核。</p>
+<p>如果您也遇到登入問題，請使用<a href="https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account">Anthropic登入故障排除指南</a>。登入郵件和資料匯出郵件用途不同。找到其中一封郵件並不代表另一封郵件也已收到。</p>
+<p>若您隨時找不到郵件，請聯絡<a href="https://support.claude.com/en/articles/9015913-how-to-get-support">Claude支援</a>。請提供請求的大致時間、您的時區、帳戶類型以及您遇到的任何錯誤。請對下載連結和壓縮包內容保密。</p>
+<h2 id="find-the-zip-files-on-your-computer">在您的電腦上尋找 ZIP 檔案。</h2>
+<p>開啟瀏覽器的下載列表，找到您使用該郵件期間的下載條目。選擇在 Finder 或檔案總管中顯示下載內容的選項。如果瀏覽器將檔案儲存到您常用的「下載」資料夾以外的其他位置，這將特別有用。</p>
+<p>檢查每個下載是否已完成。傳輸失敗或檔案大小仍在增加的檔案不適合解壓縮。如果您看到幾個相似的檔案名，請將它們與電子郵件中提供的下載內容進行比較。瀏覽器新增至文件名稱的數字僅用於區分本機文件，並不能告訴您哪個部分包含最新的聊天記錄。</p>
+<p>如果您在 Mac 上使用 Safari 瀏覽器，您可能會發現一個已經存在的資料夾。 <a href="https://support.apple.com/guide/safari/sfri40598/mac">Apple 的 Safari 下載指南</a> 解釋說，Safari 可以在下載後解壓縮 ZIP 檔案。在再次使用可能僅使用一次的連結之前，請查看下載前後建立的項目。</p>
+<h2 id="extract-each-archive-into-a-separate-folder">將每個壓縮包解壓縮到單獨的資料夾。</h2>
+<p>選擇計算機上的私密位置。為了離線查看，請使用任何不會自動同步到雲端儲存的目錄之外的資料夾。為本次匯出建立一個資料夾，然後為每個部分設定單獨的目標位置。</p>
+<p>例如，您可以使用下列名稱。這些是您自己建立的資料夾。</p>
+<table>
+<thead>
+<tr>
+<th>資料夾</th>
+<th>儲存內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始文件</td>
+<td>下載的 ZIP 檔案（未修改）</td>
+</tr>
+<tr>
+<td>複習/第一部分</td>
+<td>第一個壓縮包的內容</td>
+</tr>
+<tr>
+<td>複習/第二部</td>
+<td>第二個壓縮包的內容（如有）</td>
+</tr>
+<tr>
+<td>註釋</td>
+<td>簡短摘錄與您自己的發現</td>
+</tr>
+</tbody>
+</table>
+<p><strong>在 Windows 系統中</strong>，在檔案總管中右鍵點選第一個 ZIP 文件，選擇<strong>全部提取…</strong>，然後選擇空的「第一部分」資料夾作為目標位置。對每個剩餘的壓縮包重複此操作，並選擇不同的目標位置。 <a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/zip-and-unzip-files">微軟的 ZIP 說明</a> 解釋了擷取選項。</p>
+<p><strong>在 Mac 上</strong>，將第一個 ZIP 檔案複製到空的 Part 1 資料夾中，然後在 Finder 中雙擊該副本。對下一個 ZIP 檔案在 Part 2 資料夾中重複此操作。 <a href="https://support.apple.com/guide/mac-help/zip-and-unzip-files-and-folders-on-mac-mchlp2528/mac">蘋果公司關於 ZIP 檔案的說明</a>解釋說，提取的項目會出現在壓縮檔案旁邊。將未修改的副本保留在 Originals 資料夾中。</p>
+<p>Anthropic 警告<a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">較新的聊天記錄和大型文物清單可能會被拆分到多個 ZIP 檔案中</a>。不同的部分可能包含名稱相同的檔案。將所有內容提取到一個目錄中可能會用另一組記錄取代一組記錄。</p>
+<h2 id="what-to-do-if-you-already-overwrote-a-file">如果您已經覆蓋了某個文件該怎麼辦</h2>
+<p>如果您的電腦詢問是否要取代現有文件，請取消提取並選擇一個新的空目標位置。選擇 <strong lang="en">Skip</strong> 也可能導致您只得到部分收集，因為傳入的文件會被遺漏。</p>
+<p>如果您已經接受了替換文件，請將合併後的資料夾放在一邊。返回原始 ZIP 文件，並將每個文件解壓縮到一個新的資料夾中。比較不同位置的同名檔案。現在您可以搜尋這兩個文件，並查看它們各自包含哪些對話。</p>
+<p>如果 ZIP 檔案本身已被覆蓋，請檢查瀏覽器的下載列表，尋找第二個儲存位置，並在您自己的備份中尋找更早的副本。對於連結已過期的活躍帳戶，請要求重新匯出。新請求會反映可用的數據，因此請保留您仍然擁有的任何舊副本。</p>
+<h2 id="understand-what-you-re-looking-at">了解您正在查看的內容</h2>
+<p>首先瀏覽解壓縮後的資料夾。查看檔案副檔名和大小。文件的名稱和排列方式可能有所不同，因此請根據文件內容來判斷哪些文件是相關的。一個大文件可能包含許多對話，而另一個文件可能包含帳戶詳細資訊或連結清單。</p>
+<p>如果您找到一個 <strong lang="en">.json</strong> 文件，請使用本機文字編輯器開啟它。 JSON 使用命名欄位、值、物件和清單來表示資訊。花括號將欄位組合成一個物件。方括號括起一個列表。帶有引號的文字可以是欄位名稱、訊息、標題或其他值。</p>
+<p>即使檔案以單行形式打開，軟體仍可正常讀取。啟用自動換行功能即可顯示文字。如果檔案大小適中，請建立工作副本並使用本機 JSON 格式化程式。在 Visual Studio Code 中，以滑鼠右鍵按一下檔案並選擇「格式化文件」以新增縮排，具體操作請參閱 <a href="https://code.visualstudio.com/docs/languages/json">Microsoft JSON 編輯指南</a>。</p>
+<p>單獨的 <a href="/zh-hant/formats/json/">Claude 對話的 JSON 匯出檔案</a> 的範圍較窄。請勿假設其檔案名稱或欄位名稱與官方帳戶存檔相符。</p>
+<h2 id="search-a-large-export-locally">在本地搜尋大型匯出文件</h2>
+<p>對於單一小文件，請在 Windows 系統中使用 Ctrl+F 開啟“尋找”，或在 Mac 系統中使用 Command+F 開啟“尋找”。對於許多文件，請搜尋其父資料夾，以確保涵蓋所有提取的部分。您可以使用支援跨文件搜尋的桌面編輯器來完成此操作。</p>
+<p>以下是使用桌面版 Visual Studio Code 的本機工作流程。</p>
+<ol>
+<li>開啟包含所有擷取部分的「Review」資料夾。將“Originals”和“Notes”資料夾放在該資料夾之外，以避免將您自己的副本也計算在內。</li>
+<li>如果編輯器詢問您是否信任該資料夾，請將其設定為「<a href="https://code.visualstudio.com/docs/editing/workspaces/workspace-trust">受限模式</a>」。讀取資料不需要任何腳本或專案任務。對於離線審閱，請中斷網路連接，並避免使用會處理檔案的雲端工具或擴充功能。</li>
+<li>在 Windows 或 Linux 系統上按 Ctrl+Shift+F，在 Mac 系統上按 Command+Shift+F。輸入一個您記得輸入過的獨特單字。首先進行普通文字搜索，不要使用正規表示式。</li>
+<li>展開每個檔案名稱下的符合項目。檢查資料夾路徑，因為第一部分中的檔案可能與第二部分中的檔案同名。</li>
+<li>開啟一個看似相符的結果，並閱讀其周圍的欄位。尋找附近包含主題、發言者或日期資訊的文字。在將相鄰行視為對話之前，請檢查記錄的分組方式。</li>
+</ol>
+<p><a href="https://code.visualstudio.com/docs/editing/codebasics#_search-across-files">微軟的搜尋文件</a>解釋如何預覽資料夾中的配對結果。如果編輯器難以處理非常大的文件，請在開啟文件或嘗試格式化整個文件之前搜尋資料夾。如果編輯器無法開啟文件，可以使用專為大型文字文件設計的本機檢視器。</p>
+<h2 id="a-hypothetical-example-of-finding-one-reply">找出一個回覆的假設範例</h2>
+<p>假設你需要確認一位志工建議在列印地圖上加上哪個步道標記。你記得「<em>Sorrel Bend</em>」這個名字，但忘了對話標題。以下 JSON 就是一個虛構的例子。欄位名稱和結構僅用於說明如何解讀搜尋結果。</p>
+<pre dir="ltr"><code class="language-json">{
+  "topic": "Spring trail map",
+  "notes": [
+    "Should we meet near Sorrel Bend?",
+    "Use the blue marker at the footbridge.",
+    "Correction — the footbridge marker is green."
+  ]
+}
+</code></pre>
+<p>先搜尋「<strong>Sorrel</strong>」。即使你不確定空格或標點符號，這也能讓你找到範例中的正確部分。閱讀周圍的條目。如果只搜尋第一個提到的標記，顏色就會出錯。</p>
+<p>接下來，在所有部分搜尋「<strong>footbridge</strong>」。尋找後續的更正或使用相同集合點的其他路線。在你自己匯出的記錄中，使用實際存在的日期、對話識別碼或發言者資訊來確認這些條目是否屬於同一組。</p>
+<p>將確認的摘錄儲存到 Notes 中，並保留其來源資料夾和檔案名稱。當您重新查看先前的決定時，您可以直接重新開啟該文件，而無需再次篩選所有結果。</p>
+<h2 id="check-for-missing-chats-files-and-artifacts">檢查是否有缺少的聊天記錄、文件和工件</h2>
+<p>如果最近的聊天記錄似乎缺失，請確認您已提取所有 ZIP 檔案。分別搜尋標題和訊息中的一個特定詞語。清除編輯器中的任何檔案名稱限制。如果在您要求匯出後對話仍在繼續，請將其最新訊息與即時聊天記錄進行比較。</p>
+<p>Anthropic 的 <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">導出覆蓋範圍說明</a> 解釋了其他一些缺失項。原始上傳的文件不包含在內。一些較新的聊天記錄可能包含縮短的工具結果。工件清單可能指向仍需要有效帳戶才能存取的項目。如果某個工件很重要，請在您有存取權限時開啟它，並在條件允許的情況下儲存單獨的副本。</p>
+<p>找到所需內容後，請檢查您已儲存的摘錄是否完整易懂。請將帳戶範圍的存檔設為私密。如需持續儲存記錄，請參閱<a href="/zh-hant/backup-claude-chats/">Claude聊天記錄備份指南</a>。</p>
+<h2 id="faq">Claude資料匯出常見問題解答</h2>
+<h3>Claude導出連結的有效期限是多久？</h3>
+<p>Anthropic提供的連結有效期限為24小時，且可能只能使用一次。請盡快下載所有可用部分。您可以稍後查看已儲存的文件。</p>
+<h3>為什麼我收到了多個ZIP檔案？</h3>
+<p>一些較新的對話或大型項目清單的部分內容可能會單獨發送。請保留每個部分，並將其分別解壓縮到各自的目錄中，即使檔案名稱看起來相同。</p>
+<h3>如果匯出連結已過期怎麼辦？</h3>
+<p>對於有效的個人帳戶，請重新提交匯出請求。如果收到此郵件是因為您的個人帳戶已關閉，Anthropic表示您無法重新提交該請求。 <a href="https://support.claude.com/en/articles/9015913-how-to-get-support">請盡快聯絡客服</a>，以便他們可能仍能提供協助。</p>
+<h3>為什麼 ZIP 檔案打不開？</h3>
+<p>請確認下載完成，並檢查您的儲存空間是否足夠。嘗試使用作業系統內建的 ZIP 工具解壓縮檔案。保留原始文件並記錄任何錯誤訊息。</p>
+<h3>我需要將匯出的檔案上傳到 JSON 檢視器嗎？</h3>
+<p>不需要。桌面文字編輯器即可開啟 JSON 文件，而本機資料夾搜尋功能可以跨多個文件尋找相符的文字。該壓縮包可能包含不相關的私人對話，因此請勿將其上傳到公共轉換網站。</p>
+<h3>為什麼同一個短語出現多次？</h3>
+<p>回覆可能引用提示，或多個草稿可能重複使用同一段文字。在將匹配項計為單獨的對話之前，請檢查周圍的記錄和來源路徑。</p>
+<h3>我可以使用 ZIP 檔案將我的聊天記錄轉移到另一個帳戶嗎？</h3>
+<p>Claude 不提供個人帳戶導入功能。如果您需要在其他地方繼續處理特定工作，<a href="/zh-hant/transfer-claude-chats-to-another-account/">帳戶轉移指南</a> 會說明您可以轉移哪些內容。</p>
+<aside aria-label="相關教學" class="next"><p class="kicker">相關教學</p><ul><li><a href="/zh-hant/transfer-claude-chats-to-another-account/">Claude 對話可以轉移到另一個帳戶嗎？</a></li><li><a href="/zh-hant/claude-chat-export-free-vs-pro/">Claude 對話匯出限制：Pik 免費版與 Pro 比較</a></li></ul><a href="/zh-hant/guides/">所有 Pik 教學 →</a></aside>
+</article></main>
+<section aria-label="安裝" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>用 Pik 儲存你與 Claude 的下一段對話</h2>
+<p>選取需要的回覆，在 Chrome 中以 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 格式儲存。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-how-to-open-claude-data-export" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> 加到 Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/zh-hant/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">把 Claude.ai 聊天下載成 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 的 Chrome 擴充功能。</p>
+    </div>
+    <div>
+      <h2>安裝</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 擴充功能</a>
+    </div>
+    <div>
+      <h2>產品</h2>
+      <a href="/zh-hant/features/">功能</a>
+      <a href="/zh-hant/formats/">格式</a>
+      <a href="/zh-hant/bulk/">批次下載</a>
+      <a href="/zh-hant/how-it-works/">運作方式</a>
+    </div>
+    <div>
+      <h2>教學</h2>
+      <a href="/zh-hant/guides/">所有 Pik 教學</a>
+      <a href="/zh-hant/how-to-download-claude-chat/">如何下載 Claude 聊天</a>
+      <a href="/zh-hant/how-to-export-claude-chat/">如何匯出 Claude 聊天</a>
+      <a href="/zh-hant/export-claude-chat/">匯出 Claude 聊天</a>
+      <a href="/zh-hant/claude-conversation-extractor/">Claude 對話擷取工具</a>
+      <a href="/zh-hant/claude-code-export/">Claude Code 匯出</a>
+      <a href="/zh-hant/download-claude-chat-as-pdf/">Claude 聊天存成 PDF</a>
+      <a href="/zh-hant/export-claude-chat-to-pdf/">Claude 聊天匯出 PDF</a>
+      <a href="/zh-hant/export-claude-desktop-chat/">Claude Desktop 匯出</a>
+      <a href="/zh-hant/claude-export-conversation/">Claude 對話匯出</a>
+      <a href="/zh-hant/how-to-save-claude-conversation/">如何儲存 Claude 對話</a>
+      <a href="/zh-hant/download-claude-conversation/">下載 Claude 對話</a>
+    </div>
+    <div>
+      <h2>法律資訊</h2>
+      <a href="/zh-hant/about/">關於我們</a>
+      <a href="/zh-hant/about/#contact">聯絡我們</a>
+      <a href="/privacy/" hreflang="en">隱私權 （英文）</a>
+      <a href="/terms/" hreflang="en">條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 保留所有權利。</div>
+    <div>
+      <a href="/privacy/" hreflang="en">隱私權政策 （英文）</a>
+      <a href="/terms/" hreflang="en">服務條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/how-to-open-claude-data-export/" hreflang="en" lang="en">English</a> <a href="/de/claude-datenexport-oeffnen/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/ouvrir-export-donnees-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/abrir-datos-exportados-claude/" hreflang="es" lang="es">Español</a> <a href="/it/aprire-dati-esportati-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/abrir-dados-exportados-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-gegevensexport-openen/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/oppna-dataexport-claude/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/apne-dataeksport-fra-claude/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/aabn-dataeksport-fra-claude/" hreflang="da" lang="da">Dansk</a> <a href="/fi/avaa-claude-vientitiedosto/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/otwieranie-eksportu-danych-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/otevreni-exportu-dat-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/otvorenie-exportu-udajov-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-adatexport-megnyitasa/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/deschidere-export-date-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/how-to-open-claude-data-export/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-veri-arsivini-acma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/how-to-open-claude-data-export/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/how-to-open-claude-data-export/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/how-to-open-claude-data-export/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/how-to-open-claude-data-export/" hreflang="he" lang="he">עברית</a> <a href="/ar/how-to-open-claude-data-export/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">你可以自行選擇是否備份到 Google 雲端硬碟。Pik 是獨立開發的 Chrome 擴充功能。Claude 是 Anthropic, PBC 的商標。客服： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

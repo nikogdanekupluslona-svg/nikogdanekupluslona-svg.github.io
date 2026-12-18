@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude sohbetlerini Excel için CSV’ye aktarma</title>
+<meta name="description" content="Örnek dosya ve formüllerle 7 sütunlu CSV’yi açın, birden çok satırı olan yanıtları tek hücrede tutun ve istemleri sayın.">
+<link rel="canonical" href="https://chat-downloader.com/tr/formatlar/csv/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/formats/csv/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/formate/csv/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/formats/csv/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/formatos/csv/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/formati/csv/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/formatos/csv/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/formaten/csv/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/format/csv/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/formater/csv/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/formater/csv/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/formaatit/csv/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/formaty/csv/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/formaty/csv/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/formaty/csv/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/formatumok/csv/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/formate/csv/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/formats/csv/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/formatlar/csv/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/formats/csv/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/formats/csv/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/formats/csv/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/formats/csv/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/formats/csv/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/formats/csv/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claude sohbetlerini Excel için CSV’ye aktarma">
+<meta property="og:description" content="Örnek dosya ve formüllerle 7 sütunlu CSV’yi açın, birden çok satırı olan yanıtları tek hücrede tutun ve istemleri sayın.">
+<meta property="og:url" content="https://chat-downloader.com/tr/formatlar/csv/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/tr/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Sohbetleri ve projeleri dışa aktar · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude sohbetlerini Excel için CSV’ye aktarma">
+<meta name="twitter:description" content="Örnek dosya ve formüllerle 7 sütunlu CSV’yi açın, birden çok satırı olan yanıtları tek hücrede tutun ve istemleri sayın.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/tr/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Sohbetleri ve projeleri dışa aktar · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude sohbetlerini Excel için CSV’ye aktarma","description":"Örnek dosya ve formüllerle 7 sütunlu CSV’yi açın, birden çok satırı olan yanıtları tek hücrede tutun ve istemleri sayın.","inLanguage":"tr","articleSection":"Biçimler ve entegrasyonlar","mainEntityOfPage":"https://chat-downloader.com/tr/formatlar/csv/","url":"https://chat-downloader.com/tr/formatlar/csv/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/tr/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/tr/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/tr/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Excel çalışma kitabını doğrudan indirebilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Pik, CSV indirir. Birden fazla sekme, sütun genişliği, grafik veya biçimlendirmeyi korumak istiyorsanız dosyayı Excel'de açın ve ayrı bir çalışma kitabı olarak kaydedin."}},{"@type":"Question","name":"Bir Claude yanıtı CSV'de birkaç satıra yayılabilir mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. Bir CSV okuyucu, alıntılanmış çok satırlı bir değeri tek bir alan olarak ele alır. Ham dosyayı her satır sonunda bölmek, fazladan görünür kayıtlar oluşturabilir."}},{"@type":"Question","name":"Neden bir hücrede birden fazla kaynak URL'si var?","acceptedAnswer":{"@type":"Answer","text":"Satır bir mesajı temsil eder. Pik, bu mesajın kaynaklarını tek bir alanda gruplandırır. İnceleme için kaynakları ikinci bir tabloya bölerseniz, bir satır tanımlayıcısı saklayın."}},{"@type":"Question","name":"Yapıtlar sütununda dosyalar nerede adlandırılıyor?","acceptedAnswer":{"@type":"Answer","text":"Bu sütun, yanıtla ilişkili öğeleri tanımlar. Dosyaların kendileri için Claude öğe indirme kılavuzunu izleyin."}},{"@type":"Question","name":"Birçok Claude sohbetini tek bir elektronik tabloya birleştirebilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Toplu indirme size birden fazla konuşma dosyası verebilir. Satırları eklemeden önce her CSV dosyasını dosya adı veya konuşma etiketiyle içe aktarın. Yedi standart sütun, özel bir konuşma kimliği içermez."}},{"@type":"Question","name":"Pik'te CSV dışa aktarma ücretsiz mi?","acceptedAnswer":{"@type":"Answer","text":"Bireysel bir sohbet için evet. Toplu ZIP yoluyla birden fazla sohbet indirmek, ZIP içindeki format CSV olsa bile, PDF ve toplu ZIP dışa aktarmaları tarafından paylaşılan günlük kotayı kullanır."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://chat-downloader.com/tr/"},{"@type":"ListItem","position":2,"name":"Rehberler","item":"https://chat-downloader.com/tr/rehberler/"},{"@type":"ListItem","position":3,"name":"Claude sohbetlerini Excel için CSV’ye aktarma","item":"https://chat-downloader.com/tr/formatlar/csv/"}]}</script>
+</head><body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/tr/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/tr/claude-sohbet-nasil-indirilir/">Nasıl indirilir</a><a href="/tr/claude-sohbet-nasil-disa-aktarilir/">Dışa aktar</a><a href="/tr/tum-claude-sohbetlerini-disa-aktarma/">Toplu</a><a href="/tr/formatlar/">Formatlar</a><a href="/tr/rehberler/">Rehberler</a><a href="/tr/#faq">SSS</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=tr-formats-csv" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome’a ekle</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=tr-formats-csv" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome’a ekle</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Dil: Türkçe"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Türkçe</span><span class="lang-code" aria-hidden="true">tr</span></summary><ul><li><a href="/formats/csv/" hreflang="en" lang="en">English</a></li><li><a href="/de/formate/csv/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/formats/csv/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/formatos/csv/" hreflang="es" lang="es">Español</a></li><li><a href="/it/formati/csv/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/formatos/csv/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/formaten/csv/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/format/csv/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/formater/csv/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/formater/csv/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/formaatit/csv/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/formaty/csv/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/formaty/csv/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/formaty/csv/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/formatumok/csv/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/formate/csv/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/formats/csv/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/formatlar/csv/" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li><li><a href="/ja/formats/csv/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/formats/csv/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/formats/csv/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/formats/csv/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/formats/csv/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Gezinme yolu" class="crumbs"><a href="/tr/">Ana sayfa</a> / <a href="/tr/rehberler/">Rehberler</a> / Claude sohbetlerini Excel için CSV’ye aktarma</nav><main id="main"><article class="band prose">
+<p class="article-meta">Son güncelleme <time datetime="2026-12-18">Aralık 2026</time> · Biçimler ve entegrasyonlar · 5 dk. okuma süresi</p>
+<h1 class="page-h1">Claude sohbetlerini Excel için CSV’ye aktarma</h1>
+<p class="lead">Chrome'da claude.ai'de bir konuşma açın ve Pik'te <strong>Bu sohbet</strong>'i seçin. <strong>Biçim</strong>'yi <strong>CSV</strong> olarak ayarlayın, kimin mesajlarını istediğinizi seçin ve <strong>İndir</strong>'e tıklayın. Dışa aktarılan her mesaj bir elektronik tablo kaydı haline gelir. Yanıtları filtrelemek, istemleri saymak veya bir konuşmadaki tarihleri incelemek istediğinizde CSV'yi seçin.</p>
+<aside aria-label="Masaüstü Chrome için Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Masaüstü Chrome için Pik 1.24.1</strong><span>Download Claude conversations 1.16.2 sürümünü mü kullanıyorsunuz? Bu rehberdeki bazı özellikler için daha yeni bir sürüm gerekir. Sürümünüzü Chrome’da Uzantılar → Uzantıları yönet bölümünden kontrol edebilirsiniz.</span></div></aside>
+<nav aria-label="Bu sayfada" class="toc"><p>Bu sayfada</p><ol><li><a href="#what-does-a-claude-chat-csv-contain">Bir Claude sohbet CSV'si ne içerir?</a></li><li><a href="#how-to-export-only-the-rows-you-need">Yalnızca ihtiyacınız olan satırları nasıl dışa aktarabilirsiniz?</a></li><li><a href="#how-to-open-a-claude-csv-in-excel">Excel'de Claude CSV nasıl açılır</a></li><li><a href="#how-to-review-the-same-csv-in-google-sheets">Aynı CSV dosyasını Google Sheets'te nasıl inceleyebilirsiniz?</a></li><li><a href="#how-to-count-prompts-and-answers-correctly">İstemleri ve cevapları doğru şekilde nasıl sayabilirsiniz?</a></li><li><a href="#faq">Sıkça sorulan Claude CSV soruları</a></li></ol></nav>
+<h2 id="what-does-a-claude-chat-csv-contain">Bir Claude sohbet CSV'si ne içerir?</h2>
+<p>Pik, yedi sütunu sabit bir sırada dışa aktarır. İlk üçü, seçtiğiniz mesaj dizisini yeniden oluşturmak için yeterli bilgi sağlar. Diğer dördü, mevcut olduğunda ve dahil edildiğinde ek bilgiler taşıyabilir. Bu sütunlardan birindeki boş bir hücre tamamen geçerli bir sonuç olabilir.</p>
+<table>
+<thead>
+<tr>
+<th>Sütun</th>
+<th>Ne göreceksiniz</th>
+<th>Faydalı kontrol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timestamp</code></td>
+<td>Varsa UTC cinsinden tarih ve saat</td>
+<td>Sonundaki <code>Z</code>, yerel olarak farklı bir güne denk gelebilecek UTC anlamına gelir.</td>
+</tr>
+<tr>
+<td><code>sender</code></td>
+<td><code>user</code> veya <code>assistant</code></td>
+<td>Kendi istemlerinizi saymak için <code>user</code>'e göre filtreleyin.</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>Mesajın yazılı içeriği</td>
+<td>Uzun bir yanıt, bir hücrede birkaç paragraf içerebilir.</td>
+</tr>
+<tr>
+<td><code>thinking</code></td>
+<td>Dahil edilmişse, mevcut düşünme içeriği</td>
+<td>Yalnızca iletişime ihtiyacınız varsa Düşünmeyi kapalı bırakın.</td>
+</tr>
+<tr>
+<td><code>artifacts</code></td>
+<td>Mevcut yapıt adları veya başlıkları</td>
+<td>Bir başlık, altta yatan dosyayı içermez.</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>Dahil edilen araç adımlarının adları</td>
+<td>Aynı hücrede birden fazla ad görünebilir.</td>
+</tr>
+<tr>
+<td><code>sources</code></td>
+<td>Dahil edilen web kaynak URL'leri</td>
+<td>Bir URL'ye güvenmeden önce yanıtı bağlam içinde kontrol edin.</td>
+</tr>
+</tbody>
+</table>
+<p>Claude'dan iki taslak başlığı karşılaştırmasını ve ardından daha kısa bir sürüm istemesini hayal edin. Küçük bir örnek dışa aktarma şöyle başlayabilir.</p>
+<pre dir="ltr"><code class="language-csv">timestamp,sender,text,thinking,artifacts,tools,sources
+2026-03-04T10:00:00.000Z,user,"Compare the titles, please.",,,,
+2026-03-04T10:00:14.000Z,assistant,The second title names the audience.,,,,
+2026-03-04T10:01:00.000Z,user,Can you shorten it?,,,,
+2026-03-04T10:01:05.000Z,assistant,An editor's guide to headlines.,,,,
+</code></pre>
+<p>Dört mesaj kaydı var. İlk istemdeki virgül tırnak işaretleri içinde yer alıyor. Bu istemi iki sütuna ayıran bir elektronik tablo, ayırıcıyı yanlış yorumlamış. Verilerden sonuç çıkarmadan önce içe aktarma ayarlarını düzeltin.</p>
+<h2 id="how-to-export-only-the-rows-you-need">Yalnızca ihtiyacınız olan satırları nasıl dışa aktarabilirsiniz?</h2>
+<ol>
+<li>Konuşmayı açın ve istediğiniz yanıt sürümünü kontrol edin. Birkaç alternatif denediyseniz, dışa aktarmadan önce Claude'da görünen yanıtı onaylayın.</li>
+<li>Pik'i açın ve <strong>Bu sohbet</strong>'i seçin. <strong>Kitaplık</strong>, bir dizi konuşma için kullanışlıdır. Bir elektronik tablo iş akışını test ederken tek bir sohbetle başlayın.</li>
+<li><strong>Mesajlar</strong> altında, transkript için <strong>Tümü</strong>, istemleriniz için <strong>İnsan</strong> veya cevaplar için <strong>Asistan</strong>'ü seçin. Daha küçük bir örnek için <strong>Mesajları tek tek seç…</strong>'ü kullanın ve sayıyı kontrol edin.</li>
+<li><strong>CSV</strong>'i seçin. <strong>Düşünme</strong>'ye ihtiyacınız olup olmadığına karar verin. Analiziniz bu sütunlara bağlıysa, web kaynakları ve araç adımları için ayarları gözden geçirin.</li>
+<li><strong>İndir</strong>'e tıklayın. Orijinal dosyayı değiştirmeden bırakın ve bir analiz kopyası oluşturun. Gelecek ay da anlamlı olacak bir ad verin, örneğin <code>headline-test-march.csv</code>.</li>
+</ol>
+<p>Pik, mevcut konuşma dalını takip eder. Yalnızca asistanın cevaplarını seçmek, sıralarını korur ancak bunları açıklayan istemleri kaldırır. Yanıt kalitesinin gözden geçirilmesi için önce <strong>Tümü</strong>'i kullanın, ardından elektronik tabloyu filtreleyin. Zayıf bir yanıtı inceleyen kişinin, başlangıçta ne sorduğunuzu bilmesi gerekebilir.</p>
+<h2 id="how-to-open-a-claude-csv-in-excel">Excel'de Claude CSV nasıl açılır</h2>
+<p>Aksanlar yanlış görünüyorsa veya tüm bir satır A sütununa düşüyorsa, dosyayı üzerine kaydetmeden kapatın. Excel'de, mümkünse <strong>Data → Get Data → From File → From Text/CSV</strong>'i kullanın. CSV'yi seçin, UTF-8'i ve virgül ayırıcıyı onaylayın, ardından önizlemeyi inceleyin. <a href="https://support.microsoft.com/en-us/excel/opening-csv-utf-8-files-correctly-in-excel">Microsoft'un UTF-8 CSV talimatları</a> bu içe aktarma yolunu açıklamaktadır.</p>
+<p>Tam UTC değerlerine ihtiyacınız varsa, zaman damgası sütununu başlangıçta metin olarak tutun. Bir elektronik tablo, tarihi daha kısa bir yerel biçimde gösterebilir veya saniyenin kesirlerini gizleyebilir. Dönüştürülen tarihleri ayrı bir sütuna koyun, böylece bunları orijinal değerlerle karşılaştırabilirsiniz.</p>
+<p><strong>Metin</strong> için metin kaydırmayı açın. Bu sütunu genişletmek, göndereni ve tarihi yakın tutarken bir yanıtı okumanıza yardımcı olur. Uzun bir kod örneği, bir elektronik tabloda yine de okunması zor olabilir. Koda ihtiyacınız olduğunda CSV dosyanızın yanında <a href="/tr/formatlar/markdown/">Sohbetin Markdown kopyasını</a> saklayın.</p>
+<h2 id="how-to-review-the-same-csv-in-google-sheets">Aynı CSV dosyasını Google Sheets'te nasıl inceleyebilirsiniz?</h2>
+<p>Kontrolünüzde olan bir elektronik tablo kullanın. Bir CSV dosyasını bulut elektronik tablosuna aktarmak, seçilen mesajların bir kopyasını oraya yerleştirir, bu nedenle önce sayfanın paylaşım ayarlarını kontrol edin. Paylaşılan bir proje için, ilgili mesajların kısa bir örneğini kullanmayı düşünün.</p>
+<p>Google Sheets'te boş bir elektronik tablo açın ve <strong>File → Import</strong>'i seçin. Bilgisayarınızdan CSV dosyasını seçin ve yeni bir sayfaya aktarın. İlk satırda yedi başlığın tümünü kontrol edin. İçe aktarma iletişim kutusu, metni sayılara, tarihlere ve formüllere otomatik olarak dönüştürme seçeneği sunuyorsa, konuşma metninin ilk incelemesi için bunu kapalı bırakın.</p>
+<p>Bir sekmeyi orijinal içe aktarma olarak tutun. Çalışma sekmesinde, sıralamadan önce ardışık sayılar içeren bir sıra sütunu ekleyin. Her zaman damgasının göndereni ve mesajıyla birlikte kalması için tüm aralığı birlikte sıralayın. Konuşmaya geri dönmek için sıra sütununuza göre sıralayın.</p>
+<h2 id="how-to-count-prompts-and-answers-correctly">İstemleri ve cevapları doğru şekilde nasıl sayabilirsiniz?</h2>
+<p>Basit bir sayım için, içe aktarılan sekmenin adı <strong>Sohbet</strong> ve gönderenin B sütunu olduğunu varsayarak, aşağıdaki formülleri ayrı bir özet sekmesine koyun.</p>
+<pre dir="ltr"><code class="language-text">=COUNTIF(Chat!B:B,"user")
+=COUNTIF(Chat!B:B,"assistant")
+</code></pre>
+<p>Yukarıdaki örnek dosya iki istem ve iki cevap vermektedir. Üç paragraflı bir soru hala tek bir istem olarak sayılır. Cevaplanmamış bir soruyla biten bir konuşmanın her iki tarafında farklı bir sayım olabilir.</p>
+<p>Meta veri etkinleştirilmiş bir dışa aktarma, boş bir satır ve <code>metadata_name</code> veya <code>metadata_model</code> ile başlayan satırlar ekleyebilir. Sohbet kayıtları için gönderen değerlerini sayın. Dosyanın her satırını saymak, meta verileri içerebilir ve çok satırlı mesajları bölebilir.</p>
+<h2 id="faq">Sıkça sorulan Claude CSV soruları</h2>
+<h3>Excel çalışma kitabını doğrudan indirebilir miyim?</h3>
+<p>Pik, CSV indirir. Birden fazla sekme, sütun genişliği, grafik veya biçimlendirmeyi korumak istiyorsanız dosyayı Excel'de açın ve ayrı bir çalışma kitabı olarak kaydedin.</p>
+<h3>Bir Claude yanıtı CSV'de birkaç satıra yayılabilir mi?</h3>
+<p>Evet. Bir CSV okuyucu, alıntılanmış çok satırlı bir değeri tek bir alan olarak ele alır. Ham dosyayı her satır sonunda bölmek, fazladan görünür kayıtlar oluşturabilir.</p>
+<h3>Neden bir hücrede birden fazla kaynak URL'si var?</h3>
+<p>Satır bir mesajı temsil eder. Pik, bu mesajın kaynaklarını tek bir alanda gruplandırır. İnceleme için kaynakları ikinci bir tabloya bölerseniz, bir satır tanımlayıcısı saklayın.</p>
+<h3>Yapıtlar sütununda dosyalar nerede adlandırılıyor?</h3>
+<p>Bu sütun, yanıtla ilişkili öğeleri tanımlar. Dosyaların kendileri için <a href="/tr/claude-artifacts-dosyalarini-indirme/">Claude öğe indirme kılavuzunu</a> izleyin.</p>
+<h3>Birçok Claude sohbetini tek bir elektronik tabloya birleştirebilir miyim?</h3>
+<p><a href="/tr/tum-claude-sohbetlerini-disa-aktarma/">Toplu indirme</a> size birden fazla konuşma dosyası verebilir. Satırları eklemeden önce her CSV dosyasını dosya adı veya konuşma etiketiyle içe aktarın. Yedi standart sütun, özel bir konuşma kimliği içermez.</p>
+<h3>Pik'te CSV dışa aktarma ücretsiz mi?</h3>
+<p>Bireysel bir sohbet için evet. Toplu ZIP yoluyla birden fazla sohbet indirmek, ZIP içindeki format CSV olsa bile, PDF ve toplu ZIP dışa aktarmaları tarafından paylaşılan günlük kotayı kullanır.</p>
+<aside aria-label="İlgili rehberler" class="next"><p class="kicker">İlgili rehberler</p><ul><li><a href="/tr/formatlar/duz-metin/">Claude sohbetini düz metin dosyası olarak kaydetme</a></li><li><a href="/tr/claude-sohbetini-worde-aktarma/">Claude sohbetlerini Word’e veya Google Dokümanlar’a aktarma</a></li></ul><a href="/tr/rehberler/">Tüm Pik rehberleri →</a></aside>
+</article></main>
+<section aria-label="Yükle" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Bir sonraki Claude sohbetinizi Pik ile kaydedin</h2>
+<p>İhtiyacınız olan yanıtları seçip Chrome’da PDF, Markdown, JSON, metin, CSV, XML veya PNG olarak kaydedin.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=tr-formats-csv" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Chrome’a ekle</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/tr/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Claude.ai sohbetlerini PDF, Markdown, JSON, düz metin, CSV, XML veya PNG olarak indiren Chrome uzantısı.</p>
+    </div>
+    <div>
+      <h2>Yükle</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=tr-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome uzantısı</a>
+    </div>
+    <div>
+      <h2>Ürün</h2>
+      <a href="/tr/ozellikler/">Özellikler</a>
+      <a href="/tr/formatlar/">Formatlar</a>
+      <a href="/tr/tum-claude-sohbetlerini-disa-aktarma/">Toplu indirme</a>
+      <a href="/tr/nasil-calisir/">Nasıl çalışır</a>
+    </div>
+    <div>
+      <h2>Rehberler</h2>
+      <a href="/tr/rehberler/">Tüm Pik rehberleri</a>
+      <a href="/tr/claude-sohbet-nasil-indirilir/">Claude sohbeti nasıl indirilir</a>
+      <a href="/tr/claude-sohbet-nasil-disa-aktarilir/">Claude sohbeti nasıl dışa aktarılır</a>
+      <a href="/tr/claude-sohbet-disa-aktarma/">Claude sohbetini dışa aktarma</a>
+      <a href="/tr/claude-konusma-cikarici/">Claude konuşma çıkarıcı</a>
+      <a href="/tr/claude-code-konusma-disa-aktarma/">Claude Code dışa aktarma</a>
+      <a href="/tr/claude-sohbet-pdf/">Claude sohbeti PDF olarak</a>
+      <a href="/tr/claude-sohbetini-pdf-olarak-disa-aktarma/">Claude sohbetini PDF’e dışa aktarma</a>
+      <a href="/tr/claude-desktop-sohbet-disa-aktarma/">Claude Desktop dışa aktarma</a>
+      <a href="/tr/claude-konusma-disa-aktarma/">Claude konuşmasını dışa aktarma</a>
+      <a href="/tr/claude-sohbet-kaydetme/">Claude sohbeti nasıl kaydedilir</a>
+      <a href="/tr/claude-konusma-indir/">Claude konuşması indirme</a>
+    </div>
+    <div>
+      <h2>Yasal</h2>
+      <a href="/tr/hakkimizda/">Hakkımızda</a>
+      <a href="/tr/hakkimizda/#contact">İletişim</a>
+      <a href="/privacy/" hreflang="en">Gizlilik (İngilizce)</a>
+      <a href="/terms/" hreflang="en">Koşullar (İngilizce)</a>
+      <a href="/refund/" hreflang="en">İadeler (İngilizce)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Tüm hakları saklıdır.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Gizlilik Politikası (İngilizce)</a>
+      <a href="/terms/" hreflang="en">Hizmet Koşulları (İngilizce)</a>
+      <a href="/refund/" hreflang="en">İadeler (İngilizce)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/formats/csv/" hreflang="en" lang="en">English</a> <a href="/de/formate/csv/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/formats/csv/" hreflang="fr" lang="fr">Français</a> <a href="/es/formatos/csv/" hreflang="es" lang="es">Español</a> <a href="/it/formati/csv/" hreflang="it" lang="it">Italiano</a> <a href="/pt/formatos/csv/" hreflang="pt" lang="pt">Português</a> <a href="/nl/formaten/csv/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/format/csv/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/formater/csv/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/formater/csv/" hreflang="da" lang="da">Dansk</a> <a href="/fi/formaatit/csv/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/formaty/csv/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/formaty/csv/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/formaty/csv/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/formatumok/csv/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/formate/csv/" hreflang="ro" lang="ro">Română</a> <a href="/el/formats/csv/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/formatlar/csv/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/formats/csv/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/formats/csv/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/formats/csv/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/formats/csv/" hreflang="he" lang="he">עברית</a> <a href="/ar/formats/csv/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Google Drive’a yedekleme isteğe bağlıdır. Pik bağımsız bir Chrome uzantısıdır. Claude, Anthropic, PBC şirketinin ticari markasıdır. Destek: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何列印完整的 Claude 對話或只印回覆</title>
+<meta name="description" content="列印整段對話或選取的 Claude 回覆，隱藏姓名和時間、檢查版面配置，並確認何時會扣除 PDF 匯出額度。">
+<link rel="canonical" href="https://chat-downloader.com/zh-hant/how-to-print-a-claude-conversation/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chat-drucken/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/imprimer-conversation-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/imprimir-chat-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/stampare-chat-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/imprimir-conversa-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-chat-afdrukken/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/skriv-ut-claude-chatt/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/skrive-ut-claude-samtale/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/udskriv-claude-samtale/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/tulosta-claude-keskustelu/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/drukowanie-rozmowy-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/tisk-konverzace-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/tlac-konverzacie-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-cseveges-nyomtatasa/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/imprimare-conversatie-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbeti-yazdirma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/how-to-print-a-claude-conversation/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="如何列印完整的 Claude 對話或只印回覆">
+<meta property="og:description" content="列印整段對話或選取的 Claude 回覆，隱藏姓名和時間、檢查版面配置，並確認何時會扣除 PDF 匯出額度。">
+<meta property="og:url" content="https://chat-downloader.com/zh-hant/how-to-print-a-claude-conversation/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何列印完整的 Claude 對話或只印回覆">
+<meta name="twitter:description" content="列印整段對話或選取的 Claude 回覆，隱藏姓名和時間、檢查版面配置，並確認何時會扣除 PDF 匯出額度。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"如何列印完整的 Claude 對話或只印回覆","description":"列印整段對話或選取的 Claude 回覆，隱藏姓名和時間、檢查版面配置，並確認何時會扣除 PDF 匯出額度。","inLanguage":"zh-Hant","articleSection":"PDF 與列印","mainEntityOfPage":"https://chat-downloader.com/zh-hant/how-to-print-a-claude-conversation/","url":"https://chat-downloader.com/zh-hant/how-to-print-a-claude-conversation/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/zh-hant/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"我可以列印沒有分機號碼的Claude對話嗎？","acceptedAnswer":{"@type":"Answer","text":"是的。在 Chrome 瀏覽器中開啟對話，然後使用列印快捷鍵。如果您只需要一小段文字，請將其複製到空白文件中並列印。預覽時請檢查是否有缺少的行和不需要的頁面元素。"}},{"@type":"Question","name":"如何列印 Claude 的回答而不包含我的問題？","acceptedAnswer":{"@type":"Answer","text":"在 Pik 中，開啟 Select individual messages…，選擇 None，然後選取該答案。選擇 PDF，點選 Download，然後啟用 Message text only。使用 With text (via Print)，並在 Chrome 瀏覽器中選擇您的印表機。"}},{"@type":"Question","name":"為什麼我的講義上仍然顯示 Claude？","acceptedAnswer":{"@type":"Answer","text":"Hide role icons 會保留發言者姓名。啟用 Message text only 可以移除發言者標題。如果姓名出現在回答正文中，請單獨編輯該部分。"}},{"@type":"Question","name":"移除所有標籤後，我可以保留頁碼嗎？","acceptedAnswer":{"@type":"Answer","text":"Pik 的 Message text only 版面配置會移除頁碼以及標題。對於沒有演講者姓名的編號講義，請將文字複製到文件編輯器中並新增頁碼。"}},{"@type":"Question","name":"取消列印視窗是否會恢復免費匯出？","acceptedAnswer":{"@type":"Answer","text":"不會。開啟預覽會佔用免費匯出次數。在 Pik 中開啟預覽之前取消操作，可以讓你返回並更改選擇。如果 Chrome 的對話方塊已經打開，請保留預覽標籤頁以便再次嘗試。"}},{"@type":"Question","name":"關閉對話方塊後如何再次列印？","acceptedAnswer":{"@type":"Answer","text":"點選已開啟的 Pik 預覽標籤頁上的 Print again。如果您刷新或關閉了標籤頁且列印作業已過期，請返回 Claude 聊天視窗並重新開始匯出。"}},{"@type":"Question","name":"如果印表機裁切掉了表格怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"檢查紙張尺寸，嘗試橫向列印，並再次查看最右側的儲存格。如果預覽中仍缺少相同列，請使用 Claude PDF 故障排除指南 檢查原始檔案和頁面佈局，然後再列印另一份副本。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chat-downloader.com/zh-hant/"},{"@type":"ListItem","position":2,"name":"教學","item":"https://chat-downloader.com/zh-hant/guides/"},{"@type":"ListItem","position":3,"name":"如何列印完整的 Claude 對話或只印回覆","item":"https://chat-downloader.com/zh-hant/how-to-print-a-claude-conversation/"}]}</script>
+</head><body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/zh-hant/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/zh-hant/how-to-download-claude-chat/">下載教學</a><a href="/zh-hant/how-to-export-claude-chat/">匯出</a><a href="/zh-hant/bulk/">批次</a><a href="/zh-hant/formats/">格式</a><a href="/zh-hant/guides/">教學</a><a href="/zh-hant/#faq">常見問題</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-how-to-print-a-claude-conversation" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-how-to-print-a-claude-conversation" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="語言: 繁體中文"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span><span class="lang-code" aria-hidden="true">zh</span></summary><ul><li><a href="/how-to-print-a-claude-conversation/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chat-drucken/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/imprimer-conversation-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/imprimir-chat-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/stampare-chat-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/imprimir-conversa-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-chat-afdrukken/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/skriv-ut-claude-chatt/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/skrive-ut-claude-samtale/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/udskriv-claude-samtale/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/tulosta-claude-keskustelu/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/drukowanie-rozmowy-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/tisk-konverzace-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/tlac-konverzacie-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-cseveges-nyomtatasa/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/imprimare-conversatie-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/how-to-print-a-claude-conversation/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbeti-yazdirma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/how-to-print-a-claude-conversation/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/how-to-print-a-claude-conversation/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/how-to-print-a-claude-conversation/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="/he/how-to-print-a-claude-conversation/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/how-to-print-a-claude-conversation/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="導覽路徑" class="crumbs"><a href="/zh-hant/">首頁</a> / <a href="/zh-hant/guides/">教學</a> / 如何列印完整的 Claude 對話或只印回覆</nav><main id="main"><article class="band prose">
+<p class="article-meta">上次更新 <time datetime="2026-12-18">2026 年 12 月</time> · PDF 與列印 · 閱讀時間約 9 分鐘</p>
+<h1 class="page-h1">如何列印完整的 Claude 對話或只印回覆</h1>
+<p class="lead">若要列印 Claude 對話，請在 Chrome 瀏覽器中開啟聊天窗口，然後在 Windows 或 Linux 系統上按 <strong lang="en">Ctrl+P</strong>，或在 Mac 系統上按 <strong lang="en">Command+P</strong>。列印前請預覽。如果您只想列印 Claude 的回复，請開啟 Pik，選擇 <strong>PDF</strong>，然後選擇 <strong lang="en">With text (via Print)</strong> 和 <strong lang="en">Claude replies only</strong>。</p>
+<aside aria-label="電腦版 Chrome 適用的 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>電腦版 Chrome 適用的 Pik 1.24.1</strong><span>你正在使用 Download Claude conversations 1.16.2 嗎？這篇教學中的部分功能需要較新的版本。你可以在 Chrome 的「擴充功能」→「管理擴充功能」查看版本。</span></div></aside>
+<nav aria-label="本頁內容" class="toc"><p>本頁內容</p><ol><li><a href="#print-directly-from-chrome">直接從 Chrome 列印</a></li><li><a href="#print-from-pik-in-six-steps">六步驟即可從 Pik 列印</a></li><li><a href="#print-only-claude-s-answers">僅印出Claude的回复</a></li><li><a href="#remove-labels-dates-and-the-chat-title">移除標籤、日期和聊天標題</a></li><li><a href="#choose-a-layout-that-works-on-paper">選擇適合紙張的版面。</a></li><li><a href="#example-of-a-workshop-handout">工作坊講義範例</a></li><li><a href="#check-the-preview-before-making-extra-copies">複製額外副本前請檢查預覽。</a></li><li><a href="#print-a-page-range-from-a-longer-transcript">從較長的文字記錄中列印頁面範圍</a></li><li><a href="#faq">印出Claude對話常見問題解答</a></li></ol></nav>
+<h2 id="print-directly-from-chrome">直接從 Chrome 列印</h2>
+<p>如果您想快速列印一段簡短的對話，請先使用瀏覽器。在 claude.ai 上開啟對話，等待最後一則回覆完成，並記住最後一句話。點擊列印快捷鍵，選擇您的印表機，然後在最後一頁找到這句話。 <a href="https://support.google.com/chrome/answer/1069693?hl=en">Google 的 Chrome 列印指南</a> 涵蓋了快捷鍵和目標設定。</p>
+<p>也請查看第一頁。您能看到賦予答案意義的問題嗎？文字是否完整地顯示在紙張邊緣內？如果兩端都已列印且頁面看起來不錯，請點擊「列印」。您可以在這裡完成操作。</p>
+<p>如果預覽包含控制項、遺漏了部分聊天內容，或使用了多頁您打算丟棄的內容，請取消預覽。您有兩種實用的方法。</p>
+<ul>
+<li>對於一兩段文字，請用滑鼠選中，將其複製到空白文件中，然後從那裡列印。這樣您也可以新增標題、修正拼字錯誤或預留空間以手寫回覆。</li>
+<li>對於多個完整的訊息，請使用 Pik 的訊息選擇器。 Pik 會根據對話建立單獨的文檔，因此您可以選擇要列印的對話以及它們佔用的空間大小。</li>
+</ul>
+<h2 id="print-from-pik-in-six-steps">六步驟即可從 Pik 列印</h2>
+<p>Pik 使用同一個視窗進行紙本列印並儲存 PDF 檔案。 <strong>PDF</strong> 設定會將您帶到該視窗。您可以直接將文件傳送到實體印表機，無需先儲存文件。</p>
+<p><strong>在 Pik Free 中，即使您在 Chrome 中取消列印預覽，開啟列印預覽也會佔用一次匯出。 </strong> 打開前請選擇訊息和佈局。您可以從同一個即時預覽標籤頁重新開啟列印視窗。</p>
+<ol>
+<li>在 Chrome 中開啟對話。點擊聊天中的 <strong lang="en">Export chat</strong> 或 Pik 小鳥圖示。在 <strong lang="en">This chat</strong> 中，檢查標題以確保您進入了正確的對話。</li>
+<li>如果您想在下一個視窗中選擇問題還是答案，請將 <strong lang="en">Messages</strong> 設定為 <strong lang="en">All</strong>。對於某些特定的對話，請點擊 <strong lang="en">Select individual messages…</strong> 並勾選您想要的對話。</li>
+<li>在 <strong lang="en">Format</strong> 下選擇 <strong>PDF</strong>，然後點選 <strong lang="en">Download</strong>。在 <strong lang="en">Export to PDF</strong> 視窗中，選擇 <strong lang="en">With text (via Print)</strong>。</li>
+<li>再檢查 <strong lang="en">Messages</strong>。根據您的需求選擇 <strong lang="en">Entire conversation</strong>、<strong lang="en">Claude replies only</strong> 或 <strong lang="en">My messages only</strong>。包含兩位發言者的精選分組將顯示為 <strong lang="en">Selected messages</strong>。</li>
+<li>若要列印乾淨的講義，請啟用 <strong lang="en">Message text only</strong>。打開 <strong lang="en">Page and font</strong>，將 <strong lang="en">Page size</strong> 與紙匣中的紙張搭配，然後選擇 <strong lang="en">Light</strong>。點選 <strong lang="en">Open print window</strong>。</li>
+<li>在Chrome瀏覽器中，即使Pik標籤頁上的提示建議儲存為PDF，也請選擇您的印表機作為目標位置。檢查頁數、紙張尺寸、份數和方向。點選“列印”。</li>
+</ol>
+<p>如果在第五步驟看到 <strong lang="en">Download PDF</strong>，請檢查PDF類型。 <strong lang="en">As image (instant download)</strong> 會建立一個頁面圖像檔案。切換到 <strong lang="en">With text (via Print)</strong> 可直接進入印表機設定。</p>
+<figure class="in-guide-shot"><div style="width:min(100%,424px)"><img alt="僅列印 Claude 回覆和僅列印訊息文字的設定" decoding="async" height="856" loading="lazy" src="/assets/pik/zh-hant/pdf.png" style="position:static;width:100%;height:auto" width="848"/></div><figcaption>選擇「僅顯示Claude的回覆」可移除您的提示。選擇「僅顯示訊息文字」也會移除標題、日期和作者標籤。</figcaption></figure><h2 id="print-only-claude-s-answers">僅印出Claude的回复</h2>
+<p>這裡有兩個不同的決定。首先，應該顯示誰的留言？其次，讀者是否應該看到說話者的姓名、日期和對話標題？請分別設定。</p>
+<table>
+<thead>
+<tr>
+<th>你想在紙上顯示什麼</th>
+<th>留言</th>
+<th>僅顯示留言文字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>記錄誰說了什麼</td>
+<td>完整對話</td>
+<td>關閉</td>
+</tr>
+<tr>
+<td>一組包含日期和標籤的回复</td>
+<td>僅顯示Claude的回复</td>
+<td>關閉</td>
+</tr>
+<tr>
+<td>只包含回應的講義</td>
+<td>僅顯示Claude的回复</td>
+<td>開啟</td>
+</tr>
+<tr>
+<td>你自己的提示列表</td>
+<td>僅顯示我的留言</td>
+<td>開啟</td>
+</tr>
+<tr>
+<td>一份已完成的草稿</td>
+<td>單獨選擇該回复</td>
+<td>開啟</td>
+</tr>
+</tbody>
+</table>
+<p><strong lang="en">Claude replies only</strong> 包含先前的嘗試。如果您要求簡短版本、正式版本和經過一次修改的最終版本，篩選器可以同時提供這三個版本。若要查看已完成的草稿，請開啟 <strong lang="en">Select individual messages…</strong>，點選 <strong lang="en">None</strong>，然後僅勾選包含修改後的回覆。在確認之前，請先閱讀開頭和最後一段。</p>
+<p>如果回復以未加解釋的第二個選項開頭，請包含定義選項的問題。或者，將回應複製到文件中並新增描述性標題。紙本回覆會遺失上下文，而您可以透過在聊天記錄中向上捲動來恢復上下文。</p>
+<p>請參閱 <a href="/zh-hant/export-selected-claude-messages/">如何選擇單一 Claude 訊息</a>，以了解如何保留來自相同對話字串不同部分的幾個訊息。</p>
+<h2 id="remove-labels-dates-and-the-chat-title">移除標籤、日期和聊天標題</h2>
+<p><strong lang="en">Message text only</strong> 會移除 Pik 的發言人標題、標題、日期、目錄、對話連結、頁碼以及其他附加訊息，例如單獨的文字區塊。它會保留受支援的訊息內容的格式，包括標題、清單和表格。這對於打包清單或研討會說明非常有用。</p>
+<p>如果您需要標題、頁碼或作者姓名，請關閉此開關。您仍然可以減少雜亂。</p>
+<ul>
+<li>在 <strong lang="en">Labels and dates</strong> 下，選擇 <strong lang="en">Hidden</strong> 以移除 <strong lang="en">Dates</strong> 中的文件日期。單獨關閉 <strong lang="en">Message timestamps</strong> 以移除單一訊息旁邊的時間。</li>
+<li>選取 <strong lang="en">Hide role icons</strong> 可移除小圖示。發言人姓名保留，有助於讀者跟進對話。</li>
+<li>如果講義中不需要這些細節，請清除 <strong lang="en">Your name</strong>、<strong lang="en">Your email</strong> 和 <strong lang="en">Conversation link</strong>。檢查 <strong lang="en">Content title</strong>，查看項目或客戶名稱。</li>
+<li>在 <strong lang="en">Contents and extras</strong> 下，關閉 <strong lang="en">Table of contents</strong> 以產生簡短的列印輸出。在為他人列印之前，請先檢查 <strong lang="en">Thinking</strong>、<strong lang="en">Artifacts</strong>、<strong lang="en">Web sources (search + citations)</strong> 和 <strong lang="en">Tool steps</strong>。</li>
+</ul>
+<p>這些設定會影響訊息周圍的文件。Claude在回覆中重複的姓名、電子郵件地址或引言仍然是文字的一部分。在分發副本之前，請閱讀回覆本身。</p>
+<h2 id="choose-a-layout-that-works-on-paper">選擇適合紙張的版面。</h2>
+<p>對於普通散文，請使用 <strong lang="en">Portrait</strong>、<strong lang="en">Normal</strong> 的頁邊距、<strong lang="en">Light</strong> 的主題和<strong>100%</strong>的字體大小。美式信紙，請選擇<strong>LETTER</strong>；對於A4紙，請選擇<strong>A4</strong>。當表格或圖表已經延伸到邊緣時，紙張與紙匣的匹配尤為重要。</p>
+<p>根據列印輸出的使用方式調整佈局。</p>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>起點</th>
+<th>預覽中要檢查的內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>校對草稿</td>
+<td>寬邊距，110% 字體</td>
+<td>段落旁留有筆記空間</td>
+</tr>
+<tr>
+<td>站立時使用清單</td>
+<td>120% 字體，淺色主題</td>
+<td>每條指令在手臂伸直的距離內清晰可見</td>
+</tr>
+<tr>
+<td>比較多列</td>
+<td>橫向，窄邊距</td>
+<td>最後一列及其單位可見</td>
+</tr>
+<tr>
+<td>回顧訪談</td>
+<td>顯示發言人姓名和頁碼</td>
+<td>易於配對問答</td>
+</tr>
+</tbody>
+</table>
+<p>Pik 為 <strong lang="en">Narrow</strong>、<strong lang="en">Normal</strong> 和 <strong lang="en">Wide</strong> 提供 10 毫米、18 毫米和 28 毫米的邊距。印表機在邊緣附近可能有列印限制。對於表格，請先嘗試橫向列印，然後再縮小字體。對於手寫修改，加寬頁邊距通常比雙倍行距更有效。</p>
+<p>如果簡短的對話總是從新的一頁開始，請打開 <strong lang="en">Contents and extras</strong> 並清除 <strong lang="en">Page break on each prompt</strong>。如果每個提示都對應一個單獨的練習，並且您計劃單獨分發這些練習，請保持此設定啟用。此設定適用於提示，因此僅提供一系列答案不會產生每頁一個練習。</p>
+<h2 id="example-of-a-workshop-handout">工作坊講義範例</h2>
+<p>想像一下關於舉辦社區圖書交換會的對話。第一個回覆列出了可能的場地。第二個回覆提出了一個時間表。你更改了開放時間，Claude提供了修改後的時間表，以及一份單獨的志工清單。你需要為每位門口值班人員準備一份。</p>
+<ol>
+<li>選擇修改後的時間表和志工清單。刪除之前的時間表。一張紙上出現兩個不同的開放時間可能會導致志工提前一小時到達場地。</li>
+<li>啟用 <strong lang="en">Message text only</strong>。將兩個回應放在一起閱讀。如果清單引用了先前回覆中的表格，請決定是否包含該表格或在文件編輯器中新增一行。</li>
+<li>選擇淺色主題和縱向方向。在預覽中查看清單的起始位置。如果有兩頁，請在選擇雙面列印之前檢查是否需要同時查看兩份清單。</li>
+<li>印一份。將其放在簽到桌上，檢查時間、地點和第一個任務是否容易找到。檢查時請保持 Pik 預覽標籤頁開啟。</li>
+<li>使用該標籤頁中的 <strong lang="en">Print again</strong> 進行剩餘副本的複製。如果需要變更實際措辭，請先<a href="/zh-hant/export-claude-to-word/">將草稿匯入 Word 或 Google Docs</a>。</li>
+</ol>
+<h2 id="check-the-preview-before-making-extra-copies">複製額外副本前請檢查預覽。</h2>
+<p>Chrome 的預覽會顯示所選目標位置的分頁符號。變更印表機、紙張大小或縮放比例可能會將標題或清單移至另一頁。選擇印表機後，請進行最終檢查。</p>
+<ul>
+<li><strong>首頁</strong> 尋找第一個答案之前是否存在私人標題、不需要的日期或完整的目錄頁。</li>
+<li><strong>中間頁</strong> 找出最寬的表格和最長的程式碼行。檢查右邊緣和頁面之間的過渡部分。</li>
+<li><strong>末頁</strong> 將最後一條完整的指令與聊天記錄進行比較。如果只有幾個字溢出到新頁面上，請嘗試稍微調整列印比例（如果您的印表機支援此功能）。</li>
+<li><strong>頁邊距</strong> 如果瀏覽器新增了日期或 URL，請在列印對話方塊中尋找<strong>頁首和頁尾</strong>並將其關閉。 <a href="https://developer.chrome.com/blog/print-margins">Chrome 的列印頁面邊距指南</a> 說明了瀏覽器頁首如何與文件設定互動。</li>
+</ul>
+<p>在 Pik Free 上，大量保存在 ZIP 檔案中的 PDF 和聊天記錄共享每天三個聊天記錄的列印配額。即使是同一對話，新的預覽也會再次計入。從現有標籤頁列印額外副本將使用您已準備好的文件。請保持該標籤頁打開，直到完成列印，並避免刷新。</p>
+<h2 id="print-a-page-range-from-a-longer-transcript">從較長的文字記錄中列印頁面範圍</h2>
+<p>當您已開啟正確的文件並且需要特定部分的另一個副本時，頁面範圍非常有用。假設志工清單佔據了較長資料包的第四頁和第五頁，協調員需要一份額外的副本。在開啟的 Pik 預覽標籤中點選 <strong lang="en">Print again</strong>，選擇印表機，然後在列印對話方塊中找到頁面範圍控制項。</p>
+<p>選擇最終紙張尺寸和縮放比例後，在預覽中檢查頁面位置。從第一頁內容（包括標題頁或目錄頁）開始計數。在輸入範圍之前，再次找到第一個說明和清單上的最後一個項目。如果印表機支援雙面列印，請確認您希望這些頁面是背對背還是並排放置在桌面上。</p>
+<p>閱讀清單上下方的內容。頁面範圍包含所選頁面上的所有內容。如果最後一頁的底部還包含組織者的私人備註，請返回訊息選擇器，準備僅包含清單的版本。如果清單回覆中包含備註，請在列印前使用文件編輯器編輯副本。</p>
+<h2 id="faq">印出Claude對話常見問題解答</h2>
+<h3>我可以列印沒有分機號碼的Claude對話嗎？</h3>
+<p>是的。在 Chrome 瀏覽器中開啟對話，然後使用列印快捷鍵。如果您只需要一小段文字，請將其複製到空白文件中並列印。預覽時請檢查是否有缺少的行和不需要的頁面元素。</p>
+<h3>如何列印 Claude 的回答而不包含我的問題？</h3>
+<p>在 Pik 中，開啟 <strong lang="en">Select individual messages…</strong>，選擇 <strong lang="en">None</strong>，然後選取該答案。選擇 <strong>PDF</strong>，點選 <strong lang="en">Download</strong>，然後啟用 <strong lang="en">Message text only</strong>。使用 <strong lang="en">With text (via Print)</strong>，並在 Chrome 瀏覽器中選擇您的印表機。</p>
+<h3>為什麼我的講義上仍然顯示 Claude？</h3>
+<p><strong lang="en">Hide role icons</strong> 會保留發言者姓名。啟用 <strong lang="en">Message text only</strong> 可以移除發言者標題。如果姓名出現在回答正文中，請單獨編輯該部分。</p>
+<h3>移除所有標籤後，我可以保留頁碼嗎？</h3>
+<p>Pik 的 <strong lang="en">Message text only</strong> 版面配置會移除頁碼以及標題。對於沒有演講者姓名的編號講義，請將文字複製到文件編輯器中並新增頁碼。</p>
+<h3>取消列印視窗是否會恢復免費匯出？</h3>
+<p>不會。開啟預覽會佔用免費匯出次數。在 Pik 中開啟預覽之前取消操作，可以讓你返回並更改選擇。如果 Chrome 的對話方塊已經打開，請保留預覽標籤頁以便再次嘗試。</p>
+<h3>關閉對話方塊後如何再次列印？</h3>
+<p>點選已開啟的 Pik 預覽標籤頁上的 <strong lang="en">Print again</strong>。如果您刷新或關閉了標籤頁且列印作業已過期，請返回 Claude 聊天視窗並重新開始匯出。</p>
+<h3>如果印表機裁切掉了表格怎麼辦？</h3>
+<p>檢查紙張尺寸，嘗試橫向列印，並再次查看最右側的儲存格。如果預覽中仍缺少相同列，請使用 <a href="/zh-hant/claude-pdf-export-problems/">Claude PDF 故障排除指南</a> 檢查原始檔案和頁面佈局，然後再列印另一份副本。</p>
+<aside aria-label="相關教學" class="next"><p class="kicker">相關教學</p><ul><li><a href="/zh-hant/export-selected-claude-messages/">如何選擇性匯出 Claude 訊息、回覆或提示詞</a></li><li><a href="/zh-hant/claude-pdf-export-problems/">Claude 匯出 PDF 時常見的問題與解法</a></li></ul><a href="/zh-hant/guides/">所有 Pik 教學 →</a></aside>
+</article></main>
+<section aria-label="安裝" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>用 Pik 儲存你與 Claude 的下一段對話</h2>
+<p>選取需要的回覆，在 Chrome 中以 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 格式儲存。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-how-to-print-a-claude-conversation" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> 加到 Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/zh-hant/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">把 Claude.ai 聊天下載成 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 的 Chrome 擴充功能。</p>
+    </div>
+    <div>
+      <h2>安裝</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 擴充功能</a>
+    </div>
+    <div>
+      <h2>產品</h2>
+      <a href="/zh-hant/features/">功能</a>
+      <a href="/zh-hant/formats/">格式</a>
+      <a href="/zh-hant/bulk/">批次下載</a>
+      <a href="/zh-hant/how-it-works/">運作方式</a>
+    </div>
+    <div>
+      <h2>教學</h2>
+      <a href="/zh-hant/guides/">所有 Pik 教學</a>
+      <a href="/zh-hant/how-to-download-claude-chat/">如何下載 Claude 聊天</a>
+      <a href="/zh-hant/how-to-export-claude-chat/">如何匯出 Claude 聊天</a>
+      <a href="/zh-hant/export-claude-chat/">匯出 Claude 聊天</a>
+      <a href="/zh-hant/claude-conversation-extractor/">Claude 對話擷取工具</a>
+      <a href="/zh-hant/claude-code-export/">Claude Code 匯出</a>
+      <a href="/zh-hant/download-claude-chat-as-pdf/">Claude 聊天存成 PDF</a>
+      <a href="/zh-hant/export-claude-chat-to-pdf/">Claude 聊天匯出 PDF</a>
+      <a href="/zh-hant/export-claude-desktop-chat/">Claude Desktop 匯出</a>
+      <a href="/zh-hant/claude-export-conversation/">Claude 對話匯出</a>
+      <a href="/zh-hant/how-to-save-claude-conversation/">如何儲存 Claude 對話</a>
+      <a href="/zh-hant/download-claude-conversation/">下載 Claude 對話</a>
+    </div>
+    <div>
+      <h2>法律資訊</h2>
+      <a href="/zh-hant/about/">關於我們</a>
+      <a href="/zh-hant/about/#contact">聯絡我們</a>
+      <a href="/privacy/" hreflang="en">隱私權 （英文）</a>
+      <a href="/terms/" hreflang="en">條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 保留所有權利。</div>
+    <div>
+      <a href="/privacy/" hreflang="en">隱私權政策 （英文）</a>
+      <a href="/terms/" hreflang="en">服務條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/how-to-print-a-claude-conversation/" hreflang="en" lang="en">English</a> <a href="/de/claude-chat-drucken/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/imprimer-conversation-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/imprimir-chat-claude/" hreflang="es" lang="es">Español</a> <a href="/it/stampare-chat-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/imprimir-conversa-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-chat-afdrukken/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/skriv-ut-claude-chatt/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/skrive-ut-claude-samtale/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/udskriv-claude-samtale/" hreflang="da" lang="da">Dansk</a> <a href="/fi/tulosta-claude-keskustelu/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/drukowanie-rozmowy-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/tisk-konverzace-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/tlac-konverzacie-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-cseveges-nyomtatasa/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/imprimare-conversatie-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/how-to-print-a-claude-conversation/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbeti-yazdirma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/how-to-print-a-claude-conversation/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/how-to-print-a-claude-conversation/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/how-to-print-a-claude-conversation/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/how-to-print-a-claude-conversation/" hreflang="he" lang="he">עברית</a> <a href="/ar/how-to-print-a-claude-conversation/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">你可以自行選擇是否備份到 Google 雲端硬碟。Pik 是獨立開發的 Chrome 擴充功能。Claude 是 Anthropic, PBC 的商標。客服： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

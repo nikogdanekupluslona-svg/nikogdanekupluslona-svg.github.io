@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何將 Claude 分享連結中的對話存成 PDF</title>
+<meta name="description" content="列印分享連結中看得到的內容，確認有哪些資料沒顯示，並判斷何時該請對話擁有者提供檔案。">
+<link rel="canonical" href="https://chat-downloader.com/zh-hant/claude-shared-chat-to-pdf/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/geteilten-claude-chat-als-pdf/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/lien-partage-claude-pdf/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/enlace-chat-claude-pdf/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/link-chat-claude-pdf/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/link-conversa-claude-pdf/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/gedeelde-claude-chat-als-pdf/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/delad-claude-chatt-pdf/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/delt-claude-samtale-til-pdf/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/delt-claude-chat-til-pdf/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/jaettu-claude-keskustelu-pdf-tiedostoksi/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/rozmowa-claude-z-linku-do-pdf/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/sdilena-konverzace-claude-do-pdf/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/zdielana-konverzacia-claude-do-pdf/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/megosztott-claude-beszelgetes-pdf/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/conversatie-claude-din-link-in-pdf/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/paylasilan-claude-sohbetini-pdf-kaydetme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-shared-chat-to-pdf/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="如何將 Claude 分享連結中的對話存成 PDF">
+<meta property="og:description" content="列印分享連結中看得到的內容，確認有哪些資料沒顯示，並判斷何時該請對話擁有者提供檔案。">
+<meta property="og:url" content="https://chat-downloader.com/zh-hant/claude-shared-chat-to-pdf/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何將 Claude 分享連結中的對話存成 PDF">
+<meta name="twitter:description" content="列印分享連結中看得到的內容，確認有哪些資料沒顯示，並判斷何時該請對話擁有者提供檔案。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"如何將 Claude 分享連結中的對話存成 PDF","description":"列印分享連結中看得到的內容，確認有哪些資料沒顯示，並判斷何時該請對話擁有者提供檔案。","inLanguage":"zh-Hant","articleSection":"PDF 與列印","mainEntityOfPage":"https://chat-downloader.com/zh-hant/claude-shared-chat-to-pdf/","url":"https://chat-downloader.com/zh-hant/claude-shared-chat-to-pdf/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/zh-hant/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"我可以在不登入的情況下將 Claude 聊天連結轉換為 PDF 嗎？","acceptedAnswer":{"@type":"Answer","text":"可以，如果這是一個有效的公開鏈接，並且您可以打開對話。使用 Chrome 的列印窗口，然後選擇「另存為 PDF」。僅限特定帳戶的邀請需要相應的帳戶登入。"}},{"@type":"Question","name":"我需要為自己的聊天記錄建立公開連結嗎？","acceptedAnswer":{"@type":"Answer","text":"不需要。在您的 Claude 帳戶中開啟原始對話，然後直接列印或匯出即可。建立公開連結會讓任何收到連結的人都能存取共享版本。"}},{"@type":"Question","name":"為什麼分享連結在最後一則回覆之前就結束了？","acceptedAnswer":{"@type":"Answer","text":"所有者可能在共享後繼續了對話。請與所有者查看最後可見的訊息，並索取更新後的截圖或相關摘錄。"}},{"@type":"Question","name":"Pik 可以開啟所有 Claude 共享連結嗎？","acceptedAnswer":{"@type":"Answer","text":"不行。 Pik 可以識別共用頁面，但面板還需要 Claude 組織 ID 和可存取的訊息資料。匯出前請檢查標題、訊息數量和實際選擇的內容。"}},{"@type":"Question","name":"我可以從共享的 PDF 下載附件嗎？","acceptedAnswer":{"@type":"Answer","text":"PDF 中的檔案名稱或摘要不包含原始上傳內容。如果您需要附件，請單獨向所有者索取。同一組織內不同成員的文件存取權限可能有所不同。"}},{"@type":"Question","name":"如果所有者更新了鏈接，我的 PDF 文件會更新嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。請重新打開鏈接，確認版本，然後儲存新的 PDF 檔案。如果需要比較兩個版本，請使用不同的檔案名稱。"}},{"@type":"Question","name":"如果擁有者取消共享聊天記錄，我的 PDF 檔案會怎麼樣？","acceptedAnswer":{"@type":"Answer","text":"儲存的檔案仍保留在您的裝置上。但其中的連結可能會失效。請確保副本的使用範圍和用途與所有者約定。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chat-downloader.com/zh-hant/"},{"@type":"ListItem","position":2,"name":"教學","item":"https://chat-downloader.com/zh-hant/guides/"},{"@type":"ListItem","position":3,"name":"如何將 Claude 分享連結中的對話存成 PDF","item":"https://chat-downloader.com/zh-hant/claude-shared-chat-to-pdf/"}]}</script>
+</head><body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/zh-hant/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/zh-hant/how-to-download-claude-chat/">下載教學</a><a href="/zh-hant/how-to-export-claude-chat/">匯出</a><a href="/zh-hant/bulk/">批次</a><a href="/zh-hant/formats/">格式</a><a href="/zh-hant/guides/">教學</a><a href="/zh-hant/#faq">常見問題</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-shared-chat-to-pdf" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-shared-chat-to-pdf" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="語言: 繁體中文"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span><span class="lang-code" aria-hidden="true">zh</span></summary><ul><li><a href="/claude-shared-chat-to-pdf/" hreflang="en" lang="en">English</a></li><li><a href="/de/geteilten-claude-chat-als-pdf/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/lien-partage-claude-pdf/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/enlace-chat-claude-pdf/" hreflang="es" lang="es">Español</a></li><li><a href="/it/link-chat-claude-pdf/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/link-conversa-claude-pdf/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/gedeelde-claude-chat-als-pdf/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/delad-claude-chatt-pdf/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/delt-claude-samtale-til-pdf/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/delt-claude-chat-til-pdf/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/jaettu-claude-keskustelu-pdf-tiedostoksi/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/rozmowa-claude-z-linku-do-pdf/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/sdilena-konverzace-claude-do-pdf/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/zdielana-konverzacia-claude-do-pdf/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/megosztott-claude-beszelgetes-pdf/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/conversatie-claude-din-link-in-pdf/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-shared-chat-to-pdf/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/paylasilan-claude-sohbetini-pdf-kaydetme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-shared-chat-to-pdf/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-shared-chat-to-pdf/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-shared-chat-to-pdf/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="/he/claude-shared-chat-to-pdf/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-shared-chat-to-pdf/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="導覽路徑" class="crumbs"><a href="/zh-hant/">首頁</a> / <a href="/zh-hant/guides/">教學</a> / 如何將 Claude 分享連結中的對話存成 PDF</nav><main id="main"><article class="band prose">
+<p class="article-meta">上次更新 <time datetime="2026-12-18">2026 年 12 月</time> · PDF 與列印 · 閱讀時間約 9 分鐘</p>
+<h1 class="page-h1">如何將 Claude 分享連結中的對話存成 PDF</h1>
+<p class="lead">若要將 Claude 聊天連結儲存為 PDF，請在 Chrome 中開啟共用頁面，在 Windows 或 Linux 系統上按 <strong lang="en">Ctrl+P</strong>，或在 Mac 系統上按 <strong lang="en">Command+P</strong>，然後選擇「另存為 PDF」。將預覽與共享頁面進行比較。如果您是對話的擁有者，請確認您需要的是原始文字還是共享的快照。</p>
+<aside aria-label="電腦版 Chrome 適用的 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>電腦版 Chrome 適用的 Pik 1.24.1</strong><span>你正在使用 Download Claude conversations 1.16.2 嗎？這篇教學中的部分功能需要較新的版本。你可以在 Chrome 的「擴充功能」→「管理擴充功能」查看版本。</span></div></aside>
+<nav aria-label="本頁內容" class="toc"><p>本頁內容</p><ol><li><a href="#identify-the-version-you-want-to-keep">確定要保留的版本</a></li><li><a href="#save-the-visible-shared-page-in-chrome">在 Chrome 中儲存可見的分享頁面。</a></li><li><a href="#check-what-claude-left-out-of-the-snapshot">檢查Claude在快照中遺漏了哪些內容</a></li><li><a href="#when-pik-can-export-a-shared-conversation">Pik 何時可以匯出分享對話</a></li><li><a href="#resolve-an-invitation-or-access-problem">解決邀請或存取權限問題</a></li><li><a href="#compare-the-shared-version-with-the-original">將共享版本與原始版本進行比較</a></li><li><a href="#review-a-pdf-before-forwarding-it">轉送 PDF 檔案前請先審核</a></li><li><a href="#faq">Claude 分享聊天 PDF 常見問題解答</a></li></ol></nav>
+<h2 id="identify-the-version-you-want-to-keep">確定要保留的版本</h2>
+<p>一個對話連結可能指向同一對話的不同版本。在儲存之前，請尋找能夠區分不同版本的細節，例如修正後的日期或評論中的最後一個問題。</p>
+<table>
+<thead>
+<tr>
+<th>您擁有的內容</th>
+<th>要開啟的內容</th>
+<th>PDF 檔案可以記錄的內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>公開分享連結</td>
+<td>讀者看到的分享頁面</td>
+<td>您儲存時該連結的可用版本</td>
+</tr>
+<tr>
+<td>私聊邀請</td>
+<td>使用受邀帳戶登入後的鏈接</td>
+<td>該帳戶可用的快照</td>
+</tr>
+<tr>
+<td>您自己的聊天記錄</td>
+<td>您 Claude 帳戶中的原始對話</td>
+<td>您開啟的版本中的消息，包括後續編輯</td>
+</tr>
+<tr>
+<td>顯示訪問請求的連結</td>
+<td>來自所有者的邀請或新鏈接</td>
+<td>等待直到您可以閱讀目標對話</td>
+</tr>
+</tbody>
+</table>
+<p>假設您在周一分享了一份音樂會節目單草稿，並在周二更正了開幕時間。週三，一位同事詢問審閱者看到了什麼。打開他們收到的鏈接，查看頁面上列印的時間。如果共享內容已經更新，僅憑當前連結可能無法顯示週一可見的內容。</p>
+<p>如果您需要周二的更正後的列印程序，請返回原始對話並查看其中的時間。無需為了產生自己的聊天記錄 PDF 文件而發布新連結。</p>
+<h2 id="save-the-visible-shared-page-in-chrome">在 Chrome 中儲存可見的分享頁面。</h2>
+<p>當有人向您發送公開鏈接，而您希望保留可見的對話記錄時，這是最簡單的方法。 <a href="https://support.claude.com/en/articles/16762437-public-links-for-shared-chats">Anthropic 對公開連結的解釋</a>指出，任何擁有有效公開連結的人都可以查看截圖，而無需 Claude 帳號。</p>
+<ol>
+<li>在 Chrome 中開啟連結。檢查頁面是否顯示了對話內容，包括您期望看到的最後一封回應。如果頁面要求您登入或要求存取權限，請先解決此問題。</li>
+<li>檢查文件中需要包含哪些部分。打開所有已折疊但您有權閱讀的內容，並檢查它是否成為頁面的一部分，還是在單獨的視圖中打開。</li>
+<li>按 <strong lang="en">Ctrl+P</strong> 或 <strong lang="en">Command+P</strong>。在列印視窗中，選擇“另存為 PDF”作為儲存位置。 <a href="https://support.google.com/chrome/answer/1069693?hl=en">Google Chrome 列印指南</a> 介紹了快速鍵和儲存位置的設定。</li>
+<li>檢查預覽中的首頁和末頁。對於較長的討論串，也要檢查中間附近的段落。如果需要表格，請確保最後一列和最後一行顯示正常。</li>
+<li>檢查頁首和頁尾是否包含共用 URL。如果您打算分發不含連結的摘錄，請關閉瀏覽器頁首和頁尾（如果可用），然後再次檢查。</li>
+<li>點選 <strong lang="en">Save</strong>，選擇一個能夠識別版本的檔案名，然後重新開啟已儲存的 PDF 檔案。將檔案名稱與共享頁面進行比較。</li>
+</ol>
+<p>類似 <code>concert-program-shared-view-2026-04-15.pdf</code> 這樣的名稱記錄了您保存該檢視的日期。它並不能確定對話的開始時間或所有者上次更新連結的時間。如果讀者需要區分日期，請添加簡短的註釋來解釋日期。</p>
+<h2 id="check-what-claude-left-out-of-the-snapshot">檢查Claude在快照中遺漏了哪些內容</h2>
+<p>最有用的故障排除問題是：缺少的內容是否出現在共享頁面上？如果缺失，更改列印設定也無法恢復。</p>
+<p><a href="https://support.claude.com/en/articles/10593882-share-and-unshare-chats">Anthropic 的共用文件</a> 描述了Claude準備共享視圖的兩種方式。標準快照可以包含共用之前的所有訊息和工件。一些較新的聊天記錄會建立一個單獨的共享副本。此副本可能會省略圖像、工件內容、許多工具結果，甚至省略貼上到原始內容中的長篇段落。</p>
+<p>請特別注意這些情況。</p>
+<ul>
+<li><strong>已上傳文件</strong> 公開快照可能顯示 Claude 對文件的討論，但未包含上傳資訊。場地協議的摘要段落與已簽署的協議有所不同。如果您需要原始檔案且已獲得接收許可，請向所有者索取。</li>
+<li><strong>工件</strong> 回覆可能引用共用副本中遺漏的圖表。如果圖表顯示在單獨的面板中，請檢查瀏覽器是否將其包含在列印預覽中。驗證圖表標題、圖例和單位。</li>
+<li><strong>連接工具</strong> 即使答案包含從連接工具提取的數字或名稱，原始連接工具結果也可能被隱藏。某些共用副本會保留檔案名稱和命令等詳細資訊。在轉發之前，請檢查可見文字。</li>
+<li><strong>後續修正</strong> 分享後新增的回覆可能保持私密狀態，直到擁有者更新共用版本。未更改快照的全新 PDF 仍將顯示舊資訊。</li>
+</ul>
+<p>如果您正在為他人準備記錄，請準確描述任何缺失部分。例如，您可以簡要說明 PDF 中包含座位圖的討論，但共用頁面中缺少座位圖本身。</p>
+<h2 id="when-pik-can-export-a-shared-conversation">Pik 何時可以匯出分享對話</h2>
+<p>Pik 可以辨識出 <code>/share/</code> 位址的 Claude 專頁。其側邊欄需要 Claude 組織 ID 以及對該頁面可讀訊息清單的存取權限。在瀏覽器中顯示的公共連結仍然可能無法在擴充功能中載入。</p>
+<p>如果您已經在使用 Pik，並且想要更簡潔的佈局或更小的選擇範圍，請檢查面板實際可以加載的內容。</p>
+<ol>
+<li>在 Chrome 中保持共享頁面處於活動狀態。從聊天視窗或 Chrome 工具列開啟 Pik，然後選擇 <strong lang="en">This chat</strong>。</li>
+<li>尋找標題和訊息計數。開啟 <strong lang="en">Select individual messages…</strong>，將第一條和最後一則訊息與共享頁面進行比較。如果計數為零或面板無法載入對話，則使用瀏覽器方法存取可見頁面。</li>
+<li>選擇您需要的訊息，選取 <strong>PDF</strong>，然後點選 <strong lang="en">Download</strong>。如需產生可搜尋的文檔，請選擇 <strong lang="en">With text (via Print)</strong>。</li>
+<li>在 <strong lang="en">Labels and dates</strong> 下方，查看 <strong lang="en">Conversation link</strong>。如果收件人只需接收文檔，請取消選取 <strong lang="en">Conversation link</strong>。如果您還想移除說話者標籤、日期和其他訊息，請啟用 <strong lang="en">Message text only</strong>。</li>
+<li>點選 <strong lang="en">Open print window</strong>，選擇<strong>另存為PDF</strong>，並將儲存的文字與共享的截圖進行比較。</li>
+</ol>
+<p>在Pik Free中，即使您在Chrome瀏覽器中取消操作，開啟列印預覽也會佔用一次匯出次數。請在打開預覽前檢查訊息。如果您只需要幾個回复，請參閱<a href="/zh-hant/export-selected-claude-messages/">如何匯出部分Claude訊息</a>。</p>
+<p>對於您自己的原始對話，請從聊天記錄中打開，並依照<a href="/zh-hant/export-claude-chat-to-pdf/">單次聊天PDF匯出說明</a>操作。在將文件發送給之前只能訪問截圖的人之前，請先查看任何後續的私人訊息。</p>
+<h2 id="resolve-an-invitation-or-access-problem">解決邀請或存取權限問題</h2>
+<p>私人邀請可能看起來像電子郵件中的普通連結。 <a href="https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people">Anthropic 的「與特定人員分享指南」</a> 解釋說，邀請與擁有者輸入的電子郵件地址綁定。如果 Claude 說您需要存取權限，請檢查哪個帳戶處於活動狀態。轉發的邀請可能屬於其他人。</p>
+<p>對於組織聊天，請檢查您是否已登入目標工作區。團隊和企業共享可能取決於組織成員資格以及管理員是否允許向外部收件者發送邀請。如果您仍然無法閱讀對話，請請求所有者邀請正確的地址或提供他們有權共享的 PDF 文件。</p>
+<p>如果 Chrome 顯示了對話，但 Pik 報告組織或載入錯誤，則該頁面已可用於瀏覽器列印。您可以透過這種方式儲存可見內容，而無需更改所有者的共用設定。如果 Chrome 瀏覽器預覽功能在長篇對話中遺失了部分文本，請查看 <a href="/zh-hant/claude-pdf-export-problems/">PDF 故障排除步驟</a> 或向聊天記錄擁有者索取原始聊天記錄的匯出檔案。</p>
+<h2 id="compare-the-shared-version-with-the-original">將共享版本與原始版本進行比較</h2>
+<p>如果您擁有聊天記錄，通常無需要求審查者發送螢幕截圖即可解決差異。在不同的標籤頁中開啟原始對話和審閱者收到的連結。查看每個標籤頁中的地址和最後一條對話內容。僅憑標題可能會產生誤導，因為共享副本及其來源可能具有相同的標題。</p>
+<p>以音樂會為例，假設第一個節目單上寫著「六點開門」。後來的更正將開門時間改為六點半。兩個版本仍然都顯示演出時間為七點。搜尋演出時間並不能提供太多資訊。比較更改的細節及其周圍的措辭。</p>
+<table>
+<thead>
+<tr>
+<th>分享頁面</th>
+<th>原始對話</th>
+<th>有用的下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>六點開門</td>
+<td>之後的回覆將時間改為六點半</td>
+<td>分別保存共用檢視以供審核歷史記錄和修正</td>
+</tr>
+<tr>
+<td>兩個時間都顯示</td>
+<td>兩個時間都顯示</td>
+<td>確定取代先前草稿的訊息</td>
+</tr>
+<tr>
+<td>最後一封回覆提到了修改後的海報</td>
+<td>海報顯示了新的時間</td>
+<td>檢視海報是否對審閱者可見</td>
+</tr>
+<tr>
+<td>分享頁面顯示六點半</td>
+<td>原始頁面也顯示六點半</td>
+<td>如果需要周一的措辭，請與先前保存的副本進行比較</td>
+</tr>
+</tbody>
+</table>
+<p>如果共用頁麵包含兩個版本，請確定讀者需要更改歷史記錄還是事件說明。如果需要歷史記錄，請保留引發更正的問題和兩個回應。請為活動工作人員準備一份單獨的摘錄，其中包含當前的開放時間、演出時間和活動日期。請確保檔案名稱便於區分這兩個檔案。</p>
+<h3>記錄您可以核實的內容</h3>
+<p>對於審核資料夾，請在 PDF 檔案旁邊附上簡短的註解。註釋應包括您開啟頁面的時間、可見的首次和最後一次交流，以及您單獨檢查的任何資料。例如，您可以記錄已儲存的討論以更改入場時間結束，以及修改後的海報作為單獨的文件收到。</p>
+<p>避免將 PDF 標題中的日期視為擁有者分享連結的日期。瀏覽器可以新增列印日期，而透過 Pik 產生的文件可以使用對話日期或匯出日期。如果您收到邀請郵件，請將其與原始通訊記錄一起儲存，以記錄您何時獲得存取權限。電子郵件和 PDF 文件回答了關於審核的不同問題。</p>
+<h2 id="review-a-pdf-before-forwarding-it">轉送 PDF 檔案前請先審核</h2>
+<p>已儲存的檔案具有其自身的生命週期。關閉公共 Claude 連結會阻止將來透過該連結進行的存取。正如 <a href="https://support.claude.com/en/articles/16762437-public-links-for-shared-chats">Anthropic 的公開連結常見問題解答</a> 中所述，這會導致使用者仍擁有已儲存的副本。</p>
+<p>轉發 PDF 檔案前，請檢查檔案名稱、標題、首頁和末頁，以及任何指向聊天記錄的可見或可點擊連結。如果兩頁摘錄中包含公開鏈接，讀者可能可以訪問完整內容。如果來源是私人邀請，請確認目標受眾可以收到單獨的副本。</p>
+<p>對於音樂會節目單，您可以將共享討論的 PDF 文件（帶有日期）保存在審查資料夾中，然後僅將最終確定的演出順序發送給印刷廠。這樣可以將草稿時間和製作時間分別保存在用途明確的獨立文件中。</p>
+<h2 id="faq">Claude 分享聊天 PDF 常見問題解答</h2>
+<h3>我可以在不登入的情況下將 Claude 聊天連結轉換為 PDF 嗎？</h3>
+<p>可以，如果這是一個有效的公開鏈接，並且您可以打開對話。使用 Chrome 的列印窗口，然後選擇「另存為 PDF」。僅限特定帳戶的邀請需要相應的帳戶登入。</p>
+<h3>我需要為自己的聊天記錄建立公開連結嗎？</h3>
+<p>不需要。在您的 Claude 帳戶中開啟原始對話，然後直接列印或匯出即可。建立公開連結會讓任何收到連結的人都能存取共享版本。</p>
+<h3>為什麼分享連結在最後一則回覆之前就結束了？</h3>
+<p>所有者可能在共享後繼續了對話。請與所有者查看最後可見的訊息，並索取更新後的截圖或相關摘錄。</p>
+<h3>Pik 可以開啟所有 Claude 共享連結嗎？</h3>
+<p>不行。 Pik 可以識別共用頁面，但面板還需要 Claude 組織 ID 和可存取的訊息資料。匯出前請檢查標題、訊息數量和實際選擇的內容。</p>
+<h3>我可以從共享的 PDF 下載附件嗎？</h3>
+<p>PDF 中的檔案名稱或摘要不包含原始上傳內容。如果您需要附件，請單獨向所有者索取。同一組織內不同成員的文件存取權限可能有所不同。</p>
+<h3>如果所有者更新了鏈接，我的 PDF 文件會更新嗎？</h3>
+<p>不會。請重新打開鏈接，確認版本，然後儲存新的 PDF 檔案。如果需要比較兩個版本，請使用不同的檔案名稱。</p>
+<h3>如果擁有者取消共享聊天記錄，我的 PDF 檔案會怎麼樣？</h3>
+<p>儲存的檔案仍保留在您的裝置上。但其中的連結可能會失效。請確保副本的使用範圍和用途與所有者約定。</p>
+<aside aria-label="相關教學" class="next"><p class="kicker">相關教學</p><ul><li><a href="/zh-hant/how-to-print-a-claude-conversation/">如何列印完整的 Claude 對話或只印回覆</a></li><li><a href="/zh-hant/export-selected-claude-messages/">如何選擇性匯出 Claude 訊息、回覆或提示詞</a></li></ul><a href="/zh-hant/guides/">所有 Pik 教學 →</a></aside>
+</article></main>
+<section aria-label="安裝" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>用 Pik 儲存你與 Claude 的下一段對話</h2>
+<p>選取需要的回覆，在 Chrome 中以 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 格式儲存。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-shared-chat-to-pdf" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> 加到 Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/zh-hant/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">把 Claude.ai 聊天下載成 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 的 Chrome 擴充功能。</p>
+    </div>
+    <div>
+      <h2>安裝</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 擴充功能</a>
+    </div>
+    <div>
+      <h2>產品</h2>
+      <a href="/zh-hant/features/">功能</a>
+      <a href="/zh-hant/formats/">格式</a>
+      <a href="/zh-hant/bulk/">批次下載</a>
+      <a href="/zh-hant/how-it-works/">運作方式</a>
+    </div>
+    <div>
+      <h2>教學</h2>
+      <a href="/zh-hant/guides/">所有 Pik 教學</a>
+      <a href="/zh-hant/how-to-download-claude-chat/">如何下載 Claude 聊天</a>
+      <a href="/zh-hant/how-to-export-claude-chat/">如何匯出 Claude 聊天</a>
+      <a href="/zh-hant/export-claude-chat/">匯出 Claude 聊天</a>
+      <a href="/zh-hant/claude-conversation-extractor/">Claude 對話擷取工具</a>
+      <a href="/zh-hant/claude-code-export/">Claude Code 匯出</a>
+      <a href="/zh-hant/download-claude-chat-as-pdf/">Claude 聊天存成 PDF</a>
+      <a href="/zh-hant/export-claude-chat-to-pdf/">Claude 聊天匯出 PDF</a>
+      <a href="/zh-hant/export-claude-desktop-chat/">Claude Desktop 匯出</a>
+      <a href="/zh-hant/claude-export-conversation/">Claude 對話匯出</a>
+      <a href="/zh-hant/how-to-save-claude-conversation/">如何儲存 Claude 對話</a>
+      <a href="/zh-hant/download-claude-conversation/">下載 Claude 對話</a>
+    </div>
+    <div>
+      <h2>法律資訊</h2>
+      <a href="/zh-hant/about/">關於我們</a>
+      <a href="/zh-hant/about/#contact">聯絡我們</a>
+      <a href="/privacy/" hreflang="en">隱私權 （英文）</a>
+      <a href="/terms/" hreflang="en">條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 保留所有權利。</div>
+    <div>
+      <a href="/privacy/" hreflang="en">隱私權政策 （英文）</a>
+      <a href="/terms/" hreflang="en">服務條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-shared-chat-to-pdf/" hreflang="en" lang="en">English</a> <a href="/de/geteilten-claude-chat-als-pdf/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/lien-partage-claude-pdf/" hreflang="fr" lang="fr">Français</a> <a href="/es/enlace-chat-claude-pdf/" hreflang="es" lang="es">Español</a> <a href="/it/link-chat-claude-pdf/" hreflang="it" lang="it">Italiano</a> <a href="/pt/link-conversa-claude-pdf/" hreflang="pt" lang="pt">Português</a> <a href="/nl/gedeelde-claude-chat-als-pdf/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/delad-claude-chatt-pdf/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/delt-claude-samtale-til-pdf/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/delt-claude-chat-til-pdf/" hreflang="da" lang="da">Dansk</a> <a href="/fi/jaettu-claude-keskustelu-pdf-tiedostoksi/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/rozmowa-claude-z-linku-do-pdf/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/sdilena-konverzace-claude-do-pdf/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/zdielana-konverzacia-claude-do-pdf/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/megosztott-claude-beszelgetes-pdf/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/conversatie-claude-din-link-in-pdf/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-shared-chat-to-pdf/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/paylasilan-claude-sohbetini-pdf-kaydetme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-shared-chat-to-pdf/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-shared-chat-to-pdf/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-shared-chat-to-pdf/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-shared-chat-to-pdf/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-shared-chat-to-pdf/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">你可以自行選擇是否備份到 Google 雲端硬碟。Pik 是獨立開發的 Chrome 擴充功能。Claude 是 Anthropic, PBC 的商標。客服： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

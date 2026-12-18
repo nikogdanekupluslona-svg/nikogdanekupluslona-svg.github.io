@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>定期備份 Claude 專案到 Google 雲端硬碟</title>
+<meta name="description" content="在 Pik Pro 選擇雲端硬碟資料夾和專案，設定每月備份，並瞭解哪些檔案會自動儲存、哪些對話需要另外備份。">
+<link rel="canonical" href="https://chat-downloader.com/zh-hant/backup-claude-projects-google-drive/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/backup-claude-projects-google-drive/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-projekte-google-drive/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/sauvegarder-projets-claude-google-drive/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/copias-proyectos-claude-google-drive/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/backup-progetti-claude-google-drive/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/backup-projetos-claude-google-drive/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-projecten-google-drive/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-projekt-google-drive/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/sikkerhetskopiere-claude-prosjekter-google-disk/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/backup-af-claude-projekter-google-drev/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-projektien-varmuuskopiointi-google-driveen/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/kopia-projektow-claude-dysk-google/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/zalohovani-projektu-claude-disk-google/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/zalohovanie-projektov-claude-disk-google/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-projektek-mentese-google-drive/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/backup-proiecte-claude-google-drive/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/backup-claude-projects-google-drive/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-projelerini-google-drivea-yedekleme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/backup-claude-projects-google-drive/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/backup-claude-projects-google-drive/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/backup-claude-projects-google-drive/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/backup-claude-projects-google-drive/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/backup-claude-projects-google-drive/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/backup-claude-projects-google-drive/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="定期備份 Claude 專案到 Google 雲端硬碟">
+<meta property="og:description" content="在 Pik Pro 選擇雲端硬碟資料夾和專案，設定每月備份，並瞭解哪些檔案會自動儲存、哪些對話需要另外備份。">
+<meta property="og:url" content="https://chat-downloader.com/zh-hant/backup-claude-projects-google-drive/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="定期備份 Claude 專案到 Google 雲端硬碟">
+<meta name="twitter:description" content="在 Pik Pro 選擇雲端硬碟資料夾和專案，設定每月備份，並瞭解哪些檔案會自動儲存、哪些對話需要另外備份。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"定期備份 Claude 專案到 Google 雲端硬碟","description":"在 Pik Pro 選擇雲端硬碟資料夾和專案，設定每月備份，並瞭解哪些檔案會自動儲存、哪些對話需要另外備份。","inLanguage":"zh-Hant","articleSection":"專案與備份","mainEntityOfPage":"https://chat-downloader.com/zh-hant/backup-claude-projects-google-drive/","url":"https://chat-downloader.com/zh-hant/backup-claude-projects-google-drive/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/zh-hant/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"我也可以安排備份我的 Claude 聊天記錄嗎？","acceptedAnswer":{"@type":"Answer","text":"定時備份僅包含專案檔案和說明。如果您想包含常規對話，請選擇 Full backup with chats。 Claude聊天記錄備份指南解釋如何驗證更大的備份檔案。"}},{"@type":"Question","name":"我可以只備份一個專案到Google雲端硬碟嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。選擇 Selected projects，勾選您擁有的一個項目，然後儲存。使用 Back up projects now 或啟用定時備份。包含聊天記錄的完整備份範圍更廣。"}},{"@type":"Question","name":"每次備份都會建立一個新的有日期的資料夾嗎？","acceptedAnswer":{"@type":"Answer","text":"Pik通常會直接更新已更改的說明和知識文件，並跳過未更改的副本。如果您需要特定截止日期的精確記錄，請儲存一個單獨的帶有日期的副本。"}},{"@type":"Question","name":"如果我在Google文件中編輯說明會發生什麼？","acceptedAnswer":{"@type":"Answer","text":"Pik會將Claude中的資料複製到雲端硬碟。備份文件中的編輯不會更新Claude。 Claude 的後續變更可能會覆蓋備份內容，因此請在編輯前建立單獨的工作副本。"}},{"@type":"Question","name":"為什麼僅在項目備份資料夾中會有聊天記錄？","acceptedAnswer":{"@type":"Answer","text":"可能是先前的完整備份將其保存在那裡了。僅項目備份不會影響現有的聊天資料夾。在確認聊天記錄是否為最新之前，請檢查最近一次對話的日期和內容。"}},{"@type":"Question","name":"如何暫時停止自動備份？","acceptedAnswer":{"@type":"Answer","text":"使用 Pause schedule。您儲存的項目設定仍然可用於手動備份。準備好恢復備份時，請再次選擇備份頻率和時間，儲存設定並確認計畫。"}},{"@type":"Question","name":"更換電腦會影響我的備份計畫嗎？","acceptedAnswer":{"@type":"Answer","text":"Pik 將備份設定儲存在本機 Chrome 瀏覽器中。請在將要執行備份的電腦上檢查連線和計畫。如果您更改了計劃，請在先前的電腦上暫停備份，然後在新的電腦上確認下一次運行。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chat-downloader.com/zh-hant/"},{"@type":"ListItem","position":2,"name":"教學","item":"https://chat-downloader.com/zh-hant/guides/"},{"@type":"ListItem","position":3,"name":"定期備份 Claude 專案到 Google 雲端硬碟","item":"https://chat-downloader.com/zh-hant/backup-claude-projects-google-drive/"}]}</script>
+</head><body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/zh-hant/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/zh-hant/how-to-download-claude-chat/">下載教學</a><a href="/zh-hant/how-to-export-claude-chat/">匯出</a><a href="/zh-hant/bulk/">批次</a><a href="/zh-hant/formats/">格式</a><a href="/zh-hant/guides/">教學</a><a href="/zh-hant/#faq">常見問題</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-backup-claude-projects-google-drive" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-backup-claude-projects-google-drive" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="語言: 繁體中文"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span><span class="lang-code" aria-hidden="true">zh</span></summary><ul><li><a href="/backup-claude-projects-google-drive/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-projekte-google-drive/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/sauvegarder-projets-claude-google-drive/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/copias-proyectos-claude-google-drive/" hreflang="es" lang="es">Español</a></li><li><a href="/it/backup-progetti-claude-google-drive/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/backup-projetos-claude-google-drive/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-projecten-google-drive/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-projekt-google-drive/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/sikkerhetskopiere-claude-prosjekter-google-disk/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/backup-af-claude-projekter-google-drev/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-projektien-varmuuskopiointi-google-driveen/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/kopia-projektow-claude-dysk-google/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/zalohovani-projektu-claude-disk-google/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/zalohovanie-projektov-claude-disk-google/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-projektek-mentese-google-drive/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/backup-proiecte-claude-google-drive/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/backup-claude-projects-google-drive/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-projelerini-google-drivea-yedekleme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/backup-claude-projects-google-drive/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/backup-claude-projects-google-drive/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/backup-claude-projects-google-drive/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="/he/backup-claude-projects-google-drive/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/backup-claude-projects-google-drive/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="導覽路徑" class="crumbs"><a href="/zh-hant/">首頁</a> / <a href="/zh-hant/guides/">教學</a> / 定期備份 Claude 專案到 Google 雲端硬碟</nav><main id="main"><article class="band prose">
+<p class="article-meta">上次更新 <time datetime="2026-12-18">2026 年 12 月</time> · 專案與備份 · 閱讀時間約 9 分鐘</p>
+<h1 class="page-h1">定期備份 Claude 專案到 Google 雲端硬碟</h1>
+<p class="lead">在 Pik 的 <strong lang="en">Library</strong> 中，開啟 <strong lang="en">Backup to Google Drive</strong>，連結您的帳戶，然後展開 <strong lang="en">Project backups</strong>。選擇一個資料夾，選擇您擁有的項目，設定備份頻率，然後儲存計畫。自動備份會複製項目說明和檔案。若要包含常規對話，請手動執行 <strong lang="en">Full backup with chats</strong>。</p>
+<aside aria-label="電腦版 Chrome 適用的 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>電腦版 Chrome 適用的 Pik 1.24.1</strong><span>你正在使用 Download Claude conversations 1.16.2 嗎？這篇教學中的部分功能需要較新的版本。你可以在 Chrome 的「擴充功能」→「管理擴充功能」查看版本。</span></div></aside>
+<nav aria-label="本頁內容" class="toc"><p>本頁內容</p><ol><li><a href="#what-runs-automatically">哪些操作會自動運作？</a></li><li><a href="#connect-the-right-claude-workspace-and-drive">連接正確的 Claude 工作區和雲端硬碟</a></li><li><a href="#choose-a-folder-on-google-drive">在 Google 雲端硬碟上選擇一個資料夾</a></li><li><a href="#select-all-projects-or-a-specific-list">選擇所有項目或特定列表</a></li><li><a href="#pick-formats-and-find-the-resulting-files">選擇格式並尋找產生的文件</a></li><li><a href="#set-a-daily-weekly-or-monthly-backup">設定每日、每週或每月備份。</a></li><li><a href="#save-the-schedule-and-verify-the-first-copy">保存計劃並驗證第一份副本</a></li><li><a href="#example-workflow-for-a-museum-publication">博物館出版品工作流程範例</a></li><li><a href="#troubleshoot-a-missing-or-stale-backup">排查遺失或過期的備份問題</a></li><li><a href="#faq">Google 雲端硬碟專案備份常見問題解答</a></li></ol></nav>
+<h2 id="what-runs-automatically">哪些操作會自動運作？</h2>
+<p>Google Chrome 中的 Pik Pro 提供了兩種將專案資料複製到雲端硬碟的方法，以及一個單獨的聊天記錄備份作業。選擇目標位置時，區分這兩種方法非常重要。適合存放項目簡介的資料夾可能不適用於存放您的所有對話記錄。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>複製內容</th>
+<th>運行時間</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong lang="en">Enable schedule</strong></td>
+<td>您擁有的所有或選定項目的說明和知識文件</td>
+<td>在您設定的本地時間</td>
+</tr>
+<tr>
+<td><strong lang="en">Back up projects now</strong></td>
+<td>使用您儲存的選擇的相同項目材料</td>
+<td>確認後一次</td>
+</tr>
+<tr>
+<td><strong lang="en">Full backup with chats</strong></td>
+<td>已連接的 Claude 工作區中的所有常規聊天記錄、可用工件以及您的專案文件和說明</td>
+<td>單獨確認後一次</td>
+</tr>
+</tbody>
+</table>
+<p>完整備份不僅限於選定的項目。它會忽略庫過濾器，並排除 Cowork 和 Claude Code 會話。如果您只需要一個專案的對話，<a href="/zh-hant/download-claude-project/">請將 Claude 專案下載為 ZIP 檔案</a> 並與相關的專案記錄一起儲存。</p>
+<h2 id="connect-the-right-claude-workspace-and-drive">連接正確的 Claude 工作區和雲端硬碟</h2>
+<ol>
+<li>在 Chrome 瀏覽器中開啟 claude.ai，並切換到擁有您要複製的項目的工作區。</li>
+<li>開啟 Pik，選擇 <strong lang="en">Library</strong>，在頂部附近找到 Google 雲端硬碟圖示。在彈出的面板中，找到標示為 <strong lang="en">Backup to Google Drive</strong> 的圖示。</li>
+<li>選擇 <strong lang="en">Connect Google Drive</strong> 並完成 Google 提示。檢查備份面板中顯示的電子郵件地址。</li>
+<li>找出 <strong lang="en">Project backups</strong> 和 <strong lang="en">Manual only</strong>。連接後，Pik 即可存取目標位置。您仍需要儲存計畫或確認手動備份才能複製項目素材。</li>
+</ol>
+<p>如果您使用不同的 Google 帳戶儲存工作文件和個人文件，請在繼續操作前檢查地址。 Pik 會在您儲存設定或開始備份時檢查關聯的帳戶。帳戶不符可能會導致操作暫停。</p>
+<p>若要快速測試連接，請選擇 <strong lang="en">Save a sample</strong> 並查看提示。 Pik 會在「我的雲端硬碟」中建立或重新使用 <code>Pik - Sample.md</code>，但不會上傳您的聊天記錄或專案資料。使用 <strong lang="en">Open sample</strong> 進行檢查。此測試會確認連線。您將透過實際的項目備份來驗證對特定項目和目標位置的存取權限。</p>
+<figure class="in-guide-shot"><div style="width:min(100%,398px)"><img alt="Pik Pro 中兩個選定的項目將每月備份一次" decoding="async" height="1218" loading="lazy" src="/assets/pik/zh-hant/drive.png" style="position:static;width:100%;height:auto" width="796"/></div><figcaption>同時檢查目標位置、項目數量和下次備份時間。單獨的完整備份包含聊天記錄。</figcaption></figure><h2 id="choose-a-folder-on-google-drive">在 Google 雲端硬碟上選擇一個資料夾</h2>
+<p>展開 <strong lang="en">Project backups</strong> 並開啟 <strong lang="en">Folder on Google Drive</strong>。您選擇的資料夾是 Pik 建立的名為 <code>Claude Backup</code> 的資料夾的父資料夾。選擇 <strong lang="en">My Drive</strong> 會將備份放置在雲端硬碟的頂部附近。選擇「編輯存檔」之類的資料夾，即可看到 <code>Editorial archive / Claude Backup</code>。</p>
+<p>選擇器會列出 Pik 可用的資料夾。如果您找不到預期的目標位置，請選擇 <strong lang="en">Refresh</strong> 並檢查連線的位址。您也可以從面板建立父資料夾。</p>
+<ol>
+<li>點選 <strong lang="en">New folder…</strong> 並輸入一個可以與其他檔案區分開來的名稱。</li>
+<li>點選 <strong lang="en">Create folder</strong>。 Pik 會在「我的雲端硬碟」中建立資料夾，並在編輯器中選擇它。</li>
+<li>查看 <strong lang="en">Project backups</strong> 下顯示的目標位置。在儲存之前，繼續進行專案和計劃選擇。</li>
+</ol>
+<p>建立資料夾是一個單獨的操作。如果您之後取消設定更改，新資料夾仍會存在於雲端硬碟中。您先前儲存的備份目標位置仍然有效。</p>
+<p>當您儲存不同的父資料夾時，先前的備份仍保留在原始位置。下次運行將使用新選擇的父資料夾。在搜尋雲端硬碟時，如果發現兩個名為 <code>Claude Backup</code> 的資料夾，則需要注意這一點。成功運行備份後，在 Pik 中使用 <strong lang="en">Open</strong> 即可找到目前資料夾。</p>
+<h2 id="select-all-projects-or-a-specific-list">選擇所有項目或特定列表</h2>
+<p><strong lang="en">All projects</strong> 適用於個人研究工作區，其中每個新項目都應添加到備份中。 Pik 每次運行時都會檢查您擁有的項目清單。您明天創建的項目無需再次訪問設定即可包含在內。</p>
+<p>當目標位置只有少量項目時，<strong lang="en">Selected projects</strong> 非常有效。選擇目標位置，搜尋項目標題，勾選相關複選框，然後查看選擇數量。清除搜尋以查看清單中的其餘項目。至少選擇一個項目。</p>
+<p>選擇器依賴已確認的項目所有權。即使同事的項目不在此列表中，您仍然可以在 Claude 中看到它。如果您的某個已儲存項目不可用，請按一下 <strong lang="en">Refresh</strong> 並在變更選擇之前檢查工作區。 <strong lang="en">Remove unavailable projects</strong> 會將這些條目從您的草稿中刪除。如果您打算修改選擇，請儲存修改後的選擇。</p>
+<p>選擇較少的項目會限制未來的專案運作。它會保留先前備份中的檔案。如果您需要一個僅包含新選擇的資料夾，請建立一個單獨的目標位置，並在首次運行後檢查其內容。</p>
+<h2 id="pick-formats-and-find-the-resulting-files">選擇格式並尋找產生的文件</h2>
+<p>選取 <strong>Google Docs</strong>、<strong>Markdown</strong> 或兩者皆選取。這些選項控制項目說明的副本。 Google Docs 方便在雲端硬碟中閱讀。 Markdown 會產生一個文字文件，您可以在編輯器中開啟它或將其與先前的副本進行比較。當您手動啟動完整備份時，格式選擇也適用於轉錄。如果您希望為受支援的項目建立單獨的文件，請在該次執行中啟用 Markdown。</p>
+<p>例如，如果同時選取兩種格式，專案「博物館指南」可能會產生以下文件。</p>
+<pre dir="ltr"><code class="language-text">Claude Backup/
+├── Projects/
+│   └── Museum guide/
+│       ├── Instructions
+│       └── Files/
+│           ├── Object list.csv
+│           └── Editorial brief.md
+└── Markdown/
+    └── Projects/
+        └── Museum guide/
+            └── Instructions.md
+</code></pre>
+<p>即使 Markdown 是您唯一的指令格式，也請在 <strong lang="en">Projects → Museum guide → Files</strong> 中尋找知識文件。 Pik 只保留一套專案文件，無需在 Markdown 資料夾中尋找重複文件。</p>
+<p>原始檔案可能與您最初上傳的檔案格式不同。例如，以擷取文字形式提供的 Word 文件可能會顯示為 Markdown，以預覽形式提供的圖片可能顯示為 WebP。如果您對格式或解析度有要求，請檢查代表性檔案。</p>
+<p>您可能還會看到 <code>backup-index.json</code> 和 <code>backup-lock.json</code>。 Pik 使用它們來追蹤先前的副本並協調運作。請保留這些文件。</p>
+<h2 id="set-a-daily-weekly-or-monthly-backup">設定每日、每週或每月備份。</h2>
+<p>選擇 <strong lang="en">Backup schedule</strong> 並使用編輯器中顯示的本機時鐘。選擇一個您通常執行 Chrome 瀏覽器並登入 Claude 帳戶的時間。</p>
+<table>
+<thead>
+<tr>
+<th>計劃</th>
+<th>設定內容</th>
+<th>適用場景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong lang="en">Manual only</strong></td>
+<td>無時間</td>
+<td>僅在交接時變更的項目</td>
+</tr>
+<tr>
+<td><strong lang="en">Once a day</strong></td>
+<td>本地時間</td>
+<td>團隊在一週內修訂參考資料</td>
+</tr>
+<tr>
+<td><strong lang="en">Once a week</strong></td>
+<td>星期幾及本地時間</td>
+<td>每週編輯或研究審核</td>
+</tr>
+<tr>
+<td><strong lang="en">Once a month</strong></td>
+<td>月份幾日及本地時間</td>
+<td>每月結算或報告週期</td>
+</tr>
+</tbody>
+</table>
+<p>對於月末備份，請選擇第 31 天。在較短的月份，Pik 會使用最後一個可用日期。例如，2 月份的運行日期為 28 日或 29 日，3 月份的運行日期仍然可以是 31 日。</p>
+<p>該計劃透過您設定它的電腦上的 Chrome 瀏覽器運作。如果 Chrome 在預定時間關閉，Pik 會在 Chrome 重新啟動時檢查是否錯過了備份。預計會針對目前內容進行補備份。錯過幾天備份將不會產生每天的單獨歷史備份。</p>
+<h2 id="save-the-schedule-and-verify-the-first-copy">保存計劃並驗證第一份副本</h2>
+<p>在您點擊 <strong lang="en">Save settings</strong> 之前，您的編輯內容均為草稿。先前儲存的選擇、資料夾和計畫將繼續生效。折疊編輯器可能會顯示建議的設置，但這些設定尚未儲存，因此請尋找儲存控制項。</p>
+<ol>
+<li>檢查下次備份時間，然後點選 <strong lang="en">Save settings</strong>。</li>
+<li>若要設定自動備份計劃，請檢查 Claude 工作區、雲端硬碟電子郵件、資料夾、格式、專案範圍和下次備份。如果您選擇了特定項目，請閱讀項目名稱。</li>
+<li>點選 <strong lang="en">Enable schedule</strong> 並查看設定已儲存的確認訊息。取消檢查將使先前的計劃生效。</li>
+<li>若要立即建立第一個副本，請選擇 <strong lang="en">Back up projects now</strong>。查看項目清單和目標位置，然後按一下 <strong lang="en">Create backup</strong>。</li>
+<li>檢查「上次同步」和「已複製項目」。如果出現“未複製項目”，請在依賴備份之前進行調查。一個專案如果包含多個失敗的文件，則可能被計算為一個失敗的專案。</li>
+<li>點選 <strong lang="en">Open</strong>，並驗證一組指令和一個最近更改的檔案。返回 Pik 並檢查下次計劃時間。</li>
+</ol>
+<p>已保存的計劃可以與 <strong lang="en">Not synced yet</strong> 同時存在。在首次成功運行之前，這種組合是預期的。計劃時間過後，再次檢查上次同步，以確認自動備份是否正常運作。</p>
+<p>作為初步測試，在範例項目的指令中加入一行特殊的內容，例如 <code>Catalogue proof 14, revised Thursday</code>。運行後，在雲端硬碟副本中找到完全相同的行。這可以驗證您是否開啟了最新版本並選擇了目標項目，即使多個資料夾名稱相似。</p>
+<h2 id="example-workflow-for-a-museum-publication">博物館出版品工作流程範例</h2>
+<p>一位博物館編輯負責三個專案。其中兩個項目涵蓋永久收藏和一個巡迴展覽。第三個項目是個人寫作專案。每週四，編輯都會更新藏品清單，並修改關於日期在圖註中如何顯示的說明。</p>
+<p>編輯在“我的雲端硬碟”中創建“編輯存檔”，選擇 <strong lang="en">Selected projects</strong>，並檢查兩個博物館項目。兩種說明格式均保持啟用狀態。計畫時間為 <strong lang="en">Once a week</strong>，即周四下午4點（當地時間），在編輯會議結束後不久。</p>
+<p>首次運行時，編輯使用 <strong lang="en">Back up projects now</strong> 並開啟目標位置。有用的檢查內容很具體：修訂後的物件清單是否包含新新增的雕塑？每個項目的說明文件是否使用了新的日期格式？</p>
+<p>在出版日，編輯希望永久保存已批准的措詞及其背後的討論記錄。一個單獨的本機專案 ZIP 檔案（日期與該版本日期相同）用於保存此里程碑事件。後續的計畫備份可以繼續更新雲端硬碟中的工作文件。</p>
+<h2 id="troubleshoot-a-missing-or-stale-backup">排查遺失或過期的備份問題</h2>
+<ul>
+<li>“備份按鈕消失了。” 檢查是否有未儲存的變更。儲存草稿或取消以返回目前設定。</li>
+<li><strong>目標位置不可用。 </strong> 請刷新資料夾清單並選擇一個可寫入的資料夾。如果已儲存的目標位置無效，Pik 將停止運作。</li>
+<li><strong>開啟了錯誤的 Claude 帳號。 </strong> 切換回 Pik 中顯示的工作區，然後重試。</li>
+<li><strong>雲端硬碟存取權限已過期。 </strong> 選擇 <strong lang="en">Reconnect</strong>，驗證電子郵件，然後查看計畫。顯式連線將以手動模式啟動。</li>
+<li><strong>另一台電腦正在同步。 </strong> 等待該同步完成，然後在重試前檢查目標位置。</li>
+<li><strong>項目似乎未完成。 </strong> 檢查所有權，確認缺少的檔案可以在 Claude 中開啟，然後執行另一個專案備份。查看更新後的計數。</li>
+</ul>
+<h2 id="faq">Google 雲端硬碟專案備份常見問題解答</h2>
+<h3>我也可以安排備份我的 Claude 聊天記錄嗎？</h3>
+<p>定時備份僅包含專案檔案和說明。如果您想包含常規對話，請選擇 <strong lang="en">Full backup with chats</strong>。 <a href="/zh-hant/backup-claude-chats/">Claude聊天記錄備份指南</a>解釋如何驗證更大的備份檔案。</p>
+<h3>我可以只備份一個專案到Google雲端硬碟嗎？</h3>
+<p>可以。選擇 <strong lang="en">Selected projects</strong>，勾選您擁有的一個項目，然後儲存。使用 <strong lang="en">Back up projects now</strong> 或啟用定時備份。包含聊天記錄的完整備份範圍更廣。</p>
+<h3>每次備份都會建立一個新的有日期的資料夾嗎？</h3>
+<p>Pik通常會直接更新已更改的說明和知識文件，並跳過未更改的副本。如果您需要特定截止日期的精確記錄，請儲存一個單獨的帶有日期的副本。</p>
+<h3>如果我在Google文件中編輯說明會發生什麼？</h3>
+<p>Pik會將Claude中的資料複製到雲端硬碟。備份文件中的編輯不會更新Claude。 Claude 的後續變更可能會覆蓋備份內容，因此請在編輯前建立單獨的工作副本。</p>
+<h3>為什麼僅在項目備份資料夾中會有聊天記錄？</h3>
+<p>可能是先前的完整備份將其保存在那裡了。僅項目備份不會影響現有的聊天資料夾。在確認聊天記錄是否為最新之前，請檢查最近一次對話的日期和內容。</p>
+<h3>如何暫時停止自動備份？</h3>
+<p>使用 <strong lang="en">Pause schedule</strong>。您儲存的項目設定仍然可用於手動備份。準備好恢復備份時，請再次選擇備份頻率和時間，儲存設定並確認計畫。</p>
+<h3>更換電腦會影響我的備份計畫嗎？</h3>
+<p>Pik 將備份設定儲存在本機 Chrome 瀏覽器中。請在將要執行備份的電腦上檢查連線和計畫。如果您更改了計劃，請在先前的電腦上暫停備份，然後在新的電腦上確認下一次運行。</p>
+<aside aria-label="相關教學" class="next"><p class="kicker">相關教學</p><ul><li><a href="/zh-hant/backup-claude-chats/">如何備份 Claude 對話並確認備份內容</a></li><li><a href="/zh-hant/download-claude-project/">如何下載整個 Claude 專案，包含對話和檔案</a></li></ul><a href="/zh-hant/guides/">所有 Pik 教學 →</a></aside>
+</article></main>
+<section aria-label="安裝" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>用 Pik 儲存你與 Claude 的下一段對話</h2>
+<p>選取需要的回覆，在 Chrome 中以 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 格式儲存。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-backup-claude-projects-google-drive" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> 加到 Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/zh-hant/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">把 Claude.ai 聊天下載成 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 的 Chrome 擴充功能。</p>
+    </div>
+    <div>
+      <h2>安裝</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 擴充功能</a>
+    </div>
+    <div>
+      <h2>產品</h2>
+      <a href="/zh-hant/features/">功能</a>
+      <a href="/zh-hant/formats/">格式</a>
+      <a href="/zh-hant/bulk/">批次下載</a>
+      <a href="/zh-hant/how-it-works/">運作方式</a>
+    </div>
+    <div>
+      <h2>教學</h2>
+      <a href="/zh-hant/guides/">所有 Pik 教學</a>
+      <a href="/zh-hant/how-to-download-claude-chat/">如何下載 Claude 聊天</a>
+      <a href="/zh-hant/how-to-export-claude-chat/">如何匯出 Claude 聊天</a>
+      <a href="/zh-hant/export-claude-chat/">匯出 Claude 聊天</a>
+      <a href="/zh-hant/claude-conversation-extractor/">Claude 對話擷取工具</a>
+      <a href="/zh-hant/claude-code-export/">Claude Code 匯出</a>
+      <a href="/zh-hant/download-claude-chat-as-pdf/">Claude 聊天存成 PDF</a>
+      <a href="/zh-hant/export-claude-chat-to-pdf/">Claude 聊天匯出 PDF</a>
+      <a href="/zh-hant/export-claude-desktop-chat/">Claude Desktop 匯出</a>
+      <a href="/zh-hant/claude-export-conversation/">Claude 對話匯出</a>
+      <a href="/zh-hant/how-to-save-claude-conversation/">如何儲存 Claude 對話</a>
+      <a href="/zh-hant/download-claude-conversation/">下載 Claude 對話</a>
+    </div>
+    <div>
+      <h2>法律資訊</h2>
+      <a href="/zh-hant/about/">關於我們</a>
+      <a href="/zh-hant/about/#contact">聯絡我們</a>
+      <a href="/privacy/" hreflang="en">隱私權 （英文）</a>
+      <a href="/terms/" hreflang="en">條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 保留所有權利。</div>
+    <div>
+      <a href="/privacy/" hreflang="en">隱私權政策 （英文）</a>
+      <a href="/terms/" hreflang="en">服務條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/backup-claude-projects-google-drive/" hreflang="en" lang="en">English</a> <a href="/de/claude-projekte-google-drive/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/sauvegarder-projets-claude-google-drive/" hreflang="fr" lang="fr">Français</a> <a href="/es/copias-proyectos-claude-google-drive/" hreflang="es" lang="es">Español</a> <a href="/it/backup-progetti-claude-google-drive/" hreflang="it" lang="it">Italiano</a> <a href="/pt/backup-projetos-claude-google-drive/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-projecten-google-drive/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-projekt-google-drive/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/sikkerhetskopiere-claude-prosjekter-google-disk/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/backup-af-claude-projekter-google-drev/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-projektien-varmuuskopiointi-google-driveen/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/kopia-projektow-claude-dysk-google/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/zalohovani-projektu-claude-disk-google/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/zalohovanie-projektov-claude-disk-google/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-projektek-mentese-google-drive/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/backup-proiecte-claude-google-drive/" hreflang="ro" lang="ro">Română</a> <a href="/el/backup-claude-projects-google-drive/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-projelerini-google-drivea-yedekleme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/backup-claude-projects-google-drive/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/backup-claude-projects-google-drive/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/backup-claude-projects-google-drive/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/backup-claude-projects-google-drive/" hreflang="he" lang="he">עברית</a> <a href="/ar/backup-claude-projects-google-drive/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">你可以自行選擇是否備份到 Google 雲端硬碟。Pik 是獨立開發的 Chrome 擴充功能。Claude 是 Anthropic, PBC 的商標。客服： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

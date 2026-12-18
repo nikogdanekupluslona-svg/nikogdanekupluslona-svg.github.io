@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soukromí při exportu konverzací z Claude pomocí Pik</title>
+<meta name="description" content="Zjistěte, kam se ukládá text, stažené soubory a vyhledávací index, a před sdílením zkontrolujte výňatek a nastavení Disku Google.">
+<link rel="canonical" href="https://chat-downloader.com/cs/soukromi-pri-exportu-claude/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-export-privacy/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chat-datenschutz/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/confidentialite-export-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/privacidad-exportar-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/privacy-esportazione-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/privacidade-exportacao-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/privacy-claude-chats-exporteren/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/integritet-claude-export/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-eksport-personvern/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/privatliv-ved-claude-eksport/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-keskustelujen-vienti-tietosuoja/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/prywatnosc-eksport-rozmow-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/soukromi-pri-exportu-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/sukromie-pri-exporte-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-export-adatvedelem/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/confidentialitate-export-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-export-privacy/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbet-disa-aktarma-gizlilik/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-export-privacy/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-export-privacy/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-export-privacy/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-export-privacy/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-export-privacy/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-export-privacy/">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Soukromí při exportu konverzací z Claude pomocí Pik">
+<meta property="og:description" content="Zjistěte, kam se ukládá text, stažené soubory a vyhledávací index, a před sdílením zkontrolujte výňatek a nastavení Disku Google.">
+<meta property="og:url" content="https://chat-downloader.com/cs/soukromi-pri-exportu-claude/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/cs/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Exportujte chaty a projekty · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Soukromí při exportu konverzací z Claude pomocí Pik">
+<meta name="twitter:description" content="Zjistěte, kam se ukládá text, stažené soubory a vyhledávací index, a před sdílením zkontrolujte výňatek a nastavení Disku Google.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/cs/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Exportujte chaty a projekty · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Soukromí při exportu konverzací z Claude pomocí Pik","description":"Zjistěte, kam se ukládá text, stažené soubory a vyhledávací index, a před sdílením zkontrolujte výňatek a nastavení Disku Google.","inLanguage":"cs","articleSection":"Účty a soukromí","mainEntityOfPage":"https://chat-downloader.com/cs/soukromi-pri-exportu-claude/","url":"https://chat-downloader.com/cs/soukromi-pri-exportu-claude/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/cs/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/cs/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/cs/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Nahrává Pik mé chaty, když si stáhnu PDF?","acceptedAnswer":{"@type":"Answer","text":"Pik sestaví stahovaný soubor ve vašem prohlížeči. Jeho kontroly licencí vylučují obsah chatu a projektu. Zkontrolujte, kam PDF ukládáte nebo tisknete, zejména pokud se vybraná složka synchronizuje přes jinou službu."}},{"@type":"Question","name":"Může Pik indexovat chaty před otevřením knihovny?","acceptedAnswer":{"@type":"Answer","text":"Ano. Vyhledávání zpráv je ve výchozím nastavení povoleno a může běžet na pozadí. Vypněte Search the text of messages v nastavení knihovny Piku, abyste zastavili indexování a odstranili uložený hledaný text."}},{"@type":"Question","name":"Smaže vypnutí vyhledávání mé chaty v Claude?","acceptedAnswer":{"@type":"Answer","text":"Ne. Odstraní se vyhledávací databáze v tomto profilu Chrome. Původní konverzace, složky knihovny, uložené stahování a předchozí kopie Disku zůstanou oddělené."}},{"@type":"Question","name":"Potřebuji k exportu konverzace Disk Google?","acceptedAnswer":{"@type":"Answer","text":"Ne. Můžete ukládat lokální soubory bez připojení k Disku. Přihlášení k odběru Google nebo jednorázové stažení celého projektu je oddělené od přihlášení k zálohám Disku."}},{"@type":"Question","name":"Mohu na Disk odeslat pouze vybrané konverzace?","acceptedAnswer":{"@type":"Answer","text":"Úplná záloha Disku ignoruje výběr knihovny. Chcete-li rozsah zachovat na několik chatů, exportujte vybrané soubory lokálně, zkontrolujte je a umístěte pouze tyto soubory do určené složky na Disku."}},{"@type":"Question","name":"Odstraní odinstalace Piku všechny mé kopie?","acceptedAnswer":{"@type":"Answer","text":"Odinstalace odstraní lokální data rozšíření. Stažené soubory, stávající zálohy Disku a licenční záznamy mohou zůstat. Zkontrolujte tato umístění a veškerá synchronizovaná data Chromu samostatně."}},{"@type":"Question","name":"Způsobí zakázání metadat anonymizaci exportu?","acceptedAnswer":{"@type":"Answer","text":"Ne. Název, název souboru, text zprávy, podrobnosti přílohy nebo kód mohou identifikovat osobu nebo projekt. Před sdílením si přečtěte samotný soubor a zkontrolujte všechny další soubory obsažené v ZIP souboru."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Domů","item":"https://chat-downloader.com/cs/"},{"@type":"ListItem","position":2,"name":"Návody","item":"https://chat-downloader.com/cs/navody/"},{"@type":"ListItem","position":3,"name":"Soukromí při exportu konverzací z Claude pomocí Pik","item":"https://chat-downloader.com/cs/soukromi-pri-exportu-claude/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Přejít na obsah</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/cs/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/cs/jak-stahnout-chat-claude/">Stažení</a><a href="/cs/jak-exportovat-chat-claude/">Export</a><a href="/cs/export-vsech-chatu-claude/">Všechny chaty</a><a href="/cs/formaty/">Formáty</a><a href="/cs/navody/">Návody</a><a href="/cs/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-claude-export-privacy" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Přidat do Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-claude-export-privacy" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Přidat do Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Jazyk: Čeština"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Čeština</span><span class="lang-code" aria-hidden="true">cs</span></summary><ul><li><a href="/claude-export-privacy/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chat-datenschutz/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/confidentialite-export-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/privacidad-exportar-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/privacy-esportazione-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/privacidade-exportacao-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/privacy-claude-chats-exporteren/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/integritet-claude-export/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/claude-eksport-personvern/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/privatliv-ved-claude-eksport/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-keskustelujen-vienti-tietosuoja/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/prywatnosc-eksport-rozmow-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/soukromi-pri-exportu-claude/" hreflang="cs" lang="cs" aria-current="true">Čeština</a></li><li><a href="/sk/sukromie-pri-exporte-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-export-adatvedelem/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/confidentialitate-export-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-export-privacy/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbet-disa-aktarma-gizlilik/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-export-privacy/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-export-privacy/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-export-privacy/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-export-privacy/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-export-privacy/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Drobečková navigace" class="crumbs"><a href="/cs/">Domů</a> / <a href="/cs/navody/">Návody</a> / Soukromí při exportu konverzací z Claude pomocí Pik</nav><main id="main"><article class="band prose">
+<p class="article-meta">Aktualizováno <time datetime="2026-12-18">prosinec 2026</time> · Účty a soukromí · Doba čtení 9 min</p>
+<h1 class="page-h1">Soukromí při exportu konverzací z Claude pomocí Pik</h1>
+<p class="lead">Pik vytváří stahování chatu Claude ve vašem prohlížeči. Ve výchozím nastavení také uchovává prohledávatelnou kopii dostupného textu chatu ve vašem zařízení. Chcete-li zastavit indexování na pozadí a odstranit uložený hledaný text, vypněte <strong lang="en">Settings → Library → Search the text of messages</strong>. Zálohy Disku Google mají samostatné ovládací prvky.</p>
+<aside aria-label="Pik 1.24.1 pro Chrome v počítači" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 pro Chrome v počítači</strong><span>Používáte Download Claude conversations 1.16.2? Některé funkce v tomto návodu vyžadují novější verzi. Verzi si v Chromu ověříte v nabídce Rozšíření → Spravovat rozšíření.</span></div></aside>
+<nav aria-label="Na této stránce" class="toc"><p>Na této stránce</p><ol><li><a href="#where-a-copy-of-your-conversation-can-exist">Kde může existovat kopie vaší konverzace</a></li><li><a href="#what-pik-reads-when-you-open-claude">Co Pik čte, když otevřete Claude</a></li><li><a href="#turn-off-message-search-and-delete-its-local-text">Vypněte vyhledávání zpráv a smažte její lokální text</a></li><li><a href="#what-chrome-can-store-and-sync">Co může Chrome ukládat a synchronizovat</a></li><li><a href="#what-pik-sends-for-plan-and-quota-checks">Co Pik odesílá pro kontroly plánů a kvót</a></li><li><a href="#check-what-goes-to-google-drive">Zkontrolujte, co se přesouvá na Disk Google</a></li><li><a href="#choose-what-goes-into-a-file-you-plan-to-share">Vyberte, co se dostane do souboru, který chcete sdílet</a></li><li><a href="#example-review-before-sharing-one-answer">Příklad kontroly před sdílením jedné odpovědi</a></li><li><a href="#faq">Často kladené otázky týkající se ochrany osobních údajů v chatu Claude</a></li></ol></nav>
+<h2 id="where-a-copy-of-your-conversation-can-exist">Kde může existovat kopie vaší konverzace</h2>
+<p>Vzpomeňte si na poslední stažení konverzace, abyste sdíleli jednu odpověď. Původní konverzace stále existuje v Claude. Stažený soubor se nachází tam, kde jste ho uložili. Vyhledávání zpráv Piku může uchovávat text ve vašem profilu Chrome a záloha, kterou jste spustili samostatně, může umístit další kopii na Disk Google.</p>
+<p>Pomocí této tabulky určete, kterou kopii chcete spravovat. <a href="/privacy/">Oznámení o ochraně osobních údajů Pik</a> se vztahuje na data používaná rozšířením a služby, které kontaktuje.</p>
+<table>
+<thead>
+<tr>
+<th>Umístění</th>
+<th>Co tam může být</th>
+<th>Kde to ovládáte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude</td>
+<td>Původní chaty, projekty a dostupný materiál relace</td>
+<td>Váš účet nebo pracovní prostor Claude</td>
+</tr>
+<tr>
+<td>Vyhledávání zpráv Pik</td>
+<td>Text chatu, prohledávatelný text artefaktů, jména a index vyhledávání</td>
+<td><strong lang="en">Settings → Library</strong> v Piku</td>
+</tr>
+<tr>
+<td>Úložiště rozšíření prohlížeče</td>
+<td>Předvolby, přiřazení složek, historie exportu, počty použití a další nastavení</td>
+<td>Pik a váš profil Chrome</td>
+</tr>
+<tr>
+<td>Stažený soubor</td>
+<td>Přepis, vybrané zprávy, materiály projektu nebo extrahované soubory</td>
+<td>Složka, kterou jste vybrali, nebo umístění stahování v prohlížeči</td>
+</tr>
+<tr>
+<td>Schránka nebo cíl tisku</td>
+<td>Obsah, který jste zkopírovali nebo odeslali k tisku</td>
+<td>Vaše zařízení a aplikace nebo tiskárna jste použili</td>
+</tr>
+<tr>
+<td>Google Drive</td>
+<td>Kopie z potvrzené zálohy a index souborů a identifikátorů</td>
+<td>Ovládací prvky Pik na Disku a cílová složka na Disku</td>
+</tr>
+</tbody>
+</table>
+<p>Změna jednoho z těchto umístění může nechat všechna ostatní nedotčená. Pokud po projektu uklízíte, začněte tím, že si zapíšete, které z nich jste skutečně použili.</p>
+<h2 id="what-pik-reads-when-you-open-claude">Co Pik čte, když otevřete Claude</h2>
+<p>Pik používá vaši přihlášenou relaci claude.ai ke čtení konverzací a projektových materiálů, které máte k dispozici. Kontroluje aktivní stránku Claude, aby se rozhodl, zda zobrazit <strong lang="en">This chat</strong> nebo <strong lang="en">This project</strong>. Export konverzace může použít název, data, zprávy, dostupné artefakty a informace o přílohách. Export projektu může také číst pokyny k projektu a soubory znalostí.</p>
+<p>Rozsah jednoho stahování a rozsah vyhledávání na pozadí se liší. Výběr tří zpráv omezuje tento přepis. I s povoleným vyhledáváním zpráv může Pik stále číst další dostupné chaty, aby byl jejich text prohledátelný.</p>
+<p>Toto rozlišení je důležité na počítači, který používáte pro více než jeden pracovní prostor. Otevření panelu pouze pro jednu konverzaci neznamená, že je to jediná konverzace způsobilá k indexování. Zkontrolujte nastavení vyhledávání v každém profilu Chrome, kde používáte Pik.</p>
+<h2 id="turn-off-message-search-and-delete-its-local-text">Vypněte vyhledávání zpráv a smažte její lokální text</h2>
+<p>Vyhledávání zpráv je ve výchozím nastavení v Pik 1.24.1 povoleno. Rozšíření může začít vytvářet index po instalaci nebo aktualizaci, i když jste Knihovnu nikdy neotevřeli. Může index aktualizovat při spuštění Chromu a pravidelně, když Chrome běží.</p>
+<p>Vyhledávací databáze ukládá text v tomto zařízení. Může obsahovat výzvy, odpovědi, prohledávatelný obsah artefaktů, názvy souborů příloh a text, který Claude zpřístupnil z příloh. Výsledek vyhledávání proto může odhalit výrazy, které se nikdy neobjevily v názvu konverzace.</p>
+<p>Chcete-li odstranit uložený hledaný text a zastavit budoucí indexování v tomto profilu, postupujte takto.</p>
+<ol>
+<li>Otevřete Pik a v záhlaví panelu vyberte <strong lang="en">Settings</strong>.</li>
+<li>Vyhledejte sekci <strong lang="en">Library</strong>.</li>
+<li>Vymazat <strong lang="en">Search the text of messages</strong>.</li>
+<li>Přečtěte si potvrzení a přijměte ho, pokud chcete z tohoto počítače smazat uložený text zprávy.</li>
+<li>Znovu otevřete Nastavení a potvrďte, že je tato možnost vypnuta.</li>
+</ol>
+<p>Pik zastaví vytváření indexu a smaže lokální vyhledávací databázi pro daný profil. Vaše složky Knihovny zůstanou. Stále můžete otevřít chat a stáhnout si ho, což vyžaduje, aby si Pik přečetl exportovanou konverzaci. Opětovné zapnutí vyhledávání umožní Piku znovu vytvořit index.</p>
+<p>Pokud chcete také odstranit dříve exportované kopie, zkontrolujte stažené soubory a cílové umístění záloh samostatně. Přepínač vyhledávání ponechá tyto soubory a původní konverzace Claude na místě.</p>
+<h2 id="what-chrome-can-store-and-sync">Co může Chrome ukládat a synchronizovat</h2>
+<p>Pik uchovává informace, které pomáhají knihovně a nástrojům pro export fungovat mezi návštěvami. Mezi příklady patří informace o modelu, identifikátory konverzací, časová razítka exportu, přiřazení složek, předvolby, stav zálohování a informace o nedávných chybách.</p>
+<p>Některá nastavení rozšíření používají úložiště synchronizace Chrome. Pokud je povolena synchronizace Chrome, informace, jako je identifikátor instalace, identifikátor pracovního prostoru Claude, propojený e-mail Google, podrobnosti o předplatném a čítače exportu, mohou sledovat stejný účet Chrome napříč prohlížeči. Google vysvětluje rozdíl mezi lokálním a synchronizovaným úložištěm rozšíření ve své <a href="https://developer.chrome.com/docs/extensions/reference/api/storage">Dokumentaci k úložišti Chrome</a>.</p>
+<p>Databáze vyhledávání zpráv zůstává v zařízení. Synchronizace nastavení rozšíření Chrome a záloha na Disk Google jsou samostatné funkce. Zobrazení vašeho tarifu nebo předvoleb na druhém počítači vám jen málo řekne o tom, zda byly přepisy konverzací zkopírovány na Disk.</p>
+<p>Pik také nabízí <strong lang="en">Settings → Backup &amp; Restore → Export Backup</strong>. Tím se vytvoří soubor JSON pro přesun dat rozšíření, jako jsou předvolby, snímky modelů a historie exportu. Může obsahovat názvy složek a identifikátory konverzací přiřazené těmto složkám. Složka pojmenovaná po klientovi může odhalit informace i bez jediné zprávy v souboru.</p>
+<p>Uchovávejte tento soubor nastavení odděleně od archivu konverzací, který chcete sdílet. Pro čitelnou kopii vašich chatů použijte <a href="/cs/zaloha-konverzaci-claude/">Průvodce zálohováním chatu Claude</a>.</p>
+<h2 id="what-pik-sends-for-plan-and-quota-checks">Co Pik odesílá pro kontroly plánů a kvót</h2>
+<p>Můžete si stáhnout jednu konverzaci Markdown bez přihlášení do Googlu prostřednictvím Piku. Stále potřebujete přístup ke konverzaci v Claude. Pik může kontaktovat svou licenční službu na pozadí, i když jste odhlášeni z Piku.</p>
+<p>Služba obdrží náhodně generovaný identifikátor instalace pro kontrolu přístupu. Pokud se přihlásíte pomocí Googlu přes Chrome, Pik odešle licenční službě dočasný přístupový token Google k ověření. Ověřený e-mail pomáhá ověřit způsobilost a propojit nebo obnovit předplatné. Pik do těchto žádostí o licencování nezahrnuje obsah chatu a projektu.</p>
+<p>Je třeba rozlišovat dva limity.</p>
+<ul>
+<li><strong>PDF a hromadné exporty</strong> sdílejí denní bezplatný limit tří konverzací. Pik zaznamenává využití za místní kalendářní den. V rámci bezplatného limitu můžete tyto exporty používat bez přihlášení k účtu Google.</li>
+<li><strong>Jednorázové stažení celého projektu</strong> používá kontrolu účtu Google. Licenční služba uchovává hashovanou formu e-mailu se stavem rezervace nebo využití a časem. Záznam nezahrnuje název a obsah projektu.</li>
+</ul>
+<p>Přihlášení k účtu Google pro povolený projekt nebo předplatné a připojení k Disku Google slouží různým účelům. Chcete-li zjistit, zda jste nastavili zálohu Disku, zkontrolujte přímo panel Disk.</p>
+<h2 id="check-what-goes-to-google-drive">Zkontrolujte, co se přesouvá na Disk Google</h2>
+<p>Otevřete <strong lang="en">Library → Backup to Google Drive</strong>. Připojení Pik Pro k Disku vyžaduje přístup k e-mailu účtu Google a k souborům a složkám na Disku používaným s Pik. Připojení se spustí v ručním režimu. Každá akce má odlišný rozsah.</p>
+<table>
+<thead>
+<tr>
+<th>Akce</th>
+<th>Co autorizujete</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong lang="en">Save a sample</strong></td>
+<td>Uložte nebo znovu použijte fiktivní příklad v sekci Můj disk</td>
+</tr>
+<tr>
+<td><strong lang="en">Back up projects now</strong></td>
+<td>Zkopírujte pokyny a soubory projektů v uloženém výběru</td>
+</tr>
+<tr>
+<td><strong lang="en">Enable schedule</strong></td>
+<td>Opakujte zálohu projektu denně, týdně nebo měsíčně</td>
+</tr>
+<tr>
+<td><strong lang="en">Full backup with chats</strong></td>
+<td>Zkopírujte všechny běžné chaty v připojeném pracovním prostoru, dostupný artefaktový materiál a pokyny a soubory projektu</td>
+</tr>
+</tbody>
+</table>
+<p>Úplná záloha vylučuje relace Cowork a Claude Code. Ignoruje zaškrtnuté řádky, vyhledávání a filtry v Knihovně. I když na obrazovce vidíte pouze jeden chat, potvrzení úplné zálohy může odeslat další běžné konverzace na Disk.</p>
+<p>Před potvrzením zkontrolujte adresu Disku a nadřazenou složku cíle. Google ve svém <a href="https://support.google.com/drive/answer/7166529?hl=en">průvodci sdílením a děděním na Disku</a> vysvětluje, jak se přístup ke složce může rozšířit i na soubory v ní umístěné. Pro konkrétní předání zkontrolujte seznam příjemců ve skutečném cíli.</p>
+<p>Použijte <strong lang="en">Pause schedule</strong> k zastavení budoucích plánovaných spuštění nebo <strong lang="en">Disconnect</strong> k ukončení připojení v Piku. Můžete také <a href="https://support.google.com/accounts/answer/13533235?hl=en">zkontrolovat nebo odebrat přístup propojených aplikací Google</a>. Existující zálohy zůstávají na Disku, dokud tam tyto soubory nebudete spravovat. Pokud jste cíl již dříve změnili, zkontrolujte i předchozí složku.</p>
+<h2 id="choose-what-goes-into-a-file-you-plan-to-share">Vyberte, co se dostane do souboru, který chcete sdílet</h2>
+<p>Přepis může obsahovat podrobnosti nad rámec řádků, které si pamatujete, že jste četli. Před odesláním zkontrolujte formát a výsledný soubor.</p>
+<ol>
+<li><strong>Začněte s nejmenším užitečným výběrem.</strong> V <strong lang="en">This chat</strong> vyberte <strong lang="en">Select individual messages…</strong> a zaškrtněte pouze výměny potřebné k pochopení odpovědi. Před stažením si přečtěte vybraný počet.</li>
+<li><strong>Zkontrolujte kontext v Claudově odpovědi.</strong> Výběrem možnosti <strong lang="en">Assistant</strong> můžete zanechat odpověď, která cituje vaši původní otázku nebo opakuje podrobnosti z přílohy.</li>
+<li><strong>Zkontrolujte volitelný obsah.</strong> V knihovně možnost <strong lang="en">Advanced Options</strong> zahrnuje položky <strong lang="en">Metadata</strong>, <strong lang="en">Thinking</strong>, <strong lang="en">Tools</strong> a <strong lang="en">Sources</strong>. Vynechte materiál, který příjemce nepotřebuje. Zkontrolujte položky <strong lang="en">Inline</strong>, <strong lang="en">Nested</strong> a <strong lang="en">Flat</strong>, zda neobsahují artefakty nebo samostatné soubory.</li>
+<li><strong>Přečtěte si název a název souboru.</strong> Soubor Markdown stále začíná názvem konverzace, i když jsou metadata vypnuta. Výchozí název souboru může tento název také používat.</li>
+<li><strong>Zkontrolujte přílohy a odkazy.</strong> Markdown může obsahovat názvy příloh a extrahovaný text. S povolenými metadaty může obsahovat také data, podrobnosti o modelu a odkaz zpět na konverzaci.</li>
+<li><strong>Otevřete uloženou kopii.</strong> Vyhledejte jména, interní termíny a názvy souborů, které chcete vynechat. Pokud jste si stáhli ZIP soubor, před výběrem odeslaného souboru zkontrolujte celý seznam souborů.</li>
+</ol>
+<p>JSON může obsahovat strukturovaná pole konverzace, která kopie pro čtení vynechává. Pokud příjemce potřebuje pouze odstavec, nejprve si prohlédněte upravitelný výňatek. Změna názvu souboru nebo zakázání metadat neodstraní informace, které jsou již v samotné odpovědi zapsány.</p>
+<h2 id="example-review-before-sharing-one-answer">Příklad kontroly před sdílením jedné odpovědi</h2>
+<p>Výzkumník chce předat designérovi schválené znění průzkumu. Chat Claude také obsahuje poznámky účastníka, první koncept a přílohu tabulky. Název konverzace obsahuje interní název studie.</p>
+<p>Výzkumník vybere zprávu s konečným zněním a uloží ji jako Markdown. Ve staženém souboru název stále identifikuje studii. Odpověď také začíná větou vysvětlující, proč se jednomu účastníkovi nelíbila dřívější verze.</p>
+<p>Výzkumník vytvoří samostatnou kopii pro designéra, nahradí název, odstraní úvodní větu a zkontroluje konečné znění oproti schválené verzi. Předání se dokončí neutrálním názvem souboru. Původní přepis zůstává ve složce výzkumu.</p>
+<p>Pokud chce stejná osoba také odstranit prohledávatelný text zprávy z počítače, je to druhý úkol. Vypnutí vyhledávání zpráv se týká lokálního indexu. Přepis výzkumu a upravená předaná kopie zůstanou tam, kde byly uloženy.</p>
+<p>Užitečnou závěrečnou kontrolou je otevřít odchozí soubor z přesné složky, kterou plánujete sdílet. Pokud máte soubory <code>survey-original.md</code> i <code>survey-approved.md</code> v jednom adresáři, sdílení složky by designérovi poskytlo obě verze. Sdílejte pouze zkontrolovaný soubor a zkontrolujte, kdo ho může otevřít.</p>
+<h2 id="faq">Často kladené otázky týkající se ochrany osobních údajů v chatu Claude</h2>
+<h3>Nahrává Pik mé chaty, když si stáhnu PDF?</h3>
+<p>Pik sestaví stahovaný soubor ve vašem prohlížeči. Jeho kontroly licencí vylučují obsah chatu a projektu. Zkontrolujte, kam PDF ukládáte nebo tisknete, zejména pokud se vybraná složka synchronizuje přes jinou službu.</p>
+<h3>Může Pik indexovat chaty před otevřením knihovny?</h3>
+<p>Ano. Vyhledávání zpráv je ve výchozím nastavení povoleno a může běžet na pozadí. Vypněte <strong lang="en">Search the text of messages</strong> v nastavení knihovny Piku, abyste zastavili indexování a odstranili uložený hledaný text.</p>
+<h3>Smaže vypnutí vyhledávání mé chaty v Claude?</h3>
+<p>Ne. Odstraní se vyhledávací databáze v tomto profilu Chrome. Původní konverzace, složky knihovny, uložené stahování a předchozí kopie Disku zůstanou oddělené.</p>
+<h3>Potřebuji k exportu konverzace Disk Google?</h3>
+<p>Ne. Můžete ukládat lokální soubory bez připojení k Disku. Přihlášení k odběru Google nebo jednorázové stažení celého projektu je oddělené od přihlášení k zálohám Disku.</p>
+<h3>Mohu na Disk odeslat pouze vybrané konverzace?</h3>
+<p>Úplná záloha Disku ignoruje výběr knihovny. Chcete-li rozsah zachovat na několik chatů, exportujte vybrané soubory lokálně, zkontrolujte je a umístěte pouze tyto soubory do určené složky na Disku.</p>
+<h3>Odstraní odinstalace Piku všechny mé kopie?</h3>
+<p>Odinstalace odstraní lokální data rozšíření. Stažené soubory, stávající zálohy Disku a licenční záznamy mohou zůstat. Zkontrolujte tato umístění a veškerá synchronizovaná data Chromu samostatně.</p>
+<h3>Způsobí zakázání metadat anonymizaci exportu?</h3>
+<p>Ne. Název, název souboru, text zprávy, podrobnosti přílohy nebo kód mohou identifikovat osobu nebo projekt. Před sdílením si přečtěte samotný soubor a zkontrolujte všechny další soubory obsažené v ZIP souboru.</p>
+<aside aria-label="Související návody" class="next"><p class="kicker">Související návody</p><ul><li><a href="/cs/otevreni-exportu-dat-claude/">Jak otevřít export dat z Claude a najít své konverzace</a></li><li><a href="/cs/prenos-konverzaci-claude-na-jiny-ucet/">Lze přenést konverzace z Claude na jiný účet?</a></li></ul><a href="/cs/navody/">Všechny návody k rozšíření Pik →</a></aside>
+</article></main>
+<section aria-label="Instalace" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Uložte si další konverzaci s Claude pomocí rozšíření Pik</h2>
+<p>Vyberte odpovědi, které potřebujete, a uložte je v Chromu jako PDF, Markdown, JSON, text, CSV, XML nebo PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-claude-export-privacy" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Přidat do Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/cs/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Rozšíření pro Chrome ke stažení chatů z Claude.ai jako PDF, Markdown, JSON, prostý text, CSV, XML nebo PNG.</p>
+    </div>
+    <div>
+      <h2>Instalace</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Rozšíření pro Chrome</a>
+    </div>
+    <div>
+      <h2>Produkt</h2>
+      <a href="/cs/funkce/">Funkce</a>
+      <a href="/cs/formaty/">Formáty</a>
+      <a href="/cs/export-vsech-chatu-claude/">Export všech chatů</a>
+      <a href="/cs/jak-to-funguje/">Jak to funguje</a>
+    </div>
+    <div>
+      <h2>Návody</h2>
+      <a href="/cs/navody/">Všechny návody k rozšíření Pik</a>
+      <a href="/cs/jak-stahnout-chat-claude/">Jak stáhnout chat Claude</a>
+      <a href="/cs/jak-exportovat-chat-claude/">Jak exportovat chat Claude</a>
+      <a href="/cs/export-chatu-claude/">Export chatu Claude</a>
+      <a href="/cs/extraktor-konverzaci-claude/">Extraktor konverzací Claude</a>
+      <a href="/cs/export-konverzace-claude-code/">Export z Claude Code</a>
+      <a href="/cs/chat-claude-do-pdf/">Chat Claude do PDF</a>
+      <a href="/cs/export-chatu-claude-do-pdf/">Export chatu Claude do PDF</a>
+      <a href="/cs/export-chatu-claude-desktop/">Export chatu z Claude Desktop</a>
+      <a href="/cs/export-konverzace-claude/">Export konverzace Claude</a>
+      <a href="/cs/jak-ulozit-konverzaci-claude/">Jak uložit konverzaci Claude</a>
+      <a href="/cs/stahnout-konverzaci-claude/">Stáhnout konverzaci Claude</a>
+    </div>
+    <div>
+      <h2>Právní informace</h2>
+      <a href="/cs/o-nas/">O nás</a>
+      <a href="/cs/o-nas/#contact">Kontakt</a>
+      <a href="/privacy/" hreflang="en">Soukromí (anglicky)</a>
+      <a href="/terms/" hreflang="en">Podmínky (anglicky)</a>
+      <a href="/refund/" hreflang="en">Vrácení peněz (anglicky)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Všechna práva vyhrazena.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Zásady ochrany soukromí (anglicky)</a>
+      <a href="/terms/" hreflang="en">Podmínky služby (anglicky)</a>
+      <a href="/refund/" hreflang="en">Vrácení peněz (anglicky)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-export-privacy/" hreflang="en" lang="en">English</a> <a href="/de/claude-chat-datenschutz/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/confidentialite-export-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/privacidad-exportar-claude/" hreflang="es" lang="es">Español</a> <a href="/it/privacy-esportazione-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/privacidade-exportacao-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/privacy-claude-chats-exporteren/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/integritet-claude-export/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-eksport-personvern/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/privatliv-ved-claude-eksport/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-keskustelujen-vienti-tietosuoja/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/prywatnosc-eksport-rozmow-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/soukromi-pri-exportu-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/sukromie-pri-exporte-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-export-adatvedelem/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/confidentialitate-export-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-export-privacy/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbet-disa-aktarma-gizlilik/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-export-privacy/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-export-privacy/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-export-privacy/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-export-privacy/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-export-privacy/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Zálohování na Disk Google je volitelné. Pik je nezávislé rozšíření pro Chrome. Claude je ochranná známka společnosti Anthropic, PBC. Podpora: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

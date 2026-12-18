@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude 대화가 너무 길 때 새 채팅에서 이어 가기</title>
+<meta name="description" content="원래 대화를 저장하고 결정 사항을 추려서 새 채팅으로 옮기는 방법을 수정해서 쓸 수 있는 프롬프트 예시와 함께 소개합니다.">
+<link rel="canonical" href="https://chat-downloader.com/ko/claude-chat-too-long/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-chat-too-long/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chat-zu-lang/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/conversation-claude-trop-longue/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/chat-claude-demasiado-largo/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/chat-claude-troppo-lunga/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/conversa-claude-muito-longa/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-chat-te-lang/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-chatt-for-lang/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/fortsette-lang-claude-samtale/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/fortsaet-lang-claude-chat/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/pitkan-claude-keskustelun-jatkaminen/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/jak-kontynuowac-dluga-rozmowe-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/jak-pokracovat-v-dlouhem-chatu-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/ako-pokracovat-v-dlhom-chate-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/hosszu-claude-beszelgetes-folytatasa/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/continuare-conversatie-lunga-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-chat-too-long/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-uzun-sohbete-devam-etme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-chat-too-long/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-chat-too-long/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-chat-too-long/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-chat-too-long/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-chat-too-long/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-chat-too-long/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claude 대화가 너무 길 때 새 채팅에서 이어 가기">
+<meta property="og:description" content="원래 대화를 저장하고 결정 사항을 추려서 새 채팅으로 옮기는 방법을 수정해서 쓸 수 있는 프롬프트 예시와 함께 소개합니다.">
+<meta property="og:url" content="https://chat-downloader.com/ko/claude-chat-too-long/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/ko/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 채팅 및 프로젝트 내보내기 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude 대화가 너무 길 때 새 채팅에서 이어 가기">
+<meta name="twitter:description" content="원래 대화를 저장하고 결정 사항을 추려서 새 채팅으로 옮기는 방법을 수정해서 쓸 수 있는 프롬프트 예시와 함께 소개합니다.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/ko/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 채팅 및 프로젝트 내보내기 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude 대화가 너무 길 때 새 채팅에서 이어 가기","description":"원래 대화를 저장하고 결정 사항을 추려서 새 채팅으로 옮기는 방법을 수정해서 쓸 수 있는 프롬프트 예시와 함께 소개합니다.","inLanguage":"ko","articleSection":"라이브러리 및 문제 해결","mainEntityOfPage":"https://chat-downloader.com/ko/claude-chat-too-long/","url":"https://chat-downloader.com/ko/claude-chat-too-long/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/ko/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ko/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ko/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"몇 시간 기다리면 긴 채팅을 계속할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"기다리면 시간 제한 사용에 도움이 될 수 있습니다. 하지만 사용 가능한 컨텍스트를 초과하는 메시지는 자동으로 줄어들지 않습니다. 길이 제한 경고가 표시되면 입력값을 줄이거나 간결한 요약을 포함한 새 채팅을 시작해 보세요."}},{"@type":"Question","name":"Claude는 긴 대화를 자동으로 요약하나요?","acceptedAnswer":{"@type":"Answer","text":"Anthropic은 코드 실행이 활성화된 경우 자동 컨텍스트 관리 기능을 제공합니다. Claude는 채팅 기록을 유지하면서 이전 메시지를 요약할 수 있습니다. 하지만 입력값이 매우 길면 길이 제한에 걸릴 수 있습니다."}},{"@type":"Question","name":"새 채팅이 이전 채팅의 모든 세부 정보를 기억하나요?","acceptedAnswer":{"@type":"Answer","text":"정확한 문구나 최신 승인 버전에 대해서는 이 기능에 의존하지 마세요. Claude의 채팅 검색 및 메모리 기능을 사용할 수 있더라도 다음 단계에 필요한 결정 사항과 원본 자료를 제공해야 합니다."}},{"@type":"Question","name":"새 프롬프트를 수락하지 않는 채팅을 저장할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"Claude가 대화를 읽을 수 있도록 저장했다면, 다운로드하거나 중요한 부분을 복사해 보세요. 저장된 파일에서 마지막 대화 내용을 확인하세요. 내보내기 파일에는 해당 사용자가 접근할 수 있는 자료만 포함됩니다."}},{"@type":"Question","name":"전체 대화 내용을 PDF 파일로 업로드해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"작업을 계속하려면 핵심 내용만 발췌하는 것이 일반적으로 더 효과적입니다. PDF 파일은 참고용으로 보관하고, 새 채팅에서 현재 초안이나 정확한 부분을 제공하세요. 긴 첨부 파일은 Claude가 처리해야 할 자료를 추가합니다."}},{"@type":"Question","name":"요약에 오류가 있는 경우는 어떻게 해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"요약을 직접 수정하고, 중요한 경우 원문을 인용하세요. 어떤 이전 값을 대체하는지 명시하세요. Claude에게 나머지 작업을 진행하기 전에 작은 예시 하나에 수정 사항을 적용해 달라고 요청하세요."}},{"@type":"Question","name":"Claude 채팅을 내보내면 맥락 정보가 손실되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 내보내기는 별도의 사본을 저장합니다. 맥락 정보가 부족한 상태에서 작업을 계속하려면 새 대화를 시작하고 작업 요약과 다음 작업에 필요한 파일을 가져오세요."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://chat-downloader.com/ko/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://chat-downloader.com/ko/guides/"},{"@type":"ListItem","position":3,"name":"Claude 대화가 너무 길 때 새 채팅에서 이어 가기","item":"https://chat-downloader.com/ko/claude-chat-too-long/"}]}</script>
+</head><body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/ko/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/ko/how-to-download-claude-chat/">다운로드 방법</a><a href="/ko/how-to-export-claude-chat/">내보내기</a><a href="/ko/bulk/">일괄 내보내기</a><a href="/ko/formats/">형식</a><a href="/ko/guides/">가이드</a><a href="/ko/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ko-claude-chat-too-long" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome에 추가</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ko-claude-chat-too-long" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome에 추가</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="언어: 한국어"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">한국어</span><span class="lang-code" aria-hidden="true">ko</span></summary><ul><li><a href="/claude-chat-too-long/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chat-zu-lang/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/conversation-claude-trop-longue/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/chat-claude-demasiado-largo/" hreflang="es" lang="es">Español</a></li><li><a href="/it/chat-claude-troppo-lunga/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/conversa-claude-muito-longa/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-chat-te-lang/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-chatt-for-lang/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/fortsette-lang-claude-samtale/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/fortsaet-lang-claude-chat/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/pitkan-claude-keskustelun-jatkaminen/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/jak-kontynuowac-dluga-rozmowe-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/jak-pokracovat-v-dlouhem-chatu-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/ako-pokracovat-v-dlhom-chate-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/hosszu-claude-beszelgetes-folytatasa/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/continuare-conversatie-lunga-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-chat-too-long/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-uzun-sohbete-devam-etme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-chat-too-long/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-chat-too-long/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/zh-hant/claude-chat-too-long/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-chat-too-long/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-chat-too-long/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="탐색 경로" class="crumbs"><a href="/ko/">홈</a> / <a href="/ko/guides/">가이드</a> / Claude 대화가 너무 길 때 새 채팅에서 이어 가기</nav><main id="main"><article class="band prose">
+<p class="article-meta">최종 업데이트 <time datetime="2026-12-18">2026년 12월</time> · 라이브러리 및 문제 해결 · 읽는 시간 약 9분</p>
+<h1 class="page-h1">Claude 대화가 너무 길 때 새 채팅에서 이어 가기</h1>
+<p class="lead">Claude와의 채팅이 너무 길어 더 이상 진행할 수 없는 경우, 기존 대화를 저장하고 작업 요약을 간략하게 작성하여 새 대화를 시작하세요. 가장 최근에 승인된 초안, 중요한 결정 사항, 그리고 다음 작업 하나를 포함하세요. 기존 채팅에서 메시지를 계속 받을 수 있는 경우, Claude에게 새 대화로 전환하기 전에 해당 요약을 준비해 달라고 요청하세요.</p>
+<aside aria-label="데스크톱 Chrome용 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>데스크톱 Chrome용 Pik 1.24.1</strong><span>Download Claude conversations 1.16.2를 사용하시나요? 이 가이드의 일부 기능에는 더 새로운 버전이 필요합니다. Chrome의 확장 프로그램 → 확장 프로그램 관리에서 현재 버전을 확인할 수 있습니다.</span></div></aside>
+<nav aria-label="이 페이지의 내용" class="toc"><p>이 페이지의 내용</p><ol><li><a href="#check-which-limit-you-reached">어떤 사용량 제한에 도달했는지 확인하세요.</a></li><li><a href="#save-the-transcript-and-prepare-a-short-summary">대화록을 저장하고 간략한 요약을 준비하세요.</a></li><li><a href="#save-a-readable-copy-of-the-old-claude-chat">이전 Claude 채팅의 읽기 쉬운 사본을 저장합니다.</a></li><li><a href="#ask-claude-for-a-handoff-while-you-still-can">아직 가능할 때 Claude에게 인수인계를 요청하세요.</a></li><li><a href="#if-claude-won-t-take-one-more-message">Claude에 더 이상 메시지를 보낼 수 없는 경우</a></li><li><a href="#an-example-you-can-adapt-for-a-new-chat">새 채팅에 적용할 수 있는 예시</a></li><li><a href="#check-the-first-reply-before-resuming-the-project">프로젝트를 재개하기 전에 첫 번째 답변을 확인하세요.</a></li><li><a href="#why-pasting-the-whole-transcript-can-backfire">전체 대화록을 붙여넣는 것이 역효과를 낼 수 있는 이유</a></li><li><a href="#how-to-avoid-another-difficult-handoff">또 다른 어려운 인수인계를 피하는 방법</a></li><li><a href="#faq">긴 Claude 채팅 FAQ</a></li></ol></nav>
+<h2 id="check-which-limit-you-reached">어떤 사용량 제한에 도달했는지 확인하세요.</h2>
+<p>긴 대화를 이동하기 전에 전송하지 않은 메시지를 개인 메모에 복사하세요. 경고 메시지를 다시 읽어보세요. Claude에게 더 짧은 입력이 필요한지, 계정 사용량 제한에 도달했는지, 또는 서비스에 문제가 있는지에 따라 적절한 다음 단계가 달라집니다.</p>
+<table>
+<thead>
+<tr>
+<th>경고 내용</th>
+<th>먼저 시도해 볼 사항</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>메시지가 채팅 길이 제한을 초과했습니다.</td>
+<td>메시지를 줄이거나 큰 첨부 파일을 삭제하세요.</td>
+</tr>
+<tr>
+<td>세션 또는 주간 사용량 제한(재설정 시간 포함)</td>
+<td><strong>설정</strong> → <strong>사용량</strong> 및 표시된 시간을 확인하세요.</td>
+</tr>
+<tr>
+<td>Claude가 긴 대화를 진행 중입니다.</td>
+<td>대화가 끝날 때까지 기다린 후 계속 진행할 수 있는지 확인하세요.</td>
+</tr>
+<tr>
+<td>용량 또는 서비스 오류</td>
+<td>초안을 저장하고 <a href="https://status.claude.com/">Claude 상태 페이지</a>를 확인하세요.</td>
+</tr>
+</tbody>
+</table>
+<p>길이 제한은 Claude가 한 대화에서 처리할 수 있는 정보의 양에 관한 것입니다. 이 공간을 컨텍스트 창이라고 하며, 일부는 답변을 위해 예약되어 있습니다. 사용량 제한은 일정 기간 동안 Claude를 사용할 수 있는 양에 관한 것입니다. 다른 채팅을 시작해도 계정 전체 사용량 제한은 재설정되지 않습니다. Anthropic은 <a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">사용량 및 길이 제한은 어떻게 작동하나요?</a>에서 두 가지 모두 설명합니다.</p>
+<p>대용량 문서를 첨부한 후 경고가 표시되면 관련 발췌문만 포함된 짧은 요청을 시도해 보세요. 짧은 후속 요청에도 길이 경고가 발생하면 작업을 새 대화로 옮기세요. <a href="https://support.claude.com/en/articles/12466728-troubleshoot-claude-error-messages">Anthropic의 오류 가이드</a>에서는 이러한 상황에서 더 작은 입력값을 사용하거나 새 대화를 시작할 것을 권장합니다.</p>
+<h2 id="save-the-transcript-and-prepare-a-short-summary">대화록을 저장하고 간략한 요약을 준비하세요.</h2>
+<p>대화록과 요약은 서로 다른 역할을 합니다. 대화록을 통해 약속 내용을 정확히 확인하고, 여러 버전을 비교하거나, 몇 주 후에 결정이 내려진 이유를 파악할 수 있습니다. 요약은 Claude가 다음 작업을 즉시 처리할 수 있도록 충분한 정보를 제공합니다.</p>
+<p>커뮤니티 요리책에 대한 긴 토론을 상상해 보세요. 토론 중간에 레스토랑 소개를 빼고 가족 레시피에 집중하기로 했습니다. 토론 막바지에 한 기고자가 특정 요리의 오븐 온도를 수정했습니다. 대화록은 포기된 아이디어, 여러 초기 초안, 그리고 수정 사항을 보존합니다. 유용한 요약에는 현재 작업 범위와 수정된 레시피가 명시되어 있습니다.</p>
+<p>이 세 가지 항목을 별도로 보관하십시오.</p>
+<ul>
+<li>대화록은 여전히 접근 가능한 대화 내용을 보존합니다. 검색 가능한 형식으로 저장하고 원래 채팅 주소를 함께 보관하십시오.</li>
+<li>최종 승인된 작업물은 계속 편집하려는 실제 초안, 스프레드시트, 코드 또는 기타 자료입니다. 현재 버전에 알아보기 쉬운 파일 이름을 지정하십시오.</li>
+<li>작업 요약은 해결된 사항, 아직 해결되지 않은 사항, 그리고 현재 파일의 다음 작업 영역을 설명합니다.</li>
+</ul>
+<p>완성된 단락에 약간의 수정만 필요한 경우, 해당 단락과 간단한 지침 문장으로 충분할 수 있습니다. 더 자세한 기록은 실제로 더 자세한 내용이 필요한 질문에 사용하십시오.</p>
+<h2 id="save-a-readable-copy-of-the-old-claude-chat">이전 Claude 채팅의 읽기 쉬운 사본을 저장합니다.</h2>
+<p>원본 채팅이 claude.ai에서 열리는 경우, Chrome의 Pik을 사용하여 Claude에게 추가 응답을 요청하지 않고도 대화 내용을 저장할 수 있습니다.</p>
+<ol>
+<li>대화를 열고 제목과 최종적으로 보이는 대화 내용을 확인합니다.</li>
+<li>Pik을 열고 <strong>이 대화</strong>을 선택합니다. 파일에 사용자의 지시 사항과 Claude의 답변이 포함되도록 <strong>메시지</strong>을 <strong>전체</strong>으로 설정합니다.</li>
+<li>제목, 목록 및 코드 블록이 포함된 텍스트 파일을 원하면 <strong>Markdown</strong>을 선택하고, 간단한 대화록을 원하면 <strong>일반 텍스트</strong>을 선택합니다.</li>
+<li><strong>다운로드</strong>을 선택하세요. 파일을 열고 마지막 답변과 이전 토론에서 수정된 내용 중 특징적인 문구를 찾으세요.</li>
+<li>중요한 원본 파일과 현재 초안을 별도로 저장하세요. 원본 탭을 닫기 전에 편집하려는 실제 자료가 있는지 확인하세요.</li>
+</ol>
+<p>활성 대화 분기 다음에 <a href="/ko/formats/markdown/">Markdown 내보내기</a>가 생성됩니다. 필요한 다른 초안이 있는 경우 저장한 내용과 각각 대조하여 확인하세요. <strong>메시지 개별 선택…</strong>을 사용하고 <strong>없음</strong>를 선택한 다음 주요 대화 몇 개를 선택하여 더 짧은 참조 파일을 만들 수도 있습니다.</p>
+<p>원본이 전혀 로드되지 않으면 <a href="/ko/claude-chat-history-missing/">누락된 채팅 기록 체크리스트</a>부터 시작하세요. 프롬프트 전송 중 길이 경고와 기록에서 대화가 사라진 경우는 각각 다른 확인이 필요합니다.</p>
+<h2 id="ask-claude-for-a-handoff-while-you-still-can">아직 가능할 때 Claude에게 인수인계를 요청하세요.</h2>
+<p>이전 채팅에서 간단한 요청을 수락하면 다음 작업에 초점을 맞춘 요약을 요청하세요. Claude에게 승인한 결정과 과정에서 제안된 옵션을 구분할 수 있는 이유를 제시하세요.</p>
+<p><strong>원래 대화에 대한 안내</strong></p>
+<p>250단어 이내로 새로운 대화를 위한 인수인계를 준비하세요. 목표, 대상 독자, 그리고 제가 승인한 최신 버전을 명시하세요. 제가 명시적으로 확인한 결정과 이전 지침을 대체하는 수정 사항을 나열하세요. 아직 제 승인이 필요한 제안은 별도로 구분하세요. 정확한 이름, 날짜, 파일 이름, 측정값을 유지하세요. 불확실한 사항은 표시하세요. 마지막으로 미완료된 첫 번째 작업과 해당 작업을 완료하는 데 필요한 가장 작은 발췌문 또는 파일을 제시하세요.</p>
+<p>단어 수는 편집 목표를 나타냅니다. 복잡한 기술적 결정의 경우 더 자세한 설명이나 별도의 발췌문이 필요할 수 있습니다. 간단한 글쓰기 작업의 경우 몇 줄이면 충분할 수 있습니다.</p>
+<p>결과를 원본과 비교하여 검토하세요. 날짜를 수정했거나, 초안을 거부했거나, 범위를 변경한 마지막 부분을 확인하세요. "승인됨", "최종", "완료됨"과 같은 단어에 특히 주의하세요. Claude가 당신이 수락하지 않은 최종 버전을 제시했을 수도 있습니다. 이러한 설명을 당신이 실제로 동의한 상태로 바꾸세요.</p>
+<h2 id="if-claude-won-t-take-one-more-message">Claude에 더 이상 메시지를 보낼 수 없는 경우</h2>
+<p>저장된 대화록이나 화면에 표시된 원래 채팅 내용을 바탕으로 직접 요약을 작성할 수 있습니다. 마지막 부분부터 역순으로 작성하세요. 가장 유용한 대화 내용은 종종 당신이 생각을 바꾼 마지막 부분입니다.</p>
+<ol>
+<li>마지막으로 사용 가능한 버전을 찾으세요. 당신이 직접 승인하거나 수정한 가장 최근 초안을 찾으세요. 정확한 텍스트를 저장하거나 파일 이름을 확인하세요.</li>
+<li>마지막으로 수정한 내용을 찾으세요. 이전 옵션을 거부할 때 사용했던 특정 용어, 수정된 수치 또는 표현을 찾으세요. 최종 값과 단위를 함께 저장하세요.</li>
+<li><strong>원래 목적을 복원하세요.</strong> 청중, 의도된 형식, 그리고 여전히 적용되는 제약 조건에 대한 시작 요청을 확인하세요.</li>
+<li><strong>미해결 질문을 분리하세요.</strong> 사람의 답변이 필요한 결정을 기록하고, 확정된 사실 목록에서 제외하세요.</li>
+<li><strong>다음 조치를 하나 작성하세요.</strong> Claude가 먼저 처리해야 할 섹션, 파일 또는 결정의 이름을 지정하고 유용한 답변에 포함될 내용을 설명하세요.</li>
+</ol>
+<p>대화가 여러 초안으로 이루어진 경우, <a href="/ko/search-claude-chat-history/">Claude 채팅 기록</a>에서 레시피 이름이나 내부 파일 이름과 같은 특이한 용어를 검색하세요. 왜 중요한지 설명하는 데 필요한 주변 텍스트만 복사하세요. 요약으로 인해 오류가 발생할 수 있는 경우 정확한 표현을 유지하세요.</p>
+<h2 id="an-example-you-can-adapt-for-a-new-chat">새 채팅에 적용할 수 있는 예시</h2>
+<p>요리책 채팅에 세 개의 개요, 초안, 그리고 계량에 대한 긴 논쟁이 포함되어 있다고 가정해 보겠습니다. 다음으로 해야 할 일은 기고자들이 검토하기 전에 두 번째 장의 내용이 일관성이 있는지 확인하는 것입니다. 현재 장은 텍스트 파일로 제공됩니다.</p>
+<p><strong>새 대화 시작 메시지</strong></p>
+<p>저는 초보 가정 요리사를 위한 커뮤니티 요리책을 편집하고 있습니다. 첨부 파일인 Family Recipes v4.txt가 현재 초안입니다. '일요일 점심'이라는 제목의 장만 작업해 주세요.</p>
+<p>기고자의 1인칭 소개는 그대로 유지하고, 재료는 사용 순서대로 나열하며, 오븐 온도는 화씨로 표기하기로 했습니다. 레스토랑 소개는 삭제했습니다. 로사의 호박 파이 온도는 375°F로 수정되었습니다. 이전의 350°F는 오타였습니다.</p>
+<p>렌틸 스튜가 4인분인지 6인분인지 기고자의 확인이 필요합니다. 해당 질문은 열어 두세요. 먼저 재료와 조리법이 일치하지 않는 부분을 모두 나열해 주세요. 레시피 이름, 불일치하는 부분, 그리고 가장 간단한 수정 사항을 적어 주세요. 제가 검토한 후 장을 다시 작성해 주세요.</p>
+<p>이 메시지는 Claude에게 어떤 버전을 사용할지, 어떤 결정이 우선할지, 그리고 어디서 작업을 중단할지 알려줍니다. 레시피 하나만 검토받으려면, 해당 레시피를 지침 아래에 붙여넣고 전체 챕터를 생략하세요. 파일 첨부의 경우, Anthropic은 <a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude">Claude에게 파일 업로드</a>에서 지원되는 형식과 업로드 단계를 안내합니다.</p>
+<h2 id="check-the-first-reply-before-resuming-the-project">프로젝트를 재개하기 전에 첫 번째 답변을 확인하세요.</h2>
+<p>답변을 검토할 수 있는 작은 작업부터 시작하세요. 요리책 예시에서 Claude가 수정된 온도와 알 수 없는 인분 수를 어떻게 처리하는지 살펴보세요. 답변에서 인분 수를 자동으로 계산해 주는 경우, 전체 챕터를 요청하기 전에 해당 가정을 수정하세요.</p>
+<p>특정 구절에 의존하는 작업의 경우, 편집하기 전에 Claude에게 현재 파일에서 관련 줄을 인용해 달라고 요청하세요. 해당 줄이 누락된 경우, 올바른 파일이 첨부되었는지, 섹션 이름이 올바른지 확인하세요. 익숙한 파일 이름은 이전 초안을 숨길 수 있습니다.</p>
+<p>코드의 경우, 현재 함수, 오류가 발생하는 입력값, 예상 결과, 그리고 실제로 실행한 마지막 테스트를 포함하세요. 연구의 경우, 주장의 근거가 되는 출처 구절을 포함하고 검증이 필요한 부분을 표시하세요. 각 경우에, Claude에게 첫 번째 답변을 구체적인 내용과 비교하여 확인할 수 있도록 충분한 정보를 제공하세요.</p>
+<h2 id="why-pasting-the-whole-transcript-can-backfire">전체 대화록을 붙여넣는 것이 역효과를 낼 수 있는 이유</h2>
+<p>대화록이 길면 새 대화창의 공간을 차지하게 됩니다. 또한 모순된 지침, 오래된 숫자, 승인되지 않은 제안 등이 포함될 수 있습니다. Claude에게 모든 초안에서 최종 상태를 추론하도록 요청하는 것은 이미 수행한 작업을 반복하는 것입니다.</p>
+<p>새 채팅의 첫 메시지가 너무 길다면, 작업 요약과 핵심 요청만 보내세요. 그런 다음 현재 파일의 관련 섹션을 가져오세요. 긴 문서는 장이나 함수와 같은 의미 있는 경계에서 나누고, 해당 문서가 의존하는 정의를 가까이에 두세요.</p>
+<p>반복적인 작업의 경우, <a href="https://support.claude.com/en/articles/9517075-what-are-projects">Claude 프로젝트</a>에 안정적인 참조 자료와 지침을 저장할 수 있습니다. 편집 스타일과 같은 지속적인 규칙을 거기에 저장하세요. 이번 주 초안과 다음 검토 작업과 같은 변경 사항은 첫 메시지나 현재 파일에 기록하세요.</p>
+<h2 id="how-to-avoid-another-difficult-handoff">또 다른 어려운 인수인계를 피하는 방법</h2>
+<p>작업 세션이 끝나면 마지막으로 승인된 결과물을 저장하고 실행 메모에 몇 줄을 추가합니다. 날짜, 파일 이름, 변경 사항, 그리고 다음으로 해결해야 할 문제를 기록합니다. 수정 사항이 이전 결정을 대체하면 해당 메모에서 이전 결정을 업데이트합니다.</p>
+<p>요리책의 경우 유용한 기록은 다음과 같습니다. <em>일요일 점심 v5 저장됨. 호박 파이 온도 수정됨. 렌틸 스튜 제공량 확인은 로사에게 기다리고 있음. 다음 작업은 수정된 레시피와 쇼핑 목록을 대조하는 것임.</em></p>
+<p>이와 같은 간략한 기록은 이전 채팅에서 더 이상 요약을 생성할 수 없더라도 작업을 재개할 수 있는 기준점을 제공합니다. 해당 내용에 도달한 과정에 대한 질문이 있을 경우를 대비하여 더 자세한 대화록을 보관해 두십시오.</p>
+<h2 id="faq">긴 Claude 채팅 FAQ</h2>
+<h3>몇 시간 기다리면 긴 채팅을 계속할 수 있나요?</h3>
+<p>기다리면 시간 제한 사용에 도움이 될 수 있습니다. 하지만 사용 가능한 컨텍스트를 초과하는 메시지는 자동으로 줄어들지 않습니다. 길이 제한 경고가 표시되면 입력값을 줄이거나 간결한 요약을 포함한 새 채팅을 시작해 보세요.</p>
+<h3>Claude는 긴 대화를 자동으로 요약하나요?</h3>
+<p>Anthropic은 코드 실행이 활성화된 경우 <a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">자동 컨텍스트 관리</a> 기능을 제공합니다. Claude는 채팅 기록을 유지하면서 이전 메시지를 요약할 수 있습니다. 하지만 입력값이 매우 길면 길이 제한에 걸릴 수 있습니다.</p>
+<h3>새 채팅이 이전 채팅의 모든 세부 정보를 기억하나요?</h3>
+<p>정확한 문구나 최신 승인 버전에 대해서는 이 기능에 의존하지 마세요. <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Claude의 채팅 검색 및 메모리 기능</a>을 사용할 수 있더라도 다음 단계에 필요한 결정 사항과 원본 자료를 제공해야 합니다.</p>
+<h3>새 프롬프트를 수락하지 않는 채팅을 저장할 수 있나요?</h3>
+<p>Claude가 대화를 읽을 수 있도록 저장했다면, 다운로드하거나 중요한 부분을 복사해 보세요. 저장된 파일에서 마지막 대화 내용을 확인하세요. 내보내기 파일에는 해당 사용자가 접근할 수 있는 자료만 포함됩니다.</p>
+<h3>전체 대화 내용을 PDF 파일로 업로드해야 하나요?</h3>
+<p>작업을 계속하려면 핵심 내용만 발췌하는 것이 일반적으로 더 효과적입니다. PDF 파일은 참고용으로 보관하고, 새 채팅에서 현재 초안이나 정확한 부분을 제공하세요. 긴 첨부 파일은 Claude가 처리해야 할 자료를 추가합니다.</p>
+<h3>요약에 오류가 있는 경우는 어떻게 해야 하나요?</h3>
+<p>요약을 직접 수정하고, 중요한 경우 원문을 인용하세요. 어떤 이전 값을 대체하는지 명시하세요. Claude에게 나머지 작업을 진행하기 전에 작은 예시 하나에 수정 사항을 적용해 달라고 요청하세요.</p>
+<h3>Claude 채팅을 내보내면 맥락 정보가 손실되나요?</h3>
+<p>아니요. 내보내기는 별도의 사본을 저장합니다. 맥락 정보가 부족한 상태에서 작업을 계속하려면 새 대화를 시작하고 작업 요약과 다음 작업에 필요한 파일을 가져오세요.</p>
+<aside aria-label="관련 가이드" class="next"><p class="kicker">관련 가이드</p><ul><li><a href="/ko/claude-export-not-working/">Chrome에서 Claude 대화 내보내기 오류 해결하기</a></li><li><a href="/ko/claude-chat-history-missing/">Claude 대화 기록이 사라졌을 때 확인할 곳</a></li></ul><a href="/ko/guides/">Pik 가이드 전체 보기 →</a></aside>
+</article></main>
+<section aria-label="설치" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>다음 Claude 대화는 Pik으로 저장하세요</h2>
+<p>필요한 답변을 선택하고 Chrome에서 PDF, Markdown, JSON, 텍스트, CSV, XML 또는 PNG 형식으로 저장하세요.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ko-claude-chat-too-long" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Chrome에 추가</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/ko/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Claude.ai 채팅을 PDF, Markdown, JSON, 일반 텍스트, CSV, XML, PNG로 다운로드하는 Chrome 확장 프로그램.</p>
+    </div>
+    <div>
+      <h2>설치</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ko-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 확장 프로그램</a>
+    </div>
+    <div>
+      <h2>제품</h2>
+      <a href="/ko/features/">기능</a>
+      <a href="/ko/formats/">형식</a>
+      <a href="/ko/bulk/">일괄 다운로드</a>
+      <a href="/ko/how-it-works/">작동 방식</a>
+    </div>
+    <div>
+      <h2>가이드</h2>
+      <a href="/ko/guides/">Pik 가이드 전체 보기</a>
+      <a href="/ko/how-to-download-claude-chat/">Claude 채팅 다운로드 방법</a>
+      <a href="/ko/how-to-export-claude-chat/">Claude 채팅 내보내는 방법</a>
+      <a href="/ko/export-claude-chat/">Claude 채팅 내보내기</a>
+      <a href="/ko/claude-conversation-extractor/">Claude 대화 추출기</a>
+      <a href="/ko/claude-code-export/">Claude Code 대화 내보내기</a>
+      <a href="/ko/download-claude-chat-as-pdf/">Claude 채팅 PDF 저장</a>
+      <a href="/ko/export-claude-chat-to-pdf/">Claude 채팅 PDF 내보내기</a>
+      <a href="/ko/export-claude-desktop-chat/">Claude Desktop 채팅 내보내기</a>
+      <a href="/ko/claude-export-conversation/">Claude 대화 기록 내보내기</a>
+      <a href="/ko/how-to-save-claude-conversation/">Claude 대화 저장 방법</a>
+      <a href="/ko/download-claude-conversation/">Claude 대화 다운로드</a>
+    </div>
+    <div>
+      <h2>법적 고지</h2>
+      <a href="/ko/about/">소개</a>
+      <a href="/ko/about/#contact">문의</a>
+      <a href="/privacy/" hreflang="en">개인정보 (영어)</a>
+      <a href="/terms/" hreflang="en">약관 (영어)</a>
+      <a href="/refund/" hreflang="en">환불 (영어)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 모든 권리 보유.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">개인정보처리방침 (영어)</a>
+      <a href="/terms/" hreflang="en">서비스 약관 (영어)</a>
+      <a href="/refund/" hreflang="en">환불 (영어)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-chat-too-long/" hreflang="en" lang="en">English</a> <a href="/de/claude-chat-zu-lang/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/conversation-claude-trop-longue/" hreflang="fr" lang="fr">Français</a> <a href="/es/chat-claude-demasiado-largo/" hreflang="es" lang="es">Español</a> <a href="/it/chat-claude-troppo-lunga/" hreflang="it" lang="it">Italiano</a> <a href="/pt/conversa-claude-muito-longa/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-chat-te-lang/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-chatt-for-lang/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/fortsette-lang-claude-samtale/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/fortsaet-lang-claude-chat/" hreflang="da" lang="da">Dansk</a> <a href="/fi/pitkan-claude-keskustelun-jatkaminen/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/jak-kontynuowac-dluga-rozmowe-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/jak-pokracovat-v-dlouhem-chatu-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/ako-pokracovat-v-dlhom-chate-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/hosszu-claude-beszelgetes-folytatasa/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/continuare-conversatie-lunga-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-chat-too-long/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-uzun-sohbete-devam-etme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-chat-too-long/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-chat-too-long/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-chat-too-long/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-chat-too-long/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-chat-too-long/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Google Drive 백업은 선택 사항입니다. Pik은 독립적으로 개발된 Chrome 확장 프로그램입니다. Claude는 Anthropic, PBC의 상표입니다. 고객 지원: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

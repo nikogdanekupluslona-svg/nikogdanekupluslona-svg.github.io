@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何將 Claude Artifacts 下載為個別檔案</title>
+<meta name="description" content="將 Claude 產生的成品分別儲存，從不同的壓縮檔結構中找出所需版本，並辨別哪些是專案原始附件。">
+<link rel="canonical" href="https://chat-downloader.com/zh-hant/download-claude-artifacts/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/download-claude-artifacts/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-artefakte-herunterladen/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/telecharger-artefacts-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/descargar-artefactos-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/scaricare-artefatti-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/baixar-artefatos-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-artefacten-downloaden/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/ladda-ner-claude-artefakter/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/laste-ned-claude-artefakter/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/download-claude-artefakter/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/lataa-claude-artefaktit/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/pobieranie-artefaktow-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/stazeni-artefaktu-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/stiahnutie-artefaktov-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-artefaktumok-letoltese/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/descarcare-artefacte-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/download-claude-artifacts/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-artifacts-dosyalarini-indirme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/download-claude-artifacts/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/download-claude-artifacts/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/download-claude-artifacts/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/download-claude-artifacts/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/download-claude-artifacts/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/download-claude-artifacts/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="如何將 Claude Artifacts 下載為個別檔案">
+<meta property="og:description" content="將 Claude 產生的成品分別儲存，從不同的壓縮檔結構中找出所需版本，並辨別哪些是專案原始附件。">
+<meta property="og:url" content="https://chat-downloader.com/zh-hant/download-claude-artifacts/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何將 Claude Artifacts 下載為個別檔案">
+<meta name="twitter:description" content="將 Claude 產生的成品分別儲存，從不同的壓縮檔結構中找出所需版本，並辨別哪些是專案原始附件。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"如何將 Claude Artifacts 下載為個別檔案","description":"將 Claude 產生的成品分別儲存，從不同的壓縮檔結構中找出所需版本，並辨別哪些是專案原始附件。","inLanguage":"zh-Hant","articleSection":"檔案與開發","mainEntityOfPage":"https://chat-downloader.com/zh-hant/download-claude-artifacts/","url":"https://chat-downloader.com/zh-hant/download-claude-artifacts/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/zh-hant/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"我可以將所有 Claude 作品下載到一個 ZIP 檔案嗎？","acceptedAnswer":{"@type":"Answer","text":"您可以從多個選定的聊天記錄中同時匯出支援的作品。 Pik 會讀取這些對話中的可用內容。對於訊息以外的項目，請單獨查看 Claude 的作品庫。"}},{"@type":"Question","name":"如何在不下載聊天記錄的情況下下載作品？","acceptedAnswer":{"@type":"Answer","text":"在 Pik 的作品庫中，開啟 Advanced Options，選擇 Nested 或 Flat，然後清除 Chats。匯出選定的一個或多個對話。當轉錄功能關閉時，內嵌內容將被停用。"}},{"@type":"Question","name":"為什麼 Pik 顯示「無作品」？","acceptedAnswer":{"@type":"Answer","text":"聊天記錄可能包含普通程式碼區塊、附件或指向單獨儲存的工件的連結。打開原始回覆以查看您擁有的是哪種內容。如果程式碼僅存在於訊息中，請儲存 Markdown 文字。"}},{"@type":"Question","name":"選擇 PDF 會將我的工件轉換為 PDF 檔案嗎？","acceptedAnswer":{"@type":"Answer","text":"PDF 控制對話記錄。單獨的工件檔案保留其支援的來源格式。若要將最終文件匯出為 PDF 文件，請使用其自身的匯出功能表（如有）。"}},{"@type":"Question","name":"我可以將 React 工件下載為可運行的網站嗎？","acceptedAnswer":{"@type":"Answer","text":"已識別的 React 工件可以產生 JSX 原始碼。檢查其導入、資源和相依性。對於提供獨立 HTML 匯出的設計，此選項可能適合只想在瀏覽器中開啟結果的使用者。"}},{"@type":"Question","name":"Claude 的帳戶匯出是否包含工件檔案？","acceptedAnswer":{"@type":"Answer","text":"Anthropic 的 帳戶匯出指南 中描述了包含連結的工件清單。趁您仍可存取時，直接儲存重要文件。連結會在物品或帳號消失後失效。"}},{"@type":"Question","name":"我可以免費匯出單一聊天記錄的物品嗎？","acceptedAnswer":{"@type":"Answer","text":"是的。僅包含單一聊天記錄的 ZIP 檔案與每日 PDF 和批次匯出配額是分開的。選擇多個聊天記錄會佔用大量匯出配額，即使您不選擇聊天記錄文字也是如此。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chat-downloader.com/zh-hant/"},{"@type":"ListItem","position":2,"name":"教學","item":"https://chat-downloader.com/zh-hant/guides/"},{"@type":"ListItem","position":3,"name":"如何將 Claude Artifacts 下載為個別檔案","item":"https://chat-downloader.com/zh-hant/download-claude-artifacts/"}]}</script>
+</head><body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/zh-hant/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/zh-hant/how-to-download-claude-chat/">下載教學</a><a href="/zh-hant/how-to-export-claude-chat/">匯出</a><a href="/zh-hant/bulk/">批次</a><a href="/zh-hant/formats/">格式</a><a href="/zh-hant/guides/">教學</a><a href="/zh-hant/#faq">常見問題</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-download-claude-artifacts" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-download-claude-artifacts" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="語言: 繁體中文"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span><span class="lang-code" aria-hidden="true">zh</span></summary><ul><li><a href="/download-claude-artifacts/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-artefakte-herunterladen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/telecharger-artefacts-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/descargar-artefactos-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/scaricare-artefatti-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/baixar-artefatos-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-artefacten-downloaden/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/ladda-ner-claude-artefakter/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/laste-ned-claude-artefakter/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/download-claude-artefakter/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/lataa-claude-artefaktit/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/pobieranie-artefaktow-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/stazeni-artefaktu-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/stiahnutie-artefaktov-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-artefaktumok-letoltese/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/descarcare-artefacte-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/download-claude-artifacts/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-artifacts-dosyalarini-indirme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/download-claude-artifacts/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/download-claude-artifacts/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/download-claude-artifacts/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="/he/download-claude-artifacts/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/download-claude-artifacts/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="導覽路徑" class="crumbs"><a href="/zh-hant/">首頁</a> / <a href="/zh-hant/guides/">教學</a> / 如何將 Claude Artifacts 下載為個別檔案</nav><main id="main"><article class="band prose">
+<p class="article-meta">上次更新 <time datetime="2026-12-18">2026 年 12 月</time> · 檔案與開發 · 閱讀時間約 9 分鐘</p>
+<h1 class="page-h1">如何將 Claude Artifacts 下載為個別檔案</h1>
+<p class="lead">要下載一個 Claude 作品，請打開它並使用其 <strong lang="en">Export</strong> 或下載控制。若要從多個對話中收集支援的作品文件，請開啟 Pik 的 <strong lang="en">Library</strong>，選擇聊天記錄，然後選擇 <strong lang="en">Advanced Options → Nested</strong> 或 <strong lang="en">Flat</strong>。如果您只想下載一個包含已提取文件的 ZIP 文件，請取消選取 <strong lang="en">Chats</strong>。</p>
+<aside aria-label="電腦版 Chrome 適用的 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>電腦版 Chrome 適用的 Pik 1.24.1</strong><span>你正在使用 Download Claude conversations 1.16.2 嗎？這篇教學中的部分功能需要較新的版本。你可以在 Chrome 的「擴充功能」→「管理擴充功能」查看版本。</span></div></aside>
+<nav aria-label="本頁內容" class="toc"><p>本頁內容</p><ol><li><a href="#start-with-the-file-you-actually-need">從您實際需要的文件開始</a></li><li><a href="#download-one-artifact-directly-from-claude">直接從 Claude 下載一個工件</a></li><li><a href="#export-artifacts-from-one-or-more-chats-in-pik">從 Pik 中的一個或多個聊天記錄匯出工件</a></li><li><a href="#compare-inline-nested-and-flat">比較“內聯”、“嵌套”和“扁平”</a></li><li><a href="#what-the-artifact-format-setting-changes">工件格式設定的影響</a></li><li><a href="#which-files-can-pik-extract">Pik 可以擷取哪些檔案？</a></li><li><a href="#separate-attachments-from-project-knowledge">將附件與專案知識分開</a></li><li><a href="#worked-example-for-a-library-display">圖書館展示範例</a></li><li><a href="#verify-the-files-before-you-close-claude">在關閉 Claude 之前，請檢查文件。</a></li><li><a href="#how-do-i-label-the-final-artifact-revision">如何標記最終版本？</a></li><li><a href="#faq">Claude 作品下載常見問題解答</a></li></ol></nav>
+<h2 id="start-with-the-file-you-actually-need">從您實際需要的文件開始</h2>
+<p>投影片、Python 腳本和您附加到提示的電子表格都可能出現在同一個對話中。它們的下載路徑不同。首先確定內容所在的位置以及下載完成後您希望開啟的檔案。</p>
+<table>
+<thead>
+<tr>
+<th>您要找的內容</th>
+<th>從哪裡開始</th>
+<th>要保存的內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已完成的 Claude 文件或投影片</td>
+<td>該工件本身的 <strong lang="en">Export</strong> 選單</td>
+<td>相容的文件、簡報或 PDF</td>
+</tr>
+<tr>
+<td>儲存在聊天工件中的程式碼或文件文字</td>
+<td>Pik 的庫</td>
+<td>單獨的來源檔案或包含內聯內容的轉錄文本</td>
+</tr>
+<tr>
+<td>您附加到一則訊息的文件</td>
+<td>原始上傳檔案或其可用的附件控制項</td>
+<td>原始文件</td>
+</tr>
+<tr>
+<td>新增至專案知識庫的參考文件</td>
+<td><strong lang="en">This project → Download project</strong></td>
+<td><strong lang="en">Files only (ZIP)</strong></td>
+</tr>
+<tr>
+<td>回覆中產生的下載鏈接</td>
+<td>該回復中的文件下載控件</td>
+<td>以其提供的格式輸出的文件</td>
+</tr>
+</tbody>
+</table>
+<p>PDF 檔案容易造成混淆。您可能需要最終報告的 PDF 版本，或產生該報告的對話記錄的 PDF 版本。對於第一個任務，請選擇報告自身的匯出控制選項。對於第二個任務，請在 Pik 中選擇 PDF 作為聊天記錄格式。</p>
+<h2 id="download-one-artifact-directly-from-claude">直接從 Claude 下載一個工件</h2>
+<p>從對話開啟該文檔，或在<a href="https://claude.ai/artifacts">Claude的文檔庫</a>中尋找。確認您查看的是預期版本，尤其是在您要求多次修改的情況下。</p>
+<p>對於使用範本建立的文檔，請選擇 <strong lang="en">Export</strong> 並查看可用格式。文件可能提供Word、Markdown或PDF格式。簡報可能提供PowerPoint或PDF格式。設計檔案可能提供ZIP或獨立HTML格式。對於較早的聊天記錄，請查看文件面板頂部的控件，以便查看、複製或下載內容。 Anthropic在其<a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">文件檢視和匯出指南</a>中描述了這些選項。</p>
+<p>下載後，在您將要使用的應用程式中開啟檔案。如果您匯出投影片供同事修改，請嘗試選擇其中一張投影片上的文字。如果您需要可列印的報告，請檢查圖表周圍的分頁符號。這可以發現僅憑檔案名稱無法發現的問題。</p>
+<h2 id="export-artifacts-from-one-or-more-chats-in-pik">從 Pik 中的一個或多個聊天記錄匯出工件</h2>
+<p>Pik 會讀取對話中可用的支援工件內容。如果您記得聊天標題，並希望保留生成這些文件的多個來源文件，這將非常有用。</p>
+<ol>
+<li>在 Chrome 瀏覽器中開啟 claude.ai，然後開啟 Pik 的 <strong lang="en">Library</strong>。選擇 <strong lang="en">Chats</strong> 視圖。</li>
+<li>依標題尋找對話。選取其複選框，然後選擇要包含的任何其他聊天記錄。查看已選數量以及任何有關隱藏選項的通知。</li>
+<li>如果您還要儲存文字記錄，請選擇聊天格式，例如 Markdown。使用格式選擇器旁的滑桿開啟 <strong lang="en">Advanced Options</strong>。</li>
+<li>在「工件格式」下選擇 <strong lang="en">Original</strong> 進行初步篩選。這樣可以保留可識別的來源格式和 Markdown 文件的常規格式。</li>
+<li>勾選 <strong lang="en">Nested</strong> 或 <strong lang="en">Flat</strong> 以建立單獨的檔案。選擇一種佈局，以便提取後知道在哪裡找到。</li>
+<li>勾選 <strong lang="en">Chats</strong> 以包含對話，或取消勾選以僅包含文字內容。啟用聊天記錄後，您還可以啟用 <strong lang="en">Inline</strong>，將支援的文字內容包含在可讀取的文字記錄中。</li>
+<li>點選 <strong lang="en">Export Selected</strong>。等待下載完成，並將 ZIP 檔案解壓縮到空資料夾中。檢查結果，查看 Pik 是否跳過了任何聊天記錄。</li>
+</ol>
+<p>如果要匯出單一對話，請使用匯出按鈕。 <strong lang="en">Copy</strong> 操作會將文字複製到剪貼簿，不會建立文字 ZIP 檔案。有關選擇和檢查更大批量文件的更多信息，請參閱 <a href="/zh-hant/bulk/">批量匯出指南</a>。</p>
+<h2 id="compare-inline-nested-and-flat">比較“內聯”、“嵌套”和“扁平”</h2>
+<p>這些控制項回答兩個問題：文字內容是否應顯示在文字記錄中？ Pik 是否應該建立一個單獨的文件，以便您可以在其他應用程式中開啟？</p>
+<p><strong lang="en">Inline</strong> 將支援的內容保留在對話流程中。這對於 Markdown 轉錄非常有效，讀者需要同時看到請求、產生的程式碼和下一個問題。僅使用“內聯”選項不會產生單獨的來源檔案。</p>
+<p><strong lang="en">Nested</strong> 依對話將文件分組。在啟用 <strong lang="en">Chats</strong> 的多聊天匯出中，ZIP 檔案可能如下所示。</p>
+<pre dir="ltr"><code class="language-text">Reading list/
+├── Reading list.md
+└── artifacts/
+    ├── notes.md
+    └── references.py
+Book display/
+├── Book display.md
+└── artifacts/
+    └── display.html
+</code></pre>
+<p>此佈局將變更原因放在受影響文件附近。如果兩個對話都產生名為 <code>notes.md</code> 的內容，則包含的資料夾會告訴您每個檔案來自哪個對話。</p>
+<p><strong lang="en">Flat</strong> 將擷取的檔案放在一起，並在檔案名稱前加上對話標題。相同的選擇可以產生此佈局。</p>
+<pre dir="ltr"><code class="language-text">Chats/
+├── Reading list.md
+└── Book display.md
+Artifacts/
+├── Reading list_notes.md
+├── Reading list_references.py
+└── Book display_display.html
+</code></pre>
+<p>「扁平化」選項使按文件類型瀏覽變得容易。它還可以更改來源檔案之間相互引用的名稱。如果 <code>display.html</code> 需要一個名為 <code>style.css</code> 的相鄰文件，那麼文件名前綴可能會導致引用失效。在將該資料夾作為工作項目之前，請檢查這些路徑。</p>
+<p>對於單一聊天記錄，ZIP 檔案可以更簡潔。啟用「記錄」選項後，巢狀 Markdown 下載會將記錄及其 <code>artifacts/</code> 資料夾直接放入 ZIP 檔案內。如果取消勾選 <strong lang="en">Chats</strong>，提取的檔案可以位於頂層目錄。對於多個聊天記錄，如果關閉 <strong lang="en">Nested</strong> 和 <strong lang="en">Chats</strong>，則每個對話仍然會產生一個資料夾。</p>
+<h2 id="what-the-artifact-format-setting-changes">工件格式設定的影響</h2>
+<p>聊天格式和工件格式是兩個獨立的選項。您可以將討論儲存為 PDF 文件，同時保留 Python 腳本（<code>.py</code>）和 Markdown 草稿（<code>.md</code>）。</p>
+<p>如果您要在單一聊天記錄的 PDF 匯出中包含記錄和單獨的工件，請勾選 PDF 模式。對於 <strong lang="en">With text (via Print)</strong>，請在列印對話方塊中儲存 PDF 文件，並在「下載」資料夾中尋找單獨的工件 ZIP 檔案。對於 <strong lang="en">As image</strong>，Pik 可以將 PDF 檔案和工件合併到一個 ZIP 檔案中。</p>
+<table>
+<thead>
+<tr>
+<th>工件格式</th>
+<th>對 Markdown 文件的影響</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong lang="en">Original</strong></td>
+<td>將 Markdown 原始碼保留在 <code>.md</code> 檔案中</td>
+</tr>
+<tr>
+<td><strong lang="en">Markdown</strong></td>
+<td>保留文件的 Markdown 格式</td>
+</tr>
+<tr>
+<td><strong lang="en">Plain Text</strong></td>
+<td>產生一個移除常見 Markdown 格式的 <code>.txt</code> 副本</td>
+</tr>
+<tr>
+<td><strong>JSON</strong></td>
+<td>將文件文字包裹在標題、語言、內容和格式欄位中</td>
+</tr>
+</tbody>
+</table>
+<p>轉換選項適用於 Markdown 文件。 Pik 會將其他已識別的文件類型保留在其偵測到的格式中。即使您為文件選擇 JSON 格式，JavaScript 檔案仍保持 <code>.js</code> 格式。 Mermaid 圖表可以作為 <code>.mmd</code> 格式，SVG 圖形作為 <code>.svg</code> 格式，React 原始碼作為 <code>.jsx</code> 格式。無法辨識的語言可以回退到 <code>.txt</code> 格式。</p>
+<p>如果連結和嵌入的圖像引用很重要，請選擇 Markdown 或原始格式。純文字格式可能會移除連結目標和圖像標記。使用 JSON 時，文件主體仍然包含 Markdown，因此讀取文件的程式應該查看內容欄位。</p>
+<h2 id="which-files-can-pik-extract">Pik 可以擷取哪些檔案？</h2>
+<p>Pik 可以辨識較早的聊天記錄和包含來源文字的檔案建立記錄。它還可以識別 Web 會話訊息中的一些檔案寫入和編輯。但內容來源會帶來一些限制。</p>
+<ul>
+<li><strong>回覆中的程式碼範例</strong> 可能只是普通的訊息文字。如果您需要每個程式碼區塊（包括 Claude 從未儲存為檔案的範例），請保留一份完整的記錄。</li>
+<li><strong>編輯記錄</strong> 可能只包含一個替換段落或函數。在將提取的文件用作完整文件之前，請檢查其開頭和結尾。</li>
+<li><strong>互動式工件</strong> 可能依賴函式庫、外部服務或已儲存的資料。單獨的來源檔案可能缺少即時版本運行所需的內容。</li>
+<li><strong>儲存在對話之外的較新工件</strong>可能顯示為連結。打開工件本身並使用其可用的匯出控制項。</li>
+<li><strong>不同的對話分支</strong>可能包含您不再看到的版本。 Pik 會從目前分支提取內容。趁還能開啟其他版本時，請將其單獨儲存。</li>
+</ul>
+<p>Pik 可能會為重複的檔案名稱加上後綴，例如 <code>notes_1.md</code>。這些後綴用來區分原本會衝突的檔案。在決定哪個文件代表最終版本之前，請先閱讀其內容。</p>
+<h2 id="separate-attachments-from-project-knowledge">將附件與專案知識分開</h2>
+<p>假設您在提示中上傳了 <code>catalog.csv</code>，將樣式指南新增至專案知識，並要求 Claude 建立 <code>display.html</code>。聊天記錄可能會顯示所有三個名稱。僅包含工件的 ZIP 檔案可能只包含 HTML 原始碼。</p>
+<p>從原始上傳或您自己的檔案儲存中檢索 CSV 檔案。對於樣式指南，請開啟專案頁面並使用 <strong lang="en">Download project → Files only (ZIP)</strong>。對於HTML，請在庫中嘗試 <strong lang="en">Nested</strong>，並檢查提取的檔案是否包含預期的標記。 <a href="/zh-hant/download-claude-project/">Claude專案下載指南</a>解釋了哪些檔案可以以擷取的文字或影像預覽的形式提供。</p>
+<p>如果對話包含圖片，<strong lang="en">Settings → Export defaults → Embed images in Markdown</strong> 可以嘗試將可用的訊息圖片包含在 Markdown 轉錄文字中。需要來源檔案或完整解析度時，請將原始圖片單獨儲存。</p>
+<h2 id="worked-example-for-a-library-display">圖書館展示範例</h2>
+<p>一位圖書館員想要將閱讀清單和展示原型遷移到另一台電腦。閱讀清單聊天記錄包含編輯註解和用於組織參考文獻的腳本。原型聊天記錄包含 HTML 程式碼。一個單獨的封面圖片附加到提示符號。</p>
+<p>圖書館員使用 <strong>Markdown</strong>、<strong lang="en">Chats</strong>、<strong lang="en">Original</strong> 和 <strong lang="en">Nested</strong> 匯出這兩張聊天記錄。這樣，下一位編輯就可以找出腳本跳過某些條目的原因。圖書館員單獨檢索封面圖片，並檢查 HTML 程式碼所需的檔案名稱。</p>
+<p>快速檢查發現參考文獻腳本有兩個副本。一個包含導入語句、函數定義和主程式。另一個僅包含修改後的排序函數。圖書館員在交接最終工作腳本之前，會將其與原始檔案進行核對。如果選擇後綴較高的文件，會導致下一位編輯拿到的程式不完整。</p>
+<h2 id="verify-the-files-before-you-close-claude">在關閉 Claude 之前，請檢查文件。</h2>
+<ul>
+<li>將提取的檔案與您打算保留的輸出檔案進行比較。</li>
+<li>檢查 ZIP 報告中是否有缺少的聊天記錄或 <strong lang="en">No artifacts</strong> 條目。</li>
+<li>在文字編輯器中開啟來源文件，並確認其首尾部分。</li>
+<li>尋找圖像、樣式表、資料集或其他缺失檔案的引用。</li>
+<li>將最新版本與 Claude 中顯示的版本進行比較。</li>
+<li>如果外觀與原始檔案同樣重要，請儲存一份單獨的最終版本。</li>
+</ul>
+<h2 id="how-do-i-label-the-final-artifact-revision">如何標記最終版本？</h2>
+<p>將各個工作版本分別儲存，然後為其中一份已審核的副本命名。例如，<code>museum-map-review-2.svg</code> 和 <code>museum-map-approved.svg</code> 會告訴下一位設計師要使用哪個檔案。請檢查實際標題以及您在上次修訂中更改的細節。僅憑較新的檔案名稱無法判斷 Claude 是否重新建立了先前的草稿。</p>
+<h2 id="faq">Claude 作品下載常見問題解答</h2>
+<h3>我可以將所有 Claude 作品下載到一個 ZIP 檔案嗎？</h3>
+<p>您可以從多個選定的聊天記錄中同時匯出支援的作品。 Pik 會讀取這些對話中的可用內容。對於訊息以外的項目，請單獨查看 Claude 的作品庫。</p>
+<h3>如何在不下載聊天記錄的情況下下載作品？</h3>
+<p>在 Pik 的作品庫中，開啟 <strong lang="en">Advanced Options</strong>，選擇 <strong lang="en">Nested</strong> 或 <strong lang="en">Flat</strong>，然後清除 <strong lang="en">Chats</strong>。匯出選定的一個或多個對話。當轉錄功能關閉時，內嵌內容將被停用。</p>
+<h3>為什麼 Pik 顯示「無作品」？</h3>
+<p>聊天記錄可能包含普通程式碼區塊、附件或指向單獨儲存的工件的連結。打開原始回覆以查看您擁有的是哪種內容。如果程式碼僅存在於訊息中，請儲存 Markdown 文字。</p>
+<h3>選擇 PDF 會將我的工件轉換為 PDF 檔案嗎？</h3>
+<p>PDF 控制對話記錄。單獨的工件檔案保留其支援的來源格式。若要將最終文件匯出為 PDF 文件，請使用其自身的匯出功能表（如有）。</p>
+<h3>我可以將 React 工件下載為可運行的網站嗎？</h3>
+<p>已識別的 React 工件可以產生 JSX 原始碼。檢查其導入、資源和相依性。對於提供獨立 HTML 匯出的設計，此選項可能適合只想在瀏覽器中開啟結果的使用者。</p>
+<h3>Claude 的帳戶匯出是否包含工件檔案？</h3>
+<p>Anthropic 的 <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">帳戶匯出指南</a> 中描述了包含連結的工件清單。趁您仍可存取時，直接儲存重要文件。連結會在物品或帳號消失後失效。</p>
+<h3>我可以免費匯出單一聊天記錄的物品嗎？</h3>
+<p>是的。僅包含單一聊天記錄的 ZIP 檔案與每日 PDF 和批次匯出配額是分開的。選擇多個聊天記錄會佔用大量匯出配額，即使您不選擇聊天記錄文字也是如此。</p>
+<aside aria-label="相關教學" class="next"><p class="kicker">相關教學</p><ul><li><a href="/zh-hant/download-claude-session-files/">儲存 Cowork 與 Claude Code 的工作階段檔案</a></li><li><a href="/zh-hant/claude-code-detailed-transcript/">如何匯出 Claude Code 的詳細對話紀錄</a></li></ul><a href="/zh-hant/guides/">所有 Pik 教學 →</a></aside>
+</article></main>
+<section aria-label="安裝" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>用 Pik 儲存你與 Claude 的下一段對話</h2>
+<p>選取需要的回覆，在 Chrome 中以 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 格式儲存。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-download-claude-artifacts" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> 加到 Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/zh-hant/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">把 Claude.ai 聊天下載成 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 的 Chrome 擴充功能。</p>
+    </div>
+    <div>
+      <h2>安裝</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 擴充功能</a>
+    </div>
+    <div>
+      <h2>產品</h2>
+      <a href="/zh-hant/features/">功能</a>
+      <a href="/zh-hant/formats/">格式</a>
+      <a href="/zh-hant/bulk/">批次下載</a>
+      <a href="/zh-hant/how-it-works/">運作方式</a>
+    </div>
+    <div>
+      <h2>教學</h2>
+      <a href="/zh-hant/guides/">所有 Pik 教學</a>
+      <a href="/zh-hant/how-to-download-claude-chat/">如何下載 Claude 聊天</a>
+      <a href="/zh-hant/how-to-export-claude-chat/">如何匯出 Claude 聊天</a>
+      <a href="/zh-hant/export-claude-chat/">匯出 Claude 聊天</a>
+      <a href="/zh-hant/claude-conversation-extractor/">Claude 對話擷取工具</a>
+      <a href="/zh-hant/claude-code-export/">Claude Code 匯出</a>
+      <a href="/zh-hant/download-claude-chat-as-pdf/">Claude 聊天存成 PDF</a>
+      <a href="/zh-hant/export-claude-chat-to-pdf/">Claude 聊天匯出 PDF</a>
+      <a href="/zh-hant/export-claude-desktop-chat/">Claude Desktop 匯出</a>
+      <a href="/zh-hant/claude-export-conversation/">Claude 對話匯出</a>
+      <a href="/zh-hant/how-to-save-claude-conversation/">如何儲存 Claude 對話</a>
+      <a href="/zh-hant/download-claude-conversation/">下載 Claude 對話</a>
+    </div>
+    <div>
+      <h2>法律資訊</h2>
+      <a href="/zh-hant/about/">關於我們</a>
+      <a href="/zh-hant/about/#contact">聯絡我們</a>
+      <a href="/privacy/" hreflang="en">隱私權 （英文）</a>
+      <a href="/terms/" hreflang="en">條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 保留所有權利。</div>
+    <div>
+      <a href="/privacy/" hreflang="en">隱私權政策 （英文）</a>
+      <a href="/terms/" hreflang="en">服務條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/download-claude-artifacts/" hreflang="en" lang="en">English</a> <a href="/de/claude-artefakte-herunterladen/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/telecharger-artefacts-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/descargar-artefactos-claude/" hreflang="es" lang="es">Español</a> <a href="/it/scaricare-artefatti-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/baixar-artefatos-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-artefacten-downloaden/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/ladda-ner-claude-artefakter/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/laste-ned-claude-artefakter/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/download-claude-artefakter/" hreflang="da" lang="da">Dansk</a> <a href="/fi/lataa-claude-artefaktit/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/pobieranie-artefaktow-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/stazeni-artefaktu-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/stiahnutie-artefaktov-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-artefaktumok-letoltese/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/descarcare-artefacte-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/download-claude-artifacts/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-artifacts-dosyalarini-indirme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/download-claude-artifacts/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/download-claude-artifacts/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/download-claude-artifacts/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/download-claude-artifacts/" hreflang="he" lang="he">עברית</a> <a href="/ar/download-claude-artifacts/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">你可以自行選擇是否備份到 Google 雲端硬碟。Pik 是獨立開發的 Chrome 擴充功能。Claude 是 Anthropic, PBC 的商標。客服： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

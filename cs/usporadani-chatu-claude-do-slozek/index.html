@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak uspořádat konverzace v Claude do složek</title>
+<meta name="description" content="Vytvořte složky v Pik, přesuňte vybrané chaty a zjistěte, proč řazení podle složky někdy nezmění pořadí konverzací v knihovně.">
+<link rel="canonical" href="https://chat-downloader.com/cs/usporadani-chatu-claude-do-slozek/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-in-ordnern/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/classer-conversations-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/organizar-chats-claude-carpetas/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/organizzare-chat-claude-cartelle/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/organizar-conversas-claude-pastas/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-chats-in-mappen/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/ordna-claude-chattar-mappar/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/organisere-claude-samtaler-i-mapper/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/organiser-claude-chats-i-mapper/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-keskustelut-kansioihin/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/organizacja-rozmow-claude-w-folderach/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/usporadani-chatu-claude-do-slozek/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/usporiadanie-chatov-claude-do-priecinkov/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-beszelgetesek-mappakban/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/organizare-conversatii-claude-in-dosare/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbetlerini-klasorlerde-duzenleme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/organize-claude-chats-in-folders/">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Jak uspořádat konverzace v Claude do složek">
+<meta property="og:description" content="Vytvořte složky v Pik, přesuňte vybrané chaty a zjistěte, proč řazení podle složky někdy nezmění pořadí konverzací v knihovně.">
+<meta property="og:url" content="https://chat-downloader.com/cs/usporadani-chatu-claude-do-slozek/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/cs/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Exportujte chaty a projekty · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jak uspořádat konverzace v Claude do složek">
+<meta name="twitter:description" content="Vytvořte složky v Pik, přesuňte vybrané chaty a zjistěte, proč řazení podle složky někdy nezmění pořadí konverzací v knihovně.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/cs/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Exportujte chaty a projekty · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Jak uspořádat konverzace v Claude do složek","description":"Vytvořte složky v Pik, přesuňte vybrané chaty a zjistěte, proč řazení podle složky někdy nezmění pořadí konverzací v knihovně.","inLanguage":"cs","articleSection":"Knihovna a řešení problémů","mainEntityOfPage":"https://chat-downloader.com/cs/usporadani-chatu-claude-do-slozek/","url":"https://chat-downloader.com/cs/usporadani-chatu-claude-do-slozek/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/cs/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/cs/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/cs/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kde je v Piku tlačítko nové složky?","acceptedAnswer":{"@type":"Answer","text":"Otevřete Library → Messages a vymažte dotaz a všechny filtry. + New folder se zobrazí nad seznamem složek. Složku můžete také vytvořit z pole Folder v otevřeném chatu."}},{"@type":"Question","name":"Může chat Claude patřit do dvou složek Piku?","acceptedAnswer":{"@type":"Answer","text":"Ne. Výběrem druhé složky se chat přesune z první. Pro druhý způsob, jak jej najít, použijte projekt Claude nebo vyhledatelné slovo v názvu."}},{"@type":"Question","name":"Mohu vytvářet podsložky?","acceptedAnswer":{"@type":"Answer","text":"Pik podporuje jednu úroveň složek. Související názvy, jako například Výzkum – Zvuk a Výzkum – Fotografie, se řadí společně. Každá se počítá jako samostatná složka."}},{"@type":"Question","name":"Proč chat zmizel hned po jeho přesunutí?","acceptedAnswer":{"@type":"Answer","text":"Pokud jste se dívali na No folder nebo předchozí složku, chat již tento filtr nesplňuje. Vyberte cílovou složku nebo All folders a vymažte všechny ostatní filtry."}},{"@type":"Question","name":"Mohu ponechat složky s vypnutým vyhledáváním zpráv?","acceptedAnswer":{"@type":"Answer","text":"Ano. Vypnutím vyhledávání zpráv se odstraní lokální textový index. Složky a úkoly zůstanou k dispozici a stále je můžete procházet nebo vyhledávat v názvech chatů."}},{"@type":"Question","name":"Skrývá limit bezplatného vyhledávání chaty ve složce?","acceptedAnswer":{"@type":"Answer","text":"Limit 20 výsledků se vztahuje na indexované textové dotazy. Vymažte hledaný text a otevřete složku, abyste mohli procházet její obsah bez tohoto limitu."}},{"@type":"Question","name":"Mohou spolupracovníci vidět mé složky Pik ve sdíleném projektu?","acceptedAnswer":{"@type":"Answer","text":"Pik uchovává přiřazení složek ve vašich lokálních datech rozšíření. Vytvoření složky ji nepublikuje v projektu ani nezmění přístup nikoho k chatům Claude."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Domů","item":"https://chat-downloader.com/cs/"},{"@type":"ListItem","position":2,"name":"Návody","item":"https://chat-downloader.com/cs/navody/"},{"@type":"ListItem","position":3,"name":"Jak uspořádat konverzace v Claude do složek","item":"https://chat-downloader.com/cs/usporadani-chatu-claude-do-slozek/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Přejít na obsah</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/cs/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/cs/jak-stahnout-chat-claude/">Stažení</a><a href="/cs/jak-exportovat-chat-claude/">Export</a><a href="/cs/export-vsech-chatu-claude/">Všechny chaty</a><a href="/cs/formaty/">Formáty</a><a href="/cs/navody/">Návody</a><a href="/cs/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-organize-claude-chats-in-folders" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Přidat do Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-organize-claude-chats-in-folders" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Přidat do Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Jazyk: Čeština"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Čeština</span><span class="lang-code" aria-hidden="true">cs</span></summary><ul><li><a href="/organize-claude-chats-in-folders/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-in-ordnern/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/classer-conversations-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/organizar-chats-claude-carpetas/" hreflang="es" lang="es">Español</a></li><li><a href="/it/organizzare-chat-claude-cartelle/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/organizar-conversas-claude-pastas/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-chats-in-mappen/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/ordna-claude-chattar-mappar/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/organisere-claude-samtaler-i-mapper/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/organiser-claude-chats-i-mapper/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-keskustelut-kansioihin/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/organizacja-rozmow-claude-w-folderach/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/usporadani-chatu-claude-do-slozek/" hreflang="cs" lang="cs" aria-current="true">Čeština</a></li><li><a href="/sk/usporiadanie-chatov-claude-do-priecinkov/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-beszelgetesek-mappakban/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/organizare-conversatii-claude-in-dosare/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/organize-claude-chats-in-folders/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbetlerini-klasorlerde-duzenleme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/organize-claude-chats-in-folders/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/organize-claude-chats-in-folders/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/organize-claude-chats-in-folders/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/organize-claude-chats-in-folders/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/organize-claude-chats-in-folders/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Drobečková navigace" class="crumbs"><a href="/cs/">Domů</a> / <a href="/cs/navody/">Návody</a> / Jak uspořádat konverzace v Claude do složek</nav><main id="main"><article class="band prose">
+<p class="article-meta">Aktualizováno <time datetime="2026-12-18">prosinec 2026</time> · Knihovna a řešení problémů · Doba čtení 9 min</p>
+<h1 class="page-h1">Jak uspořádat konverzace v Claude do složek</h1>
+<p class="lead">Otevřete konverzaci Claude v prohlížeči Chrome, otevřete Pik a vyberte <strong lang="en">This chat</strong> → <strong lang="en">Folder</strong> → <strong lang="en">New folder…</strong>. Pojmenujte složku a uložte ji. Pro několik konverzací najednou použijte <strong lang="en">Library</strong> → <strong lang="en">Chats</strong>, zaškrtněte požadované řádky a vyberte <strong lang="en">Move to folder…</strong>. Vaše úkoly v projektu Claude zůstanou zachovány.</p>
+<aside aria-label="Pik 1.24.1 pro Chrome v počítači" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 pro Chrome v počítači</strong><span>Používáte Download Claude conversations 1.16.2? Některé funkce v tomto návodu vyžadují novější verzi. Verzi si v Chromu ověříte v nabídce Rozšíření → Spravovat rozšíření.</span></div></aside>
+<nav aria-label="Na této stránce" class="toc"><p>Na této stránce</p><ol><li><a href="#choose-between-folders-projects-and-tags">Výběr mezi složkami, projekty a štítky</a></li><li><a href="#create-a-folder-from-an-open-chat">Vytvořte složku z otevřeného chatu</a></li><li><a href="#make-empty-folders-before-sorting-your-history">Před tříděním historie vyprázdněte složky.</a></li><li><a href="#move-several-claude-chats-at-once">Přesunutí několika Claude chatů najednou</a></li><li><a href="#sort-chats-by-folder-project-or-date">Řazení chatů podle složky, projektu nebo data</a></li><li><a href="#a-weekly-workflow-for-a-podcast-producer">Týdenní pracovní postup pro producenta podcastů</a></li><li><a href="#rename-remove-or-consolidate-folders">Přejmenování, odstranění nebo sloučení složek</a></li><li><a href="#keep-your-folders-when-changing-computers">Uchovejte si složky při změně počítače</a></li><li><a href="#faq">Často kladené otázky ke složkám chatu Claude</a></li></ol></nav>
+<h2 id="choose-between-folders-projects-and-tags">Výběr mezi složkami, projekty a štítky</h2>
+<p>Složka funguje nejlépe, když můžete odpovědět na jednu otázku týkající se chatu. Do kterého klienta patří? Co s ní máte dělat dál? Ve kterém kurzu ji budete učit? Vyberte si otázku, kterou si nejčastěji kladete, když otevřete historii.</p>
+<p>Pokud potřebujete pouze nadpis v postranním panelu Claude, zkontrolujte, zda máte <strong>Sekce</strong>. V <a href="https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude">novém rozvržení Claude</a> můžete přetáhnout chat do sekce nebo použít jeho třítečkové menu a vybrat <strong>Přesunout do sekce</strong>. Tato možnost se zavádí postupně. Sekce může seskupovat projekty, chaty a artefakty.</p>
+<p>Projekt Claude slouží jinému účelu. Projekt může obsahovat pokyny a referenční materiály, které Claude potřebuje pro související práci. V klasickém projektu můžete uchovávat stylistickou příručku rozhlasové stanice spolu s několika konverzacemi o nadcházejících epizodách. <a href="https://support.claude.com/en/articles/9517075-what-are-projects">Přehled projektů Claude</a> od Anthropic také popisuje novější prostředí projektů, které se zavádí do některých účtů.</p>
+<p>Složky Pik vám poskytují samostatný způsob, jak seskupovat pravidelné konverzace ve vaší místní knihovně. Můžete shromáždit všechny chaty čekající na ověření faktů, včetně chatů z rádiového projektu a chatů z nesouvisejících projektů. Přesouvání chatu mezi složkami Pik ponechává jeho projekt Claude, instrukce a nastavení sdílení beze změny.</p>
+<table>
+<thead>
+<tr>
+<th>Pokud chcete…</th>
+<th>Použití</th>
+<th>Příklad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uveďte opakující se kontext pro Claude</td>
+<td>Projekt Claude</td>
+<td>Styl projektu a schválená terminologie</td>
+</tr>
+<tr>
+<td>Seskupte práci podle dalšího kroku</td>
+<td>Složka Pik</td>
+<td>Vyžaduje kontrolu</td>
+</tr>
+<tr>
+<td>Najděte jeden předmět v několika složkách</td>
+<td>Klíčové slovo v názvu nebo zprávě chatu</td>
+<td>Syndikace</td>
+</tr>
+<tr>
+<td>Uchovávejte několik nezávislých štítků v jednom záznamu</td>
+<td>Štítky ve vašem vlastním systému poznámek</td>
+<td>Rádio, hudba, práva</td>
+</tr>
+</tbody>
+</table>
+<p>Každý běžný chat může mít jednu složku Pik. Složky mají jednu úroveň. Pokud máte rádi štítky, použijte jednu složku pro hlavní kategorii a vyhledávací slova pro opakující se témata. Chat s názvem <em>Hudební titulky pro pilotní epizodu</em> může být uložen v kategorii <strong>Potřebuje revizi</strong> a stále se zobrazuje, když hledáte <em>hudební titulky</em>.</p>
+<h2 id="create-a-folder-from-an-open-chat">Vytvořte složku z otevřeného chatu</h2>
+<p>Začněte s konverzací, kterou očekáváte, že budete znovu potřebovat. Zadání jednoho reálného příkladu usnadní rozhodnutí, zda bude název složky dávat smysl za měsíc.</p>
+<ol>
+<li>Otevřete chat na claude.ai v profilu Chrome, kde používáte Pik.</li>
+<li>Otevřete Pik z panelu nástrojů prohlížeče nebo ze spouštěče v chatu.</li>
+<li>Vyberte <strong lang="en">This chat</strong> a pod akcemi chatu najděte pole <strong lang="en">Folder</strong>.</li>
+<li>Vyberte <strong lang="en">New folder…</strong> a zadejte název, například <strong>Vyžaduje kontrolu</strong>.</li>
+<li>Klikněte na <strong lang="en">Save</strong>. Pik vytvoří složku a přiřadí k ní otevřený chat.</li>
+<li>Otevřít <strong lang="en">Library</strong> → <strong lang="en">Chats</strong> a vyberte tuto složku z nabídky složek, abyste zkontrolovali výsledek.</li>
+</ol>
+<p>Pro další chat vyberte existující název v poli <strong lang="en">Folder</strong>. Chcete-li konverzaci vyjmout ze složky, vyberte <strong lang="en">No folder</strong>. Můžete to udělat i při čtení chatu, aniž byste museli spustit stahování.</p>
+<p>Pokud pole chybí, dejte Piku chvíli na identifikaci chatu a jeho pracovního prostoru. Výběr se zobrazí u běžných chatů. Stránka projektu, relace Cowork nebo relace Claude Code vám nenabídnou stejný výběr.</p>
+<h2 id="make-empty-folders-before-sorting-your-history">Před tříděním historie vyprázdněte složky.</h2>
+<p>Před přesunutím čehokoli můžete nastavit několik cílů. Správce složek se nachází v zobrazení <strong lang="en">Messages</strong> v knihovně a prázdné vyhledávací pole je klíčem k jeho nalezení.</p>
+<ol>
+<li>Otevřete <strong lang="en">Library</strong> a přepněte na <strong lang="en">Messages</strong>.</li>
+<li>Vymažte hledaný text. Odeberte všechny aktivní filtry <strong lang="en">Date</strong>, <strong lang="en">Model</strong>, <strong lang="en">Project</strong> nebo <strong lang="en">Folder</strong>. Pokud jste složku otevřeli, použijte <strong lang="en">Back</strong> k jejímu opuštění.</li>
+<li>Vyberte <strong lang="en">+ New folder</strong>, zadejte název a klikněte na <strong lang="en">Save</strong>.</li>
+<li>Opakujte pro všechny další kategorie, o kterých již víte, že je potřebujete.</li>
+</ol>
+<p>Názvy mohou mít až 60 znaků. Pik ořezává okolní mezery a kontroluje duplikáty bez rozlišení velkých a malých písmen. Pokud již existuje <strong>Research</strong>, změna na <strong>research</strong> při vytváření druhé složky vám nezíská samostatnou kategorii.</p>
+<p>Pik řadí složky abecedně. Pokud je pořadí důležité, uveďte na začátek krátké číslo. <strong>01 Drafting</strong>, <strong>02 Review</strong> a <strong>03 Ready</strong> se zobrazí v pořadí, v jakém je procházíte. <strong lang="en">No folder</strong> nechte pro vše, co jste ještě neroztřídili. Toto zobrazení je integrované.</p>
+<h2 id="move-several-claude-chats-at-once">Přesunutí několika Claude chatů najednou</h2>
+<p>Použijte zobrazení <strong lang="en">Chats</strong> k procházení nevyřízených položek. Začněte s jedním projektem nebo rozpoznatelnou sadou názvů, abyste si mohli každou volbu rychle zkontrolovat.</p>
+<ol>
+<li>Otevřít <strong lang="en">Library</strong> → <strong lang="en">Chats</strong>. Vyberte <strong lang="en">All folders</strong> pro zobrazení i dříve uložených chatů, nebo <strong lang="en">No folder</strong> pro zaměření na neuložená.</li>
+<li>Zadejte část názvu nebo shrnutí. Pokud znáte pouze název projektu, otevřete <strong lang="en">Filter conversations</strong>, vyberte <strong lang="en">Search projects</strong> a zadejte část tohoto názvu.</li>
+<li>Zaškrtněte každý chat, který chcete přesunout. Pro souvislý rozsah zaškrtněte první řádek a se stisknutou klávesou Shift klikněte na poslední zaškrtávací políčko. Použijte <strong lang="en">Select all shown</strong>, když všechny viditelné konverzace patří k sobě.</li>
+<li>Hledejte varování o vybraných konverzacích skrytých vyhledáváním nebo filtry. Pokud je výběr nesprávný, vyberte <strong lang="en">Clear selection</strong> a znovu vyberte požadované chaty.</li>
+<li>Vyberte <strong lang="en">Move to folder…</strong> a vyberte cíl. Můžete také vybrat <strong lang="en">New folder…</strong> pro vytvoření nového pro výběr.</li>
+<li>Zkontrolujte zprávu s informací o počtu přesunutých chatů. Před zahájením druhé dávky zrušte výběr všech nepotřebných polí.</li>
+</ol>
+<p>Užitečná zkratka může také způsobit chyby. Pik ponechává zaškrtnuté řádky vybraná, když měníte filtry. Můžete vybrat jeden chat o hudebních právech, vyhledat <em>oprávnění</em> a přidat druhý chat do stejného přesunu. <strong lang="en">Select all shown</strong> ovlivňuje pouze viditelné řádky. Dříve zaškrtnutý chat skrytý novým vyhledáváním zůstává součástí přesunu.</p>
+<p>Pokud smíšený výběr zahrnuje relace Cowork nebo Claude Code, Pik tyto relace přeskočí a nahlásí počet. Chcete-li pracovat výhradně s běžnými chaty, vyberte <strong lang="en">Chat</strong> v části <strong lang="en">Filter conversations</strong> před zahájením kontroly řádků.</p>
+<h2 id="sort-chats-by-folder-project-or-date">Řazení chatů podle složky, projektu nebo data</h2>
+<p>Nabídka složek filtruje seznam dolů do jedné skupiny. Řazení podle <strong lang="en">Folder</strong> udržuje ostatní skupiny viditelné a sousední chaty ze stejné složky seřadí pohromadě. Nezařazené konverzace jsou v obou směrech poslední.</p>
+<p>V kompaktním zobrazení Chaty použijte <strong lang="en">Sort by</strong> poblíž záhlaví seznamu. Vyberte šipku nahoru nebo dolů pro požadovaný směr. V širší tabulce použijte záhlaví sloupců. Můžete řadit podle <strong lang="en">Name</strong>, <strong lang="en">Project</strong>, <strong lang="en">Folder</strong>, <strong lang="en">Updated</strong>, <strong lang="en">Created</strong> nebo <strong lang="en">Model</strong>.</p>
+<p>Vyzkoušejte tyto kombinace v přeplněné knihovně.</p>
+<ul>
+<li><strong lang="en">No folder</strong> s <strong lang="en">Updated</strong> sestupně zobrazí naposledy aktivní, nezařazené chaty nahoru.</li>
+<li><strong lang="en">All folders</strong> s <strong lang="en">Folder</strong> vzestupně vám poskytne přehled o systému archivace. Hledejte podobná jména a skupiny, které nikdy nepoužíváte.</li>
+<li><strong>Potřebuje revizi</strong> s <strong lang="en">Created</strong> vzestupně zobrazí konverzace, které jste zahájili nejdříve. Nedávná odpověď může starý úkol změnit na nový, pokud jej seřadíte podle <strong lang="en">Updated</strong>.</li>
+<li><strong>Ready</strong> s <strong lang="en">Project</strong> vzestupně seskupuje dokončené konverzace podle projektu pro předání.</li>
+</ul>
+<p>Pokud vám název nedá mnoho informací, přepněte na <strong lang="en">Messages</strong> a zkombinujte <strong lang="en">Folder</strong> s klíčovým slovem nebo <strong lang="en">Project</strong>. <a href="/cs/vyhledavani-v-historii-claude/">Průvodce vyhledáváním v historii chatu Claude</a> zahrnuje shodná slova v nápovědách, odpovědích a artefaktech. Chcete-li výsledek zařadit přímo, otevřete jeho nabídku <strong lang="en">Actions</strong> a vyberte <strong lang="en">Move to folder…</strong>.</p>
+<h2 id="a-weekly-workflow-for-a-podcast-producer">Týdenní pracovní postup pro producenta podcastů</h2>
+<p>Představte si, že produkujete dva týdenní podcasty. Projekt City Stories obsahuje rozhovory s místními obyvateli a projekt Live Music obsahuje poznámky ze zasedání a životopisy umělců. Každý pátek potřebujete vědět, které scénáře čekají na ověření hostem, které můžete upravit a které může moderátor nahrát.</p>
+<p>Vytvořte tři složky Pik s názvem <strong>Čekání na hosta</strong>, <strong>Střih</strong> a <strong>Připraveno k nahrávání</strong>. Nezávazné otázky nechte nezařazené. Každá složka nyní odpovídá na otázku, kterou položíte v pátek, a to v obou pořadech.</p>
+<p>V pondělí otevřete <strong lang="en">Chats</strong>, vyberte <strong lang="en">No folder</strong> a seřaďte je sestupně podle <strong lang="en">Updated</strong>. Zaškrtněte scénáře, které stále potřebují datum nebo uvedení autora písně. Přesuňte je společně do <strong>Čekání na hosta</strong>. Před přesunutím zbývajících konceptů do <strong>Střih</strong> zkontrolujte výběr.</p>
+<p>Ve středu hudebník pošle chybějící uvedení autora písně. Pamatujete si příjmení hosta, Rivera, ale název konverzace říká pouze <em>Druhá sloka</em>. V <strong lang="en">Messages</strong> vyberte <strong>Čekání na hosta</strong>, zvolte projekt Živá hudba a vyhledejte <strong>Rivera</strong>. Otevřete odpovídající chat, zkontrolujte upravené znění a změňte jeho složku na <strong>Editace</strong>.</p>
+<p>V pátek filtrujte <strong lang="en">Chats</strong> na <strong>Připraveno k nahrávání</strong> a seřaďte podle <strong lang="en">Project</strong>. Zkontrolujte řádky oproti vašemu plánu nahrávání. Pokud moderátor potřebuje kopii příslušných konverzací, zkontrolujte obsah, zda neobsahuje interní poznámky, než <a href="/cs/export-vsech-chatu-claude/">exportujete vybrané chaty</a>. Samotný název složky moderátorovi nedává přístup ke konverzacím.</p>
+<p>Příští týden přijde oprava. Přesuňte příslušný chat zpět do <strong>Editace</strong>. Projekt vám stále říká, do kterého podcastu patří, a složka vám říká, co vyžaduje pozornost.</p>
+<h2 id="rename-remove-or-consolidate-folders">Přejmenování, odstranění nebo sloučení složek</h2>
+<p>Přejděte na <strong lang="en">Library</strong> → <strong lang="en">Messages</strong> a vymažte dotaz a aktivní filtry. Otevřete <strong lang="en">Actions</strong> vedle názvu složky. <strong lang="en">Rename</strong> aktualizuje popisek a ponechá přiřazené chaty. <strong lang="en">Delete</strong> požádá o potvrzení a vrátí chaty složky do <strong lang="en">No folder</strong>. Původní konverzace zůstanou v Claude.</p>
+<p>Chcete-li sloučit dvě složky, nejprve filtrujte <strong lang="en">Chats</strong> na starou složku. Vymažte veškerá vyhledávání podle názvu nebo omezení projektu, která by mohla skrýt její část. Zkontrolujte dřívější výběr, vyberte <strong lang="en">Select all shown</strong> a přesuňte tyto chaty do cílové složky. Vraťte se do správce složek a před smazáním starou složku zkontrolujte.</p>
+<p>Pik Free umožňuje až 10 složek na pracovní plochu Claude. Pik Pro tento limit pro vytváření odstraňuje. Pokud se vrátíte do Free s více než 10 složkami, můžete stále používat ty stávající. Na bezplatné verzi budete potřebovat méně než 10 složek, než vytvoříte další, takže než se jí vzdáte, zkontrolujte její obsah.</p>
+<h2 id="keep-your-folders-when-changing-computers">Uchovejte si složky při změně počítače</h2>
+<p>Pik ukládá názvy složek a přiřazení chatu do lokálních dat rozšíření, samostatně pro každý pracovní prostor Claude. Přihlášením do Claude na jiném počítači získáte jinou lokální knihovnu. Přesuňte informace o složce pomocí zálohy Pik.</p>
+<ol>
+<li>Na původním počítači otevřete Pik <strong lang="en">Settings</strong> → <strong lang="en">Backup &amp; Restore</strong> a vyberte <strong lang="en">Export Backup</strong>.</li>
+<li>Uložte záložní soubor na soukromé místo. Obsahuje také data rozšíření, jako jsou předvolby a historie exportu.</li>
+<li>Na cílovém počítači použijte <strong lang="en">Import Backup</strong>. Vyberte <strong lang="en">Merge with current data</strong> pro zachování stávajících voleb, pokud stejný chat již složku má. Poté vyberte záložní soubor.</li>
+<li>Znovu otevřete knihovnu ve stejném pracovním prostoru Claude a zkontrolujte známou složku a konverzaci.</li>
+</ol>
+<p><strong lang="en">Replace all current data</strong> může odstranit chybějící lokální složky v souboru. Pokud tuto možnost potřebujete, nejprve si uložte samostatnou zálohu cílového umístění. Pro samotný text konverzace uchovávejte samostatné exporty chatu. Záloha složky zaznamenává, které chaty kam patří.</p>
+<h2 id="faq">Často kladené otázky ke složkám chatu Claude</h2>
+<h3>Kde je v Piku tlačítko nové složky?</h3>
+<p>Otevřete <strong lang="en">Library</strong> → <strong lang="en">Messages</strong> a vymažte dotaz a všechny filtry. <strong lang="en">+ New folder</strong> se zobrazí nad seznamem složek. Složku můžete také vytvořit z pole <strong lang="en">Folder</strong> v otevřeném chatu.</p>
+<h3>Může chat Claude patřit do dvou složek Piku?</h3>
+<p>Ne. Výběrem druhé složky se chat přesune z první. Pro druhý způsob, jak jej najít, použijte projekt Claude nebo vyhledatelné slovo v názvu.</p>
+<h3>Mohu vytvářet podsložky?</h3>
+<p>Pik podporuje jednu úroveň složek. Související názvy, jako například <strong>Výzkum – Zvuk</strong> a <strong>Výzkum – Fotografie</strong>, se řadí společně. Každá se počítá jako samostatná složka.</p>
+<h3>Proč chat zmizel hned po jeho přesunutí?</h3>
+<p>Pokud jste se dívali na <strong lang="en">No folder</strong> nebo předchozí složku, chat již tento filtr nesplňuje. Vyberte cílovou složku nebo <strong lang="en">All folders</strong> a vymažte všechny ostatní filtry.</p>
+<h3>Mohu ponechat složky s vypnutým vyhledáváním zpráv?</h3>
+<p>Ano. Vypnutím vyhledávání zpráv se odstraní lokální textový index. Složky a úkoly zůstanou k dispozici a stále je můžete procházet nebo vyhledávat v názvech chatů.</p>
+<h3>Skrývá limit bezplatného vyhledávání chaty ve složce?</h3>
+<p>Limit 20 výsledků se vztahuje na indexované textové dotazy. Vymažte hledaný text a otevřete složku, abyste mohli procházet její obsah bez tohoto limitu.</p>
+<h3>Mohou spolupracovníci vidět mé složky Pik ve sdíleném projektu?</h3>
+<p>Pik uchovává přiřazení složek ve vašich lokálních datech rozšíření. Vytvoření složky ji nepublikuje v projektu ani nezmění přístup nikoho k chatům Claude.</p>
+<aside aria-label="Související návody" class="next"><p class="kicker">Související návody</p><ul><li><a href="/cs/export-novych-chatu-claude/">Exportujte jen nové a aktualizované chaty z Claude</a></li><li><a href="/cs/jak-pokracovat-v-dlouhem-chatu-claude/">Příliš dlouhý chat v Claude? Pokračujte v nové konverzaci</a></li></ul><a href="/cs/navody/">Všechny návody k rozšíření Pik →</a></aside>
+</article></main>
+<section aria-label="Instalace" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Uložte si další konverzaci s Claude pomocí rozšíření Pik</h2>
+<p>Vyberte odpovědi, které potřebujete, a uložte je v Chromu jako PDF, Markdown, JSON, text, CSV, XML nebo PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-organize-claude-chats-in-folders" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Přidat do Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/cs/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Rozšíření pro Chrome ke stažení chatů z Claude.ai jako PDF, Markdown, JSON, prostý text, CSV, XML nebo PNG.</p>
+    </div>
+    <div>
+      <h2>Instalace</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Rozšíření pro Chrome</a>
+    </div>
+    <div>
+      <h2>Produkt</h2>
+      <a href="/cs/funkce/">Funkce</a>
+      <a href="/cs/formaty/">Formáty</a>
+      <a href="/cs/export-vsech-chatu-claude/">Export všech chatů</a>
+      <a href="/cs/jak-to-funguje/">Jak to funguje</a>
+    </div>
+    <div>
+      <h2>Návody</h2>
+      <a href="/cs/navody/">Všechny návody k rozšíření Pik</a>
+      <a href="/cs/jak-stahnout-chat-claude/">Jak stáhnout chat Claude</a>
+      <a href="/cs/jak-exportovat-chat-claude/">Jak exportovat chat Claude</a>
+      <a href="/cs/export-chatu-claude/">Export chatu Claude</a>
+      <a href="/cs/extraktor-konverzaci-claude/">Extraktor konverzací Claude</a>
+      <a href="/cs/export-konverzace-claude-code/">Export z Claude Code</a>
+      <a href="/cs/chat-claude-do-pdf/">Chat Claude do PDF</a>
+      <a href="/cs/export-chatu-claude-do-pdf/">Export chatu Claude do PDF</a>
+      <a href="/cs/export-chatu-claude-desktop/">Export chatu z Claude Desktop</a>
+      <a href="/cs/export-konverzace-claude/">Export konverzace Claude</a>
+      <a href="/cs/jak-ulozit-konverzaci-claude/">Jak uložit konverzaci Claude</a>
+      <a href="/cs/stahnout-konverzaci-claude/">Stáhnout konverzaci Claude</a>
+    </div>
+    <div>
+      <h2>Právní informace</h2>
+      <a href="/cs/o-nas/">O nás</a>
+      <a href="/cs/o-nas/#contact">Kontakt</a>
+      <a href="/privacy/" hreflang="en">Soukromí (anglicky)</a>
+      <a href="/terms/" hreflang="en">Podmínky (anglicky)</a>
+      <a href="/refund/" hreflang="en">Vrácení peněz (anglicky)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Všechna práva vyhrazena.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Zásady ochrany soukromí (anglicky)</a>
+      <a href="/terms/" hreflang="en">Podmínky služby (anglicky)</a>
+      <a href="/refund/" hreflang="en">Vrácení peněz (anglicky)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/organize-claude-chats-in-folders/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-in-ordnern/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/classer-conversations-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/organizar-chats-claude-carpetas/" hreflang="es" lang="es">Español</a> <a href="/it/organizzare-chat-claude-cartelle/" hreflang="it" lang="it">Italiano</a> <a href="/pt/organizar-conversas-claude-pastas/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-chats-in-mappen/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/ordna-claude-chattar-mappar/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/organisere-claude-samtaler-i-mapper/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/organiser-claude-chats-i-mapper/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-keskustelut-kansioihin/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/organizacja-rozmow-claude-w-folderach/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/usporadani-chatu-claude-do-slozek/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/usporiadanie-chatov-claude-do-priecinkov/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-beszelgetesek-mappakban/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/organizare-conversatii-claude-in-dosare/" hreflang="ro" lang="ro">Română</a> <a href="/el/organize-claude-chats-in-folders/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbetlerini-klasorlerde-duzenleme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/organize-claude-chats-in-folders/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/organize-claude-chats-in-folders/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/organize-claude-chats-in-folders/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/organize-claude-chats-in-folders/" hreflang="he" lang="he">עברית</a> <a href="/ar/organize-claude-chats-in-folders/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Zálohování na Disk Google je volitelné. Pik je nezávislé rozšíření pro Chrome. Claude je ochranná známka společnosti Anthropic, PBC. Podpora: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

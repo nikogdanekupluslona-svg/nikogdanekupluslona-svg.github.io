@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>將 Claude 對話匯入 Notion 頁面或資料庫</title>
+<meta name="description" content="用 Markdown 將對話匯入 Notion 頁面，或以 CSV 將每個提示詞存成一筆資料，並避免再次匯入時產生重複項目。">
+<link rel="canonical" href="https://chat-downloader.com/zh-hant/claude-to-notion/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-to-notion/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-in-notion/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/claude-vers-notion/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/claude-a-notion/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/claude-in-notion/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/claude-para-notion/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-naar-notion/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-till-notion/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-til-notion/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/claude-til-notion/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-notioniin/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/claude-do-notion/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/claude-do-notion/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/claude-do-notion/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-export-notion/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/claude-in-notion/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-to-notion/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbetlerini-notiona-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-to-notion/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-to-notion/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-to-notion/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-to-notion/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-to-notion/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-to-notion/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="將 Claude 對話匯入 Notion 頁面或資料庫">
+<meta property="og:description" content="用 Markdown 將對話匯入 Notion 頁面，或以 CSV 將每個提示詞存成一筆資料，並避免再次匯入時產生重複項目。">
+<meta property="og:url" content="https://chat-downloader.com/zh-hant/claude-to-notion/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="將 Claude 對話匯入 Notion 頁面或資料庫">
+<meta name="twitter:description" content="用 Markdown 將對話匯入 Notion 頁面，或以 CSV 將每個提示詞存成一筆資料，並避免再次匯入時產生重複項目。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"將 Claude 對話匯入 Notion 頁面或資料庫","description":"用 Markdown 將對話匯入 Notion 頁面，或以 CSV 將每個提示詞存成一筆資料，並避免再次匯入時產生重複項目。","inLanguage":"zh-Hant","articleSection":"格式與應用程式整合","mainEntityOfPage":"https://chat-downloader.com/zh-hant/claude-to-notion/","url":"https://chat-downloader.com/zh-hant/claude-to-notion/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/zh-hant/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"我必須將我的 Notion 帳戶連接到 Pik 嗎？","acceptedAnswer":{"@type":"Answer","text":"不需要。在此工作流程中，Pik 會建立一個本機檔案。您可以選擇 Notion 工作區並自行匯入該檔案。"}},{"@type":"Question","name":"我可以只匯入一個答案嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。在 Pik 面板中選擇該答案並匯出 Markdown。在分享產生的頁面之前，請檢查標題以及對先前問題的任何引用。"}},{"@type":"Question","name":"我可以將多個聊天記錄拆分成單獨的頁面嗎？","acceptedAnswer":{"@type":"Answer","text":"下載一組 Markdown 格式的聊天記錄，解壓縮文件，然後選擇要匯入的文件。建議先匯入兩個文件，以確認頁面名稱和位置是否符合您的工作區要求。"}},{"@type":"Question","name":"每個 Claude 表格看起來都一樣嗎？","acceptedAnswer":{"@type":"Answer","text":"複雜的表格渲染效果可能有所不同。請將表頭和第一行與原始表格進行比較。對於需要篩選的表格，請將其本身準備為單獨的 CSV 檔案。"}},{"@type":"Question","name":"圖片會如何處理？","acceptedAnswer":{"@type":"Answer","text":"檢查匯出的 Markdown 檔案中是否包含圖片、外部連結或文件引用。如果圖片很重要，請儲存一份可存取的副本，並驗證目標讀者是否能在 Notion 中看到該圖片。"}},{"@type":"Question","name":"如何保持即時副本同步？","acceptedAnswer":{"@type":"Answer","text":"檔案匯入記錄的是某個時間點。 Claude 中的後續變更需要在 Notion 中手動更新。對於需要定期審查的文件，請為每個匯入的文件指定負責人和審閱日期。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chat-downloader.com/zh-hant/"},{"@type":"ListItem","position":2,"name":"教學","item":"https://chat-downloader.com/zh-hant/guides/"},{"@type":"ListItem","position":3,"name":"將 Claude 對話匯入 Notion 頁面或資料庫","item":"https://chat-downloader.com/zh-hant/claude-to-notion/"}]}</script>
+</head><body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/zh-hant/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/zh-hant/how-to-download-claude-chat/">下載教學</a><a href="/zh-hant/how-to-export-claude-chat/">匯出</a><a href="/zh-hant/bulk/">批次</a><a href="/zh-hant/formats/">格式</a><a href="/zh-hant/guides/">教學</a><a href="/zh-hant/#faq">常見問題</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-to-notion" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-to-notion" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="語言: 繁體中文"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span><span class="lang-code" aria-hidden="true">zh</span></summary><ul><li><a href="/claude-to-notion/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-in-notion/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/claude-vers-notion/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/claude-a-notion/" hreflang="es" lang="es">Español</a></li><li><a href="/it/claude-in-notion/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/claude-para-notion/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-naar-notion/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-till-notion/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/claude-til-notion/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/claude-til-notion/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-notioniin/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/claude-do-notion/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/claude-do-notion/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/claude-do-notion/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-export-notion/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/claude-in-notion/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-to-notion/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbetlerini-notiona-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-to-notion/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-to-notion/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-to-notion/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="/he/claude-to-notion/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-to-notion/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="導覽路徑" class="crumbs"><a href="/zh-hant/">首頁</a> / <a href="/zh-hant/guides/">教學</a> / 將 Claude 對話匯入 Notion 頁面或資料庫</nav><main id="main"><article class="band prose">
+<p class="article-meta">上次更新 <time datetime="2026-12-18">2026 年 12 月</time> · 格式與應用程式整合 · 閱讀時間約 10 分鐘</p>
+<h1 class="page-h1">將 Claude 對話匯入 Notion 頁面或資料庫</h1>
+<p class="lead">在 Pik 中選擇 Markdown 格式，即可將 Claude 對話轉換為可讀的 Notion 頁面。如果您想在資料庫中篩選或分類單一訊息，請選擇 CSV 格式。從開啟的聊天記錄中下載文件，然後在您希望儲存內容的 Notion 工作區中使用 Notion 的匯入選單。</p>
+<aside aria-label="電腦版 Chrome 適用的 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>電腦版 Chrome 適用的 Pik 1.24.1</strong><span>你正在使用 Download Claude conversations 1.16.2 嗎？這篇教學中的部分功能需要較新的版本。你可以在 Chrome 的「擴充功能」→「管理擴充功能」查看版本。</span></div></aside>
+<nav aria-label="本頁內容" class="toc"><p>本頁內容</p><ol><li><a href="#do-you-want-a-notion-page-or-a-database">您想要 Notion 頁面還是資料庫？</a></li><li><a href="#how-to-turn-one-claude-conversation-into-a-page">如何將一個 Claude 對話轉換為頁面</a></li><li><a href="#how-to-turn-prompts-into-a-notion-database">如何將提示訊息轉換為 Notion 資料庫</a></li><li><a href="#try-a-three-question-import-before-moving-your-archive">在移動您的檔案之前，請嘗試匯入三個問題。</a></li><li><a href="#how-do-i-avoid-duplicate-notion-entries">如何避免 Notion 條目重複？</a></li><li><a href="#recover-from-a-failed-or-incomplete-import">從失敗或不完整的導入中恢復</a></li><li><a href="#what-should-i-check-before-sharing-the-notion-page">分享 Notion 頁面之前應該檢查什麼？</a></li><li><a href="#faq">Claude 到 Notion 常見問題解答</a></li></ol></nav>
+<h2 id="do-you-want-a-notion-page-or-a-database">您想要 Notion 頁面還是資料庫？</h2>
+<p>考慮對話記錄將如何使用。撰稿人可能想查看客戶提出的問題以及緊接著的回應。支援經理可能想要收集某一類問題的所有草稿答案。這些任務需要使用不同的文件。</p>
+<table>
+<thead>
+<tr>
+<th>Notion 中的目標</th>
+<th>Pik 中的選擇</th>
+<th>預期結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>閱讀完整對話</td>
+<td>Markdown，全部</td>
+<td>依序排列的單頁對話</td>
+</tr>
+<tr>
+<td>保留草稿的最新版本</td>
+<td>Markdown，單一選擇</td>
+<td>可編輯的短頁面</td>
+</tr>
+<tr>
+<td>收集可重複使用的問題</td>
+<td>CSV，人工</td>
+<td>每個選定提示對應一筆記錄</td>
+</tr>
+<tr>
+<td>看助手答案</td>
+<td>CSV，助手</td>
+<td>可分類或註釋的行</td>
+</tr>
+<tr>
+<td>保留已核准文件的外觀</td>
+<td>PDF</td>
+<td>可附加至頁面的固定參考文件</td>
+</tr>
+</tbody>
+</table>
+<p>Pik 的 CSV 匯出功能會為每個訊息 (message) 單獨產生一行。如果一個答案包含一個包含 40 家公司的表格，則 CSV 檔案可以將整個答案放在一個儲存格中。若要建立包含 40 家公司的資料庫，請先準備一個單獨的表格，每行代表一家公司。</p>
+<h2 id="how-to-turn-one-claude-conversation-into-a-page">如何將一個 Claude 對話轉換為頁面</h2>
+<ol>
+<li>在 Chrome 瀏覽器中開啟 claude.ai 上的相關聊天記錄。查看最新回復和標題。</li>
+<li>在 Pik 中開啟 <strong lang="en">This chat</strong>。在 <strong lang="en">Format</strong> 下選擇 <strong>Markdown</strong>。</li>
+<li>如果問題很重要，請選擇 <strong lang="en">All</strong>。如果只想保留兩到三個對話，請選擇 <strong lang="en">Select individual messages…</strong> 並檢查選擇。</li>
+<li>點選 <strong lang="en">Download</strong> 並在文字編輯器中開啟 Markdown 檔案。檢查標題、所有網頁引用和最後一個段落。</li>
+<li>在 Notion 中，確認目前已啟動的工作區。開啟 <strong lang="en">Settings → Import</strong> 並選擇「文字和 Markdown」。選擇 <code>.md</code> 檔案。</li>
+<li>在將產生的頁面移至共享部分之前，請先檢查頁面。如果對話中包含清單、引用和程式碼範例，請進行檢視。</li>
+</ol>
+<p>Notion 文件列出了<a href="https://www.notion.com/help/import-data-into-notion">支援的導入類型和選單位置</a>。如果您是從現有頁面開始，也可以在該頁面的選單中找到「匯入」選項。進行小規模測試比評估一個包含不相關匯出檔案的資料夾快得多。</p>
+<h2 id="how-to-turn-prompts-into-a-notion-database">如何將提示訊息轉換為 Notion 資料庫</h2>
+<p>假設您負責編輯工作，並且想要一個可搜尋的作者訪談問題清單。您在 Claude 中嘗試了幾個版本。有些版本很有用，有些版本只需要稍加措詞修改。首先從您這邊的聊天記錄開始。</p>
+<p>在 Pik 中選擇 <strong lang="en">Human</strong> 和 <strong>CSV</strong>。若要排除「縮短篇幅」之類的後續問題，請單獨選擇訪談問題。下載文件並在電子表格中查看。在準備匯入之前，請保留一份原始副本。</p>
+<p>新增一個名為「問題名稱」的描述性第一列。其目的是使資料庫易於瀏覽。對於試圖按主題尋找問題的人來說，時間戳作為頁面標題並不理想。以下三行是已準備好的工作表示例。</p>
+<table>
+<thead>
+<tr>
+<th>問題名稱</th>
+<th>原始提示</th>
+<th>主題</th>
+<th>審核狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一頁</td>
+<td>是什麼促使您修改了開頭場景？</td>
+<td>寫作技巧</td>
+<td>已批准</td>
+</tr>
+<tr>
+<td>讀者驚喜</td>
+<td>您最意想不到的讀者反應是什麼？</td>
+<td>受眾</td>
+<td>測試</td>
+</tr>
+<tr>
+<td>刪減章節</td>
+<td>您是如何知道這一章可以這樣寫的？</td>
+<td>編輯</td>
+<td>已批准</td>
+</tr>
+</tbody>
+</table>
+<p>「主題」和「審核狀態」是編輯新增的內容。 Pik 提供訊息文字、寄件者、時間戳記和可選的輔助欄位。有關原始架構，請參閱<a href="/zh-hant/formats/csv/">完整的 CSV 欄位指南</a>。</p>
+<p>將工作表儲存為 CSV 檔案。在 Notion 中，選擇 <strong lang="en">Import → CSV</strong>。確認問題名稱已成為頁面標題，完整的提示文字可作為屬性使用。開啟一筆記錄，確保較長的問題仍然存在。為您的團隊為「主題」和「審核狀態」指派適當的屬性類型。</p>
+<h2 id="try-a-three-question-import-before-moving-your-archive">在移動您的檔案之前，請嘗試匯入三個問題。</h2>
+<p>這裡有一個小文件，您可以複製它來測試訪談資料庫。它使用虛構的編輯內容，因此您可以在不將任何客戶對話發送到您的工作區的情況下檢查結果。將以下四行複製到純文字編輯器中，並使用 UTF-8 編碼將檔案另存為 <code>interview-questions-april.csv</code>。請刪除周圍的程式碼區塊。</p>
+<pre dir="ltr"><code class="language-csv">Question name,Original prompt,Topic,Review status,Question ID,Source batch
+The first page,"Thinking back to the first draft, what made you change the opening scene?",Craft,Approved,INT-001,author-interviews-april
+Reader surprise,"Which reader reaction did you least expect?",Audience,Test,INT-002,author-interviews-april
+Cutting a chapter,"How did you know the chapter could go?",Editing,Approved,INT-003,author-interviews-april
+</code></pre>
+<p>此範例擴展了第一個問題，使其包含逗號。該提示周圍的引號將整個問題保持在一起。最後兩列使編輯器能夠在問題標題變更後識別問題，並識別其所屬群組。您可以在準備自己的表格時新增這些值。</p>
+<ol>
+<li>在可以私下測試結果的工作區中，選擇 <strong lang="en">Settings → Import → CSV</strong> 並上傳範例檔案。</li>
+<li>使用「問題名稱」作為資料庫標題屬性。將「原始提示」、「問題 ID」和「來源批次」對應到文字屬性。對於“主題”和“審核狀態”，嘗試為每個屬性添加“選擇”屬性，以便每個問題都可以有一個當前主題和一個審核結果。</li>
+<li>找出三筆記錄。打開“第一頁”，確認提示在逗號後繼續。其主題應為“Craft”，問題 ID 應為 <code>INT-001</code>。</li>
+<li>檢查審核結果。第一個和第三個問題已獲批准。只有「讀者驚喜」的值應為「Test」。如果這些值出現在錯誤的列中，請在匯入自己的問題之前，使用文字編輯器檢查 CSV 檔案。</li>
+</ol>
+<p>若要實際匯出，請將 Pik 的「文字」列的內容複製到工作表中的「原始提示」列。為每個問題寫一個簡短的標題。分配一個唯一的 ID 和一個批次標籤，然後添加你的主題並審核決策。如果需要將問題追溯到特定的交流，請將原始時間戳記保留在單獨的文字列中。</p>
+<h3>保留使提示可重複使用的上下文</h3>
+<p>一個面試問題可能已經準備好供主持人朗讀。而要求 Claude 提出面試問題的提示通常需要更多上下文。例如，一則訊息要求提供第二個問題的三個備選方案。六個月後，一位同事打開這一行時，必須找到先前的回應才能理解其意義。</p>
+<p>在「原始提示」中保留確切的措詞。新增一個單獨的「可重複使用提示」字段，用於存放同事可以修改的版本。以下是重寫後續問題的一種方法。</p>
+<pre dir="ltr"><code class="language-text">Write three alternatives to the following interview question.
+Which reader reaction did you least expect?
+The guest is an author discussing a first novel.
+The listeners have yet to read the book.
+Keep each question short enough to read aloud in one breath.
+Avoid revealing the ending.
+</code></pre>
+<p>對於下一次面試，更改嘉賓和觀眾，然後審核最終指示。與已經讀完小說的讀書俱樂部成員討論時，提出關於結局的問題可能會有所幫助。保留兩個版本的提示可以讓編輯了解原提示有效的原因以及哪些部分需要修改。</p>
+<h2 id="how-do-i-avoid-duplicate-notion-entries">如何避免 Notion 條目重複？</h2>
+<p>將匯入的檔案視為快照。之後的 CSV 匯入可能會新增相同記錄的第二個副本。 <a href="https://www.notion.com/help/import-data-into-notion">Notion CSV 文件</a> 解釋了行如何變成項目，以及為什麼合併不會修改現有項目。</p>
+<p>對於訪談項目，請決定是否需要每次修訂的永久日誌，還是只需要一個已批准的問題。如果只需要一個已批准的問題，請在審核後編輯現有記錄。如果需要修訂日誌，請保留舊問題，並在新問題中新增版本號或審核日期。</p>
+<p>對於新批次，請在匯入前新增一個來源列，例如 <code>author-interviews-april</code>。如果上一批已經審核過，您可以在建立另一個匯入之前從該來源篩選掉行。簡短的批次標籤還能幫助您在列映射需要更正時快速找到該組。</p>
+<h3>新增第二個批次而不遺失審閱筆記</h3>
+<p>假設五月的匯出資料包含兩個提示。您修改了“讀者驚喜”的措辭，並添加了一個關於書籍封面的新問題。同時，一位編輯在 Notion 中對原有的「讀者驚喜」記錄添加了評論。</p>
+<p>如果您的資料庫為每個問題保留一個當前版本，請尋找 <code>INT-002</code>，並結合編輯的評論查看新的措辭。審核通過後，更新該記錄中的措詞。即使編輯將標題更改為“意外反應”，也請保留現有 ID。準備一個僅包含新封面問題且列名與四月份檔案相同的 CSV 檔案。</p>
+<pre dir="ltr"><code class="language-csv">Question name,Original prompt,Topic,Review status,Question ID,Source batch
+Judging the cover,"What did the designer notice in your story that you had missed?",Design,Test,INT-004,author-interviews-may
+</code></pre>
+<p>開啟現有的完整頁面資料庫，選擇 <strong lang="en">••• → Merge with CSV</strong>，並將列與現有屬性相符。確保 CSV 標題與資料庫屬性名稱完全匹配。如果您在四月匯入後變更了屬性名稱，請先更新五月檔案中對應的列標題。</p>
+<p>合併後，範例資料庫應包含四個問題。尋找 <code>INT-002</code> 以確認修改後的問題是否仍保留編輯註釋。然後尋找 <code>INT-004</code> 並檢查其來源批次。如果看到五筆記錄，請在進行進一步變更之前比較 ID。您可能匯入了已審核過問題的第二個版本。</p>
+<h2 id="recover-from-a-failed-or-incomplete-import">從失敗或不完整的導入中恢復</h2>
+<p>首先檢視目標工作區中的內容。記下您可以找到的頁面或問題 ID。如果您知道問題是影響了整個文件、一行還是單一屬性，則更容易規劃重試。</p>
+<h3>如果 CSV 檔案開啟時列順序錯亂</h3>
+<p>在電子表格中開啟準備好的文件，並計算標題中的列數。檢查包含標點符號的行。提示符號中的逗號必須位於引號內。如果電子表格中的儲存格已發生偏移，請修復工作表並再次將其匯出為 CSV 檔案。讓電子表格自動處理引號。</p>
+<p>如果表格看起來正確，但匯入的值消失了，請檢查屬性類型。例如，「美食、旅行和回憶錄」這樣的主題包含逗號，映射到「選擇」時可能會導致問題。將該欄位匯入為 <strong lang="en">Text</strong>，並在驗證原始措詞後整理類別。如果帶有重音符號的名稱顯示亂碼，請將有效的 CSV 檔案再次匯出為 UTF-8 編碼。這兩種解決方法都包含在<a href="https://www.notion.com/help/import-data-into-notion">Notion 的 CSV 故障排除指南</a>中。</p>
+<h3>如果 Markdown 檔案只顯示一部分</h3>
+<p>將原始資料夾中的檔案名稱與您能找到的頁面進行比較。如果十二個對話中有三個缺失，請嘗試單獨導入這三個對話中的一個，使用「文字和 Markdown」選項。檢查其第一個標題和最後一個回應。如果匯入正確，請分批嘗試匯入剩餘的缺失檔案。</p>
+<p>如果大檔案一直無法打開，請檢查其大小。 <a href="https://www.notion.com/help/import-data-into-notion">Notion 的免費版 Markdown 和 CSV 檔案大小限制</a>為 5 MB，付費版為 50 MB。將較長的文字記錄拆分為完整的對話。保持程式碼區塊的開頭和結尾行在一起。對於 CSV 文件，請按訊息記錄拆分，並在每個文件中包含標題行。</p>
+<h3>如果頁面可以開啟但無法編輯</h3>
+<p>使用 Notion Desktop 開啟本機 Markdown 檔案會建立一個唯讀副本。若要建立可編輯的工作區頁面，請使用 <strong lang="en">Settings → Import → Text &amp; Markdown</strong>。 <a href="https://www.notion.com/help/import-data-into-notion">Notion 的 Markdown 檔案開啟指南</a> 解釋了其中的差異。如果您已經匯入了該頁面，並且您的同事可以編輯它，請在建立另一個副本之前檢查您對該頁面的存取權限。</p>
+<h2 id="what-should-i-check-before-sharing-the-notion-page">分享 Notion 頁面之前應該檢查什麼？</h2>
+<p>首先閱讀標題。摘錄中可能包含看似無害的答案，但標題卻指向客戶。檢查是否存在帳戶連結、人名、貼上的筆記、文件內容以及已被替換的早期說明。在 Notion 中查看頁面的實際受眾。</p>
+<p>根據頁面用途驗證結果。如果頁面用於編輯，請將章節標題和程式碼區塊與 <a href="/zh-hant/formats/markdown/">Markdown 原版</a> 進行比較。如果頁面用於審批，請附上已審核的 PDF 文件，並說明哪個版本為最終版本。如果使用者會重複使用提示，請開啟一個記錄並確認必要的上下文資訊會隨之傳遞。</p>
+<h2 id="faq">Claude 到 Notion 常見問題解答</h2>
+<h3>我必須將我的 Notion 帳戶連接到 Pik 嗎？</h3>
+<p>不需要。在此工作流程中，Pik 會建立一個本機檔案。您可以選擇 Notion 工作區並自行匯入該檔案。</p>
+<h3>我可以只匯入一個答案嗎？</h3>
+<p>可以。在 Pik 面板中選擇該答案並匯出 Markdown。在分享產生的頁面之前，請檢查標題以及對先前問題的任何引用。</p>
+<h3>我可以將多個聊天記錄拆分成單獨的頁面嗎？</h3>
+<p>下載一組 Markdown 格式的聊天記錄，解壓縮文件，然後選擇要匯入的文件。建議先匯入兩個文件，以確認頁面名稱和位置是否符合您的工作區要求。</p>
+<h3>每個 Claude 表格看起來都一樣嗎？</h3>
+<p>複雜的表格渲染效果可能有所不同。請將表頭和第一行與原始表格進行比較。對於需要篩選的表格，請將其本身準備為單獨的 CSV 檔案。</p>
+<h3>圖片會如何處理？</h3>
+<p>檢查匯出的 Markdown 檔案中是否包含圖片、外部連結或文件引用。如果圖片很重要，請儲存一份可存取的副本，並驗證目標讀者是否能在 Notion 中看到該圖片。</p>
+<h3>如何保持即時副本同步？</h3>
+<p>檔案匯入記錄的是某個時間點。 Claude 中的後續變更需要在 Notion 中手動更新。對於需要定期審查的文件，請為每個匯入的文件指定負責人和審閱日期。</p>
+<aside aria-label="相關教學" class="next"><p class="kicker">相關教學</p><ul><li><a href="/zh-hant/formats/csv/">將 Claude 對話匯出成 CSV，方便在 Excel 中分析</a></li><li><a href="/zh-hant/formats/text/">將 Claude 對話儲存為純文字檔</a></li></ul><a href="/zh-hant/guides/">所有 Pik 教學 →</a></aside>
+</article></main>
+<section aria-label="安裝" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>用 Pik 儲存你與 Claude 的下一段對話</h2>
+<p>選取需要的回覆，在 Chrome 中以 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 格式儲存。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-to-notion" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> 加到 Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/zh-hant/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">把 Claude.ai 聊天下載成 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 的 Chrome 擴充功能。</p>
+    </div>
+    <div>
+      <h2>安裝</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 擴充功能</a>
+    </div>
+    <div>
+      <h2>產品</h2>
+      <a href="/zh-hant/features/">功能</a>
+      <a href="/zh-hant/formats/">格式</a>
+      <a href="/zh-hant/bulk/">批次下載</a>
+      <a href="/zh-hant/how-it-works/">運作方式</a>
+    </div>
+    <div>
+      <h2>教學</h2>
+      <a href="/zh-hant/guides/">所有 Pik 教學</a>
+      <a href="/zh-hant/how-to-download-claude-chat/">如何下載 Claude 聊天</a>
+      <a href="/zh-hant/how-to-export-claude-chat/">如何匯出 Claude 聊天</a>
+      <a href="/zh-hant/export-claude-chat/">匯出 Claude 聊天</a>
+      <a href="/zh-hant/claude-conversation-extractor/">Claude 對話擷取工具</a>
+      <a href="/zh-hant/claude-code-export/">Claude Code 匯出</a>
+      <a href="/zh-hant/download-claude-chat-as-pdf/">Claude 聊天存成 PDF</a>
+      <a href="/zh-hant/export-claude-chat-to-pdf/">Claude 聊天匯出 PDF</a>
+      <a href="/zh-hant/export-claude-desktop-chat/">Claude Desktop 匯出</a>
+      <a href="/zh-hant/claude-export-conversation/">Claude 對話匯出</a>
+      <a href="/zh-hant/how-to-save-claude-conversation/">如何儲存 Claude 對話</a>
+      <a href="/zh-hant/download-claude-conversation/">下載 Claude 對話</a>
+    </div>
+    <div>
+      <h2>法律資訊</h2>
+      <a href="/zh-hant/about/">關於我們</a>
+      <a href="/zh-hant/about/#contact">聯絡我們</a>
+      <a href="/privacy/" hreflang="en">隱私權 （英文）</a>
+      <a href="/terms/" hreflang="en">條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 保留所有權利。</div>
+    <div>
+      <a href="/privacy/" hreflang="en">隱私權政策 （英文）</a>
+      <a href="/terms/" hreflang="en">服務條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-to-notion/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-in-notion/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/claude-vers-notion/" hreflang="fr" lang="fr">Français</a> <a href="/es/claude-a-notion/" hreflang="es" lang="es">Español</a> <a href="/it/claude-in-notion/" hreflang="it" lang="it">Italiano</a> <a href="/pt/claude-para-notion/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-naar-notion/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-till-notion/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-til-notion/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/claude-til-notion/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-notioniin/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/claude-do-notion/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/claude-do-notion/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/claude-do-notion/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-export-notion/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/claude-in-notion/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-to-notion/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbetlerini-notiona-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-to-notion/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-to-notion/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-to-notion/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-to-notion/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-to-notion/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">你可以自行選擇是否備份到 Google 雲端硬碟。Pik 是獨立開發的 Chrome 擴充功能。Claude 是 Anthropic, PBC 的商標。客服： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

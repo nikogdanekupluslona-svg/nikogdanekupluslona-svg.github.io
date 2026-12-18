@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo guardar en PDF un chat de Claude compartido por enlace</title>
+<meta name="description" content="Imprime el contenido visible de un enlace compartido, identifica qué falta y decide cuándo pedirle un archivo a quien compartió el chat.">
+<link rel="canonical" href="https://chat-downloader.com/es/enlace-chat-claude-pdf/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/geteilten-claude-chat-als-pdf/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/lien-partage-claude-pdf/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/enlace-chat-claude-pdf/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/link-chat-claude-pdf/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/link-conversa-claude-pdf/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/gedeelde-claude-chat-als-pdf/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/delad-claude-chatt-pdf/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/delt-claude-samtale-til-pdf/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/delt-claude-chat-til-pdf/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/jaettu-claude-keskustelu-pdf-tiedostoksi/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/rozmowa-claude-z-linku-do-pdf/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/sdilena-konverzace-claude-do-pdf/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/zdielana-konverzacia-claude-do-pdf/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/megosztott-claude-beszelgetes-pdf/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/conversatie-claude-din-link-in-pdf/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/paylasilan-claude-sohbetini-pdf-kaydetme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-shared-chat-to-pdf/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Cómo guardar en PDF un chat de Claude compartido por enlace">
+<meta property="og:description" content="Imprime el contenido visible de un enlace compartido, identifica qué falta y decide cuándo pedirle un archivo a quien compartió el chat.">
+<meta property="og:url" content="https://chat-downloader.com/es/enlace-chat-claude-pdf/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/es/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Exporta chats y proyectos · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cómo guardar en PDF un chat de Claude compartido por enlace">
+<meta name="twitter:description" content="Imprime el contenido visible de un enlace compartido, identifica qué falta y decide cuándo pedirle un archivo a quien compartió el chat.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/es/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Exporta chats y proyectos · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cómo guardar en PDF un chat de Claude compartido por enlace","description":"Imprime el contenido visible de un enlace compartido, identifica qué falta y decide cuándo pedirle un archivo a quien compartió el chat.","inLanguage":"es","articleSection":"PDF e impresión","mainEntityOfPage":"https://chat-downloader.com/es/enlace-chat-claude-pdf/","url":"https://chat-downloader.com/es/enlace-chat-claude-pdf/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/es/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/es/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/es/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Puedo convertir un enlace del chat de Claude a PDF sin iniciar sesión?","acceptedAnswer":{"@type":"Answer","text":"Sí, si es un enlace público que funciona y la conversación se abre para usted. Use la ventana de impresión de Chrome y seleccione «Guardar como PDF». Una invitación restringida a una cuenta específica requiere que inicie sesión con la misma cuenta."}},{"@type":"Question","name":"¿Debo crear un enlace público para mi chat?","acceptedAnswer":{"@type":"Answer","text":"No. Abre la conversación original en tu cuenta de Claude e imprímela o expórtala directamente. Crear un enlace público le daría acceso a la versión compartida a cualquiera que lo reciba."}},{"@type":"Question","name":"¿Por qué el enlace compartido termina antes de la respuesta final?","acceptedAnswer":{"@type":"Answer","text":"Es posible que el propietario haya continuado la conversación después de compartirla. Revisa el último mensaje visible con el propietario y solicita una captura de pantalla actualizada o el extracto relevante."}},{"@type":"Question","name":"¿Puede Pik abrir cualquier enlace compartido de Claude?","acceptedAnswer":{"@type":"Answer","text":"No. Pik reconoce las páginas compartidas, pero el panel también necesita un ID de organización de Claude y datos de mensajes accesibles. Verifica el título, la cantidad de mensajes y la selección real antes de exportar."}},{"@type":"Question","name":"¿Puedo descargar un archivo adjunto del PDF compartido?","acceptedAnswer":{"@type":"Answer","text":"El nombre del archivo o el resumen en el PDF no contiene la carga original. Solicita el archivo adjunto al propietario por separado si lo necesitas. El acceso a los archivos puede variar para los miembros de la misma organización."}},{"@type":"Question","name":"¿Se actualizará mi PDF si el propietario actualiza el enlace?","acceptedAnswer":{"@type":"Answer","text":"No. Abre el enlace de nuevo, verifica la revisión y guarda un nuevo PDF. Asígnale un nombre de archivo distinto si necesitas comparar ambas versiones."}},{"@type":"Question","name":"¿Qué sucede con mi PDF si el propietario deja de compartir el chat?","acceptedAnswer":{"@type":"Answer","text":"El archivo guardado permanece en tu dispositivo. Un enlace dentro del mismo podría dejar de funcionar. Mantén el contenido dentro del público y el propósito acordados con el propietario."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://chat-downloader.com/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://chat-downloader.com/es/guias/"},{"@type":"ListItem","position":3,"name":"Cómo guardar en PDF un chat de Claude compartido por enlace","item":"https://chat-downloader.com/es/enlace-chat-claude-pdf/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/es/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/es/como-descargar-chat-claude/">Descargar</a><a href="/es/como-exportar-chat-claude/">Exportar</a><a href="/es/exportar-todos-los-chats-claude/">Historial</a><a href="/es/formatos/">Formatos</a><a href="/es/guias/">Guías</a><a href="/es/#faq">Preguntas</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=es-claude-shared-chat-to-pdf" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Añadir a Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=es-claude-shared-chat-to-pdf" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Añadir a Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Idioma: Español"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Español</span><span class="lang-code" aria-hidden="true">es</span></summary><ul><li><a href="/claude-shared-chat-to-pdf/" hreflang="en" lang="en">English</a></li><li><a href="/de/geteilten-claude-chat-als-pdf/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/lien-partage-claude-pdf/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/enlace-chat-claude-pdf/" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="/it/link-chat-claude-pdf/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/link-conversa-claude-pdf/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/gedeelde-claude-chat-als-pdf/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/delad-claude-chatt-pdf/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/delt-claude-samtale-til-pdf/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/delt-claude-chat-til-pdf/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/jaettu-claude-keskustelu-pdf-tiedostoksi/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/rozmowa-claude-z-linku-do-pdf/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/sdilena-konverzace-claude-do-pdf/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/zdielana-konverzacia-claude-do-pdf/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/megosztott-claude-beszelgetes-pdf/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/conversatie-claude-din-link-in-pdf/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-shared-chat-to-pdf/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/paylasilan-claude-sohbetini-pdf-kaydetme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-shared-chat-to-pdf/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-shared-chat-to-pdf/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-shared-chat-to-pdf/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-shared-chat-to-pdf/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-shared-chat-to-pdf/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menú">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Ruta de navegación" class="crumbs"><a href="/es/">Inicio</a> / <a href="/es/guias/">Guías</a> / Cómo guardar en PDF un chat de Claude compartido por enlace</nav><main id="main"><article class="band prose">
+<p class="article-meta">Última actualización <time datetime="2026-12-18">diciembre de 2026</time> · PDF e impresión · 9 min de lectura</p>
+<h1 class="page-h1">Cómo guardar en PDF un chat de Claude compartido por enlace</h1>
+<p class="lead">Para guardar un enlace de chat de Claude como PDF, abre la página compartida en Chrome, pulsa <strong>Ctrl+P</strong> en Windows o Linux o <strong>Command+P</strong> en Mac, y elige «Guardar como PDF». Compara la vista previa con la página compartida. Si eres el propietario de la conversación, comprueba si necesitas la versión original o la instantánea compartida.</p>
+<aside aria-label="Pik 1.24.1 para Chrome de escritorio" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 para Chrome de escritorio</strong><span>¿Usas Download Claude conversations 1.16.2? Algunas funciones de esta guía requieren una versión más reciente. Consulta tu versión en Chrome en Extensiones → Administrar extensiones.</span></div></aside>
+<nav aria-label="En esta página" class="toc"><p>En esta página</p><ol><li><a href="#identify-the-version-you-want-to-keep">Identifica la versión que deseas conservar.</a></li><li><a href="#save-the-visible-shared-page-in-chrome">Guarda la página compartida visible en Chrome.</a></li><li><a href="#check-what-claude-left-out-of-the-snapshot">Verifica qué Claude omitió en la instantánea.</a></li><li><a href="#when-pik-can-export-a-shared-conversation">Cuándo Pik puede exportar una conversación compartida</a></li><li><a href="#resolve-an-invitation-or-access-problem">Solucionar un problema de invitación o acceso</a></li><li><a href="#compare-the-shared-version-with-the-original">Compare la versión compartida con la original.</a></li><li><a href="#review-a-pdf-before-forwarding-it">Revisa un PDF antes de reenviarlo.</a></li><li><a href="#faq">Preguntas frecuentes sobre PDF del chat compartido de Claude</a></li></ol></nav>
+<h2 id="identify-the-version-you-want-to-keep">Identifica la versión que deseas conservar.</h2>
+<p>Un enlace a una conversación puede llevar a diferentes versiones del mismo intercambio. Antes de guardar, busca un detalle que distinga las versiones, como una fecha corregida o la última pregunta de una revisión.</p>
+<table>
+<thead>
+<tr>
+<th>Lo que tienes</th>
+<th>Qué abrir</th>
+<th>Qué puede documentar el PDF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un enlace para compartir públicamente</td>
+<td>La página compartida tal como la ve un lector</td>
+<td>La versión disponible en ese enlace cuando lo guardaste</td>
+</tr>
+<tr>
+<td>Una invitación a un chat privado</td>
+<td>El enlace mientras estás conectado con la cuenta invitada</td>
+<td>La instantánea disponible para esa cuenta</td>
+</tr>
+<tr>
+<td>Tu historial de chat</td>
+<td>La conversación original en tu cuenta de Claude</td>
+<td>Los mensajes en la versión que abres, incluyendo el trabajo posterior</td>
+</tr>
+<tr>
+<td>Un enlace que muestra una solicitud de acceso</td>
+<td>La invitación o un nuevo enlace del propietario</td>
+<td>Espera hasta que puedas leer la conversación prevista</td>
+</tr>
+</tbody>
+</table>
+<p>Supongamos que compartiste un borrador del programa de un concierto el lunes y corregiste la hora de apertura el martes. El miércoles, un colega pregunta qué vieron los revisores. Abre el enlace que recibieron y verifica la hora que aparece impresa. Si la publicación ya se actualizó, es posible que el enlace actual por sí solo ya no muestre lo que se veía el lunes.</p>
+<p>Si necesitas el programa corregido del martes para la impresora, ve a la conversación original y verifica la hora allí. No es necesario publicar un nuevo enlace solo para crear un PDF de tu chat.</p>
+<h2 id="save-the-visible-shared-page-in-chrome">Guarda la página compartida visible en Chrome.</h2>
+<p>Esta es la forma más sencilla cuando alguien te envía un enlace público y quieres conservar el intercambio visible. <a href="https://support.claude.com/en/articles/16762437-public-links-for-shared-chats">La explicación de Anthropic sobre los enlaces públicos</a> indica que cualquier persona con un enlace público que funcione puede ver la captura de pantalla sin una cuenta de Claude.</p>
+<ol>
+<li>Abre el enlace en Chrome. Verifica que la página muestre la conversación, incluyendo la última respuesta que esperas ver. Si la página te pide que inicies sesión o solicites acceso, resuelve eso primero.</li>
+<li>Revise las secciones que desea incluir en el documento. Abra cualquier material contraído que tenga permiso para leer y compruebe si se integra a la página o se abre en una vista aparte.</li>
+<li>Pulse <strong>Ctrl+P</strong> o <strong>Command+P</strong>. En la ventana de impresión, seleccione «Guardar como PDF» como destino. La <a href="https://support.google.com/chrome/answer/1069693?hl=en">guía de impresión de Chrome de Google</a> explica los controles de acceso directo y destino.</li>
+<li>Compruebe la primera y la última página en la vista previa. Si se trata de un texto largo, compruebe también un párrafo cerca del medio. Si necesita una tabla, asegúrese de que aparezcan la última columna y la última fila.</li>
+<li>Inspeccione los encabezados y pies de página para comprobar la URL compartida. Si tiene previsto distribuir un extracto sin el enlace, desactive los encabezados y pies de página del navegador (si están disponibles) y vuelva a comprobarlo.</li>
+<li>Pulse <strong>Guardar</strong>, elija un nombre de archivo que identifique la versión y vuelva a abrir el PDF guardado. Compara el detalle distintivo con la página compartida.</li>
+</ol>
+<p>Un nombre como <code>concert-program-shared-view-2026-04-15.pdf</code> registra el día en que guardaste esa vista. No indica cuándo comenzó la conversación ni cuándo el propietario actualizó el enlace por última vez. Incluye una breve nota explicando la fecha si esa distinción es importante para el lector.</p>
+<h2 id="check-what-claude-left-out-of-the-snapshot">Verifica qué Claude omitió en la instantánea.</h2>
+<p>La pregunta más útil para solucionar problemas es si el material faltante aparece en la página compartida. Si no aparece allí, cambiar la configuración de impresión no lo restaurará.</p>
+<p><a href="https://support.claude.com/en/articles/10593882-share-and-unshare-chats">La documentación de Anthropic sobre cómo compartir</a> describe dos maneras en que Claude puede preparar una vista compartida. Una instantánea estándar puede incluir mensajes y artefactos hasta el momento de compartirla. Algunos chats más recientes crean una copia separada para compartir. Esa copia puede omitir imágenes, contenido de artefactos, muchos resultados de herramientas e incluso pasajes extensos pegados en el original.</p>
+<p>Presta especial atención a estos casos.</p>
+<ul>
+<li><strong>Documento subido.</strong> Una instantánea pública puede mostrar la discusión de Claude sobre un archivo, omitiendo la subida. Un párrafo que resume el acuerdo del lugar es diferente del acuerdo firmado. Solicite el archivo fuente al propietario si lo necesita y tiene permiso para recibirlo.</li>
+<li><strong>Artefacto.</strong> Una respuesta puede hacer referencia a un gráfico que no aparece en la copia compartida. Si un gráfico es visible en un panel aparte, compruebe si el navegador lo incluye en la vista previa de impresión. Verifique el título, la leyenda y las unidades del gráfico.</li>
+<li><strong>Herramientas conectadas.</strong> Los resultados brutos del conector pueden estar ocultos, aunque la respuesta contenga figuras o nombres extraídos de ellos. Algunas copias compartidas conservan detalles como nombres de archivo y comandos. Revise el texto visible antes de compartirlo.</li>
+<li><strong>Correcciones posteriores.</strong> Las respuestas añadidas después de compartir pueden permanecer privadas hasta que el propietario actualice la versión compartida. Un PDF nuevo de una instantánea sin cambios seguirá mostrando la información anterior.</li>
+</ul>
+<p>Si estás preparando un registro para otra persona, describe con precisión cualquier omisión. Por ejemplo, una nota breve puede explicar que el PDF incluye la discusión sobre el plano de asientos y que este no figuraba en la página compartida.</p>
+<h2 id="when-pik-can-export-a-shared-conversation">Cuándo Pik puede exportar una conversación compartida</h2>
+<p>Pik reconoce las páginas de Claude con una dirección <code>/share/</code>. Su panel lateral necesita un ID de organización de Claude y acceso a una lista legible de mensajes para esa página. Un enlace público que se muestra en un navegador puede no cargarse en la extensión.</p>
+<p>Si ya usas Pik y deseas un diseño más limpio o una selección más pequeña, verifica qué puede cargar realmente el panel.</p>
+<ol>
+<li>Mantén la página compartida activa en Chrome. Abre Pik desde el chat o la barra de herramientas de Chrome y elige <strong>Este chat</strong>.</li>
+<li>Busca un título y un recuento de mensajes. Abre <strong>Seleccionar mensajes individuales…</strong> para comparar el primer y el último mensaje con la página compartida. Si el contador es cero o el panel no puede cargar la conversación, utilice el método del navegador para la página visible.</li>
+<li>Seleccione los mensajes que necesita, haga clic en <strong>PDF</strong> y luego en <strong>Descargar</strong>. Para un documento con texto editable, haga clic en <strong>Con texto</strong>.</li>
+<li>En <strong>Etiquetas y fechas</strong>, revise <strong>Enlace a la conversación</strong>. Desactive esta opción si el destinatario solo debe recibir el documento. Active <strong>Solo texto de los mensajes</strong> si también desea eliminar las etiquetas de los oradores, las fechas y otros datos.</li>
+<li>Haga clic en <strong>Abrir ventana de impresión</strong>, seleccione <strong>Guardar como PDF</strong> y compare el texto guardado con la captura de pantalla compartida.</li>
+</ol>
+<p>En Pik Free, al abrir la vista previa de impresión se utiliza una exportación, incluso si la cancela en Chrome. Revise los mensajes antes de abrirla. Si solo necesita un par de respuestas, consulte <a href="/es/exportar-mensajes-claude/">Cómo exportar una selección de mensajes de Claude</a>.</p>
+<p>Para tu conversación original, ábrela desde tu historial de chat y sigue las <a href="/es/exportar-chat-claude-a-pdf/">instrucciones para crear un PDF de un solo chat</a>. Revisa los mensajes privados posteriores antes de enviar el archivo a alguien que solo haya tenido acceso a la captura de pantalla.</p>
+<h2 id="resolve-an-invitation-or-access-problem">Solucionar un problema de invitación o acceso</h2>
+<p>Una invitación privada puede parecer un enlace normal en un correo electrónico. La <a href="https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people">guía de Anthropic para compartir con personas específicas</a> explica que las invitaciones están vinculadas a la dirección de correo electrónico que el propietario introdujo. Si Claude te indica que necesitas acceso, comprueba qué cuenta está activa. Una invitación reenviada puede pertenecer a otra persona.</p>
+<p>Para un chat de organización, comprueba si has iniciado sesión en el espacio de trabajo correspondiente. El uso compartido en equipos y empresas puede depender de la pertenencia a la organización y de si un administrador permite invitaciones a destinatarios externos. Si aún no puedes leer la conversación, pídele al propietario que invite a la dirección correcta o que proporcione un PDF que tenga permiso para compartir.</p>
+<p>Si Chrome muestra la conversación, pero Pik informa de un error de organización o de carga, la página ya está disponible para imprimir en el navegador. De esta forma, puede guardar el material visible sin modificar la configuración de uso compartido del propietario. Si la vista previa de Chrome omite texto de un intercambio largo, consulte los <a href="/es/problemas-exportar-claude-pdf/">Pasos para solucionar problemas con PDF</a> o pídale al propietario que exporte el chat original.</p>
+<h2 id="compare-the-shared-version-with-the-original">Compare la versión compartida con la original.</h2>
+<p>Si usted es el propietario del chat, a menudo puede resolver una discrepancia sin pedirle al revisor que envíe capturas de pantalla. Abra la conversación original y el enlace exacto que recibió el revisor en pestañas separadas. Observe la dirección y el último intercambio en cada pestaña. Los títulos por sí solos pueden ser engañosos, ya que una copia compartida y su origen pueden tener el mismo título.</p>
+<p>En el ejemplo del concierto, imagine que el primer programa indica que las puertas abren a las seis. Una corrección posterior cambia la hora de apertura a las seis y media. Ambas versiones siguen indicando que la actuación es a las siete. Buscar la hora de la actuación no aporta mucha información. Compara el detalle que cambió y el texto que lo rodea.</p>
+<table>
+<thead>
+<tr>
+<th>Página compartida</th>
+<th>Conversación original</th>
+<th>Paso siguiente útil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Las puertas abren a las seis</td>
+<td>Una respuesta posterior cambia la hora a las seis y media</td>
+<td>Guarda la vista compartida para el historial de revisión y la corrección por separado</td>
+</tr>
+<tr>
+<td>Aparecen ambas horas</td>
+<td>Aparecen ambas horas</td>
+<td>Identifica el mensaje que reemplaza al borrador anterior</td>
+</tr>
+<tr>
+<td>La respuesta final menciona un cartel revisado</td>
+<td>El cartel muestra la nueva hora</td>
+<td>Comprueba si el revisor puede ver el cartel</td>
+</tr>
+<tr>
+<td>La página compartida muestra las seis y media</td>
+<td>El original también muestra las seis y media</td>
+<td>Compara con una copia guardada anteriormente si necesitas la redacción del lunes</td>
+</tr>
+</tbody>
+</table>
+<p>Si la página compartida contiene ambas versiones, decide si el lector necesita un historial del cambio o instrucciones para el evento. Para el historial, conserve la pregunta que motivó la corrección y ambas respuestas. Para el personal del evento, prepare un extracto aparte con la hora de apertura actual, la hora de la función y la fecha del evento. Verifique que el nombre del archivo permita distinguir fácilmente ambos documentos.</p>
+<h3>Registra lo que pudiste verificar.</h3>
+<p>Para una carpeta de revisión, incluye una breve nota junto al PDF. Indica cuándo abriste la página, el primer y último intercambio visible, y cualquier material que hayas revisado por separado. Por ejemplo, puedes registrar que la conversación guardada finaliza con el cambio de hora de apertura y que el póster revisado llegó como un archivo aparte.</p>
+<p>Evita interpretar la fecha del encabezado del PDF como la fecha en que el propietario compartió el enlace. Un navegador puede añadir la fecha de impresión, mientras que un documento generado con Pik puede usar la fecha de la conversación o la fecha de exportación. Si tienes un correo electrónico de invitación, consérvalo junto con la correspondencia original para documentar cuándo recibiste el acceso. El correo electrónico y el PDF responden a preguntas diferentes sobre la revisión.</p>
+<h2 id="review-a-pdf-before-forwarding-it">Revisa un PDF antes de reenviarlo.</h2>
+<p>Un archivo guardado tiene vida propia. Desactivar un enlace público de Claude impide futuras visitas a través de ese enlace. Deja copias que las personas ya han guardado en su poder, como se explica en las <a href="https://support.claude.com/en/articles/16762437-public-links-for-shared-chats">Preguntas frecuentes sobre enlaces públicos de Anthropic</a>.</p>
+<p>Antes de reenviar un PDF, compruebe el nombre del archivo, el título, la primera y la última página, y cualquier enlace visible o clicable que redirija al chat. Un enlace público dentro de un extracto de dos páginas podría dar al lector acceso al resto del resumen. Si la fuente fue una invitación privada, confirme que el público objetivo pueda recibir una copia por separado.</p>
+<p>Para el programa del concierto, puede guardar un PDF fechado de la conversación compartida en la carpeta de revisión y enviar a la imprenta solo el orden de ejecución finalizado. Esto mantiene el tiempo de borrador y el tiempo de producción en archivos separados con propósitos claros.</p>
+<h2 id="faq">Preguntas frecuentes sobre PDF del chat compartido de Claude</h2>
+<h3>¿Puedo convertir un enlace del chat de Claude a PDF sin iniciar sesión?</h3>
+<p>Sí, si es un enlace público que funciona y la conversación se abre para usted. Use la ventana de impresión de Chrome y seleccione «Guardar como PDF». Una invitación restringida a una cuenta específica requiere que inicie sesión con la misma cuenta.</p>
+<h3>¿Debo crear un enlace público para mi chat?</h3>
+<p>No. Abre la conversación original en tu cuenta de Claude e imprímela o expórtala directamente. Crear un enlace público le daría acceso a la versión compartida a cualquiera que lo reciba.</p>
+<h3>¿Por qué el enlace compartido termina antes de la respuesta final?</h3>
+<p>Es posible que el propietario haya continuado la conversación después de compartirla. Revisa el último mensaje visible con el propietario y solicita una captura de pantalla actualizada o el extracto relevante.</p>
+<h3>¿Puede Pik abrir cualquier enlace compartido de Claude?</h3>
+<p>No. Pik reconoce las páginas compartidas, pero el panel también necesita un ID de organización de Claude y datos de mensajes accesibles. Verifica el título, la cantidad de mensajes y la selección real antes de exportar.</p>
+<h3>¿Puedo descargar un archivo adjunto del PDF compartido?</h3>
+<p>El nombre del archivo o el resumen en el PDF no contiene la carga original. Solicita el archivo adjunto al propietario por separado si lo necesitas. El acceso a los archivos puede variar para los miembros de la misma organización.</p>
+<h3>¿Se actualizará mi PDF si el propietario actualiza el enlace?</h3>
+<p>No. Abre el enlace de nuevo, verifica la revisión y guarda un nuevo PDF. Asígnale un nombre de archivo distinto si necesitas comparar ambas versiones.</p>
+<h3>¿Qué sucede con mi PDF si el propietario deja de compartir el chat?</h3>
+<p>El archivo guardado permanece en tu dispositivo. Un enlace dentro del mismo podría dejar de funcionar. Mantén el contenido dentro del público y el propósito acordados con el propietario.</p>
+<aside aria-label="Guías relacionadas" class="next"><p class="kicker">Guías relacionadas</p><ul><li><a href="/es/imprimir-chat-claude/">Cómo imprimir un chat de Claude o solo sus respuestas</a></li><li><a href="/es/exportar-mensajes-claude/">Cómo exportar mensajes seleccionados de Claude</a></li></ul><a href="/es/guias/">Todas las guías de Pik →</a></aside>
+</article></main>
+<section aria-label="Instalar" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Guarda tu próxima conversación de Claude con Pik</h2>
+<p>Elige las respuestas que necesitas y guárdalas en Chrome en formato PDF, Markdown, JSON, texto, CSV, XML o PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=es-claude-shared-chat-to-pdf" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Añadir a Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/es/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Extensión de Chrome para descargar chats de Claude.ai en PDF, Markdown, JSON, texto plano, CSV, XML o PNG.</p>
+    </div>
+    <div>
+      <h2>Instalar</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=es-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Extensión de Chrome</a>
+    </div>
+    <div>
+      <h2>Producto</h2>
+      <a href="/es/funciones/">Funciones</a>
+      <a href="/es/formatos/">Formatos</a>
+      <a href="/es/exportar-todos-los-chats-claude/">Exportar todos los chats</a>
+      <a href="/es/como-funciona/">Cómo funciona</a>
+    </div>
+    <div>
+      <h2>Guías</h2>
+      <a href="/es/guias/">Todas las guías de Pik</a>
+      <a href="/es/como-descargar-chat-claude/">Cómo descargar un chat de Claude</a>
+      <a href="/es/como-exportar-chat-claude/">Cómo exportar un chat de Claude</a>
+      <a href="/es/exportar-chat-claude/">Exportar chat de Claude</a>
+      <a href="/es/extractor-conversaciones-claude/">Extractor de conversaciones de Claude</a>
+      <a href="/es/exportar-conversacion-claude-code/">Exportar conversación de Claude Code</a>
+      <a href="/es/chat-claude-a-pdf/">Chat de Claude en PDF</a>
+      <a href="/es/exportar-chat-claude-a-pdf/">Exportar chat de Claude a PDF</a>
+      <a href="/es/exportar-chat-claude-desktop/">Exportar desde Claude Desktop</a>
+      <a href="/es/exportar-conversacion-claude/">Exportar conversación de Claude</a>
+      <a href="/es/como-guardar-conversacion-claude/">Cómo guardar una conversación de Claude</a>
+      <a href="/es/descargar-conversacion-claude/">Descargar conversación de Claude</a>
+    </div>
+    <div>
+      <h2>Legal</h2>
+      <a href="/es/acerca-de/">Acerca de</a>
+      <a href="/es/acerca-de/#contact">Contacto</a>
+      <a href="/privacy/" hreflang="en">Privacidad (en inglés)</a>
+      <a href="/terms/" hreflang="en">Términos (en inglés)</a>
+      <a href="/refund/" hreflang="en">Reembolsos (en inglés)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Todos los derechos reservados.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Política de privacidad (en inglés)</a>
+      <a href="/terms/" hreflang="en">Términos del servicio (en inglés)</a>
+      <a href="/refund/" hreflang="en">Reembolsos (en inglés)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-shared-chat-to-pdf/" hreflang="en" lang="en">English</a> <a href="/de/geteilten-claude-chat-als-pdf/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/lien-partage-claude-pdf/" hreflang="fr" lang="fr">Français</a> <a href="/es/enlace-chat-claude-pdf/" hreflang="es" lang="es">Español</a> <a href="/it/link-chat-claude-pdf/" hreflang="it" lang="it">Italiano</a> <a href="/pt/link-conversa-claude-pdf/" hreflang="pt" lang="pt">Português</a> <a href="/nl/gedeelde-claude-chat-als-pdf/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/delad-claude-chatt-pdf/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/delt-claude-samtale-til-pdf/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/delt-claude-chat-til-pdf/" hreflang="da" lang="da">Dansk</a> <a href="/fi/jaettu-claude-keskustelu-pdf-tiedostoksi/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/rozmowa-claude-z-linku-do-pdf/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/sdilena-konverzace-claude-do-pdf/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/zdielana-konverzacia-claude-do-pdf/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/megosztott-claude-beszelgetes-pdf/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/conversatie-claude-din-link-in-pdf/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-shared-chat-to-pdf/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/paylasilan-claude-sohbetini-pdf-kaydetme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-shared-chat-to-pdf/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-shared-chat-to-pdf/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-shared-chat-to-pdf/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-shared-chat-to-pdf/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-shared-chat-to-pdf/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Las copias de seguridad en Google Drive son opcionales. Pik es una extensión independiente de Chrome. Claude es una marca comercial de Anthropic, PBC. Soporte: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

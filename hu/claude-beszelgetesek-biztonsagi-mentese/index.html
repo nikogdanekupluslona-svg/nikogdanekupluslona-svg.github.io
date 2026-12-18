@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="hu"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude-beszélgetések biztonsági mentése és ellenőrzése</title>
+<meta name="description" content="Válassz helyi ZIP-fájlt, fiókexportot vagy kézi Google Drive-mentést, majd ellenőrizd a friss üzeneteket, a feltöltött fájlokat és a hivatkozásokat.">
+<link rel="canonical" href="https://chat-downloader.com/hu/claude-beszelgetesek-biztonsagi-mentese/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/backup-claude-chats/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-sichern/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/sauvegarder-chats-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/copia-seguridad-chats-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/backup-chat-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/backup-conversas-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/back-up-claude-chats/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/sakerhetskopiera-claude-chattar/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/sikkerhetskopiere-claude-samtaler/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/backup-af-claude-chats/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-keskustelujen-varmuuskopiointi/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/kopia-zapasowa-rozmow-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/zaloha-konverzaci-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/zaloha-konverzacii-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-beszelgetesek-biztonsagi-mentese/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/copie-de-siguranta-conversatii-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/backup-claude-chats/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbet-yedekleme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/backup-claude-chats/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/backup-claude-chats/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/backup-claude-chats/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/backup-claude-chats/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/backup-claude-chats/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/backup-claude-chats/">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claude-beszélgetések biztonsági mentése és ellenőrzése">
+<meta property="og:description" content="Válassz helyi ZIP-fájlt, fiókexportot vagy kézi Google Drive-mentést, majd ellenőrizd a friss üzeneteket, a feltöltött fájlokat és a hivatkozásokat.">
+<meta property="og:url" content="https://chat-downloader.com/hu/claude-beszelgetesek-biztonsagi-mentese/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/hu/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Csevegések és projektek exportálása · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude-beszélgetések biztonsági mentése és ellenőrzése">
+<meta name="twitter:description" content="Válassz helyi ZIP-fájlt, fiókexportot vagy kézi Google Drive-mentést, majd ellenőrizd a friss üzeneteket, a feltöltött fájlokat és a hivatkozásokat.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/hu/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Csevegések és projektek exportálása · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude-beszélgetések biztonsági mentése és ellenőrzése","description":"Válassz helyi ZIP-fájlt, fiókexportot vagy kézi Google Drive-mentést, majd ellenőrizd a friss üzeneteket, a feltöltött fájlokat és a hivatkozásokat.","inLanguage":"hu","articleSection":"Projektek és biztonsági mentések","mainEntityOfPage":"https://chat-downloader.com/hu/claude-beszelgetesek-biztonsagi-mentese/","url":"https://chat-downloader.com/hu/claude-beszelgetesek-biztonsagi-mentese/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/hu/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/hu/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/hu/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Elkészíthetem Claude chatjeinek biztonsági mentését bővítmény nélkül?","acceptedAnswer":{"@type":"Answer","text":"Igen. Használja Claude fiókadat-exportálását weben vagy asztali gépen. Töltse le az e-mail összes elérhető részét, és mentse el a fontos eredeti feltöltéseket és a mellékelt elemeket külön."}},{"@type":"Question","name":"Ütemezhetem az összes Claude-csevegés napi biztonsági mentését?","acceptedAnswer":{"@type":"Answer","text":"A Pik ütemezi a projekt utasításait és fájljait. A Drive-ban lévő csevegések átiratainak manuális frissítéséhez válassza a Full backup with chats lehetőséget. Minden futtatás után ellenőrizzen egy legutóbbi beszélgetést."}},{"@type":"Question","name":"Miért változott az Összes exportálása lehetőség a Kijelöltek exportálására?","acceptedAnswer":{"@type":"Answer","text":"Legalább egy sor be van jelölve. Törölje a kijelölést, beleértve a rejtett sorokat is, majd távolítsa el a keresési és mappaszűrőket, ha minden elérhető beszélgetést szeretne."}},{"@type":"Question","name":"Menthetem csak azokat a csevegéseket, amelyek az utolsó ZIP-fájl óta megváltoztak?","acceptedAnswer":{"@type":"Answer","text":"Válassza a New / Updated lehetőséget a Könyvtárban, és tekintse át a listát az exportálás előtt. Tartsa meg a korábbi ZIP-fájlt is. Az új letöltés az ebben a kötegben lévő beszélgetéseket is lefedi, és a korábbi exportjelek más típusú exportokat is tükrözhetnek."}},{"@type":"Question","name":"Egy csevegés törlése Claude-ban eltávolítja a Drive-példányt?","acceptedAnswer":{"@type":"Answer","text":"A Pik megőrzi a korábban mentett fájlokat, amikor egy csevegés eltűnik Claude listájáról. Ellenőrizze a tényleges tartalmat a Drive-ban, mielőtt rájuk támaszkodna. Egy fennmaradt másolat megelőzheti a végső szerkesztéseket."}},{"@type":"Question","name":"Miért nem találok ZIP fájlt egy beszélgetés exportálása után?","acceptedAnswer":{"@type":"Answer","text":"Egyetlen beszélgetés közvetlenül letölthető a kiválasztott formátumban. Keressen egyedi fájlt. Ha engedélyezte az Copy instead of download opciót az egyes szövegek exportálásához a Könyvtárban, ellenőrizze a vágólapot, vagy használja a This chat → Download gombot a fájl mentéséhez."}},{"@type":"Question","name":"Vissza lehet hozni egy törölt beszélgetést Claude-ban egy biztonsági mentéssel?","acceptedAnswer":{"@type":"Answer","text":"Elolvashat egy korábban mentett átiratot, és felhasználhatja annak tartalmát egy új beszélgetésben. Az archívum nem állítja vissza a törölt szálat Claude oldalsávjára. Ha a biztonsági mentés az utolsó üzenetváltás előtti, akkor az a csere is hiányozni fog."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kezdőlap","item":"https://chat-downloader.com/hu/"},{"@type":"ListItem","position":2,"name":"Útmutatók","item":"https://chat-downloader.com/hu/utmutatok/"},{"@type":"ListItem","position":3,"name":"Claude-beszélgetések biztonsági mentése és ellenőrzése","item":"https://chat-downloader.com/hu/claude-beszelgetesek-biztonsagi-mentese/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Ugrás a tartalomra</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/hu/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/hu/claude-chat-letoltese/">Letöltés</a><a href="/hu/hogyan-exportaljam-a-claude-chatet/">Exportálás</a><a href="/hu/osszes-claude-chat-exportalasa/">Összes chat</a><a href="/hu/formatumok/">Formátumok</a><a href="/hu/utmutatok/">Útmutatók</a><a href="/hu/#faq">GYIK</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=hu-backup-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Hozzáadás a Chrome-hoz</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=hu-backup-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Hozzáadás a Chrome-hoz</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Nyelv: Magyar"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Magyar</span><span class="lang-code" aria-hidden="true">hu</span></summary><ul><li><a href="/backup-claude-chats/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-sichern/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/sauvegarder-chats-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/copia-seguridad-chats-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/backup-chat-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/backup-conversas-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/back-up-claude-chats/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/sakerhetskopiera-claude-chattar/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/sikkerhetskopiere-claude-samtaler/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/backup-af-claude-chats/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-keskustelujen-varmuuskopiointi/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/kopia-zapasowa-rozmow-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/zaloha-konverzaci-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/zaloha-konverzacii-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-beszelgetesek-biztonsagi-mentese/" hreflang="hu" lang="hu" aria-current="true">Magyar</a></li><li><a href="/ro/copie-de-siguranta-conversatii-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/backup-claude-chats/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbet-yedekleme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/backup-claude-chats/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/backup-claude-chats/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/backup-claude-chats/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/backup-claude-chats/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/backup-claude-chats/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Navigációs útvonal" class="crumbs"><a href="/hu/">Kezdőlap</a> / <a href="/hu/utmutatok/">Útmutatók</a> / Claude-beszélgetések biztonsági mentése és ellenőrzése</nav><main id="main"><article class="band prose">
+<p class="article-meta">Frissítve <time datetime="2026-12-18">2026. december</time> · Projektek és biztonsági mentések · 9 perc olvasás</p>
+<h1 class="page-h1">Claude-beszélgetések biztonsági mentése és ellenőrzése</h1>
+<p class="lead">A Claude-csevegések biztonsági mentéséhez kérd le a fiókadataidat a <strong lang="en">Settings → Privacy → Export data</strong> pontban, töltsd le a beszélgetéseket helyi ZIP fájlként a Pik könyvtárából, vagy futtasd a <strong lang="en">Full backup with chats</strong> parancsot a Pik Google Drive paneljén. Mindegyik módszer más archívumot eredményez. Mindháromhoz manuális lépés szükséges a beszélgetések rögzítéséhez.</p>
+<aside aria-label="Pik 1.24.1 az asztali Chrome-hoz" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 az asztali Chrome-hoz</strong><span>A Download Claude conversations 1.16.2-es verzióját használod? Az útmutatóban szereplő egyes funkciókhoz újabb verzió szükséges. A verziószámot a Chrome Bővítmények → Bővítmények kezelése menüpontjában nézheted meg.</span></div></aside>
+<nav aria-label="Ezen az oldalon" class="toc"><p>Ezen az oldalon</p><ol><li><a href="#which-claude-chat-backup-should-you-use">Melyik Claude-csevegés biztonsági mentést érdemes használni?</a></li><li><a href="#request-your-claude-account-archive">Igényeld Claude fiókod archívumát</a></li><li><a href="#save-original-files-and-artifacts-separately">Mentse el az eredeti fájlokat és az összetevőket külön</a></li><li><a href="#download-a-local-zip-of-claude-conversations">Claude beszélgetések helyi ZIP fájljának letöltése</a></li><li><a href="#back-up-regular-chats-to-google-drive">Rendszeres csevegések biztonsági mentése a Google Drive-ra</a></li><li><a href="#test-whether-you-can-recover-useful-work">Próbálja ki, hogy a mentésből vissza tudja-e nyerni a munkájához szükséges információkat</a></li><li><a href="#example-backup-before-changing-computers">Példa biztonsági mentésre számítógépcsere előtt</a></li><li><a href="#what-you-can-restore-from-a-chat-backup">Mit lehet visszaállítani egy csevegés biztonsági mentéséből</a></li><li><a href="#faq">Claude chat biztonsági mentés GYIK</a></li></ol></nav>
+<h2 id="which-claude-chat-backup-should-you-use">Melyik Claude-csevegés biztonsági mentést érdemes használni?</h2>
+<p>Kezdd azzal a feladattal, amelyet a fájlok mentése után szeretnél elvégezni. Egy adat megkeresése, a fiókadatok megőrzése és a Drive-on lévő aktuális másolat megőrzése különböző munkafolyamatokat igényel.</p>
+<table>
+<thead>
+<tr>
+<th>A célod</th>
+<th>Legjobb kiindulópont</th>
+<th>Mire számíthatsz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A Claude által biztosított fiókexport megtartása</td>
+<td>Claude <strong lang="en">Export data</strong></td>
+<td>E-mail link az adatok letöltéséhez, esetleg több részben</td>
+</tr>
+<tr>
+<td>Beszélgetések olvasása vagy keresése a számítógépeden</td>
+<td>Pik <strong lang="en">Library → Export All</strong></td>
+<td>Helyi ZIP fájl az egyes átiratokkal, amikor több csevegést exportálsz</td>
+</tr>
+<tr>
+<td>Kijelölt csevegések egy csoportjának másolása</td>
+<td>Pik <strong lang="en">Library → Export Selected</strong></td>
+<td>A kiválasztott csevegésekre korlátozott letöltés</td>
+</tr>
+<tr>
+<td>Szokásos csevegések frissítése a Google Drive-ban</td>
+<td>Pik <strong lang="en">Full backup with chats</strong></td>
+<td>Google Dokumentumok, Markdown fájlok vagy mindkettő mappa</td>
+</tr>
+<tr>
+<td>Egy projekt megtartása a referenciaanyagaival</td>
+<td>Pik <strong lang="en">Download project</strong></td>
+<td>Egy ZIP fájl az elérhető utasításokkal, projektfájlokkal és csevegésekkel</td>
+</tr>
+</tbody>
+</table>
+<p>Olyan fiók esetén, amelyhez hamarosan elveszíted a hozzáférést, kérd a fiókot Exportáld az adatokat, amíg még be tudsz jelentkezni. Használd ki a várakozási időt, hogy elmentsd a fontos dokumentumok és a beszélgetések másolatait, amelyeket várhatóan újra elolvasol.</p>
+<h2 id="request-your-claude-account-archive">Igényeld Claude fiókod archívumát</h2>
+<p>A Claude beépített adatexportálást biztosít az egyes felhasználók számára. Kérheted a Claude-on keresztül a weben vagy az asztali alkalmazásban. A mobilalkalmazások nem kínálják az exportálási műveletet. Az Anthropic a folyamatot és a fiókkorlátozásokat a <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Claude adatok exportálásának útmutatójában</a> írja le.</p>
+<ol>
+<li>Nyisd meg a biztonsági mentést kérő fiókot. Ellenőrizd, hogy továbbra is tudsz-e e-maileket fogadni a hozzá csatolt címen.</li>
+<li>Nyisd meg a <strong lang="en">Settings</strong> elemet, válaszd a <strong lang="en">Privacy</strong> elemet, és kattints a <strong lang="en">Export data</strong> gombra.</li>
+<li>Figyeld a letöltési e-mailt a beérkező levelek mappájában. Tartsd meg a hozzáférést a Claude fiókhoz, amíg be nem fejezted a letöltést.</li>
+<li>Jelentkezz be ugyanabba a fiókba, és azonnal használd a linket. 24 óra múlva lejár a létrehozás után, és előfordulhat, hogy csak egyszer működik.</li>
+<li>Mentse el az összes felajánlott ZIP fájlt. Kibontás előtt adjon minden résznek egy külön üres mappát. Két rész tartalmazhat azonos nevű fájlokat, és együttes kibontásuk felülírhatja az adatokat.</li>
+</ol>
+<p>Csapat vagy Vállalati csomag esetén a tulajdonosnak engedélyeznie kell a személyes exportálást. Az elsődleges tulajdonosnak külön <a href="https://support.claude.com/en/articles/13346720-export-your-organization-s-data">szervezeti exportálási folyamata</a> van.</p>
+<p>Keressen a kibontott fájlokban egy megkülönböztető kifejezést egy legutóbbi csevegésből. Néhány újabb beszélgetés külön ZIP fájlban érkezhet, és néhány hosszú eszközeredmény lerövidülhet. Ha egy beszélgetés hiányzik, ellenőrizze az összes részt, mielőtt újabb exportálást kérne.</p>
+<h2 id="save-original-files-and-artifacts-separately">Mentse el az eredeti fájlokat és az összetevőket külön</h2>
+<p>Egy fiókarchívum megőrizheti a fájl körüli beszélgetést, miközben maga a fájl nélkül marad. Az Anthropic <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">exportálási dokumentációja</a> elmagyarázza, hogy az eredeti feltöltések ki vannak zárva, és hogy az összetevőlista linkeket tartalmaz. Egy hivatkozáshoz való hozzáférés megszűnhet, ha a fiók vagy a műtermék eltűnik.</p>
+<p>Készítsen egy rövid listát azokról a kimenetekről, amelyek hiánya megakadályozná a munka felhasználását. Egy adatelemzési projekt esetében ez lehet a forrástáblázat, egy szkript és a végleges diagram. Egy szerkesztői feladat esetében ez lehet a megjelölt vázlat és a jóváhagyott példány.</p>
+<p>Ellenőrizze az egyes elemeket külön-külön. Mentse el az eredeti feltöltéseket a saját nyilvántartásaiból. Nyissa meg a fontos műtermékeket, és töltse le vagy exportálja azokat, ahol elérhetők. Ha a Pik ki tudja vonni a tartalmat egy beszélgetésből, akkor <a href="/hu/claude-artefaktumok-letoltese/">külön fájlokként is mentheti a Claude műtermékeket</a>. Nyissa meg a kapott fájlokat, hogy ellenőrizze, hogy rendelkezik-e a szükséges verzióval.</p>
+<p>Egy egyszerű teszt segít ebben. Megtalálod a tényleges táblázatot a biztonsági mentési mappádban, és megnyitod egy táblázatkezelő alkalmazásban? Egy másik kérdésre a fájlnevet és a számok összefoglalását tartalmazó átirat válaszol.</p>
+<h2 id="download-a-local-zip-of-claude-conversations">Claude beszélgetések helyi ZIP fájljának letöltése</h2>
+<p>A helyi archívum akkor hasznos, ha átiratok gyűjteményében szeretnél keresni, régi beszélgetéseket offline olvasni, vagy egy dátumozott másolatot megőrizni egy nagyobb változtatás előtt. A Pik segítségével mind a kijelölés, mind a formátum felett kontrollt biztosíthatsz.</p>
+<ol>
+<li>Nyisd meg a claude.ai fájlt a Chrome-ban, és jelentkezz be abba a munkaterületre, amelyről biztonsági másolatot szeretnél készíteni. Nyisd meg a Pik alkalmazást, válaszd a <strong lang="en">Library</strong>, majd a <strong lang="en">Chats</strong> lehetőséget.</li>
+<li>A teljes elérhető lista megtekintéséhez ürítsd ki a keresőmezőt és az esetleges projektszűrőket. Válaszd a <strong lang="en">All conversations</strong> és a <strong lang="en">All folders</strong> lehetőséget, ahol látható. Töröld a meglévő sorkijelöléseket.</li>
+<li>Olvasd el az exportálás gombot. A <strong lang="en">Export All</strong> a teljes listát használja. A <strong lang="en">Export shown</strong> opció az aktuális szűrt eredményeket használja. A <strong lang="en">Export Selected</strong> opció bejelölt sorokat használ, beleértve a későbbi keresés által elrejtett sorokat is.</li>
+<li>Válassza a <strong>Markdown</strong> opciót az olvasható fájlokhoz, amelyekben szövegszerkesztővel kereshet. Ha szoftverrel dolgozza fel a biztonsági mentést, először próbálja ki a JSON-t egy beszélgetésen, és vizsgálja meg a kapott struktúrát.</li>
+<li>Nyissa meg a <strong lang="en">Advanced Options</strong> opciót, és hagyja bejelölve a <strong lang="en">Chats</strong> opciót. Kapcsolja be a <strong lang="en">Metadata</strong> opciót, ha kontextust, például dátumokat szeretne a támogatott formátumokban. Válassza a <strong lang="en">Tools</strong> és <strong lang="en">Sources</strong> opciót, ha elérhető eszközlépésekre vagy webes hivatkozásokra van szüksége.</li>
+<li>Ha különálló műtermékfájlokra is szüksége van, válassza a <strong lang="en">Nested</strong> vagy <strong lang="en">Flat</strong> opciót. A beágyazott mód minden beszélgetést a kimeneteivel együtt tárol. A lapos mód két mappába választja szét az átiratokat és a műtermékeket.</li>
+<li>Kattintson az exportálás gombra. Tartsa nyitva a panelt, amíg a ZIP be nem fejeződik, majd olvassa el az eredményt. Ha a Pik hiányzó részeket sorol fel, rögzítse az érintett címeket a nézet módosítása előtt.</li>
+<li>Csomagolja ki a letöltött ZIP fájlt egy dátumozott mappába. Nyisson meg több átiratot, és hasonlítsa össze őket a Claude-ban látott beszélgetésekkel.</li>
+</ol>
+<p>PDF archívum esetén ellenőrizze az <strong lang="en">PDFs in ZIP → Entire conversation</strong> pontot a kezdés előtt. Egy csak válaszokat tartalmazó gyűjtemény kényelmes lehet az olvasáshoz, de kihagyja azokat a kérdéseket, amelyek minden válasz kontextusát adják.</p>
+<p>A Pik ezeket a PDF fájlokat az oldalak képeiből készíti. Ha valakinek átiratban kell keresnie vagy szöveget kell kijelölnie, nyissa meg külön a csevegést, válassza az <strong lang="en">With text (via Print)</strong> lehetőséget, és <a href="/hu/claude-cseveges-nyomtatasa/">mentse PDF-ként</a>.</p>
+<p>Az ingyenes keret három csevegésre vonatkozik helyi naptári naponként PDF és tömeges ZIP exportálás esetén együttvéve. Egy három csevegésből álló ZIP mindhármat használja, ha a teljes kerettel kezdte. Az egy csevegésből álló Markdown letöltések külön érhetők el. A nagyobb kijelölések kezeléséhez lásd a <a href="/hu/osszes-claude-chat-exportalasa/">tömeges exportálási útmutatót</a>.</p>
+<h2 id="back-up-regular-chats-to-google-drive">Rendszeres csevegések biztonsági mentése a Google Drive-ra</h2>
+<p>A Pik Pro a Chrome-on keresztül képes menteni a rendszeres beszélgetések másolatait a Google Drive-on. Indítson el egy <strong lang="en">Full backup with chats</strong> elemet, amikor csak naprakészen szeretné tartani a beszélgetéseket. A napi, heti és havi ütemtervek csak a projekt utasításaira és fájljaira vonatkoznak.</p>
+<ol>
+<li>A <strong lang="en">Library</strong> menüpontban nyissa meg a <strong lang="en">Backup to Google Drive</strong> elemet, és csatlakoztassa a kívánt fiókot.</li>
+<li>Bontsa ki a <strong lang="en">Project backups</strong> elemet a célmappa és a formátumok ellenőrzéséhez. Válassza a <strong>Google Docs</strong> elemet a Drive-ban való olvasáshoz, a <strong>Markdown</strong> elemet pedig a hordozható szöveghez. Hagyja engedélyezve a Markdown elemet, ha külön fájlokat szeretne a kinyerhető elemekhez.</li>
+<li>Mentse el a módosításokat. Válassza a <strong lang="en">Full backup with chats</strong> elemet, és olvassa el a teljes megerősítést, mielőtt a <strong lang="en">Create backup</strong> elemet választaná.</li>
+<li>Ellenőrizze az utolsó szinkronizálás időpontját és a másolandó csevegések számát. Ha a futtatás hiányosságokkal végződött, foglalkozzon a jelentett problémával, és futtassa újra a teljes biztonsági mentést.</li>
+<li>Válassza a <strong lang="en">Open</strong> lehetőséget az aktív <code>Claude Backup</code> mappa vizsgálatához. Keressen egy nemrég szerkesztett beszélgetést, és ellenőrizze az utolsó üzenetét.</li>
+</ol>
+<p>A teljes futtatás a csatlakoztatott Claude munkaterületen zajló szokásos csevegéseket fedi le. A Könyvtárban lévő kijelölés és az egyes projektek mentett listája nem korlátozza azt. A Cowork és a Claude Code munkamenetek ki vannak zárva. Ha csak néhány beszélgetésre van szüksége a Drive-ban, exportáljon egy kis helyi ZIP fájlt, és helyezze el ezeket a fájlokat a kiválasztott mappába.</p>
+<p>Az önálló Google Dokumentumokat az <code>Chats/</code>, a felsorolt projektekhez rendelt beszélgetéseket pedig a <code>Projects/&lt;project name&gt;/Chats/</code> alatt találja. A Markdown-másolatok ugyanazt a mintát követik a <code>Markdown/</code> alatt. Egy olyan beszélgetés, amelyet nem lehet Google Dokumentumokká konvertálni, csak Markdown-ként menthető. Ellenőrizze az állapotüzenetet, mielőtt egy hiányzó dokumentumot elveszett csevegésként kezelne.</p>
+<p>A későbbi teljes biztonsági mentések a meglévő fájlokban is frissíthetik a módosult beszélgetéseket. Ha a korábbi szövegváltozatokat is meg szeretné őrizni, készítsen külön, dátummal ellátott helyi archívumot. Emellett <a href="/hu/claude-projektek-mentese-google-drive/">a Claude-projektek biztonsági mentését is ütemezheti</a>, hogy a háttéranyagok változásai is megmaradjanak.</p>
+<h2 id="test-whether-you-can-recover-useful-work">Próbálja ki, hogy a mentésből vissza tudja-e nyerni a munkájához szükséges információkat</h2>
+<p>A mentést egy olyan kisebb feladattal érdemes kipróbálni, amelyet akkor is el kellene végeznie, ha elveszítené a hozzáférését. Próbáljon megválaszolni egy kérdést kizárólag a biztonsági mentés mappájának tartalma alapján. Derítse ki például, miért módosult egy határidő, és ki javasolta az új időpontot, majd nyissa meg a frissített tervet.</p>
+<table>
+<thead>
+<tr>
+<th>Ellenőrzés</th>
+<th>Tesztelés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lefedettség</td>
+<td>Egy régi, egy újabb és egy projekten belüli csevegés keresése</td>
+</tr>
+<tr>
+<td>Teljesség</td>
+<td>Kérdés, válasz és a végső párbeszéd összehasonlítása Claude-dal</td>
+</tr>
+<tr>
+<td>Olvashatóság</td>
+<td>Átirat megnyitása abban az alkalmazásban, amelyet később használni fog</td>
+</tr>
+<tr>
+<td>Támogató fájlok</td>
+<td>Forrásfájl és egy generált kimenet megnyitása közvetlenül az archívumból</td>
+</tr>
+<tr>
+<td>Függetlenség</td>
+<td>Helyi átirat olvasása Claude-hoz való hivatkozások követése nélkül</td>
+</tr>
+<tr>
+<td>Kivételek</td>
+<td>Az exportjelentésben található hiányosságok összehasonlítása a mentett fájlokkal</td>
+</tr>
+</tbody>
+</table>
+<p>A Pik exportálási előzményei segítenek az új vagy módosított beszélgetések észlelésében. Nem tudja megmondani, hogy egy fájl még mindig a Letöltések mappában van-e. Egy csevegés exportálási jelzést is tartalmazhat, miután csak a hozzá tartozó elemeket mentette el. Vezess saját nyilvántartást a dátumról, a munkaterületről, a formátumról és a hiányzó elemekről.</p>
+<h2 id="example-backup-before-changing-computers">Példa biztonsági mentésre számítógépcsere előtt</h2>
+<p>Képzeld el, hogy egy hosszú írási projekt után lecseréled a laptopodat. A fő problémád egy sor interjú, amelyeket több csevegésen keresztül vitatnak meg. Van egy Google Drive mappád is, amely egy heti ütemterv projektutasításait tartalmazza.</p>
+<p>Először ellenőrizd a legutóbbi interjút a Drive-on. Ha a beszélgetés hiányzik, a sikeres projektmentés önmagában nem tudja betölteni ezt a hiányosságot. Indíts teljes manuális biztonsági mentést, ha minden szokásos csevegést szeretnél az adott helyre. Csak az interjúk esetében jelöld ki ezeket a beszélgetéseket a Könyvtárban, és exportáld őket Markdown formátumban.</p>
+<p>Hozz létre egy dátumozott mappát a fiókexporttal, az olvasható átiratokkal és az eredeti interjúfájlokkal külön almappákban. Másold át az új számítógépre. Keress az átiratokban egy szokatlan kifejezést az utolsó interjúból, majd nyisd meg a forrásfelvételt a saját fájljaid közül.</p>
+<p>Csak a teszt után tudod megállapítani, hogy az új számítógépen megtalálható-e, amire szükséged van. Egy sikeres exportálás a régi laptopon keveset mond arról, hogy mi érkezett valójában az új laptopra.</p>
+<h2 id="what-you-can-restore-from-a-chat-backup">Mit lehet visszaállítani egy csevegés biztonsági mentéséből</h2>
+<p>Elolvashatsz egy beszélgetést, másolhatsz egy részt, újra felhasználhatsz kódot, vagy beilleszthetsz egy rövid összefoglalót egy új csevegésbe. Egy hosszú ideig futó projekt esetén egy hasznos újraindítási jegyzet tartalmazza a célt, az utolsó jóváhagyott döntést, a forrásfájlokat és egy megoldatlan kérdést.</p>
+<p>Az Anthropic szerint egy adatexport <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">nem importálható egy másik személyes Claude-fiókba</a>. A Piknek nincs parancsa az eredeti Claude-szálak újra létrehozására egy helyi ZIP-fájlból vagy egy Drive-mappából.</p>
+<p>A Pik <strong lang="en">Settings → Backup &amp; Restore</strong> parancsa külön célt szolgál. A <strong lang="en">Export Backup</strong> és <strong lang="en">Import Backup</strong> vezérlői olyan bővítményadatokat kezelnek, mint a beállítások, a modell pillanatképei és az exportálási előzmények. Mentsd el a tényleges beszélgetéseket a Könyvtáron vagy egy teljes Drive-biztonsági mentésen keresztül.</p>
+<h2 id="faq">Claude chat biztonsági mentés GYIK</h2>
+<h3>Elkészíthetem Claude chatjeinek biztonsági mentését bővítmény nélkül?</h3>
+<p>Igen. Használja Claude fiókadat-exportálását weben vagy asztali gépen. Töltse le az e-mail összes elérhető részét, és mentse el a fontos eredeti feltöltéseket és a mellékelt elemeket külön.</p>
+<h3>Ütemezhetem az összes Claude-csevegés napi biztonsági mentését?</h3>
+<p>A Pik ütemezi a projekt utasításait és fájljait. A Drive-ban lévő csevegések átiratainak manuális frissítéséhez válassza a <strong lang="en">Full backup with chats</strong> lehetőséget. Minden futtatás után ellenőrizzen egy legutóbbi beszélgetést.</p>
+<h3>Miért változott az Összes exportálása lehetőség a Kijelöltek exportálására?</h3>
+<p>Legalább egy sor be van jelölve. Törölje a kijelölést, beleértve a rejtett sorokat is, majd távolítsa el a keresési és mappaszűrőket, ha minden elérhető beszélgetést szeretne.</p>
+<h3>Menthetem csak azokat a csevegéseket, amelyek az utolsó ZIP-fájl óta megváltoztak?</h3>
+<p>Válassza a <strong lang="en">New / Updated</strong> lehetőséget a Könyvtárban, és tekintse át a listát az exportálás előtt. Tartsa meg a korábbi ZIP-fájlt is. Az új letöltés az ebben a kötegben lévő beszélgetéseket is lefedi, és a korábbi exportjelek más típusú exportokat is tükrözhetnek.</p>
+<h3>Egy csevegés törlése Claude-ban eltávolítja a Drive-példányt?</h3>
+<p>A Pik megőrzi a korábban mentett fájlokat, amikor egy csevegés eltűnik Claude listájáról. Ellenőrizze a tényleges tartalmat a Drive-ban, mielőtt rájuk támaszkodna. Egy fennmaradt másolat megelőzheti a végső szerkesztéseket.</p>
+<h3>Miért nem találok ZIP fájlt egy beszélgetés exportálása után?</h3>
+<p>Egyetlen beszélgetés közvetlenül letölthető a kiválasztott formátumban. Keressen egyedi fájlt. Ha engedélyezte az <strong lang="en">Copy instead of download</strong> opciót az egyes szövegek exportálásához a Könyvtárban, ellenőrizze a vágólapot, vagy használja a <strong lang="en">This chat → Download</strong> gombot a fájl mentéséhez.</p>
+<h3>Vissza lehet hozni egy törölt beszélgetést Claude-ban egy biztonsági mentéssel?</h3>
+<p>Elolvashat egy korábban mentett átiratot, és felhasználhatja annak tartalmát egy új beszélgetésben. Az archívum nem állítja vissza a törölt szálat Claude oldalsávjára. Ha a biztonsági mentés az utolsó üzenetváltás előtti, akkor az a csere is hiányozni fog.</p>
+<aside aria-label="Kapcsolódó útmutatók" class="next"><p class="kicker">Kapcsolódó útmutatók</p><ul><li><a href="/hu/claude-projekt-letoltese/">Claude-projekt letöltése beszélgetésekkel és fájlokkal</a></li><li><a href="/hu/claude-projektek-mentese-google-drive/">Claude-projektek ütemezett mentése a Google Drive-ra</a></li></ul><a href="/hu/utmutatok/">Az összes Pik-útmutató →</a></aside>
+</article></main>
+<section aria-label="Telepítés" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Mentsd el a következő Claude-beszélgetésedet a Pik segítségével</h2>
+<p>Válaszd ki a szükséges válaszokat, és mentsd őket a Chrome-ban PDF, Markdown, JSON, szöveg, CSV, XML vagy PNG formátumban.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=hu-backup-claude-chats" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Hozzáadás a Chrome-hoz</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/hu/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Chrome-bővítmény Claude.ai-chatek letöltéséhez PDF, Markdown, JSON, egyszerű szöveg, CSV, XML vagy PNG formátumban.</p>
+    </div>
+    <div>
+      <h2>Telepítés</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=hu-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome-bővítmény</a>
+    </div>
+    <div>
+      <h2>Termék</h2>
+      <a href="/hu/funkciok/">Funkciók</a>
+      <a href="/hu/formatumok/">Formátumok</a>
+      <a href="/hu/osszes-claude-chat-exportalasa/">Összes chat exportálása</a>
+      <a href="/hu/hogyan-mukodik/">Hogyan működik</a>
+    </div>
+    <div>
+      <h2>Útmutatók</h2>
+      <a href="/hu/utmutatok/">Az összes Pik-útmutató</a>
+      <a href="/hu/claude-chat-letoltese/">Claude-chat letöltése</a>
+      <a href="/hu/hogyan-exportaljam-a-claude-chatet/">Hogyan exportáljam a Claude-chatet?</a>
+      <a href="/hu/claude-chat-exportalasa/">Claude-chat exportálása</a>
+      <a href="/hu/claude-beszelgetes-kinyero/">Claude-beszélgetés kinyerő</a>
+      <a href="/hu/claude-code-beszelgetes-exportalasa/">Claude Code-beszélgetés exportálása</a>
+      <a href="/hu/claude-chat-pdf-ben/">Claude-chat PDF-ben</a>
+      <a href="/hu/claude-chat-exportalasa-pdf-be/">Claude-chat exportálása PDF-be</a>
+      <a href="/hu/claude-desktop-chat-exportalasa/">Claude Desktop-chat exportálása</a>
+      <a href="/hu/claude-beszelgetes-exportalasa/">Claude-beszélgetés exportálása</a>
+      <a href="/hu/claude-beszelgetes-mentese/">Claude-beszélgetés mentése</a>
+      <a href="/hu/claude-beszelgetes-letoltese/">Claude-beszélgetés letöltése</a>
+    </div>
+    <div>
+      <h2>Jogi információk</h2>
+      <a href="/hu/rolunk/">Rólunk</a>
+      <a href="/hu/rolunk/#contact">Kapcsolat</a>
+      <a href="/privacy/" hreflang="en">Adatvédelem (angolul)</a>
+      <a href="/terms/" hreflang="en">Felhasználási feltételek (angolul)</a>
+      <a href="/refund/" hreflang="en">Visszatérítés (angolul)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Minden jog fenntartva.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Adatvédelmi irányelvek (angolul)</a>
+      <a href="/terms/" hreflang="en">Felhasználási feltételek (angolul)</a>
+      <a href="/refund/" hreflang="en">Visszatérítés (angolul)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/backup-claude-chats/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-sichern/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/sauvegarder-chats-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/copia-seguridad-chats-claude/" hreflang="es" lang="es">Español</a> <a href="/it/backup-chat-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/backup-conversas-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/back-up-claude-chats/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/sakerhetskopiera-claude-chattar/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/sikkerhetskopiere-claude-samtaler/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/backup-af-claude-chats/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-keskustelujen-varmuuskopiointi/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/kopia-zapasowa-rozmow-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/zaloha-konverzaci-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/zaloha-konverzacii-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-beszelgetesek-biztonsagi-mentese/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/copie-de-siguranta-conversatii-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/backup-claude-chats/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbet-yedekleme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/backup-claude-chats/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/backup-claude-chats/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/backup-claude-chats/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/backup-claude-chats/" hreflang="he" lang="he">עברית</a> <a href="/ar/backup-claude-chats/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">A Google Drive-ra történő biztonsági mentés választható. A Pik független Chrome-bővítmény. A Claude az Anthropic, PBC védjegye. Támogatás: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

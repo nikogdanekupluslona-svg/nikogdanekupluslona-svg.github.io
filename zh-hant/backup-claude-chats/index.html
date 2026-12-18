@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何備份 Claude 對話並確認備份內容</title>
+<meta name="description" content="比較本機 ZIP、帳戶資料匯出和手動備份至 Google 雲端硬碟三種方式，並確認最近的訊息、上傳的檔案與連結是否齊全。">
+<link rel="canonical" href="https://chat-downloader.com/zh-hant/backup-claude-chats/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/backup-claude-chats/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-sichern/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/sauvegarder-chats-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/copia-seguridad-chats-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/backup-chat-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/backup-conversas-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/back-up-claude-chats/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/sakerhetskopiera-claude-chattar/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/sikkerhetskopiere-claude-samtaler/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/backup-af-claude-chats/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-keskustelujen-varmuuskopiointi/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/kopia-zapasowa-rozmow-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/zaloha-konverzaci-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/zaloha-konverzacii-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-beszelgetesek-biztonsagi-mentese/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/copie-de-siguranta-conversatii-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/backup-claude-chats/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbet-yedekleme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/backup-claude-chats/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/backup-claude-chats/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/backup-claude-chats/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/backup-claude-chats/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/backup-claude-chats/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/backup-claude-chats/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="如何備份 Claude 對話並確認備份內容">
+<meta property="og:description" content="比較本機 ZIP、帳戶資料匯出和手動備份至 Google 雲端硬碟三種方式，並確認最近的訊息、上傳的檔案與連結是否齊全。">
+<meta property="og:url" content="https://chat-downloader.com/zh-hant/backup-claude-chats/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何備份 Claude 對話並確認備份內容">
+<meta name="twitter:description" content="比較本機 ZIP、帳戶資料匯出和手動備份至 Google 雲端硬碟三種方式，並確認最近的訊息、上傳的檔案與連結是否齊全。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"如何備份 Claude 對話並確認備份內容","description":"比較本機 ZIP、帳戶資料匯出和手動備份至 Google 雲端硬碟三種方式，並確認最近的訊息、上傳的檔案與連結是否齊全。","inLanguage":"zh-Hant","articleSection":"專案與備份","mainEntityOfPage":"https://chat-downloader.com/zh-hant/backup-claude-chats/","url":"https://chat-downloader.com/zh-hant/backup-claude-chats/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/zh-hant/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"不用擴充可以備份Claude聊天記錄嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。使用 Claude 的網頁或桌面帳戶資料匯出功能。從電子郵件中下載所有可用部分，並將重要的原始上傳檔案和素材單獨保存。"}},{"@type":"Question","name":"我可以安排每天備份所有 Claude 聊天記錄嗎？","acceptedAnswer":{"@type":"Answer","text":"Pik 會安排專案指令和檔案的備份。若要刷新雲端硬碟中的聊天記錄，請手動選擇 Full backup with chats。每次運行後，請檢查最近的對話。"}},{"@type":"Question","name":"為什麼「全部導出」變成了「導出所選內容」？","acceptedAnswer":{"@type":"Answer","text":"至少選中了一行。如果您想要匯出所有可用的對話，請清除選擇（包括任何隱藏的行），然後移除搜尋和資料夾篩選器。"}},{"@type":"Question","name":"我可以只儲存自上次 ZIP 檔案以來發生更改的聊天記錄嗎？","acceptedAnswer":{"@type":"Answer","text":"在「庫」中選擇 New / Updated，並在匯出前查看清單。同時保留之前的 ZIP 檔案。新的下載涵蓋此批次中的對話，先前的匯出標記可能反映的是其他類型的匯出。"}},{"@type":"Question","name":"在 Claude 中刪除聊天記錄會刪除雲端硬碟中的副本嗎？","acceptedAnswer":{"@type":"Answer","text":"當聊天記錄從 Claude 清單中消失時，Pik 會保留先前備份的檔案。在依賴這些文件之前，請檢查雲端硬碟中的實際內容。殘留的副本可能早於最終編輯時間。"}},{"@type":"Question","name":"為什麼匯出單一對話後找不到 ZIP 檔案？","acceptedAnswer":{"@type":"Answer","text":"單一對話可以直接以所選格式下載。請檢查是否存在單一文件。如果您在「庫」中啟用了 Copy instead of download 的單文字匯出功能，請檢查剪貼簿或使用 This chat → Download 儲存檔案。"}},{"@type":"Question","name":"備份可以還原 Claude 中已刪除的對話嗎？","acceptedAnswer":{"@type":"Answer","text":"您可以閱讀先前儲存的聊天記錄，並在新對話中使用其內容。備份不會將已刪除的對話還原到 Claude 的側邊欄。如果備份早於最後一次對話，則該對話也會遺失。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chat-downloader.com/zh-hant/"},{"@type":"ListItem","position":2,"name":"教學","item":"https://chat-downloader.com/zh-hant/guides/"},{"@type":"ListItem","position":3,"name":"如何備份 Claude 對話並確認備份內容","item":"https://chat-downloader.com/zh-hant/backup-claude-chats/"}]}</script>
+</head><body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/zh-hant/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/zh-hant/how-to-download-claude-chat/">下載教學</a><a href="/zh-hant/how-to-export-claude-chat/">匯出</a><a href="/zh-hant/bulk/">批次</a><a href="/zh-hant/formats/">格式</a><a href="/zh-hant/guides/">教學</a><a href="/zh-hant/#faq">常見問題</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-backup-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-backup-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="語言: 繁體中文"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span><span class="lang-code" aria-hidden="true">zh</span></summary><ul><li><a href="/backup-claude-chats/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-sichern/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/sauvegarder-chats-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/copia-seguridad-chats-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/backup-chat-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/backup-conversas-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/back-up-claude-chats/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/sakerhetskopiera-claude-chattar/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/sikkerhetskopiere-claude-samtaler/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/backup-af-claude-chats/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-keskustelujen-varmuuskopiointi/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/kopia-zapasowa-rozmow-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/zaloha-konverzaci-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/zaloha-konverzacii-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-beszelgetesek-biztonsagi-mentese/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/copie-de-siguranta-conversatii-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/backup-claude-chats/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbet-yedekleme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/backup-claude-chats/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/backup-claude-chats/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/backup-claude-chats/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="/he/backup-claude-chats/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/backup-claude-chats/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="導覽路徑" class="crumbs"><a href="/zh-hant/">首頁</a> / <a href="/zh-hant/guides/">教學</a> / 如何備份 Claude 對話並確認備份內容</nav><main id="main"><article class="band prose">
+<p class="article-meta">上次更新 <time datetime="2026-12-18">2026 年 12 月</time> · 專案與備份 · 閱讀時間約 9 分鐘</p>
+<h1 class="page-h1">如何備份 Claude 對話並確認備份內容</h1>
+<p class="lead">要備份 Claude 聊天記錄，您可以按照以下步驟操作：<strong lang="en">Settings → Privacy → Export data</strong> 請求您的帳戶資料；從 Pik 的庫中將對話下載為本機 ZIP 檔案；或在 Pik 的 Google 雲端硬碟面板中執行 <strong lang="en">Full backup with chats</strong>。每種方法產生的存檔檔案都不同。這三種方法都需要手動擷取聊天記錄。</p>
+<aside aria-label="電腦版 Chrome 適用的 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>電腦版 Chrome 適用的 Pik 1.24.1</strong><span>你正在使用 Download Claude conversations 1.16.2 嗎？這篇教學中的部分功能需要較新的版本。你可以在 Chrome 的「擴充功能」→「管理擴充功能」查看版本。</span></div></aside>
+<nav aria-label="本頁內容" class="toc"><p>本頁內容</p><ol><li><a href="#which-claude-chat-backup-should-you-use">您應該使用哪一種 Claude 聊天記錄備份方法？</a></li><li><a href="#request-your-claude-account-archive">申請 Claude 帳戶存檔</a></li><li><a href="#save-original-files-and-artifacts-separately">將原始檔案和工件分別儲存。</a></li><li><a href="#download-a-local-zip-of-claude-conversations">下載 Claude 對話的本機 ZIP 文件</a></li><li><a href="#back-up-regular-chats-to-google-drive">將常規聊天記錄備份到 Google 雲端硬碟</a></li><li><a href="#test-whether-you-can-recover-useful-work">測試是否可以恢復有用的工作</a></li><li><a href="#example-backup-before-changing-computers">更換電腦前的備份範例</a></li><li><a href="#what-you-can-restore-from-a-chat-backup">您可以從聊天備份中還原哪些內容</a></li><li><a href="#faq">Claude聊天記錄備份常見問題解答</a></li></ol></nav>
+<h2 id="which-claude-chat-backup-should-you-use">您應該使用哪一種 Claude 聊天記錄備份方法？</h2>
+<p>首先，確定儲存檔案後您想要完成的任務。尋找某個決定、儲存帳戶資料以及在雲端硬碟中保留目前副本需要不同的工作流程。</p>
+<table>
+<thead>
+<tr>
+<th>你的目標</th>
+<th>最佳起點</th>
+<th>預期結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保留 Claude 提供的帳戶匯出文件</td>
+<td>Claude 的 <strong lang="en">Export data</strong></td>
+<td>一封包含資料下載連結的電子郵件，資料可能會分成多個部分下載</td>
+</tr>
+<tr>
+<td>在您的電腦上閱讀或搜尋對話</td>
+<td>Pik <strong lang="en">Library → Export All</strong></td>
+<td>匯出多個聊天記錄時，本地會產生一個包含各個聊天記錄的 ZIP 文件</td>
+</tr>
+<tr>
+<td>複製一組選定的聊天記錄</td>
+<td>Pik <strong lang="en">Library → Export Selected</strong></td>
+<td>僅限您選擇的下載內容</td>
+</tr>
+<tr>
+<td>在 Google 雲端硬碟中更新常規聊天記錄</td>
+<td>Pik <strong lang="en">Full backup with chats</strong></td>
+<td>一個包含 Google 文件、Markdown 文件或兩者兼具的資料夾</td>
+</tr>
+<tr>
+<td>保留一個項目及其參考資料</td>
+<td>Pik <strong lang="en">Download project</strong></td>
+<td>一個包含可用說明、專案文件和聊天記錄的 ZIP 文件</td>
+</tr>
+</tbody>
+</table>
+<p>對於即將失去存取權限的帳戶，請申請帳戶匯出趁您還能登錄，請利用這段時間保存重要文件和您預計會再次閱讀的對話記錄。</p>
+<h2 id="request-your-claude-account-archive">申請 Claude 帳戶存檔</h2>
+<p>Claude 為個人使用者提供內建的資料匯出功能。您可以透過 Claude 網頁版或桌面應用程式申請匯出。行動應用程式不提供匯出功能。 Anthropic 在其 <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Claude 資料匯出指南</a> 中描述了匯出流程和帳戶限制。</p>
+<ol>
+<li>開啟您要備份的帳戶。確認您仍可接收與該帳號關聯的電子郵件。</li>
+<li>開啟 <strong lang="en">Settings</strong>，選擇 <strong lang="en">Privacy</strong>，然後點選 <strong lang="en">Export data</strong>。</li>
+<li>留意收件匣中的下載郵件。在下載完成之前，請保持對 Claude 帳戶的存取權限。</li>
+<li>登入同一帳戶並立即使用該連結。該連結會在創建後 24 小時過期，並且可能只能使用一次。</li>
+<li>保存所有提供的 ZIP 檔案。解壓縮前，請為每個部分建立一個單獨的空資料夾。兩個部分可能包含同名文件，同時解壓縮可能會覆蓋資料。</li>
+</ol>
+<p>在團隊版或企業版套餐中，擁有者可能需要啟用個人匯出功能。主所有者擁有單獨的<a href="https://support.claude.com/en/articles/13346720-export-your-organization-s-data">組織匯出流程</a>。</p>
+<p>在擷取的檔案中搜尋最近聊天記錄中的特定短語。一些較新的對話可能會以單獨的 ZIP 檔案形式提供，並且一些較長的工具結果可能會被縮短。如果某個對話似乎缺失，請在請求再次匯出之前檢查所有部分。</p>
+<h2 id="save-original-files-and-artifacts-separately">將原始檔案和工件分別儲存。</h2>
+<p>帳戶存檔可以保留圍繞某個文件的討論，但不會保留文件本身。 Anthropic 的<a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">匯出文件</a> 說明，原始上傳的文件將排除在外，且工件清單包含連結。當帳戶或工件被刪除時，對連結的存取也會終止。</p>
+<p>列出一份簡短的輸出清單，缺少這些輸出將導致您無法使用該作品。例如，對於資料分析項目，可能包括來源電子表格、腳本和最終圖表；對於編輯任務，可能包括標記過的草稿和最終定稿。</p>
+<p>逐一檢查每一項。將原始上傳檔案儲存到您自己的記錄中。開啟重要的文件，並在可用時下載或匯出。如果 Pik 可以從對話中擷取內容，您也可以<a href="/zh-hant/download-claude-artifacts/">將 Claude 產生的檔案儲存為單獨的檔案</a>。開啟產生的文件，確認您擁有所需的版本。</p>
+<p>一個簡單的測試就能幫助你。你能在備份資料夾中找到實際的電子表格，並用電子表格應用程式打開它嗎？包含檔案名稱和數字摘要的記錄可以回答另一個問題。</p>
+<h2 id="download-a-local-zip-of-claude-conversations">下載 Claude 對話的本機 ZIP 文件</h2>
+<p>當你想搜尋一系列記錄、離線閱讀舊對話或在重大更改前保留一份帶有日期的副本時，本地存檔非常有用。 Pik 可以讓你控制選擇和格式。</p>
+<ol>
+<li>在 Chrome 中開啟 claude.ai 並登入你要備份的工作區。打開 Pik，選擇 <strong lang="en">Library</strong>，然後選擇 <strong lang="en">Chats</strong>。</li>
+<li>若要查看完整列表，請清除搜尋框和任何項目篩選器。選擇 <strong lang="en">All conversations</strong> 和 <strong lang="en">All folders</strong>（如顯示）。清除任何現有的行選擇。</li>
+<li>閱讀匯出按鈕的說明。 <strong lang="en">Export All</strong> 使用完整清單。 <strong lang="en">Export shown</strong> 使用目前篩選後的結果。 <strong lang="en">Export Selected</strong> 使用已勾選的行，包括任何被後續搜尋隱藏的行。</li>
+<li>選擇 <strong>Markdown</strong> 可取得可使用文字編輯器搜尋的檔案。如果您使用軟體處理備份，請先嘗試對一個對話使用 JSON 格式，並檢查產生的結構。</li>
+<li>開啟 <strong lang="en">Advanced Options</strong> 並維持 <strong lang="en">Chats</strong> 勾選狀態。如果您需要日期等上下文資訊（支援格式），請啟用 <strong lang="en">Metadata</strong>。如果您需要可用的工具步驟或網路參考，請選擇 <strong lang="en">Tools</strong> 和 <strong lang="en">Sources</strong>。</li>
+<li>如果您還需要單獨的工件文件，請選擇 <strong lang="en">Nested</strong> 或 <strong lang="en">Flat</strong>。 「嵌套」模式會將每個對話及其輸出保留。 「扁平」模式會將轉錄文字和工件分別保存到兩個資料夾中。</li>
+<li>點選匯出按鈕。保持面板打開，直到 ZIP 檔案匯出完成，然後查看結果。如果 Pik 列出了遺漏項，請在變更檢視之前記錄受影響的標題。</li>
+<li>將下載的 ZIP 檔案解壓縮到以日期命名的資料夾中。打開幾個聊天記錄，並將它們與你在 Claude 中看到的對話進行比較。</li>
+</ol>
+<p>若要建立 PDF 存檔，請在開始之前確認 <strong lang="en">PDFs in ZIP → Entire conversation</strong>。僅包含回應的集合雖然便於閱讀，但會遺漏每個回應所對應的上下文問題。</p>
+<p>Pik 會根據頁面影像產生 PDF 檔案。如果需要搜尋聊天記錄或選擇文本，請單獨開啟該聊天記錄，選擇 <strong lang="en">With text (via Print)</strong> 並 <a href="/zh-hant/how-to-print-a-claude-conversation/">將其另存為 PDF</a>。</p>
+<p>免費額度涵蓋每個本地日曆日最多三個聊天記錄的 PDF 和批次 ZIP 匯出。如果您一開始就擁有全部額度，則三個聊天記錄的 ZIP 檔案將佔用所有三個額度。單一聊天記錄的 Markdown 下載需另購。有關處理更多內容的信息，請參閱 <a href="/zh-hant/bulk/">批量匯出指南</a>。</p>
+<h2 id="back-up-regular-chats-to-google-drive">將常規聊天記錄備份到 Google 雲端硬碟</h2>
+<p>Pik Pro 可以透過 Chrome 將常規對話的副本儲存到 Google 雲端硬碟。您可以隨時發起 <strong lang="en">Full backup with chats</strong> 來更新對話記錄。每日、每周和每月計劃僅適用於項目說明和文件。</p>
+<ol>
+<li>在 <strong lang="en">Library</strong> 中，開啟 <strong lang="en">Backup to Google Drive</strong> 並連結目標帳號。</li>
+<li>展開 <strong lang="en">Project backups</strong> 以查看目標資料夾和格式。選擇 <strong>Google Docs</strong> 可在雲端硬碟中讀取，選擇 <strong>Markdown</strong> 可匯出為純文字格式。如果您希望將可擷取的工件儲存為單獨的文件，請保持啟用Markdown。</li>
+<li>儲存所有變更。選擇 <strong lang="en">Full backup with chats</strong>，並在選擇 <strong lang="en">Create backup</strong> 之前閱讀完整的確認資訊。</li>
+<li>檢查上次同步時間和剩餘待複製的聊天記錄數量。如果運行結束時出現遺漏，請解決報告的問題並再次執行完整備份。</li>
+<li>選擇 <strong lang="en">Open</strong> 以檢查活動的 <code>Claude Backup</code> 資料夾。找到最近編輯過的對話並檢查其最後一則訊息。</li>
+</ol>
+<p>完整運行涵蓋已連接的Claude工作區中的所有常規聊天記錄。庫中的選擇和已儲存的單一項目清單不會限製完整運行。 Cowork 和 Claude Code 會話不包含在內。如果您只需要在雲端硬碟中儲存少量對話，請匯出本機的小型 ZIP 文件，然後自行將這些文件放入您選擇的資料夾中。</p>
+<p>在 <code>Chats/</code> 下尋找獨立的Google文檔，在 <code>Projects/&lt;project name&gt;/Chats/</code> 下尋找已列出項目的對話。 Markdown副本在 <code>Markdown/</code> 中遵循相同的模式。無法轉換為Google文件的對話可能僅儲存為Markdown格式。在將遺失的文件視為遺失的聊天記錄之前，請檢查狀態訊息。</p>
+<p>後續的完整備份可以就地更新已更改的對話。如果您還希望永久保存早期文本，請保留一個單獨的、帶有日期的本地存檔。您可以與<a href="/zh-hant/backup-claude-projects-google-drive/">規劃的Claude專案備份</a>結合使用，以記錄參考資料的變更。</p>
+<h2 id="test-whether-you-can-recover-useful-work">測試是否可以恢復有用的工作</h2>
+<p>最好的檢查方法是完成一個在失去存取權限後可能需要執行的小任務。嘗試僅使用備份資料夾來回答一個問題。例如，找出截止日期變更的原因，確定是誰提出了新的日期，並開啟修改後的計畫。</p>
+<table>
+<thead>
+<tr>
+<th>檢查</th>
+<th>如何測試</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>覆蓋率</td>
+<td>尋找一張舊聊天記錄、一筆近期聊天記錄以及專案內的一條聊天記錄</td>
+</tr>
+<tr>
+<td>完整性</td>
+<td>對比問題、答案以及與 Claude 的最終對話</td>
+</tr>
+<tr>
+<td>可讀性</td>
+<td>在您預期稍後使用的應用程式中開啟記錄</td>
+</tr>
+<tr>
+<td>支持文件</td>
+<td>直接從檔案開啟原始檔和產生的輸出</td>
+</tr>
+<tr>
+<td>獨立性</td>
+<td>無須開啟連回 Claude 的連結，即可在本機閱讀對話紀錄</td>
+</tr>
+<tr>
+<td>異常</td>
+<td>將匯出報告中的任何遺漏與您儲存的文件進行比較</td>
+</tr>
+</tbody>
+</table>
+<p>Pik 的匯出歷史記錄可協助您發現新增或修改的對話。但它無法告知您文件是否仍在您的“下載”資料夾中。即使您只儲存了聊天記錄中的相關內容，該聊天記錄也可能會帶有匯出標記。請自行記錄日期、工作區、格式以及任何缺少的項目。</p>
+<h2 id="example-backup-before-changing-computers">更換電腦前的備份範例</h2>
+<p>假設您在完成一個長期寫作專案後更換了筆記型電腦。您主要關注的是一系列在多個聊天記錄中討論過的訪談內容。您還有一個 Google 雲端硬碟資料夾，其中包含每週專案計畫中的項目說明。</p>
+<p>首先，在雲端硬碟中尋找最近一次的訪談記錄。如果缺少該討論內容，僅靠專案備份無法彌補這一缺失。如果您希望將所有常規聊天記錄儲存到目標位置，請手動進行完整備份。如果只需要儲存訪談記錄，請在「庫」中選擇這些對話並將其匯出為 Markdown 格式。</p>
+<p>建立一個以日期命名的資料夾，將帳戶匯出檔案、可讀的文字記錄和原始訪談檔案分別放在不同的子資料夾中。將其複製到新電腦。在新電腦的文字記錄中搜尋最後一次訪談中出現的特殊短語，然後開啟您自己的檔案中的原始錄音。</p>
+<p>只有經過測試才能確定新電腦是否符合您的需求。在舊筆記型電腦上成功匯出並不能說明新電腦實際包含哪些內容。</p>
+<h2 id="what-you-can-restore-from-a-chat-backup">您可以從聊天備份中還原哪些內容</h2>
+<p>您可以閱讀對話、複製段落、重複使用程式碼或將簡短摘要匯入新的聊天記錄。對於長期項目，有用的重啟說明應包含目標、上次批准的決定、來源文件以及一個未解決的問題。</p>
+<p>Anthropic 表示，資料匯出 <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">無法匯入到另一個個人 Claude 帳號</a>。 Pik 也沒有命令可以從本機 ZIP 檔案或雲端硬碟資料夾重建原始 Claude 對話。</p>
+<p>Pik 的 <strong lang="en">Settings → Backup &amp; Restore</strong> 有其特殊用途。其 <strong lang="en">Export Backup</strong> 和 <strong lang="en">Import Backup</strong> 控制項用於處理擴展數據，例如首選項、模型快照和匯出歷史記錄。請透過「庫」或完整的雲端硬碟備份儲存您的實際對話。</p>
+<h2 id="faq">Claude聊天記錄備份常見問題解答</h2>
+<h3>不用擴充可以備份Claude聊天記錄嗎？</h3>
+<p>可以。使用 Claude 的網頁或桌面帳戶資料匯出功能。從電子郵件中下載所有可用部分，並將重要的原始上傳檔案和素材單獨保存。</p>
+<h3>我可以安排每天備份所有 Claude 聊天記錄嗎？</h3>
+<p>Pik 會安排專案指令和檔案的備份。若要刷新雲端硬碟中的聊天記錄，請手動選擇 <strong lang="en">Full backup with chats</strong>。每次運行後，請檢查最近的對話。</p>
+<h3>為什麼「全部導出」變成了「導出所選內容」？</h3>
+<p>至少選中了一行。如果您想要匯出所有可用的對話，請清除選擇（包括任何隱藏的行），然後移除搜尋和資料夾篩選器。</p>
+<h3>我可以只儲存自上次 ZIP 檔案以來發生更改的聊天記錄嗎？</h3>
+<p>在「庫」中選擇 <strong lang="en">New / Updated</strong>，並在匯出前查看清單。同時保留之前的 ZIP 檔案。新的下載涵蓋此批次中的對話，先前的匯出標記可能反映的是其他類型的匯出。</p>
+<h3>在 Claude 中刪除聊天記錄會刪除雲端硬碟中的副本嗎？</h3>
+<p>當聊天記錄從 Claude 清單中消失時，Pik 會保留先前備份的檔案。在依賴這些文件之前，請檢查雲端硬碟中的實際內容。殘留的副本可能早於最終編輯時間。</p>
+<h3>為什麼匯出單一對話後找不到 ZIP 檔案？</h3>
+<p>單一對話可以直接以所選格式下載。請檢查是否存在單一文件。如果您在「庫」中啟用了 <strong lang="en">Copy instead of download</strong> 的單文字匯出功能，請檢查剪貼簿或使用 <strong lang="en">This chat → Download</strong> 儲存檔案。</p>
+<h3>備份可以還原 Claude 中已刪除的對話嗎？</h3>
+<p>您可以閱讀先前儲存的聊天記錄，並在新對話中使用其內容。備份不會將已刪除的對話還原到 Claude 的側邊欄。如果備份早於最後一次對話，則該對話也會遺失。</p>
+<aside aria-label="相關教學" class="next"><p class="kicker">相關教學</p><ul><li><a href="/zh-hant/download-claude-project/">如何下載整個 Claude 專案，包含對話和檔案</a></li><li><a href="/zh-hant/backup-claude-projects-google-drive/">定期備份 Claude 專案到 Google 雲端硬碟</a></li></ul><a href="/zh-hant/guides/">所有 Pik 教學 →</a></aside>
+</article></main>
+<section aria-label="安裝" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>用 Pik 儲存你與 Claude 的下一段對話</h2>
+<p>選取需要的回覆，在 Chrome 中以 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 格式儲存。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-backup-claude-chats" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> 加到 Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/zh-hant/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">把 Claude.ai 聊天下載成 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 的 Chrome 擴充功能。</p>
+    </div>
+    <div>
+      <h2>安裝</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 擴充功能</a>
+    </div>
+    <div>
+      <h2>產品</h2>
+      <a href="/zh-hant/features/">功能</a>
+      <a href="/zh-hant/formats/">格式</a>
+      <a href="/zh-hant/bulk/">批次下載</a>
+      <a href="/zh-hant/how-it-works/">運作方式</a>
+    </div>
+    <div>
+      <h2>教學</h2>
+      <a href="/zh-hant/guides/">所有 Pik 教學</a>
+      <a href="/zh-hant/how-to-download-claude-chat/">如何下載 Claude 聊天</a>
+      <a href="/zh-hant/how-to-export-claude-chat/">如何匯出 Claude 聊天</a>
+      <a href="/zh-hant/export-claude-chat/">匯出 Claude 聊天</a>
+      <a href="/zh-hant/claude-conversation-extractor/">Claude 對話擷取工具</a>
+      <a href="/zh-hant/claude-code-export/">Claude Code 匯出</a>
+      <a href="/zh-hant/download-claude-chat-as-pdf/">Claude 聊天存成 PDF</a>
+      <a href="/zh-hant/export-claude-chat-to-pdf/">Claude 聊天匯出 PDF</a>
+      <a href="/zh-hant/export-claude-desktop-chat/">Claude Desktop 匯出</a>
+      <a href="/zh-hant/claude-export-conversation/">Claude 對話匯出</a>
+      <a href="/zh-hant/how-to-save-claude-conversation/">如何儲存 Claude 對話</a>
+      <a href="/zh-hant/download-claude-conversation/">下載 Claude 對話</a>
+    </div>
+    <div>
+      <h2>法律資訊</h2>
+      <a href="/zh-hant/about/">關於我們</a>
+      <a href="/zh-hant/about/#contact">聯絡我們</a>
+      <a href="/privacy/" hreflang="en">隱私權 （英文）</a>
+      <a href="/terms/" hreflang="en">條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 保留所有權利。</div>
+    <div>
+      <a href="/privacy/" hreflang="en">隱私權政策 （英文）</a>
+      <a href="/terms/" hreflang="en">服務條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/backup-claude-chats/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-sichern/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/sauvegarder-chats-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/copia-seguridad-chats-claude/" hreflang="es" lang="es">Español</a> <a href="/it/backup-chat-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/backup-conversas-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/back-up-claude-chats/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/sakerhetskopiera-claude-chattar/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/sikkerhetskopiere-claude-samtaler/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/backup-af-claude-chats/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-keskustelujen-varmuuskopiointi/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/kopia-zapasowa-rozmow-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/zaloha-konverzaci-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/zaloha-konverzacii-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-beszelgetesek-biztonsagi-mentese/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/copie-de-siguranta-conversatii-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/backup-claude-chats/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbet-yedekleme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/backup-claude-chats/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/backup-claude-chats/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/backup-claude-chats/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/backup-claude-chats/" hreflang="he" lang="he">עברית</a> <a href="/ar/backup-claude-chats/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">你可以自行選擇是否備份到 Google 雲端硬碟。Pik 是獨立開發的 Chrome 擴充功能。Claude 是 Anthropic, PBC 的商標。客服： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

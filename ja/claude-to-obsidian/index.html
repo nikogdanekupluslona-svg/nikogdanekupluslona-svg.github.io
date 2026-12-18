@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudeの会話をObsidianにMarkdownで保存する</title>
+<meta name="description" content="保管庫に取り込んだ会話を調査ノートにリンクし、一括で追加する前に表やコード、画像の表示を確かめる方法を紹介します。">
+<link rel="canonical" href="https://chat-downloader.com/ja/claude-to-obsidian/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-to-obsidian/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-in-obsidian/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/claude-vers-obsidian/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/claude-a-obsidian/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/claude-in-obsidian/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/claude-para-obsidian/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-naar-obsidian/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-till-obsidian/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-til-obsidian/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/claude-til-obsidian/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-obsidianiin/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/claude-do-obsidian/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/claude-do-obsidianu/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/claude-do-obsidianu/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-mentes-obsidian/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/claude-in-obsidian/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-to-obsidian/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbetlerini-obsidiana-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-to-obsidian/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-to-obsidian/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-to-obsidian/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-to-obsidian/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-to-obsidian/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-to-obsidian/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claudeの会話をObsidianにMarkdownで保存する">
+<meta property="og:description" content="保管庫に取り込んだ会話を調査ノートにリンクし、一括で追加する前に表やコード、画像の表示を確かめる方法を紹介します。">
+<meta property="og:url" content="https://chat-downloader.com/ja/claude-to-obsidian/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/ja/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · チャットとプロジェクトをエクスポート · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claudeの会話をObsidianにMarkdownで保存する">
+<meta name="twitter:description" content="保管庫に取り込んだ会話を調査ノートにリンクし、一括で追加する前に表やコード、画像の表示を確かめる方法を紹介します。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/ja/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · チャットとプロジェクトをエクスポート · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claudeの会話をObsidianにMarkdownで保存する","description":"保管庫に取り込んだ会話を調査ノートにリンクし、一括で追加する前に表やコード、画像の表示を確かめる方法を紹介します。","inLanguage":"ja","articleSection":"ファイル形式と外部連携","mainEntityOfPage":"https://chat-downloader.com/ja/claude-to-obsidian/","url":"https://chat-downloader.com/ja/claude-to-obsidian/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/ja/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ja/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ja/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Obsidianプラグインは必要ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。Markdownファイルを既存のVaultに入れるだけで、基本的なワークフローは完了します。"}},{"@type":"Question","name":"Pikは自動的に私の保管庫に書き込むことができますか？","acceptedAnswer":{"@type":"Answer","text":"このガイドでは、ファイルのダウンロードと手動での移動を使用します。PikのGoogleドライブバックアップ設定では、Obsidian保管庫は選択されず、ローカルノートはチャットと同期されません。"}},{"@type":"Question","name":"プロンプトだけを保存できますか？","acceptedAnswer":{"@type":"Answer","text":"メッセージの下にあるユーザーを選択してください。プロンプトのみのノートは、再利用可能な質問リストに適しています。後のプロンプトが前の回答に依存する場合は、簡単な説明を含めてください。"}},{"@type":"Question","name":"claude.aiへのリンクは、他の保管庫閲覧者にも有効ですか？","acceptedAnswer":{"@type":"Answer","text":"会話へのリンクには、アカウントへのアクセス権限が必要になる場合があります。ノートを渡す前に、Markdown自体から相手が何を読み取れるかを確認してください。"}},{"@type":"Question","name":"ノートを非公開にできますか？","acceptedAnswer":{"@type":"Answer","text":"保管庫の保存場所と、そのフォルダを使用している同期サービスや共有サービスを確認してください。共有保管庫に移動したノートは、アクセス権を持つ他のユーザーが閲覧できる場合があります。"}},{"@type":"Question","name":"印刷可能な記録も必要な場合はどうすればいいですか？","acceptedAnswer":{"@type":"Answer","text":"編集用にMarkdownソースを保存し、レビュー済みのバージョンは別のPDFファイルとして保存してください。ペアを簡単に見つけられるように、同じファイル名を付けてください。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://chat-downloader.com/ja/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://chat-downloader.com/ja/guides/"},{"@type":"ListItem","position":3,"name":"Claudeの会話をObsidianにMarkdownで保存する","item":"https://chat-downloader.com/ja/claude-to-obsidian/"}]}</script>
+</head><body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/ja/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/ja/how-to-download-claude-chat/">ダウンロード方法</a><a href="/ja/how-to-export-claude-chat/">エクスポート</a><a href="/ja/bulk/">一括保存</a><a href="/ja/formats/">形式</a><a href="/ja/guides/">ガイド</a><a href="/ja/#faq">よくある質問</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-claude-to-obsidian" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chromeに追加</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-claude-to-obsidian" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chromeに追加</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="言語: 日本語"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">日本語</span><span class="lang-code" aria-hidden="true">ja</span></summary><ul><li><a href="/claude-to-obsidian/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-in-obsidian/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/claude-vers-obsidian/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/claude-a-obsidian/" hreflang="es" lang="es">Español</a></li><li><a href="/it/claude-in-obsidian/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/claude-para-obsidian/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-naar-obsidian/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-till-obsidian/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/claude-til-obsidian/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/claude-til-obsidian/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-obsidianiin/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/claude-do-obsidian/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/claude-do-obsidianu/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/claude-do-obsidianu/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-mentes-obsidian/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/claude-in-obsidian/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-to-obsidian/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbetlerini-obsidiana-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-to-obsidian/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="/ko/claude-to-obsidian/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-to-obsidian/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-to-obsidian/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-to-obsidian/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="パンくずリスト" class="crumbs"><a href="/ja/">ホーム</a> / <a href="/ja/guides/">ガイド</a> / Claudeの会話をObsidianにMarkdownで保存する</nav><main id="main"><article class="band prose">
+<p class="article-meta">最終更新 <time datetime="2026-12-18">2026年12月</time> · ファイル形式と外部連携 · 読了目安 約10分</p>
+<h1 class="page-h1">Claudeの会話をObsidianにMarkdownで保存する</h1>
+<p class="lead">Pikで<strong>Markdown</strong>を選択し、Claudeのチャットをダウンロードして、生成された<code>.md</code>ファイルをObsidianの保管庫に移動します。Obsidianでファイルを開き、見出しとコードブロックを確認してください。後で参照する予定のある調査については、完全なトランスクリプトと、それへのリンクを含む短いメモを一緒に保存しておきましょう。</p>
+<aside aria-label="パソコン版Chrome向けPik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>パソコン版Chrome向けPik 1.24.1</strong><span>Download Claude conversations 1.16.2をお使いの場合、このガイドで紹介する一部の機能には新しいバージョンが必要です。バージョンはChromeの「拡張機能」→「拡張機能を管理」で確認できます。</span></div></aside>
+<nav aria-label="このページの内容" class="toc"><p>このページの内容</p><ol><li><a href="#where-does-the-markdown-file-go-in-obsidian">MarkdownファイルはObsidianのどこに保存されますか？</a></li><li><a href="#how-to-export-a-conversation-for-an-obsidian-vault">Obsidian保管庫に会話をエクスポートする方法</a></li><li><a href="#how-to-link-a-useful-answer-to-a-research-note">有用な回答を研究ノートにリンクする方法</a></li><li><a href="#what-happens-to-code-tables-and-pictures">コード、表、画像はどうなりますか？</a></li><li><a href="#how-to-add-several-chats-without-duplicating-notes">ノートを重複させずに複数のチャットを追加する方法</a></li><li><a href="#how-to-track-a-claim-from-a-chat-to-a-source">チャットから情報源へのクレームを追跡する方法</a></li><li><a href="#how-to-find-an-answer-when-you-forget-the-title">タイトルを忘れた場合の回答の探し方</a></li><li><a href="#build-a-starting-note-for-the-next-research-day">次回の調査日のための開始メモを作成する</a></li><li><a href="#what-to-do-when-a-later-chat-changes-the-answer">後続のチャットで回答が変わった場合の対処法</a></li><li><a href="#faq">ClaudeからObsidianへのFAQ</a></li></ol></nav>
+<h2 id="where-does-the-markdown-file-go-in-obsidian">MarkdownファイルはObsidianのどこに保存されますか？</h2>
+<p>Obsidianの保管庫は、メモを保存するフォルダです。すでにObsidianを使用している場合は、プロジェクトが属する保管庫を見つけて、その中に受信トレイを作成します。ダウンロードしたMarkdownファイルは、ファイルマネージャーを使ってそこに移動できます。Obsidianは<a href="https://obsidian.md/help/data-storage">保管庫内のファイルの変更を検出します</a>。</p>
+<p>例えば、地元の劇場の歴史を調査しているとします。長いチャットには、役立つ手がかり、インタビューの質問、推測、そしていくつかの修正が含まれている可能性があります。すべてをまとめたメモでは、それらを区別するのが難しくなります。会話と結論を分けたシンプルなフォルダ構造から始めましょう。</p>
+<pre dir="ltr"><code class="language-text">Theater research/
+  Sources/
+    Claude/
+      2026-04-14 — Opening night research.md
+  Notes/
+    Opening night — questions for the archive.md
+  Evidence/
+    Opening night — newspaper clipping.pdf
+</code></pre>
+<p>ここで、<strong>演劇研究</strong>は既存の保管庫です。その他のフォルダは通常のサブフォルダです。<strong>ソース</strong>に1つのファイルを入れて始め、後からフォルダを追加できます。</p>
+<h2 id="how-to-export-a-conversation-for-an-obsidian-vault">Obsidian保管庫に会話をエクスポートする方法</h2>
+<ol>
+<li>Chromeでclaude.aiの元の会話を開き、表示されている回答を確認します。複数の回答を試した場合は、メモに合うバージョンを残してください。</li>
+<li>Pikを開き、<strong>このチャット</strong>を選択し、<strong>形式</strong>を<strong>Markdown</strong>に設定します。</li>
+<li>質問が回答を説明している場合は、<strong>メッセージ</strong>の下の<strong>すべて</strong>を選択します。短い抜粋が必要な場合は、個々のターンを選択します。<a href="/ja/export-selected-claude-messages/">メッセージ選択ガイド</a>で範囲を確認する方法を確認してください。</li>
+<li>追加資料を含めるかどうかを決定します。会話にウェブ検索が含まれている場合は、設定で<strong>Web検索のソースを含める</strong>を確認してください。引用する前に、リンクを自分で確認してください。</li>
+<li><strong>ダウンロード</strong>をクリックし、<code>.md</code>ファイルを見つけて、保管庫内の指定したフォルダに移動します。</li>
+<li>Obsidianでノートを開きます。タイトル、見覚えのある質問、そして最後の回答を探します。エディタビューと閲覧ビューを切り替えて、表やフェンスで囲まれたコードを確認します。</li>
+</ol>
+<p>Markdownの直接ダウンロードには、会話のタイトルと発言者の見出しが付いています。これによりナビゲーションが容易になりますが、タイトルから議論の残りの部分に関する情報が明らかになる場合もあります。抜粋を共有する前に、冒頭の数行を読んでください。</p>
+<h2 id="how-to-link-a-useful-answer-to-a-research-note">有用な回答を研究ノートにリンクする方法</h2>
+<p>トランスクリプトには通常、<strong>Claude</strong>という名前の見出しが複数あります。曖昧な見出しへのリンクは、必要な回答を特定するのに適していません。研究ノートには具体的な名前を付けます。ソースファイルにリンクし、そのファイル内で検索できる短いフレーズを記録します。</p>
+<p>演劇プロジェクトの場合、作業ノートは次のようになります。</p>
+<pre dir="ltr"><code class="language-markdown"># Opening night — questions for the archive
+
+Working hypothesis
+The preview and the public opening may have been on different dates.
+
+Conversation
+[[2026-04-14 — Opening night research]]
+
+Find the passage
+Search for “two dates on the playbill”.
+
+Check next
+- Compare the box-office notice with the review date.
+- Ask whether the invitation was for a private performance.
+</code></pre>
+<p>Obsidianは、<a href="https://obsidian.md/help/links">WikilinkとMarkdownの両方の内部リンク</a>をサポートしています。ノートピッカーを使用すると、類似した名前のファイルに誤ってリンクしてしまう可能性を減らすことができます。例えば、保管庫に「初演調査」という名前のノートが2つある場合は、目的のフォルダにあるノートを選択してください。</p>
+<p>また、トランスクリプトの<strong>作業コピー</strong>にある文章の上に、新しい説明的な見出しを追加し、その見出しにリンクすることもできます。実際に何が話されたかを示す必要がある場合は、元のソースコードを保持しておいてください。新しい見出しは、そのやり取りの説明になります。</p>
+<h2 id="what-happens-to-code-tables-and-pictures">コード、表、画像はどうなりますか？</h2>
+<p>Markdownビューアは、馴染みのある文字を書式設定として解釈します。これはリストやソースコードには便利ですが、Markdown構文に関する回答には、文字通りの見出し、フェンス、リンクが含まれる場合があります。大規模なコレクションをインポートする前に、複雑な回答を1つだけ元の回答と照らし合わせて確認してください。</p>
+<table>
+<thead>
+<tr>
+<th>気づいた点</th>
+<th>確認すべき事項</th>
+<th>実践的な修正方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>メモの残りの部分がコードとして表示される</td>
+<td>最後のスニペットの閉じバッククォート</td>
+<td>作業コピーのフェンスを修正する。</td>
+</tr>
+<tr>
+<td>表に余分な列がある</td>
+<td>セル内にパイプ文字がある</td>
+<td>生の行をソースと比較し、リテラルパイプをエスケープする。</td>
+</tr>
+<tr>
+<td>画像がない</td>
+<td>ファイルにリンク、埋め込み値、またはキャプションのみが含まれているか</td>
+<td>利用可能なオリジナルを別途保存し、メモに添付する。</td>
+</tr>
+<tr>
+<td>タイトルが関連性がないように見える</td>
+<td>どの回答またはブランチをエクスポートしたか</td>
+<td>元のスレッドを再度開き、正確に1つの文を比較する。</td>
+</tr>
+</tbody>
+</table>
+<p>Pikの設定で<strong>Markdownに画像を埋め込む</strong>が利用可能。利用可能な画像をデータURLとして含めるように試みます。エンコードされた値が長くなるとノートが扱いにくくなる可能性があり、レンダリングはビューアに依存します。このオプションを保管庫全体で使用するかどうかを決定する前に、1つの画像をテストしてください。</p>
+<h2 id="how-to-add-several-chats-without-duplicating-notes">ノートを重複させずに複数のチャットを追加する方法</h2>
+<p>研究コレクションの場合は、ライブラリで少数のグループを選択し、Markdown ZIPとしてエクスポートします。まず、保管庫の外にZIPファイルを解凍します。ファイル名を確認し、保管庫に既に存在する項目を削除します。残しておきたいファイルだけを受信トレイに移動します。</p>
+<p>会話が変更された場合の処理を検討してください。定期的にトランスクリプト自体に注釈を付けている場合、それを置き換えると作業内容が失われる可能性があります。リンクされた別の研究ノートを使用すると、ソースを更新しながら注釈を保持できます。以前のバージョンが重要な場合は、両方のファイルに日付を記入し、作業用ノートで使用しているバージョンを明記してください。</p>
+<p>今後のダウンロードについては、<a href="/ja/export-new-claude-chats/">新規および更新されたチャットガイド</a>でPikのエクスポート履歴について説明しています。その履歴では、Obsidianで後からファイルを移動、名前変更、または編集したかどうかはわかりません。保管庫は、あなたが所有しているファイルを確認するための場所です。</p>
+<h2 id="how-to-track-a-claim-from-a-chat-to-a-source">チャットから情報源へのクレームを追跡する方法</h2>
+<p>アーカイブから新聞記事の切り抜きをスキャンして持ち帰ったと想像してください。チャットでは、劇場が一般公開前に非公開のプレビューを行ったと示唆されていました。スキャンした記事には、チケット販売広告とレビューが含まれています。この記事に、どれだけの情報を盛り込むことができるでしょうか？</p>
+<p><strong>Notes</strong>で<code>Opening night — evidence.md</code>という名前のメモを作成してください。解決すべき疑問を冒頭に記述します。各証拠にはそれぞれ見出しを付け、下書きからリンクできるようにします。架空の劇場と3ページの切り抜きを使った例を以下に示します。</p>
+<pre dir="ltr"><code class="language-markdown"># Opening night — evidence
+
+Did the public opening follow a private preview?
+
+## How the question came up
+
+[[2026-04-14 — Opening night research]]
+Find “two dates on the playbill” in the conversation.
+
+## Box-office notice
+
+Page 2 advertises tickets for Friday, May 8.
+The notice establishes the advertised date.
+
+![[Opening night — newspaper clipping.pdf#page=2]]
+
+## Review
+
+Page 3 describes Friday’s performance.
+The reviewer mentions an earlier gathering for invited guests.
+
+## Still to check
+
+- [ ] Ask the archive for the guest invitation.
+- [ ] Check whether the invitation mentions a performance.
+- [ ] Look for a dated program from the earlier gathering.
+</code></pre>
+<p>メモの中で、観察結果をスキャンした記事から実際に読み取れる内容に置き換えてください。手元にあるうちに、出版物名、発行日、印刷されたページ番号、アーカイブ参照番号を追加してください。PDFの2ページ目が新聞の17ページ目である可能性があります。両方の番号を残しておくと、別のスキャン画像を持っている読者にとって役立ちます。</p>
+<p><code>!</code>で始まる行は、指定したページのPDFを表示します。まずPDFを<strong>証拠</strong>に配置し、ファイル名を確認してください。Obsidianの<a href="https://obsidian.md/help/embeds">ファイル埋め込みガイド</a>では、ページ番号の仕組みについて説明しています。1ページの切り抜きの場合は、例から<code>#page=2</code>を削除してください。</p>
+<p>次に、記事のドラフトを開きます。見出しリンクを使用して、証拠メモの正確なセクションを指定できます。</p>
+<pre dir="ltr"><code class="language-markdown">The theater advertised tickets for Friday, May 8.
+[[Opening night — evidence#Box-office notice]]
+
+An earlier gathering appears in the review.
+[[Opening night — evidence#Review]]
+</code></pre>
+<p>この時点で、以前のイベントをプライベート公演と呼ぶのは証拠の範囲を超えています。その主張は質問リストに残しておいてください。後日、アーカイブ担当者がレセプションへの招待状を見つけた場合、どの文に注意が必要か、そして最初の考えがなぜもっともらしく思えたのかが正確にわかります。</p>
+<h2 id="how-to-find-an-answer-when-you-forget-the-title">タイトルを忘れた場合の回答の探し方</h2>
+<p>数か月後、プログラムに関するフレーズを思い出しても、それがどの会話から来たのか思い出せない場合があります。Obsidianの左サイドバーにある検索を開いてください。以下の検索をそれぞれ個別に試してください。保管庫の構造が異なる場合は、フォルダ名を置き換えてください。</p>
+<pre dir="ltr"><code class="language-text">path:"Sources/Claude" "two dates on the playbill"
+</code></pre>
+<p>引用符は、そのフレーズを正確に検索します。検索対象をトランスクリプトフォルダに限定することで、作業メモが検索結果に含まれないようにできます。これは、興味深い箇所を複数の下書きにコピーしている場合に重要です。</p>
+<p>正確な表現が思い出せない場合は、同じセクション内で2つの単語を検索してください。</p>
+<pre dir="ltr"><code class="language-text">path:"Sources/Claude" section:(invitation preview)
+</code></pre>
+<p>検索結果を開き、その上にあるプロンプトを読んでください。説明を求めるリクエストへの返信における一致は、文書のトランスクリプトにおける一致とは重みが異なります。話者見出しの両側に用語が出現する場合は、検索範囲を<code>path:"Sources/Claude" invitation preview</code>に広げて、両方の単語を含むメモを検索してください。</p>
+<p>次回のアーカイブ訪問前に、書き留めた未完了の項目を探してください。</p>
+<pre dir="ltr"><code class="language-text">path:"Notes" task-todo:invitation
+</code></pre>
+<p>この検索では、招待状に言及している未チェックのタスクが見つかります。文書を確認したら、証拠メモに学んだことを記録し、タスクにチェックを入れてください。もう一度検索を試してください。完了した項目は検索結果から除外されます。Obsidianの<a href="https://obsidian.md/help/plugins/search">検索リファレンス</a>では、完全一致フレーズ、フォルダパス、セクション、タスク検索に対応しています。</p>
+<h2 id="build-a-starting-note-for-the-next-research-day">次回の調査日のための開始メモを作成する</h2>
+<p>1つの記事について複数の会話がある場合は、<code>Theater research — start here.md</code>というメモを作成してください。来週、作業に取り掛かる際に知りたいことを考えてみましょう。まだ解決していない疑問はどれですか？最も役立つ情報源はどこにありますか？次の15分で何ができますか？</p>
+<p>以下は、コピーして修正できる開始メモの例です。</p>
+<pre dir="ltr"><code class="language-markdown"># Theater research — start here
+
+## Current question
+
+Was the invitation for a reception or a performance?
+
+## Open these first
+
+- [[Opening night — evidence#Review]]
+- [[Opening night — questions for the archive]]
+
+## Conversations worth revisiting
+
+- [[2026-04-14 — Opening night research]] — two possible dates
+
+## Next visit
+
+- [ ] Bring the clipping reference and a copy of the playbill.
+- [ ] Ask for the invitation file under the theater’s former name.
+
+## Where I stopped
+
+I checked the advertisement and the review.
+The Friday performance is ready to describe in the draft.
+I still need the invitation before describing the earlier event.
+</code></pre>
+<p>最後の段落は、個々のトランスクリプトを開く前に読めるように短くまとめてください。新しい会話によって次のステップが変わった場合は、変更点について簡単な説明とともに、その会話へのリンクを追加してください。残りのアーカイブは、必要になるまで<strong>ソース</strong>に残しておいて構いません。</p>
+<h2 id="what-to-do-when-a-later-chat-changes-the-answer">後続のチャットで回答が変わった場合の対処法</h2>
+<p>招待状が届いたとしましょう。同じClaudeのスレッドに戻り、段落の修正方法について質問します。今回は、元の提案と修正の両方を残しておきたいとします。更新された会話を別の日付付きの名前で保存し、このエントリを作業メモに追加します。</p>
+<pre dir="ltr"><code class="language-markdown">## Revision after the archive visit
+
+Earlier suggestion — [[2026-04-14 — Opening night research]]
+Follow-up — [[2026-04-21 — Opening night research]]
+Source — [[Guest invitation.pdf]]
+
+The invitation describes a reception. I removed the reference
+to a private performance from the opening paragraph.
+</code></pre>
+<p>日付は一貫して使用してください。この例では、2つのコピーを保存した日付を示しています。イベントの日付は証拠メモに記載します。トランスクリプトに別の会話の日付が含まれている場合は、元のタイトルやその他の詳細情報と一緒に保存してください。</p>
+<p>作業メモから各リンクを開き、最後のやり取りを確認します。最初のファイルは招待状が届く前のところで終わっているはずです。2番目のファイルには修正が含まれているはずです。誤って同じコピーに2回リンクしてしまった場合は、ここでリンクを修正することで、後で比較する際に混乱を避けることができます。</p>
+<h2 id="faq">ClaudeからObsidianへのFAQ</h2>
+<h3>Obsidianプラグインは必要ですか？</h3>
+<p>いいえ。Markdownファイルを既存のVaultに入れるだけで、基本的なワークフローは完了します。</p>
+<h3>Pikは自動的に私の保管庫に書き込むことができますか？</h3>
+<p>このガイドでは、ファイルのダウンロードと手動での移動を使用します。PikのGoogleドライブバックアップ設定では、Obsidian保管庫は選択されず、ローカルノートはチャットと同期されません。</p>
+<h3>プロンプトだけを保存できますか？</h3>
+<p><strong>メッセージ</strong>の下にある<strong>ユーザー</strong>を選択してください。プロンプトのみのノートは、再利用可能な質問リストに適しています。後のプロンプトが前の回答に依存する場合は、簡単な説明を含めてください。</p>
+<h3>claude.aiへのリンクは、他の保管庫閲覧者にも有効ですか？</h3>
+<p>会話へのリンクには、アカウントへのアクセス権限が必要になる場合があります。ノートを渡す前に、Markdown自体から相手が何を読み取れるかを確認してください。</p>
+<h3>ノートを非公開にできますか？</h3>
+<p>保管庫の保存場所と、そのフォルダを使用している同期サービスや共有サービスを確認してください。共有保管庫に移動したノートは、アクセス権を持つ他のユーザーが閲覧できる場合があります。</p>
+<h3>印刷可能な記録も必要な場合はどうすればいいですか？</h3>
+<p>編集用に<a href="/ja/formats/markdown/">Markdownソース</a>を保存し、レビュー済みのバージョンは別のPDFファイルとして保存してください。ペアを簡単に見つけられるように、同じファイル名を付けてください。</p>
+<aside aria-label="関連ガイド" class="next"><p class="kicker">関連ガイド</p><ul><li><a href="/ja/claude-to-notion/">Claudeの会話をNotionのページやデータベースに取り込む</a></li><li><a href="/ja/formats/csv/">Claudeの会話をExcel向けのCSVで保存する方法</a></li></ul><a href="/ja/guides/">Pikのガイド一覧 →</a></aside>
+</article></main>
+<section aria-label="インストール" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>次のClaudeの会話もPikで保存しましょう</h2>
+<p>必要な回答を選び、ChromeでPDF、Markdown、JSON、テキスト、CSV、XML、PNGのいずれかの形式で保存できます。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-claude-to-obsidian" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Chromeに追加</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/ja/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Claude.aiのチャットをPDF、Markdown、JSON、プレーンテキスト、CSV、XML、PNGでダウンロードできるChrome拡張機能。</p>
+    </div>
+    <div>
+      <h2>インストール</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome拡張機能</a>
+    </div>
+    <div>
+      <h2>製品</h2>
+      <a href="/ja/features/">機能</a>
+      <a href="/ja/formats/">形式</a>
+      <a href="/ja/bulk/">一括ダウンロード</a>
+      <a href="/ja/how-it-works/">仕組み</a>
+    </div>
+    <div>
+      <h2>ガイド</h2>
+      <a href="/ja/guides/">Pikのガイド一覧</a>
+      <a href="/ja/how-to-download-claude-chat/">Claudeのチャットをダウンロードする方法</a>
+      <a href="/ja/how-to-export-claude-chat/">Claudeのチャットをエクスポートする方法</a>
+      <a href="/ja/export-claude-chat/">Claudeのチャットをエクスポート</a>
+      <a href="/ja/claude-conversation-extractor/">Claudeの会話抽出ツール</a>
+      <a href="/ja/claude-code-export/">Claude Codeのエクスポート</a>
+      <a href="/ja/download-claude-chat-as-pdf/">ClaudeのチャットをPDFで保存</a>
+      <a href="/ja/export-claude-chat-to-pdf/">ClaudeのチャットをPDFにエクスポート</a>
+      <a href="/ja/export-claude-desktop-chat/">Claude Desktopのエクスポート</a>
+      <a href="/ja/claude-export-conversation/">Claudeの会話エクスポート</a>
+      <a href="/ja/how-to-save-claude-conversation/">Claudeの会話を保存する方法</a>
+      <a href="/ja/download-claude-conversation/">Claudeの会話をダウンロード</a>
+    </div>
+    <div>
+      <h2>法的情報</h2>
+      <a href="/ja/about/">運営者情報</a>
+      <a href="/ja/about/#contact">お問い合わせ</a>
+      <a href="/privacy/" hreflang="en">プライバシー （英語）</a>
+      <a href="/terms/" hreflang="en">利用規約 （英語）</a>
+      <a href="/refund/" hreflang="en">返金 （英語）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. All rights reserved.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">プライバシーポリシー （英語）</a>
+      <a href="/terms/" hreflang="en">利用規約 （英語）</a>
+      <a href="/refund/" hreflang="en">返金 （英語）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-to-obsidian/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-in-obsidian/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/claude-vers-obsidian/" hreflang="fr" lang="fr">Français</a> <a href="/es/claude-a-obsidian/" hreflang="es" lang="es">Español</a> <a href="/it/claude-in-obsidian/" hreflang="it" lang="it">Italiano</a> <a href="/pt/claude-para-obsidian/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-naar-obsidian/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-till-obsidian/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-til-obsidian/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/claude-til-obsidian/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-obsidianiin/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/claude-do-obsidian/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/claude-do-obsidianu/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/claude-do-obsidianu/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-mentes-obsidian/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/claude-in-obsidian/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-to-obsidian/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbetlerini-obsidiana-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-to-obsidian/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-to-obsidian/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-to-obsidian/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-to-obsidian/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-to-obsidian/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Google ドライブへのバックアップは任意です。Pikは独立して開発されたChrome拡張機能です。ClaudeはAnthropic, PBCの商標です。サポート： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

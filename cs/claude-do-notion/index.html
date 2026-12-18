@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export konverzací z Claude na stránky a do databází Notion</title>
+<meta name="description" content="Importujte chat jako stránku nebo zadání jako řádky databáze, porovnejte Markdown a CSV a vyhněte se duplicitám při opakovaném importu.">
+<link rel="canonical" href="https://chat-downloader.com/cs/claude-do-notion/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-to-notion/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-in-notion/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/claude-vers-notion/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/claude-a-notion/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/claude-in-notion/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/claude-para-notion/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-naar-notion/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-till-notion/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-til-notion/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/claude-til-notion/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-notioniin/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/claude-do-notion/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/claude-do-notion/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/claude-do-notion/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-export-notion/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/claude-in-notion/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-to-notion/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbetlerini-notiona-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-to-notion/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-to-notion/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-to-notion/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-to-notion/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-to-notion/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-to-notion/">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Export konverzací z Claude na stránky a do databází Notion">
+<meta property="og:description" content="Importujte chat jako stránku nebo zadání jako řádky databáze, porovnejte Markdown a CSV a vyhněte se duplicitám při opakovaném importu.">
+<meta property="og:url" content="https://chat-downloader.com/cs/claude-do-notion/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/cs/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Exportujte chaty a projekty · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Export konverzací z Claude na stránky a do databází Notion">
+<meta name="twitter:description" content="Importujte chat jako stránku nebo zadání jako řádky databáze, porovnejte Markdown a CSV a vyhněte se duplicitám při opakovaném importu.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/cs/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Exportujte chaty a projekty · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Export konverzací z Claude na stránky a do databází Notion","description":"Importujte chat jako stránku nebo zadání jako řádky databáze, porovnejte Markdown a CSV a vyhněte se duplicitám při opakovaném importu.","inLanguage":"cs","articleSection":"Formáty a integrace","mainEntityOfPage":"https://chat-downloader.com/cs/claude-do-notion/","url":"https://chat-downloader.com/cs/claude-do-notion/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/cs/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/cs/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/cs/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Musím propojit svůj účet Notion s Pikem?","acceptedAnswer":{"@type":"Answer","text":"Ne. V tomto pracovním postupu Pik vytvoří lokální soubor. Vyberete si pracovní prostor Notion a soubor tam sami importujete."}},{"@type":"Question","name":"Mohu importovat pouze jednu odpověď?","acceptedAnswer":{"@type":"Answer","text":"Ano. Vyberte danou odpověď v panelu Pik a exportujte Markdown. Před sdílením výsledné stránky zkontrolujte název a případný odkaz na dřívější otázku."}},{"@type":"Question","name":"Mohu z několika chatů vytvořit samostatné stránky?","acceptedAnswer":{"@type":"Answer","text":"Stáhněte si skupinu chatů v Markdownu, rozbalte archiv a vyberte soubory, které chcete importovat. Začněte se dvěma soubory, abyste se ujistili, že názvy stránek a jejich umístění fungují pro váš pracovní prostor."}},{"@type":"Question","name":"Bude každá Claudeova tabulka vypadat stejně?","acceptedAnswer":{"@type":"Answer","text":"Složité tabulky se mohou vykreslovat odlišně. Porovnejte záhlaví a první řádek s originálem. U tabulky, kterou je třeba filtrovat, připravte samotnou tabulku jako samostatný soubor CSV."}},{"@type":"Question","name":"Co se stane s obrázky?","acceptedAnswer":{"@type":"Answer","text":"Zkontrolujte, zda exportovaný Markdown obsahuje obrázek, externí odkaz nebo odkaz na soubor. Pokud je obrázek důležitý, uložte přístupnou kopii a ověřte, zda se zobrazuje zamýšlenému čtenáři v Notionu."}},{"@type":"Question","name":"Jak udržím živou kopii synchronizovanou?","acceptedAnswer":{"@type":"Answer","text":"Import souboru zaznamenává časový bod. Pozdější změny v Claude vyžadují ruční aktualizaci v Notion. Pro opakované kontroly zadejte každému importu vlastníka a datum kontroly."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Domů","item":"https://chat-downloader.com/cs/"},{"@type":"ListItem","position":2,"name":"Návody","item":"https://chat-downloader.com/cs/navody/"},{"@type":"ListItem","position":3,"name":"Export konverzací z Claude na stránky a do databází Notion","item":"https://chat-downloader.com/cs/claude-do-notion/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Přejít na obsah</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/cs/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/cs/jak-stahnout-chat-claude/">Stažení</a><a href="/cs/jak-exportovat-chat-claude/">Export</a><a href="/cs/export-vsech-chatu-claude/">Všechny chaty</a><a href="/cs/formaty/">Formáty</a><a href="/cs/navody/">Návody</a><a href="/cs/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-claude-to-notion" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Přidat do Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-claude-to-notion" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Přidat do Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Jazyk: Čeština"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Čeština</span><span class="lang-code" aria-hidden="true">cs</span></summary><ul><li><a href="/claude-to-notion/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-in-notion/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/claude-vers-notion/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/claude-a-notion/" hreflang="es" lang="es">Español</a></li><li><a href="/it/claude-in-notion/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/claude-para-notion/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-naar-notion/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-till-notion/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/claude-til-notion/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/claude-til-notion/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-notioniin/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/claude-do-notion/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/claude-do-notion/" hreflang="cs" lang="cs" aria-current="true">Čeština</a></li><li><a href="/sk/claude-do-notion/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-export-notion/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/claude-in-notion/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-to-notion/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbetlerini-notiona-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-to-notion/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-to-notion/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-to-notion/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-to-notion/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-to-notion/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Drobečková navigace" class="crumbs"><a href="/cs/">Domů</a> / <a href="/cs/navody/">Návody</a> / Export konverzací z Claude na stránky a do databází Notion</nav><main id="main"><article class="band prose">
+<p class="article-meta">Aktualizováno <time datetime="2026-12-18">prosinec 2026</time> · Formáty a integrace · Doba čtení 10 min</p>
+<h1 class="page-h1">Export konverzací z Claude na stránky a do databází Notion</h1>
+<p class="lead">Vyberte Markdown v Piku, chcete-li převést konverzaci Claude na čitelnou stránku Notion. Vyberte CSV, pokud chcete filtrovat nebo klasifikovat jednotlivé zprávy v databázi. Stáhněte si soubor z otevřeného chatu a poté použijte nabídku importu Notionu v pracovním prostoru, kde chcete materiál uložit.</p>
+<aside aria-label="Pik 1.24.1 pro Chrome v počítači" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 pro Chrome v počítači</strong><span>Používáte Download Claude conversations 1.16.2? Některé funkce v tomto návodu vyžadují novější verzi. Verzi si v Chromu ověříte v nabídce Rozšíření → Spravovat rozšíření.</span></div></aside>
+<nav aria-label="Na této stránce" class="toc"><p>Na této stránce</p><ol><li><a href="#do-you-want-a-notion-page-or-a-database">Chcete stránku Notion nebo databázi?</a></li><li><a href="#how-to-turn-one-claude-conversation-into-a-page">Jak převést jednu konverzaci Claude na stránku</a></li><li><a href="#how-to-turn-prompts-into-a-notion-database">Jak převést výzvy do databáze Notion</a></li><li><a href="#try-a-three-question-import-before-moving-your-archive">Před přesunutím archivu vyzkoušejte import tří otázek.</a></li><li><a href="#how-do-i-avoid-duplicate-notion-entries">Jak se vyhnu duplicitním položkám Notion?</a></li><li><a href="#recover-from-a-failed-or-incomplete-import">Obnova po neúspěšném nebo neúplném importu</a></li><li><a href="#what-should-i-check-before-sharing-the-notion-page">Co bych měl zkontrolovat před sdílením stránky Notion?</a></li><li><a href="#faq">Často kladené otázky od Clauda k Notionu</a></li></ol></nav>
+<h2 id="do-you-want-a-notion-page-or-a-database">Chcete stránku Notion nebo databázi?</h2>
+<p>Zvažte, jak někdo využije konverzaci. Pisatel může chtít vidět, na co se klient ptal, a hned poté odpověď. Manažer podpory může chtít shromáždit všechny návrhy odpovědí na jeden typ otázky. Tyto úkoly potřebují různé soubory.</p>
+<table>
+<thead>
+<tr>
+<th>Cíl v Notionu</th>
+<th>Vybrat v Piku</th>
+<th>Co očekávat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Přečíst celou konverzaci</td>
+<td>Markdown, Vše</td>
+<td>Jedna stránka s výměnou v pořádku</td>
+</tr>
+<tr>
+<td>Zachovat nejnovější verzi konceptu</td>
+<td>Markdown, individuální výběr</td>
+<td>Krátká stránka, kterou můžete upravovat</td>
+</tr>
+<tr>
+<td>Shromažďovat opakovaně použitelné otázky</td>
+<td>CSV, Člověk</td>
+<td>Jeden záznam na vybraný výzvu</td>
+</tr>
+<tr>
+<td>Kontrolovat odpovědi asistenta</td>
+<td>CSV, Asistent</td>
+<td>Řádky, které můžete klasifikovat nebo anotovat</td>
+</tr>
+<tr>
+<td>Zachovat vzhled schváleného dokumentu</td>
+<td>PDF</td>
+<td>Pevný referenční soubor pro připojení ke stránce</td>
+</tr>
+</tbody>
+</table>
+<p>Pikův export do CSV dává každé <strong>zprávě</strong> vlastní řádek. Pokud jedna odpověď obsahuje tabulku se 40 společnostmi, CSV může obsahovat celou tuto odpověď v jedné buňce. Chcete-li vytvořit databázi 40 společností, nejprve připravte samostatnou tabulku s jednou společností na řádek.</p>
+<h2 id="how-to-turn-one-claude-conversation-into-a-page">Jak převést jednu konverzaci Claude na stránku</h2>
+<ol>
+<li>Otevřete příslušný chat na claude.ai v Chromu. Zkontrolujte nejnovější odpověď a název.</li>
+<li>Otevřete <strong lang="en">This chat</strong> v Piku. Vyberte <strong>Markdown</strong> pod <strong lang="en">Format</strong>.</li>
+<li>Vyberte <strong lang="en">All</strong>, pokud na otázkách záleží. Chcete-li ponechat pouze dvě nebo tři výměny, vyberte <strong lang="en">Select individual messages…</strong> a zkontrolujte výběr.</li>
+<li>Klikněte na <strong lang="en">Download</strong> a otevřete soubor Markdown v textovém editoru. Zkontrolujte název, všechny webové odkazy a poslední odstavec.</li>
+<li>V Notion potvrďte, který pracovní prostor je aktivní. Otevřete <strong lang="en">Settings → Import</strong> a vyberte <strong>Text a Markdown</strong>. Vyberte soubor <code>.md</code>.</li>
+<li>Před přesunutím do sdílené sekce zkontrolujte výslednou stránku. Zkontrolujte seznam, citaci a ukázku kódu, pokud je konverzace obsahuje.</li>
+</ol>
+<p>Notion dokumentuje <a href="https://www.notion.com/help/import-data-into-notion">podporované typy importu a umístění nabídek</a>. Pokud začínáte z existující stránky, můžete v nabídce dané stránky také najít možnost <strong>Importovat</strong>. Malý test se vyhodnocuje rychleji než složka nesouvisejících exportů.</p>
+<h2 id="how-to-turn-prompts-into-a-notion-database">Jak převést výzvy do databáze Notion</h2>
+<p>Předpokládejme, že provozujete redakční oddělení a chcete prohledávat seznam otázek pro rozhovory s autory. Vyzkoušeli jste několik verzí v Claude. Některé jsou užitečné, jiné vyžadují pouze drobnou změnu formulace. Začněte se zprávami z vaší strany chatu.</p>
+<p>V Pik vyberte <strong lang="en">Human</strong> a <strong>CSV</strong>. Chcete-li vyloučit následné otázky, jako například „Zkraťte to“, vyberte otázky z rozhovoru jednotlivě. Stáhněte si soubor a zkontrolujte ho v tabulce. Před přípravou importu si uschovejte originální kopii.</p>
+<p>Přidejte popisný první sloupec s názvem <strong>Název otázky</strong>. Jeho účelem je usnadnit prohledávání databáze. Časové razítko je špatný název stránky pro někoho, kdo se snaží najít otázku podle tématu. Následující tři řádky jsou příkladem připraveného pracovního listu.</p>
+<table>
+<thead>
+<tr>
+<th>Název otázky</th>
+<th>Původní výzva</th>
+<th>Téma</th>
+<th>Stav kontroly</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>První stránka</td>
+<td>Co vás vedlo ke změně úvodní scény?</td>
+<td>Téma</td>
+<td>Schváleno</td>
+</tr>
+<tr>
+<td>Překvapení čtenáře</td>
+<td>Jakou reakci čtenáře jste nejméně očekávali?</td>
+<td>Publikum</td>
+<td>Test</td>
+</tr>
+<tr>
+<td>Zkrácení kapitoly</td>
+<td>Jak jste věděli, že by kapitola mohla být?</td>
+<td>Úpravy</td>
+<td>Schváleno</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Téma</strong> a <strong>Stav kontroly</strong> jsou redakční doplňky. Pik poskytuje text zprávy, odesílatele, časové razítko a volitelná podpůrná pole. Původní schéma naleznete v <a href="/cs/formaty/csv/">úplném průvodci sloupci CSV</a>.</p>
+<p>Uložte pracovní list jako CSV. V aplikaci Notion vyberte <strong lang="en">Import → CSV</strong>. Ověřte, zda se názvy otázek stanou názvy stránek a zda je plný text výzvy k zadání k dispozici jako vlastnost. Otevřete jeden záznam, abyste se ujistili, že dlouhé otázky přežily. Přiřaďte tématu a stavu kontroly vhodné typy vlastností pro váš tým.</p>
+<h2 id="try-a-three-question-import-before-moving-your-archive">Před přesunutím archivu vyzkoušejte import tří otázek.</h2>
+<p>Zde je malý soubor, který můžete zkopírovat pro otestování databáze rozhovorů. Používá fiktivní redakční materiál, takže si můžete výsledek ověřit, aniž byste museli do svého pracovního prostoru odesílat konverzace s klienty. Zkopírujte níže uvedené čtyři řádky do textového editoru a uložte soubor jako <code>interview-questions-april.csv</code> s kódováním UTF-8. Vynechejte okolní kódové bariéry.</p>
+<pre dir="ltr"><code class="language-csv">Question name,Original prompt,Topic,Review status,Question ID,Source batch
+The first page,"Thinking back to the first draft, what made you change the opening scene?",Craft,Approved,INT-001,author-interviews-april
+Reader surprise,"Which reader reaction did you least expect?",Audience,Test,INT-002,author-interviews-april
+Cutting a chapter,"How did you know the chapter could go?",Editing,Approved,INT-003,author-interviews-april
+</code></pre>
+<p>Příklad rozšiřuje první otázku o čárku. Uvozovky kolem této výzvy drží celou otázku pohromadě. Poslední dva sloupce umožňují editoru rozpoznat otázku po změně jejího názvu a identifikovat skupinu, se kterou dorazila. Tyto hodnoty přidáte při přípravě vlastního listu.</p>
+<ol>
+<li>V pracovním prostoru, kde můžete výsledek soukromě otestovat, vyberte <strong lang="en">Settings → Import → CSV</strong> a nahrajte vzorový soubor.</li>
+<li>Pro vlastnost názvu databáze použijte <strong>Název otázky</strong>. Namapujte vlastnosti <strong>Original prompt</strong>, <strong>Question ID</strong> a <strong>Source batch</strong> na text. Pro <strong>Topic</strong> a <strong>Review status</strong> vyzkoušejte vlastnost <strong>Select</strong>, aby každá otázka mohla mít jedno aktuální téma a jedno rozhodnutí o recenzi.</li>
+<li>Hledejte tři záznamy. Otevřete <em>The first page</em> a ověřte, zda otázka pokračuje i za čárkou. Její téma by mělo být Craft a ID otázky by mělo být <code>INT-001</code>.</li>
+<li>Zkontrolujte rozhodnutí o recenzi. První a třetí otázka jsou schváleny. Pouze <em>Reader surprise</em> by mělo mít hodnotu Test. Pokud se tyto hodnoty objevují ve špatných sloupcích, zkontrolujte CSV v textovém editoru před importem vlastních otázek.</li>
+</ol>
+<p>Pro skutečný export zkopírujte obsah Pikova sloupce <strong>text</strong> do <strong>Original prompt</strong> ve vašem pracovním listu. Napište pro každou otázku krátký název. Přiřaďte jedinečné ID a štítek dávky, poté přidejte témata a zkontrolujte rozhodnutí. Původní časová razítka uchovejte v samostatném textovém sloupci, pokud potřebujete otázku vysledovat zpět ke konkrétní výměně.</p>
+<h3>Zachovejte kontext, který umožňuje opakovaně použitelnou výzvu</h3>
+<p>Otázka v rozhovoru může být připravena k přečtení moderátorem nahlas. Výzva, která žádá Clauda, aby vytvořil otázky k rozhovoru, obvykle potřebuje trochu více kontextu. Představte si zprávu, která se ptá na tři alternativy k druhé otázce. Kolega, který otevře tento řádek o šest měsíců později, by musel najít předchozí odpověď, aby jí rozuměl.</p>
+<p>Zachovejte přesné znění v <strong>Původní výzva</strong>. Přidejte samostatné pole <strong>Opakovatelná výzva</strong> pro verzi, kterou může kolega upravit. Zde je jeden způsob, jak přepsat navazující pokyny.</p>
+<pre dir="ltr"><code class="language-text">Write three alternatives to the following interview question.
+Which reader reaction did you least expect?
+The guest is an author discussing a first novel.
+The listeners have yet to read the book.
+Keep each question short enough to read aloud in one breath.
+Avoid revealing the ending.
+</code></pre>
+<p>Pro další rozhovor změňte hosta a publikum a poté si zkontrolujte závěrečnou instrukci. Diskusi s knižním klubem, který již román dočetl, by mohla prospět otázka na konec. Uchování obou verzí výzvy umožňuje editorovi vidět, proč originál fungoval a které části je třeba změnit.</p>
+<h2 id="how-do-i-avoid-duplicate-notion-entries">Jak se vyhnu duplicitním položkám Notion?</h2>
+<p>S importovaným souborem zacházejte jako se snímkem. Pozdější import CSV může přidat druhou kopii stejných záznamů. <a href="https://www.notion.com/help/import-data-into-notion">Dokumentace Notion CSV</a> vysvětluje, jak se z řádků stávají položky a proč sloučení nereviduje existující položky.</p>
+<p>Pro projekt rozhovoru rozhodněte, zda chcete trvalý protokol každé revize nebo jednu schválenou otázku. Pokud chcete jednu schválenou otázku, po kontrole upravte stávající záznam. Pokud potřebujete protokol revizí, ponechte si starou otázku a do nové otázky uveďte číslo verze nebo datum kontroly.</p>
+<p>Pro novou dávku přidejte před importem zdrojový sloupec, například <code>author-interviews-april</code>. Pokud již byla poslední dávka zkontrolována, můžete před vytvořením dalšího importu filtrovat řádky z tohoto zdroje. Krátký štítek dávky vám také umožňuje znovu najít skupinu, pokud je třeba opravit mapování sloupců.</p>
+<h3>Přidat druhou dávku bez ztráty poznámek k recenzi</h3>
+<p>Předpokládejme, že květnový export obsahuje dvě otázky. Upravili jste znění otázky <em>Čtenářovo překvapení</em> a přidali novou otázku týkající se obálky knihy. Mezitím editor přidal komentáře k původnímu záznamu <em>Čtenářovo překvapení</em> v Notion.</p>
+<p>Pokud vaše databáze uchovává jednu aktuální verzi každé otázky, vyhledejte <code>INT-002</code> a zkontrolujte nové znění spolu s komentáři editora. Po schválení aktualizujte znění v tomto záznamu. Zachovejte stávající ID, i když editor změní název na <em>Neočekávané reakce</em>. Připravte soubor CSV obsahující pouze novou otázku týkající se obálky a stejné názvy sloupců jako dubnový soubor.</p>
+<pre dir="ltr"><code class="language-csv">Question name,Original prompt,Topic,Review status,Question ID,Source batch
+Judging the cover,"What did the designer notice in your story that you had missed?",Design,Test,INT-004,author-interviews-may
+</code></pre>
+<p>Otevřete existující celostránkovou databázi, vyberte <strong lang="en">••• → Merge with CSV</strong> a přiřaďte sloupce k existujícím vlastnostem. Ujistěte se, že záhlaví souboru CSV přesně odpovídají názvům vlastností databáze. Pokud jste po dubnovém importu změnili název vlastnosti, nejprve aktualizujte záhlaví tohoto sloupce v květnovém souboru.</p>
+<p>Po sloučení by vzorová databáze měla obsahovat čtyři otázky. Vyhledejte <code>INT-002</code>, abyste se ujistili, že revidovaná otázka stále obsahuje poznámky editora. Poté vyhledejte <code>INT-004</code> a zkontrolujte její zdrojovou dávku. Pokud vidíte pět záznamů, porovnejte ID před provedením dalších změn. Možná jste importovali druhou verzi otázky, kterou jste již zkontrolovali.</p>
+<h2 id="recover-from-a-failed-or-incomplete-import">Obnova po neúspěšném nebo neúplném importu</h2>
+<p>Začněte kontrolou toho, co dorazilo do zamýšleného pracovního prostoru. Zapište si, které stránky nebo ID otázek najdete. Opakovaný pokus se snáze plánuje, když víte, zda problém ovlivnil celý soubor, jeden řádek nebo jednu vlastnost.</p>
+<h3>Pokud se soubor CSV otevře s přeházenými sloupci</h3>
+<p>Otevřete připravený soubor v tabulce a spočítejte sloupce v záhlaví. Zkontrolujte řádek obsahující interpunkci. Čárka uvnitř výzvy musí zůstat uvnitř uvozovek. Pokud se buňky v tabulce již posunuly, opravte pracovní list a znovu jej exportujte jako CSV. Nechte tabulku, aby zvládla uvozovky.</p>
+<p>Pokud list vypadá správně, ale importovaná hodnota zmizí, zkontrolujte typ vlastnosti. Téma jako <em>Jídlo, cestování a paměti</em> obsahuje čárku, která může způsobit problémy při mapování na <strong>Vybrat</strong>. Importujte toto pole jako <strong lang="en">Text</strong> a po ověření původního znění uspořádejte kategorie. Pokud názvy s diakritikou vypadají zkomolené, exportujte funkční CSV znovu jako UTF-8. Obě opravy jsou zahrnuty v <a href="https://www.notion.com/help/import-data-into-notion">Pokynech pro řešení problémů s CSV od Notion</a>.</p>
+<h3>Pokud se zobrazí pouze část archivu Markdown</h3>
+<p>Porovnejte názvy souborů v původní složce se stránkami, které najdete. Pokud chybí tři z dvanácti konverzací, zkuste jednu z těchto tří samostatně pomocí <strong>Text a Markdown</strong>. Zkontrolujte její první nadpis a poslední odpověď. Pokud se importuje správně, zkuste zbývající chybějící soubory znovu v menší dávce.</p>
+<p>U velkého souboru, který se neustále nedaří, zkontrolujte jeho velikost. <a href="https://www.notion.com/help/import-data-into-notion">Notion uvádí limity na soubor pro Markdown a CSV</a> 5 MB v bezplatném tarifu a 50 MB v placených tarifech. Dlouhý přepis rozdělte mezi kompletní výměny. Úvodní a závěrečný řádek bloku kódu uchovejte pohromadě. V případě CSV rozdělte mezi záznamy zpráv a do každého souboru zahrňte řádek záhlaví.</p>
+<h3>Pokud se stránka otevře, ale nemůžete ji upravovat</h3>
+<p>Otevření lokálního souboru Markdown v Notion Desktop vytvoří kopii pouze pro čtení. Chcete-li vytvořit upravitelnou stránku pracovního prostoru, použijte <strong lang="en">Settings → Import → Text &amp; Markdown</strong>. <a href="https://www.notion.com/help/import-data-into-notion">Průvodce Notionem k otevírání souborů Markdown</a> vysvětluje rozdíl. Pokud jste stránku již importovali a kolega ji může upravovat, zkontrolujte před vytvořením další kopie svůj přístup k této stránce.</p>
+<h2 id="what-should-i-check-before-sharing-the-notion-page">Co bych měl zkontrolovat před sdílením stránky Notion?</h2>
+<p>Nejprve si přečtěte název. Výňatek může mít pod názvem, který jmenuje klienta, neškodnou odpověď. Prohledejte odkazy na účty, osobní jména, vložené poznámky, obsah artefaktů a dřívější pokyny, které byly od té doby nahrazeny. Zkontrolujte skutečné publikum stránky v Notionu.</p>
+<p>Ověřte výsledek podle jeho účelu. Pokud je stránka určena k úpravám, porovnejte nadpisy sekcí a bloky kódu s originálem <a href="/cs/formaty/markdown/">Markdown</a>. Pokud je stránka určena ke schválení, přiložte zkontrolovaný PDF soubor a uveďte, která verze je finální. Pokud budou lidé výzvy opakovaně používat, otevřete jeden záznam a ověřte, že s ním cestuje potřebný kontext.</p>
+<h2 id="faq">Často kladené otázky od Clauda k Notionu</h2>
+<h3>Musím propojit svůj účet Notion s Pikem?</h3>
+<p>Ne. V tomto pracovním postupu Pik vytvoří lokální soubor. Vyberete si pracovní prostor Notion a soubor tam sami importujete.</p>
+<h3>Mohu importovat pouze jednu odpověď?</h3>
+<p>Ano. Vyberte danou odpověď v panelu Pik a exportujte Markdown. Před sdílením výsledné stránky zkontrolujte název a případný odkaz na dřívější otázku.</p>
+<h3>Mohu z několika chatů vytvořit samostatné stránky?</h3>
+<p>Stáhněte si skupinu chatů v Markdownu, rozbalte archiv a vyberte soubory, které chcete importovat. Začněte se dvěma soubory, abyste se ujistili, že názvy stránek a jejich umístění fungují pro váš pracovní prostor.</p>
+<h3>Bude každá Claudeova tabulka vypadat stejně?</h3>
+<p>Složité tabulky se mohou vykreslovat odlišně. Porovnejte záhlaví a první řádek s originálem. U tabulky, kterou je třeba filtrovat, připravte samotnou tabulku jako samostatný soubor CSV.</p>
+<h3>Co se stane s obrázky?</h3>
+<p>Zkontrolujte, zda exportovaný Markdown obsahuje obrázek, externí odkaz nebo odkaz na soubor. Pokud je obrázek důležitý, uložte přístupnou kopii a ověřte, zda se zobrazuje zamýšlenému čtenáři v Notionu.</p>
+<h3>Jak udržím živou kopii synchronizovanou?</h3>
+<p>Import souboru zaznamenává časový bod. Pozdější změny v Claude vyžadují ruční aktualizaci v Notion. Pro opakované kontroly zadejte každému importu vlastníka a datum kontroly.</p>
+<aside aria-label="Související návody" class="next"><p class="kicker">Související návody</p><ul><li><a href="/cs/formaty/csv/">Export chatů z Claude do CSV pro Excel a Tabulky Google</a></li><li><a href="/cs/formaty/prosty-text/">Jak uložit konverzaci z Claude jako prostý text</a></li></ul><a href="/cs/navody/">Všechny návody k rozšíření Pik →</a></aside>
+</article></main>
+<section aria-label="Instalace" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Uložte si další konverzaci s Claude pomocí rozšíření Pik</h2>
+<p>Vyberte odpovědi, které potřebujete, a uložte je v Chromu jako PDF, Markdown, JSON, text, CSV, XML nebo PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-claude-to-notion" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Přidat do Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/cs/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Rozšíření pro Chrome ke stažení chatů z Claude.ai jako PDF, Markdown, JSON, prostý text, CSV, XML nebo PNG.</p>
+    </div>
+    <div>
+      <h2>Instalace</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Rozšíření pro Chrome</a>
+    </div>
+    <div>
+      <h2>Produkt</h2>
+      <a href="/cs/funkce/">Funkce</a>
+      <a href="/cs/formaty/">Formáty</a>
+      <a href="/cs/export-vsech-chatu-claude/">Export všech chatů</a>
+      <a href="/cs/jak-to-funguje/">Jak to funguje</a>
+    </div>
+    <div>
+      <h2>Návody</h2>
+      <a href="/cs/navody/">Všechny návody k rozšíření Pik</a>
+      <a href="/cs/jak-stahnout-chat-claude/">Jak stáhnout chat Claude</a>
+      <a href="/cs/jak-exportovat-chat-claude/">Jak exportovat chat Claude</a>
+      <a href="/cs/export-chatu-claude/">Export chatu Claude</a>
+      <a href="/cs/extraktor-konverzaci-claude/">Extraktor konverzací Claude</a>
+      <a href="/cs/export-konverzace-claude-code/">Export z Claude Code</a>
+      <a href="/cs/chat-claude-do-pdf/">Chat Claude do PDF</a>
+      <a href="/cs/export-chatu-claude-do-pdf/">Export chatu Claude do PDF</a>
+      <a href="/cs/export-chatu-claude-desktop/">Export chatu z Claude Desktop</a>
+      <a href="/cs/export-konverzace-claude/">Export konverzace Claude</a>
+      <a href="/cs/jak-ulozit-konverzaci-claude/">Jak uložit konverzaci Claude</a>
+      <a href="/cs/stahnout-konverzaci-claude/">Stáhnout konverzaci Claude</a>
+    </div>
+    <div>
+      <h2>Právní informace</h2>
+      <a href="/cs/o-nas/">O nás</a>
+      <a href="/cs/o-nas/#contact">Kontakt</a>
+      <a href="/privacy/" hreflang="en">Soukromí (anglicky)</a>
+      <a href="/terms/" hreflang="en">Podmínky (anglicky)</a>
+      <a href="/refund/" hreflang="en">Vrácení peněz (anglicky)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Všechna práva vyhrazena.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Zásady ochrany soukromí (anglicky)</a>
+      <a href="/terms/" hreflang="en">Podmínky služby (anglicky)</a>
+      <a href="/refund/" hreflang="en">Vrácení peněz (anglicky)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-to-notion/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-in-notion/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/claude-vers-notion/" hreflang="fr" lang="fr">Français</a> <a href="/es/claude-a-notion/" hreflang="es" lang="es">Español</a> <a href="/it/claude-in-notion/" hreflang="it" lang="it">Italiano</a> <a href="/pt/claude-para-notion/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-naar-notion/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-till-notion/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-til-notion/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/claude-til-notion/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-notioniin/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/claude-do-notion/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/claude-do-notion/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/claude-do-notion/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-export-notion/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/claude-in-notion/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-to-notion/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbetlerini-notiona-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-to-notion/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-to-notion/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-to-notion/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-to-notion/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-to-notion/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Zálohování na Disk Google je volitelné. Pik je nezávislé rozšíření pro Chrome. Claude je ochranná známka společnosti Anthropic, PBC. Podpora: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

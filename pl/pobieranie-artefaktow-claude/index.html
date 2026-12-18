@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak pobrać artefakty z Claude jako osobne pliki</title>
+<meta name="description" content="Zapisz artefakt, odszukaj właściwą wersję w archiwum i sprawdź, czym różnią się wygenerowane pliki od oryginalnych załączników projektu.">
+<link rel="canonical" href="https://chat-downloader.com/pl/pobieranie-artefaktow-claude/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/download-claude-artifacts/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-artefakte-herunterladen/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/telecharger-artefacts-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/descargar-artefactos-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/scaricare-artefatti-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/baixar-artefatos-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-artefacten-downloaden/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/ladda-ner-claude-artefakter/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/laste-ned-claude-artefakter/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/download-claude-artefakter/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/lataa-claude-artefaktit/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/pobieranie-artefaktow-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/stazeni-artefaktu-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/stiahnutie-artefaktov-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-artefaktumok-letoltese/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/descarcare-artefacte-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/download-claude-artifacts/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-artifacts-dosyalarini-indirme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/download-claude-artifacts/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/download-claude-artifacts/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/download-claude-artifacts/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/download-claude-artifacts/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/download-claude-artifacts/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/download-claude-artifacts/">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Jak pobrać artefakty z Claude jako osobne pliki">
+<meta property="og:description" content="Zapisz artefakt, odszukaj właściwą wersję w archiwum i sprawdź, czym różnią się wygenerowane pliki od oryginalnych załączników projektu.">
+<meta property="og:url" content="https://chat-downloader.com/pl/pobieranie-artefaktow-claude/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/pl/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Eksportuj czaty i projekty · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jak pobrać artefakty z Claude jako osobne pliki">
+<meta name="twitter:description" content="Zapisz artefakt, odszukaj właściwą wersję w archiwum i sprawdź, czym różnią się wygenerowane pliki od oryginalnych załączników projektu.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/pl/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Eksportuj czaty i projekty · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Jak pobrać artefakty z Claude jako osobne pliki","description":"Zapisz artefakt, odszukaj właściwą wersję w archiwum i sprawdź, czym różnią się wygenerowane pliki od oryginalnych załączników projektu.","inLanguage":"pl","articleSection":"Pliki i programowanie","mainEntityOfPage":"https://chat-downloader.com/pl/pobieranie-artefaktow-claude/","url":"https://chat-downloader.com/pl/pobieranie-artefaktow-claude/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/pl/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/pl/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/pl/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy mogę pobrać wszystkie artefakty Claude w jednym pliku ZIP?","acceptedAnswer":{"@type":"Answer","text":"Możesz eksportować obsługiwane artefakty z wielu wybranych czatów jednocześnie. Pik odczytuje zawartość dostępną w tych konwersacjach. Sprawdź osobno bibliotekę artefaktów Claude'a pod kątem elementów znajdujących się poza wiadomościami."}},{"@type":"Question","name":"Jak pobrać artefakty bez czatu?","acceptedAnswer":{"@type":"Answer","text":"W bibliotece Pik otwórz Advanced Options, wybierz Nested lub Flat i odznacz Chats. Wyeksportuj wybraną konwersację lub konwersacje. Zawartość wbudowana jest wyłączona, gdy transkrypcja jest wyłączona."}},{"@type":"Question","name":"Dlaczego Pik wyświetla komunikat „Brak artefaktów”?","acceptedAnswer":{"@type":"Answer","text":"Czat może zawierać zwykłe bloki kodu, załącznik lub link do osobno przechowywanego artefaktu. Otwórz oryginalną odpowiedź, aby zobaczyć, który z nich posiadasz. Jeśli kod istnieje tylko w wiadomości, zapisz transkrypcję w formacie Markdown."}},{"@type":"Question","name":"Czy wybranie opcji PDF zmienia moje artefakty w pliki PDF?","acceptedAnswer":{"@type":"Answer","text":"Format PDF kontroluje transkrypcję konwersacji. Oddzielne pliki artefaktów zachowują obsługiwane formaty źródłowe. W przypadku pliku PDF gotowego dokumentu należy użyć osobnego menu eksportu, jeśli jest dostępne."}},{"@type":"Question","name":"Czy mogę pobrać artefakt React jako działającą stronę internetową?","acceptedAnswer":{"@type":"Answer","text":"Rozpoznany artefakt React może dostarczyć źródło JSX. Sprawdź jego importy, zasoby i zależności. W przypadku projektu oferującego samodzielny eksport HTML ta opcja może być odpowiednia dla kogoś, kto po prostu chce otworzyć wynik w przeglądarce."}},{"@type":"Question","name":"Czy eksport konta Claude'a zawiera pliki artefaktów?","acceptedAnswer":{"@type":"Answer","text":"Przewodnik po eksporcie konta firmy Anthropic opisuje listę artefaktów z linkami. Zapisz ważne pliki bezpośrednio, dopóki masz do nich dostęp. Link może przestać działać po zniknięciu artefaktu lub konta."}},{"@type":"Question","name":"Czy mogę bezpłatnie wyeksportować artefakty z jednego czatu?","acceptedAnswer":{"@type":"Answer","text":"Tak. Plik ZIP zawierający tylko artefakty z pojedynczego czatu jest oddzielny od dziennego pliku PDF i limitu zbiorczego. Zaznaczenie wielu czatów powoduje użycie limitu eksportu zbiorczego, nawet jeśli pominiesz transkrypcje."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://chat-downloader.com/pl/"},{"@type":"ListItem","position":2,"name":"Poradniki","item":"https://chat-downloader.com/pl/poradniki/"},{"@type":"ListItem","position":3,"name":"Jak pobrać artefakty z Claude jako osobne pliki","item":"https://chat-downloader.com/pl/pobieranie-artefaktow-claude/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/pl/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/pl/jak-pobrac-czat-claude/">Pobieranie</a><a href="/pl/jak-eksportowac-czat-claude/">Eksport</a><a href="/pl/eksport-wszystkich-czatow-claude/">Wszystkie czaty</a><a href="/pl/formaty/">Formaty</a><a href="/pl/poradniki/">Poradniki</a><a href="/pl/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=pl-download-claude-artifacts" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Dodaj do Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=pl-download-claude-artifacts" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Dodaj do Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Język: Polski"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Polski</span><span class="lang-code" aria-hidden="true">pl</span></summary><ul><li><a href="/download-claude-artifacts/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-artefakte-herunterladen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/telecharger-artefacts-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/descargar-artefactos-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/scaricare-artefatti-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/baixar-artefatos-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-artefacten-downloaden/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/ladda-ner-claude-artefakter/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/laste-ned-claude-artefakter/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/download-claude-artefakter/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/lataa-claude-artefaktit/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/pobieranie-artefaktow-claude/" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="/cs/stazeni-artefaktu-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/stiahnutie-artefaktov-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-artefaktumok-letoltese/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/descarcare-artefacte-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/download-claude-artifacts/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-artifacts-dosyalarini-indirme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/download-claude-artifacts/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/download-claude-artifacts/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/download-claude-artifacts/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/download-claude-artifacts/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/download-claude-artifacts/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Ścieżka nawigacji" class="crumbs"><a href="/pl/">Strona główna</a> / <a href="/pl/poradniki/">Poradniki</a> / Jak pobrać artefakty z Claude jako osobne pliki</nav><main id="main"><article class="band prose">
+<p class="article-meta">Ostatnia aktualizacja <time datetime="2026-12-18">grudzień 2026</time> · Pliki i programowanie · Czas czytania 9 min</p>
+<h1 class="page-h1">Jak pobrać artefakty z Claude jako osobne pliki</h1>
+<p class="lead">Aby pobrać jeden artefakt Claude, otwórz go i użyj jego <strong lang="en">Export</strong> lub kontrolki pobierania. Aby zebrać obsługiwane pliki artefaktów z kilku konwersacji, otwórz <strong lang="en">Library</strong> Pika, wybierz konwersacje i wybierz <strong lang="en">Advanced Options → Nested</strong> lub <strong lang="en">Flat</strong>. Wyczyść <strong lang="en">Chats</strong>, jeśli chcesz utworzyć plik ZIP zawierający tylko wyodrębnione pliki.</p>
+<aside aria-label="Pik 1.24.1 do Chrome na komputerze" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 do Chrome na komputerze</strong><span>Używasz Download Claude conversations 1.16.2? Niektóre funkcje w tym poradniku wymagają nowszej wersji. W Chrome sprawdzisz wersję w sekcji Rozszerzenia → Zarządzaj rozszerzeniami.</span></div></aside>
+<nav aria-label="Na tej stronie" class="toc"><p>Na tej stronie</p><ol><li><a href="#start-with-the-file-you-actually-need">Zacznij od pliku, którego faktycznie potrzebujesz</a></li><li><a href="#download-one-artifact-directly-from-claude">Pobierz jeden artefakt bezpośrednio od Claude'a</a></li><li><a href="#export-artifacts-from-one-or-more-chats-in-pik">Eksport artefaktów z jednego lub kilku czatów w Pik</a></li><li><a href="#compare-inline-nested-and-flat">Porównaj opcje Inline, Nested i Flat</a></li><li><a href="#what-the-artifact-format-setting-changes">Co zmienia ustawienie formatu artefaktu</a></li><li><a href="#which-files-can-pik-extract">Które pliki może wyodrębnić Pik?</a></li><li><a href="#separate-attachments-from-project-knowledge">Oddziel załączniki od wiedzy o projekcie</a></li><li><a href="#worked-example-for-a-library-display">Przykład zastosowania dla wyświetlacza bibliotecznego</a></li><li><a href="#verify-the-files-before-you-close-claude">Zweryfikuj pliki przed zamknięciem Claude.</a></li><li><a href="#how-do-i-label-the-final-artifact-revision">Jak oznaczyć ostateczną wersję artefaktu?</a></li><li><a href="#faq">Często zadawane pytania dotyczące pobierania artefaktów Claude</a></li></ol></nav>
+<h2 id="start-with-the-file-you-actually-need">Zacznij od pliku, którego faktycznie potrzebujesz</h2>
+<p>Prezentacja, skrypt Pythona i arkusz kalkulacyjny dołączone do monitu mogą pojawić się w tej samej konwersacji. Mają one różne ścieżki pobierania. Zacznij od określenia, gdzie znajduje się treść i co chcesz otworzyć po zakończeniu pobierania.</p>
+<table>
+<thead>
+<tr>
+<th>Czego szukasz</th>
+<th>Od czego zacząć</th>
+<th>Co zapisać</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gotowy dokument Claude lub prezentacja</td>
+<td>Własne menu <strong lang="en">Export</strong> artefaktu</td>
+<td>Zgodny dokument, prezentacja lub plik PDF</td>
+</tr>
+<tr>
+<td>Kod lub tekst dokumentu zapisany w artefakcie czatu</td>
+<td>Biblioteka Pika</td>
+<td>Oddzielne pliki źródłowe lub transkrypt z wbudowaną treścią</td>
+</tr>
+<tr>
+<td>Plik dołączony do jednej wiadomości</td>
+<td>Oryginalne elementy sterujące przesyłaniem lub dostępnymi elementami sterującymi załącznikiem</td>
+<td>Oryginalny plik</td>
+</tr>
+<tr>
+<td>Plik referencyjny dodany do wiedzy o projekcie</td>
+<td><strong lang="en">This project → Download project</strong></td>
+<td><strong lang="en">Files only (ZIP)</strong></td>
+</tr>
+<tr>
+<td>Wygenerowany plik do pobrania, do którego link znajduje się w odpowiedzi</td>
+<td>Element sterujący pobieraniem pliku w tej odpowiedzi</td>
+<td>Dane wyjściowe w oferowanym formacie</td>
+</tr>
+</tbody>
+</table>
+<p>Częstym źródłem nieporozumień jest plik PDF. Możesz chcieć uzyskać raport końcowy w formacie PDF lub PDF rozmowy, która wygenerowała raport. Wybierz własną kontrolę eksportu raportu dla pierwszego zadania. Wybierz PDF jako format czatu w Pik dla drugiego.</p>
+<h2 id="download-one-artifact-directly-from-claude">Pobierz jeden artefakt bezpośrednio od Claude'a</h2>
+<p>Otwórz artefakt z poziomu konwersacji lub znajdź go w <a href="https://claude.ai/artifacts">bibliotece artefaktów Claude'a</a>. Upewnij się, że przeglądasz zamierzoną wersję, zwłaszcza jeśli poprosiłeś o kilka poprawek.</p>
+<p>W przypadku artefaktu utworzonego z szablonu wybierz <strong lang="en">Export</strong> i sprawdź dostępne formaty. Dokument może oferować pliki Word, Markdown lub PDF. Prezentacja może oferować pliki PowerPoint lub PDF. Projekt może oferować pliki ZIP lub samodzielny plik HTML. W przypadku starszych artefaktów czatu spójrz na górę panelu artefaktu, aby znaleźć elementy sterujące do inspekcji, kopiowania lub pobierania zawartości. Anthropic opisuje te opcje w swoim <a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">przewodniku po przeglądaniu i eksportowaniu artefaktów</a>.</p>
+<p>Po pobraniu otwórz plik w aplikacji, w której będziesz go używać. Jeśli wyeksportowałeś slajdy do korekty przez współpracownika, spróbuj zaznaczyć tekst na jednym slajdzie. Jeśli potrzebujesz raportu do wydruku, sprawdź podziały stron wokół rysunków. Wykrywa to problemy, których nie wykryje szybkie spojrzenie na nazwę pliku.</p>
+<h2 id="export-artifacts-from-one-or-more-chats-in-pik">Eksport artefaktów z jednego lub kilku czatów w Pik</h2>
+<p>Pik odczytuje obsługiwane treści artefaktów dostępne w konwersacji. Jest to szczególnie przydatne, jeśli pamiętasz tytuł czatu i chcesz zachować kilka plików źródłowych wraz z instrukcjami, które je wygenerowały.</p>
+<ol>
+<li>Otwórz plik claude.ai w Chrome i otwórz Pik <strong lang="en">Library</strong>. Wybierz widok <strong lang="en">Chats</strong>.</li>
+<li>Znajdź konwersację po tytule. Zaznacz odpowiednie pole, a następnie wybierz dodatkowe czaty, które chcesz uwzględnić. Sprawdź liczbę wybranych czatów i wszelkie powiadomienia o ukrytych zaznaczeniach.</li>
+<li>Wybierz format czatu, taki jak Markdown, jeśli zapisujesz również transkrypcje. Otwórz <strong lang="en">Advanced Options</strong> za pomocą suwaków obok selektora formatu.</li>
+<li>Wybierz <strong lang="en">Original</strong> w sekcji <strong>Format artefaktu</strong>, aby wykonać pierwsze przejście. Dzięki temu rozpoznawalne formaty źródłowe i dokumenty Markdown pozostają w ich standardowej formie.</li>
+<li>Zaznacz <strong lang="en">Nested</strong> lub <strong lang="en">Flat</strong>, aby utworzyć osobne pliki. Wybierz jeden układ, aby wiedzieć, gdzie szukać po wyodrębnieniu.</li>
+<li>Pozostaw <strong lang="en">Chats</strong> zaznaczone, aby uwzględnić konwersacje, lub odznacz je, aby utworzyć archiwum zawierające tylko artefakty. Po włączeniu czatów możesz również włączyć <strong lang="en">Inline</strong>, aby uwzględnić obsługiwaną zawartość artefaktów w czytelnym transkrypcie.</li>
+<li>Kliknij <strong lang="en">Export Selected</strong>. Poczekaj na zakończenie pobierania i wypakuj plik ZIP do pustego folderu. Sprawdź wyniki dla wszystkich czatów pominiętych przez Pik.</li>
+</ol>
+<p>W przypadku jednej konwersacji użyj przycisku eksportu, gdy chcesz wyeksportować pliki. Akcja <strong lang="en">Copy</strong> umieszcza tekst w schowku i nie tworzy pliku ZIP artefaktu. Więcej informacji na temat wybierania i sprawdzania większych partii znajdziesz w <a href="/pl/eksport-wszystkich-czatow-claude/">przewodniku po eksporcie zbiorczym</a>.</p>
+<h2 id="compare-inline-nested-and-flat">Porównaj opcje Inline, Nested i Flat</h2>
+<p>Te kontrolki odpowiadają na dwa pytania. Czy artefakt powinien pojawić się w transkrypcji? I czy Pik powinien utworzyć osobny plik, który można otworzyć w innej aplikacji?</p>
+<p><strong lang="en">Inline</strong> zachowuje obsługiwaną zawartość w przepływie konwersacji. Działa to dobrze w przypadku transkryptu Markdown, w którym czytelnik musi zobaczyć żądanie, wynikowy kod i następne pytanie razem. Samo ustawienie Inline nie daje oddzielnego pliku źródłowego.</p>
+<p><strong lang="en">Nested</strong> grupuje pliki według konwersacji. W eksporcie wielu czatów z włączoną opcją <strong lang="en">Chats</strong> plik ZIP może wyglądać następująco.</p>
+<pre dir="ltr"><code class="language-text">Reading list/
+├── Reading list.md
+└── artifacts/
+    ├── notes.md
+    └── references.py
+Book display/
+├── Book display.md
+└── artifacts/
+    └── display.html
+</code></pre>
+<p>Ten układ utrzymuje przyczynę zmiany blisko pliku, którego dotyczyła. Jeśli obie konwersacje generują coś o nazwie <code>notes.md</code>, foldery zawierające wskazują, z którego czatu pochodzi każdy plik.</p>
+<p><strong lang="en">Flat</strong> łączy wyodrębnione pliki i dodaje do ich nazw prefiks w postaci tytułu czatu. Ten sam wybór może utworzyć taki układ.</p>
+<pre dir="ltr"><code class="language-text">Chats/
+├── Reading list.md
+└── Book display.md
+Artifacts/
+├── Reading list_notes.md
+├── Reading list_references.py
+└── Book display_display.html
+</code></pre>
+<p>Flat ułatwia przeglądanie według typu pliku. Może również zmieniać nazwy używane przez pliki źródłowe do odwoływania się do siebie. Jeśli <code>display.html</code> oczekuje sąsiedniego pliku o nazwie <code>style.css</code>, prefiks w nazwie pliku może spowodować przerwanie odniesienia. Sprawdź te ścieżki przed potraktowaniem folderu jako działającego projektu.</p>
+<p>W przypadku jednego czatu, plik ZIP może być prostszy. Zagnieżdżone pobieranie w formacie Markdown z włączoną transkrypcją umieszcza transkrypcję i jej folder <code>artifacts/</code> bezpośrednio w pliku ZIP. Po wyłączeniu opcji <strong lang="en">Chats</strong>, wyodrębnione pliki mogą znajdować się na najwyższym poziomie. W przypadku wielu czatów z wyłączonymi opcjami <strong lang="en">Nested</strong> i <strong lang="en">Chats</strong>, każda rozmowa nadal otrzymuje folder.</p>
+<h2 id="what-the-artifact-format-setting-changes">Co zmienia ustawienie formatu artefaktu</h2>
+<p>Format czatu i format artefaktu to oddzielne opcje. Możesz zapisać dyskusję w formacie PDF, zachowując skrypt Pythona jako <code>.py</code>, a wersję roboczą w formacie Markdown jako <code>.md</code>.</p>
+<p>Jeśli w eksporcie PDF pojedynczego czatu uwzględniasz transkrypcję i oddzielne artefakty, sprawdź tryb PDF. W przypadku opcji <strong lang="en">With text (via Print)</strong> zapisz plik PDF w oknie drukowania i poszukaj oddzielnego pliku ZIP z artefaktami w Pobranych plikach. Dzięki <strong lang="en">As image</strong>, Pik może spakować plik PDF i artefakty do jednego pliku ZIP.</p>
+<table>
+<thead>
+<tr>
+<th>Format artefaktu</th>
+<th>Wpływ na dokument Markdown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong lang="en">Original</strong></td>
+<td>Zachowuje kod źródłowy Markdown w pliku <code>.md</code></td>
+</tr>
+<tr>
+<td><strong lang="en">Markdown</strong></td>
+<td>Zachowuje formatowanie dokumentu w Markdown</td>
+</tr>
+<tr>
+<td><strong lang="en">Plain Text</strong></td>
+<td>Tworzy kopię <code>.txt</code> z usuniętym typowym formatowaniem Markdown</td>
+</tr>
+<tr>
+<td><strong>JSON</strong></td>
+<td>Otacza tekst dokumentu polami tytułu, języka, treści i formatu</td>
+</tr>
+</tbody>
+</table>
+<p>Opcje konwersji dotyczą dokumentów Markdown. Pik zachowuje inne rozpoznane typy plików w wykrytych formatach. Plik JavaScript pozostaje w formacie <code>.js</code>, nawet jeśli wybierzesz format JSON dla dokumentów. Diagram syreny może zostać dostarczony jako <code>.mmd</code>, rysunek SVG jako <code>.svg</code>, a kod źródłowy React jako <code>.jsx</code>. Nierozpoznany język może powrócić do <code>.txt</code>.</p>
+<p>Wybierz Markdown lub Oryginalny, jeśli linki i odniesienia do osadzonych obrazów mają znaczenie. Zwykły tekst może usunąć miejsca docelowe linków i znaczniki obrazów. W przypadku JSON treść dokumentu nadal zawiera kod Markdown, więc program odczytujący plik powinien szukać w polu zawartości.</p>
+<h2 id="which-files-can-pik-extract">Które pliki może wyodrębnić Pik?</h2>
+<p>Pik rozpoznaje starsze artefakty czatu i obsługuje rekordy tworzenia plików zawierające tekst źródłowy. Może również wykryć niektóre zapisy i edycje plików w wiadomościach sesji internetowej. Z pochodzeniem tej zawartości wiążą się pewne ograniczenia.</p>
+<ul>
+<li><strong>Przykład kodu w odpowiedzi</strong> może być zwykłym tekstem wiadomości. Zachowaj transkrypcję, jeśli potrzebujesz każdego bloku kodu, w tym przykładów, których Claude nigdy nie przekształcił w plik.</li>
+<li><strong>Rekord edycji</strong> może zawierać tylko akapit zastępczy lub funkcję. Sprawdź początek i koniec wyodrębnionego pliku przed użyciem go jako kompletnego dokumentu.</li>
+<li><strong>Artefakt interaktywny</strong> może zależeć od bibliotek, usług zewnętrznych lub zapisanych danych. Sam plik źródłowy może nie zawierać elementów niezbędnych do działania wersji na żywo.</li>
+<li><strong>Nowszy artefakt przechowywany poza konwersacją</strong> może pojawić się jako link. Otwórz sam artefakt i skorzystaj z dostępnych opcji eksportu.</li>
+<li><strong>Inna gałąź konwersacji</strong> może zawierać wersję, której już nie widzisz. Pik wyodrębnia dane z bieżącej gałęzi. Zapisz inne wersje osobno, dopóki nadal będziesz mógł je otwierać.</li>
+</ul>
+<p>Pik może nadać powtarzającym się nazwom plików sufiksy, takie jak <code>notes_1.md</code>. Rozróżniają one pliki, które w przeciwnym razie kolidowałyby ze sobą. Przeczytaj zawartość, zanim zdecydujesz, która z nich reprezentuje ostateczną wersję roboczą.</p>
+<h2 id="separate-attachments-from-project-knowledge">Oddziel załączniki od wiedzy o projekcie</h2>
+<p>Załóżmy, że przesłałeś <code>catalog.csv</code> w monicie, dodałeś przewodnik stylistyczny do wiedzy o projekcie i poprosiłeś Claude'a o utworzenie <code>display.html</code>. Czat może zawierać wszystkie trzy nazwy. Plik ZIP zawierający tylko artefakty może zawierać tylko kod źródłowy HTML.</p>
+<p>Pobierz plik CSV z oryginalnego przesłania lub z własnego magazynu plików. Aby uzyskać przewodnik stylistyczny, otwórz stronę projektu i użyj <strong lang="en">Download project → Files only (ZIP)</strong>. Aby uzyskać plik HTML, wypróbuj <strong lang="en">Nested</strong> w bibliotece i sprawdź, czy wyodrębniony plik zawiera oczekiwane znaczniki. <a href="/pl/pobieranie-projektu-claude/">Przewodnik pobierania projektu Claude</a> wyjaśnia, które pliki mogą zostać dostarczone jako wyodrębnione podglądy tekstu lub obrazu.</p>
+<p>Jeśli konwersacja zawiera obrazy, <strong lang="en">Settings → Export defaults → Embed images in Markdown</strong> może spróbować uwzględnić dostępne obrazy wiadomości w transkrypcji Markdown. Oryginalne obrazy należy przechowywać osobno, jeśli potrzebne są pliki źródłowe lub pełna rozdzielczość.</p>
+<h2 id="worked-example-for-a-library-display">Przykład zastosowania dla wyświetlacza bibliotecznego</h2>
+<p>Bibliotekarz chce przenieść listę lektur i prototyp wyświetlacza na inny komputer. Czat listy lektur zawiera notatki redakcyjne i skrypt do porządkowania odnośników. Czat prototypu zawiera kod HTML. Do monitu dołączono osobny obraz okładki.</p>
+<p>Bibliotekarz eksportuje oba czaty za pomocą <strong>Markdown</strong>, <strong lang="en">Chats</strong>, <strong lang="en">Original</strong> i <strong lang="en">Nested</strong>. Daje to kolejnemu redaktorowi możliwość sprawdzenia, dlaczego skrypt pomija niektóre wpisy. Bibliotekarz pobiera obraz okładki osobno i sprawdza, jakiej nazwy pliku oczekuje kod HTML.</p>
+<p>Szybka inspekcja ujawnia dwie kopie skryptu referencyjnego. Jeden zawiera importy, definicje funkcji i główną procedurę. Drugi zawiera tylko poprawioną funkcję sortowania. Bibliotekarz sprawdza ostateczny roboczy skrypt pod kątem kodu źródłowego przed przekazaniem go. Wybranie pliku z wyższym sufiksem spowodowałoby, że kolejny edytor otrzymałby niekompletny program.</p>
+<h2 id="verify-the-files-before-you-close-claude">Zweryfikuj pliki przed zamknięciem Claude.</h2>
+<ul>
+<li>Porównaj wyodrębnione pliki z wynikami, które zamierzałeś zachować.</li>
+<li>Sprawdź raport ZIP pod kątem brakujących czatów lub wpisu <strong lang="en">No artifacts</strong>.</li>
+<li>Otwórz plik źródłowy w edytorze tekstu i potwierdź jego pierwszą i ostatnią sekcję.</li>
+<li>Poszukaj odniesień do obrazów, arkuszy stylów, zestawów danych lub innych brakujących plików.</li>
+<li>Porównaj najnowszą wersję z wersją wyświetlaną w Claude.</li>
+<li>Zapisz osobną, ukończoną kopię, gdy wygląd jest równie ważny jak kod źródłowy.</li>
+</ul>
+<h2 id="how-do-i-label-the-final-artifact-revision">Jak oznaczyć ostateczną wersję artefaktu?</h2>
+<p>Zapisz wersje robocze osobno, a następnie nadaj jednej z recenzowanych kopii jasną nazwę. Na przykład <code>museum-map-review-2.svg</code> i <code>museum-map-approved.svg</code> wskażą kolejnemu projektantowi, którego pliku użyć. Sprawdź rzeczywisty tytuł i szczegół, który zmieniłeś w ostatniej wersji. Sama późniejsza nazwa pliku nie powie Ci, czy Claude odtworzył wcześniejszy szkic.</p>
+<h2 id="faq">Często zadawane pytania dotyczące pobierania artefaktów Claude</h2>
+<h3>Czy mogę pobrać wszystkie artefakty Claude w jednym pliku ZIP?</h3>
+<p>Możesz eksportować obsługiwane artefakty z wielu wybranych czatów jednocześnie. Pik odczytuje zawartość dostępną w tych konwersacjach. Sprawdź osobno bibliotekę artefaktów Claude'a pod kątem elementów znajdujących się poza wiadomościami.</p>
+<h3>Jak pobrać artefakty bez czatu?</h3>
+<p>W bibliotece Pik otwórz <strong lang="en">Advanced Options</strong>, wybierz <strong lang="en">Nested</strong> lub <strong lang="en">Flat</strong> i odznacz <strong lang="en">Chats</strong>. Wyeksportuj wybraną konwersację lub konwersacje. Zawartość wbudowana jest wyłączona, gdy transkrypcja jest wyłączona.</p>
+<h3>Dlaczego Pik wyświetla komunikat „Brak artefaktów”?</h3>
+<p>Czat może zawierać zwykłe bloki kodu, załącznik lub link do osobno przechowywanego artefaktu. Otwórz oryginalną odpowiedź, aby zobaczyć, który z nich posiadasz. Jeśli kod istnieje tylko w wiadomości, zapisz transkrypcję w formacie Markdown.</p>
+<h3>Czy wybranie opcji PDF zmienia moje artefakty w pliki PDF?</h3>
+<p>Format PDF kontroluje transkrypcję konwersacji. Oddzielne pliki artefaktów zachowują obsługiwane formaty źródłowe. W przypadku pliku PDF gotowego dokumentu należy użyć osobnego menu eksportu, jeśli jest dostępne.</p>
+<h3>Czy mogę pobrać artefakt React jako działającą stronę internetową?</h3>
+<p>Rozpoznany artefakt React może dostarczyć źródło JSX. Sprawdź jego importy, zasoby i zależności. W przypadku projektu oferującego samodzielny eksport HTML ta opcja może być odpowiednia dla kogoś, kto po prostu chce otworzyć wynik w przeglądarce.</p>
+<h3>Czy eksport konta Claude'a zawiera pliki artefaktów?</h3>
+<p><a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Przewodnik po eksporcie konta</a> firmy Anthropic opisuje listę artefaktów z linkami. Zapisz ważne pliki bezpośrednio, dopóki masz do nich dostęp. Link może przestać działać po zniknięciu artefaktu lub konta.</p>
+<h3>Czy mogę bezpłatnie wyeksportować artefakty z jednego czatu?</h3>
+<p>Tak. Plik ZIP zawierający tylko artefakty z pojedynczego czatu jest oddzielny od dziennego pliku PDF i limitu zbiorczego. Zaznaczenie wielu czatów powoduje użycie limitu eksportu zbiorczego, nawet jeśli pominiesz transkrypcje.</p>
+<aside aria-label="Powiązane poradniki" class="next"><p class="kicker">Powiązane poradniki</p><ul><li><a href="/pl/pobieranie-plikow-z-sesji-claude/">Zapisz pliki z sesji Claude Cowork i Claude Code</a></li><li><a href="/pl/claude-code-szczegolowy-zapis-rozmowy/">Jak wyeksportować szczegółowy zapis rozmowy z Claude Code</a></li></ul><a href="/pl/poradniki/">Wszystkie poradniki Pik →</a></aside>
+</article></main>
+<section aria-label="Instalacja" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Zapisz kolejną rozmowę z Claude za pomocą Pik</h2>
+<p>Wybierz potrzebne odpowiedzi i zapisz je w Chrome jako PDF, Markdown, JSON, tekst, CSV, XML lub PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=pl-download-claude-artifacts" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Dodaj do Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/pl/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Rozszerzenie Chrome do pobierania czatów z Claude.ai jako PDF, Markdown, JSON, zwykły tekst, CSV, XML lub PNG.</p>
+    </div>
+    <div>
+      <h2>Instalacja</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=pl-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Rozszerzenie Chrome</a>
+    </div>
+    <div>
+      <h2>Produkt</h2>
+      <a href="/pl/funkcje/">Funkcje</a>
+      <a href="/pl/formaty/">Formaty</a>
+      <a href="/pl/eksport-wszystkich-czatow-claude/">Eksport wszystkich czatów</a>
+      <a href="/pl/jak-to-dziala/">Jak to działa</a>
+    </div>
+    <div>
+      <h2>Poradniki</h2>
+      <a href="/pl/poradniki/">Wszystkie poradniki Pik</a>
+      <a href="/pl/jak-pobrac-czat-claude/">Jak pobrać czat Claude</a>
+      <a href="/pl/jak-eksportowac-czat-claude/">Jak eksportować czat Claude</a>
+      <a href="/pl/eksport-czatu-claude/">Eksport czatu Claude</a>
+      <a href="/pl/ekstraktor-rozmow-claude/">Ekstraktor rozmów Claude</a>
+      <a href="/pl/eksport-rozmowy-claude-code/">Eksport rozmowy Claude Code</a>
+      <a href="/pl/czat-claude-do-pdf/">Czat Claude jako PDF</a>
+      <a href="/pl/eksport-czatu-claude-do-pdf/">Eksport czatu Claude do PDF</a>
+      <a href="/pl/eksport-czatu-claude-desktop/">Eksport czatu Claude Desktop</a>
+      <a href="/pl/eksport-rozmowy-claude/">Eksport rozmowy Claude</a>
+      <a href="/pl/jak-zapisac-rozmowe-claude/">Jak zapisać rozmowę Claude</a>
+      <a href="/pl/pobierz-rozmowe-claude/">Pobierz rozmowę Claude</a>
+    </div>
+    <div>
+      <h2>Informacje prawne</h2>
+      <a href="/pl/o-nas/">O nas</a>
+      <a href="/pl/o-nas/#contact">Kontakt</a>
+      <a href="/privacy/" hreflang="en">Prywatność (po angielsku)</a>
+      <a href="/terms/" hreflang="en">Regulamin (po angielsku)</a>
+      <a href="/refund/" hreflang="en">Zwroty (po angielsku)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Wszelkie prawa zastrzeżone.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Polityka prywatności (po angielsku)</a>
+      <a href="/terms/" hreflang="en">Regulamin (po angielsku)</a>
+      <a href="/refund/" hreflang="en">Zwroty (po angielsku)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/download-claude-artifacts/" hreflang="en" lang="en">English</a> <a href="/de/claude-artefakte-herunterladen/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/telecharger-artefacts-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/descargar-artefactos-claude/" hreflang="es" lang="es">Español</a> <a href="/it/scaricare-artefatti-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/baixar-artefatos-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-artefacten-downloaden/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/ladda-ner-claude-artefakter/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/laste-ned-claude-artefakter/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/download-claude-artefakter/" hreflang="da" lang="da">Dansk</a> <a href="/fi/lataa-claude-artefaktit/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/pobieranie-artefaktow-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/stazeni-artefaktu-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/stiahnutie-artefaktov-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-artefaktumok-letoltese/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/descarcare-artefacte-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/download-claude-artifacts/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-artifacts-dosyalarini-indirme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/download-claude-artifacts/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/download-claude-artifacts/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/download-claude-artifacts/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/download-claude-artifacts/" hreflang="he" lang="he">עברית</a> <a href="/ar/download-claude-artifacts/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Tworzenie kopii zapasowych na Dysku Google jest opcjonalne. Pik to niezależne rozszerzenie Chrome. Claude jest znakiem towarowym firmy Anthropic, PBC. Pomoc: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

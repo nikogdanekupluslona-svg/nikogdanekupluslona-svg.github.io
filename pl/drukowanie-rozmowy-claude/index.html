@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak wydrukować rozmowę z Claude lub same odpowiedzi</title>
+<meta name="description" content="Wydrukuj cały czat lub wybrane odpowiedzi, ukryj nazwy i godziny, sprawdź układ stron i zobacz, kiedy eksport zużywa limit PDF.">
+<link rel="canonical" href="https://chat-downloader.com/pl/drukowanie-rozmowy-claude/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chat-drucken/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/imprimer-conversation-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/imprimir-chat-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/stampare-chat-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/imprimir-conversa-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-chat-afdrukken/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/skriv-ut-claude-chatt/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/skrive-ut-claude-samtale/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/udskriv-claude-samtale/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/tulosta-claude-keskustelu/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/drukowanie-rozmowy-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/tisk-konverzace-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/tlac-konverzacie-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-cseveges-nyomtatasa/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/imprimare-conversatie-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbeti-yazdirma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/how-to-print-a-claude-conversation/">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Jak wydrukować rozmowę z Claude lub same odpowiedzi">
+<meta property="og:description" content="Wydrukuj cały czat lub wybrane odpowiedzi, ukryj nazwy i godziny, sprawdź układ stron i zobacz, kiedy eksport zużywa limit PDF.">
+<meta property="og:url" content="https://chat-downloader.com/pl/drukowanie-rozmowy-claude/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/pl/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Eksportuj czaty i projekty · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jak wydrukować rozmowę z Claude lub same odpowiedzi">
+<meta name="twitter:description" content="Wydrukuj cały czat lub wybrane odpowiedzi, ukryj nazwy i godziny, sprawdź układ stron i zobacz, kiedy eksport zużywa limit PDF.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/pl/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Eksportuj czaty i projekty · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Jak wydrukować rozmowę z Claude lub same odpowiedzi","description":"Wydrukuj cały czat lub wybrane odpowiedzi, ukryj nazwy i godziny, sprawdź układ stron i zobacz, kiedy eksport zużywa limit PDF.","inLanguage":"pl","articleSection":"PDF i drukowanie","mainEntityOfPage":"https://chat-downloader.com/pl/drukowanie-rozmowy-claude/","url":"https://chat-downloader.com/pl/drukowanie-rozmowy-claude/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/pl/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/pl/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/pl/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy mogę wydrukować konwersację z Claude bez rozszerzenia?","acceptedAnswer":{"@type":"Answer","text":"Tak. Otwórz konwersację w Chrome i użyj skrótu drukowania. Jeśli potrzebujesz tylko krótkiego fragmentu, skopiuj go do pustego dokumentu i wydrukuj. Sprawdź podgląd pod kątem brakujących wierszy i niepożądanych elementów strony."}},{"@type":"Question","name":"Jak wydrukować jedną odpowiedź Claude'a bez mojego pytania?","acceptedAnswer":{"@type":"Answer","text":"W Pik otwórz Select individual messages…, wybierz None i sprawdź odpowiedź. Wybierz PDF, kliknij Download i włącz Message text only. Użyj With text (via Print) i wybierz drukarkę w Chrome."}},{"@type":"Question","name":"Dlaczego w moim materiale nadal jest napisane Claude?","acceptedAnswer":{"@type":"Answer","text":"Hide role icons pozostawia nazwiska mówców na miejscu. Włącz Message text only, aby usunąć nagłówki mówców. Jeśli nazwisko występuje w treści odpowiedzi, edytuj ten fragment osobno."}},{"@type":"Question","name":"Czy mogę zachować numery stron po usunięciu wszystkich etykiet?","acceptedAnswer":{"@type":"Answer","text":"Układ Message text only w Pik usuwa numery stron wraz z nagłówkami. W przypadku numerowanego materiału informacyjnego bez nazwisk prelegentów, skopiuj tekst do edytora dokumentów i dodaj tam numery stron."}},{"@type":"Question","name":"Czy anulowanie okna drukowania przywraca możliwość swobodnego eksportu?","acceptedAnswer":{"@type":"Answer","text":"Nie. Otwarcie podglądu jest wliczane do opcji „Wolny”. Anulowanie w Pik przed otwarciem podglądu pozwala na powrót i zmianę wyboru. Jeśli okno dialogowe Chrome jest już otwarte, zachowaj kartę podglądu do kolejnej próby."}},{"@type":"Question","name":"Jak ponownie wydrukować po zamknięciu okna dialogowego?","acceptedAnswer":{"@type":"Answer","text":"Kliknij Print again na otwartej karcie podglądu w Pik. Jeśli odświeżyłeś lub zamknąłeś kartę, a zadanie wygasło, wróć do czatu Claude'a i rozpocznij nowy eksport."}},{"@type":"Question","name":"Co się stanie, jeśli drukarka odetnie tabelę?","acceptedAnswer":{"@type":"Answer","text":"Sprawdź rozmiar papieru, wypróbuj orientację poziomą i ponownie spójrz na komórki znajdujące się najdalej na prawo. Jeśli w podglądzie brakuje tej samej kolumny, skorzystaj z Przewodnika rozwiązywania problemów z plikami PDF Claude, aby sprawdzić kod źródłowy i układ strony przed wydrukowaniem kolejnej kopii."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://chat-downloader.com/pl/"},{"@type":"ListItem","position":2,"name":"Poradniki","item":"https://chat-downloader.com/pl/poradniki/"},{"@type":"ListItem","position":3,"name":"Jak wydrukować rozmowę z Claude lub same odpowiedzi","item":"https://chat-downloader.com/pl/drukowanie-rozmowy-claude/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/pl/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/pl/jak-pobrac-czat-claude/">Pobieranie</a><a href="/pl/jak-eksportowac-czat-claude/">Eksport</a><a href="/pl/eksport-wszystkich-czatow-claude/">Wszystkie czaty</a><a href="/pl/formaty/">Formaty</a><a href="/pl/poradniki/">Poradniki</a><a href="/pl/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=pl-how-to-print-a-claude-conversation" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Dodaj do Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=pl-how-to-print-a-claude-conversation" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Dodaj do Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Język: Polski"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Polski</span><span class="lang-code" aria-hidden="true">pl</span></summary><ul><li><a href="/how-to-print-a-claude-conversation/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chat-drucken/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/imprimer-conversation-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/imprimir-chat-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/stampare-chat-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/imprimir-conversa-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-chat-afdrukken/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/skriv-ut-claude-chatt/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/skrive-ut-claude-samtale/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/udskriv-claude-samtale/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/tulosta-claude-keskustelu/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/drukowanie-rozmowy-claude/" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="/cs/tisk-konverzace-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/tlac-konverzacie-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-cseveges-nyomtatasa/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/imprimare-conversatie-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/how-to-print-a-claude-conversation/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbeti-yazdirma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/how-to-print-a-claude-conversation/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/how-to-print-a-claude-conversation/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/how-to-print-a-claude-conversation/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/how-to-print-a-claude-conversation/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/how-to-print-a-claude-conversation/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Ścieżka nawigacji" class="crumbs"><a href="/pl/">Strona główna</a> / <a href="/pl/poradniki/">Poradniki</a> / Jak wydrukować rozmowę z Claude lub same odpowiedzi</nav><main id="main"><article class="band prose">
+<p class="article-meta">Ostatnia aktualizacja <time datetime="2026-12-18">grudzień 2026</time> · PDF i drukowanie · Czas czytania 9 min</p>
+<h1 class="page-h1">Jak wydrukować rozmowę z Claude lub same odpowiedzi</h1>
+<p class="lead">Aby wydrukować rozmowę Claude, otwórz czat w Chrome i naciśnij <strong lang="en">Ctrl+P</strong> w systemie Windows lub Linux albo <strong lang="en">Command+P</strong> na komputerze Mac. Przed wydrukowaniem sprawdź podgląd. Jeśli chcesz zobaczyć tylko odpowiedzi Claude'a, otwórz Pik, wybierz <strong>PDF</strong>, a następnie <strong lang="en">With text (via Print)</strong> i <strong lang="en">Claude replies only</strong>.</p>
+<aside aria-label="Pik 1.24.1 do Chrome na komputerze" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 do Chrome na komputerze</strong><span>Używasz Download Claude conversations 1.16.2? Niektóre funkcje w tym poradniku wymagają nowszej wersji. W Chrome sprawdzisz wersję w sekcji Rozszerzenia → Zarządzaj rozszerzeniami.</span></div></aside>
+<nav aria-label="Na tej stronie" class="toc"><p>Na tej stronie</p><ol><li><a href="#print-directly-from-chrome">Drukowanie bezpośrednio z Chrome</a></li><li><a href="#print-from-pik-in-six-steps">Drukowanie z Pik w sześciu krokach</a></li><li><a href="#print-only-claude-s-answers">Drukuj tylko odpowiedzi Claude'a</a></li><li><a href="#remove-labels-dates-and-the-chat-title">Usuń etykiety, daty i tytuł czatu</a></li><li><a href="#choose-a-layout-that-works-on-paper">Wybierz układ, który sprawdzi się na papierze</a></li><li><a href="#example-of-a-workshop-handout">Przykład materiałów warsztatowych</a></li><li><a href="#check-the-preview-before-making-extra-copies">Sprawdź podgląd przed wykonaniem dodatkowych kopii.</a></li><li><a href="#print-a-page-range-from-a-longer-transcript">Wydrukuj zakres stron z dłuższego transkryptu</a></li><li><a href="#faq">Często zadawane pytania dotyczące drukowania konwersacji z Claude</a></li></ol></nav>
+<h2 id="print-directly-from-chrome">Drukowanie bezpośrednio z Chrome</h2>
+<p>Zacznij od przeglądarki, jeśli chcesz szybko skopiować krótką wymianę zdań. Otwórz rozmowę na claude.ai, poczekaj na zakończenie ostatniej odpowiedzi i zapamiętaj ostatnie zdanie. Naciśnij skrót drukowania, wybierz drukarkę i sprawdź ostatnią stronę, aby znaleźć to zdanie. <a href="https://support.google.com/chrome/answer/1069693?hl=en">Instrukcje drukowania w przeglądarce Google Chrome</a> obejmują ustawienia skrótów i miejsc docelowych.</p>
+<p>Spójrz również na pierwszą stronę. Czy widzisz pytanie, które nadaje sens odpowiedzi? Czy tekst mieści się w granicach papieru? Jeśli oba końce są na swoim miejscu i strony wyglądają dobrze, kliknij <strong>Drukuj</strong>. Możesz zakończyć tutaj.</p>
+<p>Jeśli podgląd zawiera elementy sterujące, pomija część czatu lub zajmuje kilka stron na materiał, który chcesz wyrzucić, anuluj go. Masz dwie praktyczne opcje.</p>
+<ul>
+<li>W przypadku jednego lub dwóch akapitów zaznacz tekst myszką, skopiuj go do pustego dokumentu i wydrukuj z tego miejsca. Pozwala to również dodać nagłówek, poprawić literówkę lub zostawić miejsce na odręczne odpowiedzi.</li>
+<li>W przypadku kilku pełnych wiadomości skorzystaj z selektora wiadomości Pik. Pik tworzy oddzielny dokument z konwersacji, dzięki czemu możesz wybrać, które wymiany mają zostać wydrukowane i ile miejsca zajmują.</li>
+</ul>
+<h2 id="print-from-pik-in-six-steps">Drukowanie z Pik w sześciu krokach</h2>
+<p>Pik używa tego samego okna do drukowania na papierze i zapisywania pliku PDF. Ustawienie <strong>PDF</strong> otwiera to okno. Możesz wysłać dokument bezpośrednio do drukarki fizycznej bez wcześniejszego zapisywania pliku.</p>
+<p><strong>W Pik Free otwarcie podglądu wydruku powoduje jeden eksport, nawet jeśli anulujesz w Chrome.</strong> Wybierz wiadomości i układ przed otwarciem. Możesz ponownie otworzyć okno drukowania z tej samej karty podglądu na żywo.</p>
+<ol>
+<li>Otwórz rozmowę w Chrome. Kliknij <strong lang="en">Export chat</strong> lub ptaszka Pik na czacie. W <strong lang="en">This chat</strong> sprawdź tytuł, aby upewnić się, że wątek jest właściwy.</li>
+<li>Ustaw <strong lang="en">Messages</strong> na <strong lang="en">All</strong>, jeśli chcesz wybrać między pytaniami a odpowiedziami w następnym oknie. Aby uzyskać kilka konkretnych tur, kliknij <strong lang="en">Select individual messages…</strong> i zaznacz te, które chcesz.</li>
+<li>Wybierz <strong>PDF</strong> pod <strong lang="en">Format</strong> i kliknij <strong lang="en">Download</strong>. W oknie <strong lang="en">Export to PDF</strong> wybierz <strong lang="en">With text (via Print)</strong>.</li>
+<li>Zaznacz <strong lang="en">Messages</strong> ponownie. Wybierz <strong lang="en">Entire conversation</strong>, <strong lang="en">Claude replies only</strong> lub <strong lang="en">My messages only</strong>, w zależności od potrzeb. Wybrana grupa z obydwoma mówcami wyświetla się jako <strong lang="en">Selected messages</strong>.</li>
+<li>Aby uzyskać czysty wydruk, włącz <strong lang="en">Message text only</strong>. Otwórz <strong lang="en">Page and font</strong>, dopasuj <strong lang="en">Page size</strong> do papieru w podajniku i wybierz <strong lang="en">Light</strong>. Kliknij <strong lang="en">Open print window</strong>.</li>
+<li>W Chrome wybierz drukarkę jako docelową, nawet jeśli wskazówka na karcie Pik sugeruje zapisanie pliku PDF. Sprawdź liczbę stron, rozmiar papieru, liczbę kopii i orientację. Kliknij <strong>Drukuj</strong>.</li>
+</ol>
+<p>Jeśli w kroku piątym widzisz <strong lang="en">Download PDF</strong>, sprawdź typ pliku PDF. <strong lang="en">As image (instant download)</strong> tworzy plik z obrazami stron. Przełącz na <strong lang="en">With text (via Print)</strong>, aby przejść bezpośrednio do ustawień drukarki.</p>
+<figure class="in-guide-shot"><div style="width:min(100%,424px)"><img alt="Ustawienia drukowania z zaznaczonymi opcjami „Tylko odpowiedzi Claude” i „Tylko tekst wiadomości”" decoding="async" height="856" loading="lazy" src="/assets/pik/pl/pdf.png" style="position:static;width:100%;height:auto" width="848"/></div><figcaption>Wybierz opcję „Tylko odpowiedzi Claude'a”, aby usunąć monity. Opcja „Tylko tekst wiadomości” usuwa również tytuł, daty i etykiety autora.</figcaption></figure><h2 id="print-only-claude-s-answers">Drukuj tylko odpowiedzi Claude'a</h2>
+<p>Istnieją dwie różne decyzje. Po pierwsze, czyje wiadomości powinny się pojawić? Po drugie, czy czytelnik powinien widzieć nazwiska prelegentów, daty i tytuł rozmowy? Ustaw je niezależnie.</p>
+<table>
+<thead>
+<tr>
+<th>Co chcesz na papierze</th>
+<th>Wiadomości</th>
+<th>Tylko tekst wiadomości</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zapis tego, kto co powiedział</td>
+<td>Cała rozmowa</td>
+<td>Wyłączone</td>
+</tr>
+<tr>
+<td>Zestaw odpowiedzi z datami i etykietami</td>
+<td>Tylko odpowiedzi Claude'a</td>
+<td>Wyłączone</td>
+</tr>
+<tr>
+<td>Ulotka z samymi odpowiedziami</td>
+<td>Tylko odpowiedzi Claude'a</td>
+<td>Włączone</td>
+</tr>
+<tr>
+<td>Lista twoich własnych podpowiedzi</td>
+<td>Tylko moje wiadomości</td>
+<td>Włączone</td>
+</tr>
+<tr>
+<td>Jeden ukończony szkic</td>
+<td>Wybierz tę odpowiedź indywidualnie</td>
+<td>Włączone</td>
+</tr>
+</tbody>
+</table>
+<p><strong lang="en">Claude replies only</strong> zawiera wcześniejsze próby. Jeśli poprosiłeś o wersję skróconą, wersję formalną i wersję ostateczną z jedną poprawką, filtr może wyświetlić wszystkie trzy. W przypadku ukończonego szkicu otwórz <strong lang="en">Select individual messages…</strong>, kliknij <strong lang="en">None</strong> i zaznacz tylko odpowiedź zawierającą poprawioną kopię. Przeczytaj pierwszy wiersz i ostatni akapit, zanim się na niego zdecydujesz.</p>
+<p>W przypadku odpowiedzi, która zaczyna się od niewyjaśnionego odniesienia do drugiej opcji, dołącz pytanie definiujące te opcje. Możesz też skopiować odpowiedź do dokumentu i dodać opisowy nagłówek. Kartka papieru traci kontekst, który można odzyskać, przewijając w górę czatu.</p>
+<p>Zobacz <a href="/pl/eksport-wybranych-wiadomosci-claude/">jak wybierać pojedyncze wiadomości Claude</a>, aby dowiedzieć się, jak zachować kilka wymian z różnych części wątku.</p>
+<h2 id="remove-labels-dates-and-the-chat-title">Usuń etykiety, daty i tytuł czatu</h2>
+<p>W Pik <strong lang="en">Message text only</strong> usuwa nagłówki prelegentów, tytuł, daty, spis treści, link do konwersacji, numery stron i dodatki, takie jak oddzielne bloki artefaktów. Zachowuje formatowanie obsługiwanej zawartości wiadomości, w tym nagłówków, list i tabel. Jest to przydatne w przypadku listy rzeczy do spakowania lub zestawu instrukcji warsztatowych.</p>
+<p>Pozostaw przełącznik wyłączony, jeśli potrzebujesz tytułu, numerów stron lub nazwisk autorów. Nadal możesz zmniejszyć bałagan.</p>
+<ul>
+<li>Pod <strong lang="en">Labels and dates</strong> wybierz <strong lang="en">Hidden</strong> dla <strong lang="en">Dates</strong>, aby usunąć daty dokumentu. Wyłącz <strong lang="en">Message timestamps</strong> osobno, aby usunąć godziny obok poszczególnych wiadomości.</li>
+<li>Zaznacz <strong lang="en">Hide role icons</strong>, aby usunąć małe ikony. Nazwiska prelegentów pozostają, co ułatwia czytelnikom śledzenie wymiany zdań.</li>
+<li>Wyczyść <strong lang="en">Your name</strong>, <strong lang="en">Your email</strong> i <strong lang="en">Conversation link</strong>, jeśli te dane nie mają miejsca w ulotce. Sprawdź <strong lang="en">Content title</strong> pod nazwami projektów lub klientów.</li>
+<li>Pod <strong lang="en">Contents and extras</strong> wyłącz <strong lang="en">Table of contents</strong>, aby uzyskać krótki wydruk. Przejrzyj <strong lang="en">Thinking</strong>, <strong lang="en">Artifacts</strong>, <strong lang="en">Web sources (search + citations)</strong> i <strong lang="en">Tool steps</strong> przed wydrukowaniem dla kogoś innego.</li>
+</ul>
+<p>Te ustawienia mają wpływ na dokument wokół wiadomości. Imię, adres e-mail lub cytat, który Claude powtarza w odpowiedzi, nadal jest częścią tekstu. Przeczytaj samą odpowiedź przed rozesłaniem kopii.</p>
+<h2 id="choose-a-layout-that-works-on-paper">Wybierz układ, który sprawdzi się na papierze</h2>
+<p>Zacznij od marginesów <strong lang="en">Portrait</strong>, <strong lang="en">Normal</strong>, motywu <strong lang="en">Light</strong> i rozmiaru czcionki <strong>100%</strong> dla zwykłej prozy. Wybierz <strong>LETTER</strong> dla papieru US Letter lub <strong>A4</strong> dla papieru A4. Dopasowanie arkusza do tacy ma największe znaczenie, gdy tabela lub diagram sięga już krawędzi.</p>
+<p>Dostosuj układ do sposobu, w jaki ktoś będzie korzystał z wydruku.</p>
+<table>
+<thead>
+<tr>
+<th>Użytkowanie</th>
+<th>Punkt wyjścia</th>
+<th>Co sprawdzić w podglądzie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Korekta wersji roboczej</td>
+<td>Szerokie marginesy, 110% czcionki</td>
+<td>Miejsce obok akapitów na notatki</td>
+</tr>
+<tr>
+<td>Postępowanie zgodnie z listą kontrolną na stojąco</td>
+<td>120% czcionki, jasny motyw</td>
+<td>Każda instrukcja jest czytelna z odległości wyciągniętej ręki</td>
+</tr>
+<tr>
+<td>Porównywanie kilku kolumn</td>
+<td>Poziomo, wąskie marginesy</td>
+<td>Ostatnia kolumna i jej jednostki są widoczne</td>
+</tr>
+<tr>
+<td>Przeglądanie wywiadu</td>
+<td>Nazwiska mówców i numery stron</td>
+<td>Pytania i odpowiedzi można łatwo sparować</td>
+</tr>
+</tbody>
+</table>
+<p>Pik oferuje marginesy 10 mm, 18 mm i 28 mm dla <strong lang="en">Narrow</strong>, <strong lang="en">Normal</strong> i <strong lang="en">Wide</strong>. Drukarka może mieć własne ograniczenia w pobliżu krawędzi. W przypadku tabeli, przed zmniejszeniem czcionki, wypróbuj orientację poziomą. W przypadku poprawek odręcznych, szerszy margines często pomaga bardziej niż dwukrotne ustawienie odstępu między wierszami.</p>
+<p>Jeśli krótka wymiana zdań ciągle zaczyna się na nowej stronie, otwórz <strong lang="en">Contents and extras</strong> i wyczyść <strong lang="en">Page break on each prompt</strong>. Pozostaw to ustawienie włączone, gdy każdy monit rozpoczyna osobne ćwiczenie, które planujesz rozdać indywidualnie. To ustawienie dotyczy monitów, więc sama seria odpowiedzi nie da ci jednego ćwiczenia na arkusz.</p>
+<h2 id="example-of-a-workshop-handout">Przykład materiałów warsztatowych</h2>
+<p>Wyobraź sobie rozmowę o zorganizowaniu sąsiedzkiej wymiany książek. Pierwsza odpowiedź wymienia możliwe miejsca. Druga proponuje harmonogram. Zmieniasz godzinę otwarcia, a Claude dostarcza poprawiony harmonogram, a następnie osobną listę kontrolną dla wolontariuszy. Potrzebujesz kopii dla każdej osoby obsługującej drzwi.</p>
+<ol>
+<li>Wybierz poprawiony harmonogram i listę kontrolną dla wolontariuszy. Pomiń wcześniejszy harmonogram. Dwie różne godziny otwarcia na jednej kartce mogą spowodować, że wolontariusze przyjdą do miejsca godzinę wcześniej.</li>
+<li>Włącz <strong lang="en">Message text only</strong>. Przeczytaj obie odpowiedzi razem. Jeśli lista kontrolna odnosi się do tabeli z poprzedniej odpowiedzi, zdecyduj, czy uwzględnić tę tabelę, czy dodać wiersz w edytorze dokumentów.</li>
+<li>Wybierz jasny motyw i orientację pionową. Sprawdź, gdzie zaczyna się lista kontrolna w podglądzie. Jeśli są dwie strony, sprawdź, czy osoby muszą zapoznać się z obiema listami jednocześnie, zanim wybiorą drukowanie dwustronne.</li>
+<li>Wydrukuj jedną kopię. Umieść go na stole odprawy i sprawdź, czy łatwo znaleźć czas, lokalizację i pierwsze zadanie. Podczas sprawdzania pozostaw otwartą kartę podglądu Pik.</li>
+<li>Użyj <strong lang="en">Print again</strong> z tej karty dla pozostałych kopii. Jeśli chcesz zmienić treść, <a href="/pl/claude-do-worda-i-dokumentow-google/">przenieś najpierw wersję roboczą do Worda lub Dokumentów Google</a>.</li>
+</ol>
+<h2 id="check-the-preview-before-making-extra-copies">Sprawdź podgląd przed wykonaniem dodatkowych kopii.</h2>
+<p>Podgląd w Chrome pokazuje podziały stron dla wybranego miejsca docelowego. Zmiana drukarki, rozmiaru papieru lub skali może przenieść nagłówek lub listę na inną stronę. Wykonaj ostateczne sprawdzenie po wybraniu drukarki.</p>
+<ul>
+<li><strong>Pierwsza strona.</strong> Poszukaj prywatnego tytułu, niechcianej daty lub całej strony treści przed pierwszą odpowiedzią.</li>
+<li><strong>Środkowe strony.</strong> Znajdź najszerszą tabelę i najdłuższy wiersz kodu. Sprawdź zarówno prawą krawędź, jak i przejście między arkuszami.</li>
+<li><strong>Ostatnia strona.</strong> Porównaj ostatnią pełną instrukcję z czatem. Jeśli na nowym arkuszu pojawia się tylko kilka słów, spróbuj niewielkiej zmiany skali wydruku, jeśli drukarka ją oferuje.</li>
+<li><strong>Marginesy.</strong> Jeśli przeglądarka dodaje datę lub adres URL, poszukaj opcji <strong>Nagłówki i stopki</strong> w oknie dialogowym drukowania i wyłącz ją. <a href="https://developer.chrome.com/blog/print-margins">Przewodnik po marginesach stron w Chrome</a> wyjaśnia, jak nagłówki przeglądarki współdziałają z ustawieniami dokumentu.</li>
+</ul>
+<p>W Pik Free pliki PDF i czaty zapisane w zbiorczym pliku ZIP mają dzienną liczbę trzech czatów. Nowy podgląd jest liczony ponownie, nawet dla tej samej rozmowy. Drukowanie dodatkowych kopii z istniejącej karty korzysta z dokumentu, który już przygotowałeś. Pozostaw tę kartę otwartą do zakończenia i unikaj jej odświeżania.</p>
+<h2 id="print-a-page-range-from-a-longer-transcript">Wydrukuj zakres stron z dłuższego transkryptu</h2>
+<p>Zakres stron jest przydatny, gdy masz już otwarty odpowiedni dokument i potrzebujesz dodatkowej kopii określonej sekcji. Załóżmy, że lista kontrolna wolontariusza zajmuje strony czwartą i piątą dłuższego pakietu, a koordynator potrzebuje jednej dodatkowej kopii. Kliknij <strong lang="en">Print again</strong> na otwartej karcie podglądu Pik, wybierz drukarkę i poszukaj kontrolki zakresu stron w oknie dialogowym drukowania.</p>
+<p>Sprawdź pozycje stron w podglądzie po wybraniu ostatecznego rozmiaru i skali papieru. Policz od pierwszego arkusza treści, w tym strony tytułowej lub spisu treści. Znajdź ponownie pierwszą instrukcję i ostatni element listy kontrolnej przed wprowadzeniem zakresu. Jeśli drukarka oferuje drukowanie dwustronne, sprawdź, czy chcesz, aby te strony leżały na biurku tyłem do siebie, czy obok siebie.</p>
+<p>Przeczytaj materiał tuż nad i pod listą kontrolną. Zakres stron obejmuje wszystko na każdej wybranej stronie. Jeśli na dole ostatniego arkusza znajdują się również prywatne notatki organizatora, wróć do selektora wiadomości i przygotuj wersję zawierającą tylko listę kontrolną. Aby dodać notatkę w odpowiedzi na listę kontrolną, edytuj kopię w edytorze dokumentów przed drukowaniem.</p>
+<h2 id="faq">Często zadawane pytania dotyczące drukowania konwersacji z Claude</h2>
+<h3>Czy mogę wydrukować konwersację z Claude bez rozszerzenia?</h3>
+<p>Tak. Otwórz konwersację w Chrome i użyj skrótu drukowania. Jeśli potrzebujesz tylko krótkiego fragmentu, skopiuj go do pustego dokumentu i wydrukuj. Sprawdź podgląd pod kątem brakujących wierszy i niepożądanych elementów strony.</p>
+<h3>Jak wydrukować jedną odpowiedź Claude'a bez mojego pytania?</h3>
+<p>W Pik otwórz <strong lang="en">Select individual messages…</strong>, wybierz <strong lang="en">None</strong> i sprawdź odpowiedź. Wybierz <strong>PDF</strong>, kliknij <strong lang="en">Download</strong> i włącz <strong lang="en">Message text only</strong>. Użyj <strong lang="en">With text (via Print)</strong> i wybierz drukarkę w Chrome.</p>
+<h3>Dlaczego w moim materiale nadal jest napisane Claude?</h3>
+<p><strong lang="en">Hide role icons</strong> pozostawia nazwiska mówców na miejscu. Włącz <strong lang="en">Message text only</strong>, aby usunąć nagłówki mówców. Jeśli nazwisko występuje w treści odpowiedzi, edytuj ten fragment osobno.</p>
+<h3>Czy mogę zachować numery stron po usunięciu wszystkich etykiet?</h3>
+<p>Układ <strong lang="en">Message text only</strong> w Pik usuwa numery stron wraz z nagłówkami. W przypadku numerowanego materiału informacyjnego bez nazwisk prelegentów, skopiuj tekst do edytora dokumentów i dodaj tam numery stron.</p>
+<h3>Czy anulowanie okna drukowania przywraca możliwość swobodnego eksportu?</h3>
+<p>Nie. Otwarcie podglądu jest wliczane do opcji „Wolny”. Anulowanie w Pik przed otwarciem podglądu pozwala na powrót i zmianę wyboru. Jeśli okno dialogowe Chrome jest już otwarte, zachowaj kartę podglądu do kolejnej próby.</p>
+<h3>Jak ponownie wydrukować po zamknięciu okna dialogowego?</h3>
+<p>Kliknij <strong lang="en">Print again</strong> na otwartej karcie podglądu w Pik. Jeśli odświeżyłeś lub zamknąłeś kartę, a zadanie wygasło, wróć do czatu Claude'a i rozpocznij nowy eksport.</p>
+<h3>Co się stanie, jeśli drukarka odetnie tabelę?</h3>
+<p>Sprawdź rozmiar papieru, wypróbuj orientację poziomą i ponownie spójrz na komórki znajdujące się najdalej na prawo. Jeśli w podglądzie brakuje tej samej kolumny, skorzystaj z <a href="/pl/problemy-z-eksportem-claude-do-pdf/">Przewodnika rozwiązywania problemów z plikami PDF Claude</a>, aby sprawdzić kod źródłowy i układ strony przed wydrukowaniem kolejnej kopii.</p>
+<aside aria-label="Powiązane poradniki" class="next"><p class="kicker">Powiązane poradniki</p><ul><li><a href="/pl/eksport-wybranych-wiadomosci-claude/">Eksport wybranych wiadomości, odpowiedzi i promptów z Claude</a></li><li><a href="/pl/problemy-z-eksportem-claude-do-pdf/">Jak naprawić błędy eksportu z Claude do PDF</a></li></ul><a href="/pl/poradniki/">Wszystkie poradniki Pik →</a></aside>
+</article></main>
+<section aria-label="Instalacja" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Zapisz kolejną rozmowę z Claude za pomocą Pik</h2>
+<p>Wybierz potrzebne odpowiedzi i zapisz je w Chrome jako PDF, Markdown, JSON, tekst, CSV, XML lub PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=pl-how-to-print-a-claude-conversation" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Dodaj do Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/pl/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Rozszerzenie Chrome do pobierania czatów z Claude.ai jako PDF, Markdown, JSON, zwykły tekst, CSV, XML lub PNG.</p>
+    </div>
+    <div>
+      <h2>Instalacja</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=pl-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Rozszerzenie Chrome</a>
+    </div>
+    <div>
+      <h2>Produkt</h2>
+      <a href="/pl/funkcje/">Funkcje</a>
+      <a href="/pl/formaty/">Formaty</a>
+      <a href="/pl/eksport-wszystkich-czatow-claude/">Eksport wszystkich czatów</a>
+      <a href="/pl/jak-to-dziala/">Jak to działa</a>
+    </div>
+    <div>
+      <h2>Poradniki</h2>
+      <a href="/pl/poradniki/">Wszystkie poradniki Pik</a>
+      <a href="/pl/jak-pobrac-czat-claude/">Jak pobrać czat Claude</a>
+      <a href="/pl/jak-eksportowac-czat-claude/">Jak eksportować czat Claude</a>
+      <a href="/pl/eksport-czatu-claude/">Eksport czatu Claude</a>
+      <a href="/pl/ekstraktor-rozmow-claude/">Ekstraktor rozmów Claude</a>
+      <a href="/pl/eksport-rozmowy-claude-code/">Eksport rozmowy Claude Code</a>
+      <a href="/pl/czat-claude-do-pdf/">Czat Claude jako PDF</a>
+      <a href="/pl/eksport-czatu-claude-do-pdf/">Eksport czatu Claude do PDF</a>
+      <a href="/pl/eksport-czatu-claude-desktop/">Eksport czatu Claude Desktop</a>
+      <a href="/pl/eksport-rozmowy-claude/">Eksport rozmowy Claude</a>
+      <a href="/pl/jak-zapisac-rozmowe-claude/">Jak zapisać rozmowę Claude</a>
+      <a href="/pl/pobierz-rozmowe-claude/">Pobierz rozmowę Claude</a>
+    </div>
+    <div>
+      <h2>Informacje prawne</h2>
+      <a href="/pl/o-nas/">O nas</a>
+      <a href="/pl/o-nas/#contact">Kontakt</a>
+      <a href="/privacy/" hreflang="en">Prywatność (po angielsku)</a>
+      <a href="/terms/" hreflang="en">Regulamin (po angielsku)</a>
+      <a href="/refund/" hreflang="en">Zwroty (po angielsku)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Wszelkie prawa zastrzeżone.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Polityka prywatności (po angielsku)</a>
+      <a href="/terms/" hreflang="en">Regulamin (po angielsku)</a>
+      <a href="/refund/" hreflang="en">Zwroty (po angielsku)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/how-to-print-a-claude-conversation/" hreflang="en" lang="en">English</a> <a href="/de/claude-chat-drucken/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/imprimer-conversation-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/imprimir-chat-claude/" hreflang="es" lang="es">Español</a> <a href="/it/stampare-chat-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/imprimir-conversa-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-chat-afdrukken/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/skriv-ut-claude-chatt/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/skrive-ut-claude-samtale/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/udskriv-claude-samtale/" hreflang="da" lang="da">Dansk</a> <a href="/fi/tulosta-claude-keskustelu/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/drukowanie-rozmowy-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/tisk-konverzace-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/tlac-konverzacie-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-cseveges-nyomtatasa/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/imprimare-conversatie-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/how-to-print-a-claude-conversation/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbeti-yazdirma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/how-to-print-a-claude-conversation/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/how-to-print-a-claude-conversation/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/how-to-print-a-claude-conversation/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/how-to-print-a-claude-conversation/" hreflang="he" lang="he">עברית</a> <a href="/ar/how-to-print-a-claude-conversation/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Tworzenie kopii zapasowych na Dysku Google jest opcjonalne. Pik to niezależne rozszerzenie Chrome. Claude jest znakiem towarowym firmy Anthropic, PBC. Pomoc: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

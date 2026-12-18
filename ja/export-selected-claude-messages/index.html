@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudeの回答やプロンプトを選んで保存する方法</title>
+<meta name="description" content="回答を1つだけ、数往復の会話、質問だけなど、必要な範囲を選び、Pikでダウンロードやコピーをする前に対象のメッセージを確認します。">
+<link rel="canonical" href="https://chat-downloader.com/ja/export-selected-claude-messages/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-nachrichten-auswaehlen/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/exporter-messages-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/exportar-mensajes-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/esportare-messaggi-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/exportar-mensagens-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-berichten-exporteren/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/exportera-valda-claude-meddelanden/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/eksportere-valgte-claude-meldinger/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/eksporter-valgte-claude-beskeder/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/valittujen-claude-viestien-vienti/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/eksport-wybranych-wiadomosci-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/export-vybranych-zprav-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/export-vybranych-sprav-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/kijelolt-claude-uzenetek-exportalasa/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/export-mesaje-selectate-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/secilen-claude-mesajlarini-disa-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/export-selected-claude-messages/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claudeの回答やプロンプトを選んで保存する方法">
+<meta property="og:description" content="回答を1つだけ、数往復の会話、質問だけなど、必要な範囲を選び、Pikでダウンロードやコピーをする前に対象のメッセージを確認します。">
+<meta property="og:url" content="https://chat-downloader.com/ja/export-selected-claude-messages/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/ja/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · チャットとプロジェクトをエクスポート · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claudeの回答やプロンプトを選んで保存する方法">
+<meta name="twitter:description" content="回答を1つだけ、数往復の会話、質問だけなど、必要な範囲を選び、Pikでダウンロードやコピーをする前に対象のメッセージを確認します。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/ja/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · チャットとプロジェクトをエクスポート · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claudeの回答やプロンプトを選んで保存する方法","description":"回答を1つだけ、数往復の会話、質問だけなど、必要な範囲を選び、Pikでダウンロードやコピーをする前に対象のメッセージを確認します。","inLanguage":"ja","articleSection":"PDFと印刷","mainEntityOfPage":"https://chat-downloader.com/ja/export-selected-claude-messages/","url":"https://chat-downloader.com/ja/export-selected-claude-messages/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/ja/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ja/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ja/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"間隔の長い2つのメッセージをエクスポートできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。なしをクリックして、各メッセージを個別に選択してください。Pikは選択されたターンを会話順に保持し、選択されていない行はスキップします。"}},{"@type":"Question","name":"1つの回答の一部だけをコピーできますか？","acceptedAnswer":{"@type":"Answer","text":"チャットで直接単語を選択するか、Pikで返信全体をコピーしてエディタでトリミングしてください。個別のセレクタには、選択したメッセージ全体が含まれます。"}},{"@type":"Question","name":"すべての返信が再び選択されたのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"アシスタントボタンは、そのグループの選択をリセットします。個々の下書きのチェックを外す前に適用してください。返信が少数の場合は、なしから始める方が速い場合があります。"}},{"@type":"Question","name":"プロンプトをダウンロードすると、Claudeの回答も含まれますか？","acceptedAnswer":{"@type":"Answer","text":"ユーザーフィルターは、Claudeからの個別の返信を除外します。自分のプロンプト内で回答から引用したテキストは、そのプロンプトの一部として残るため、引用した箇所も確認してください。"}},{"@type":"Question","name":"セレクターでダウンロードが無効になっているのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"選択数を確認してください。Pikは少なくとも1つのメッセージを選択する必要があります。コピーまたはエクスポートの実行中は、コントロールが一時的に無効になる場合もあります。"}},{"@type":"Question","name":"Pikが選択したメッセージが利用できないと表示した場合はどうすればよいですか？","acceptedAnswer":{"@type":"Answer","text":"チャットを再読み込みし、必要なバージョンを確認してから、メッセージを再度選択してください。Pikはエクスポート時に会話と照合して選択内容を確認します。分岐が異なると、以前の選択内容が利用できなくなる場合があります。"}},{"@type":"Question","name":"Claudeの公開リンクで、選択した内容だけを共有できますか？","acceptedAnswer":{"@type":"Answer","text":"Pikのチェックボックスはエクスポートされたコピーに適用されます。Claudeは独自の共有スナップショットを管理します。抜粋部分のみを共有するには、レビュー済みのファイルを共有するか、編集したテキストを別のドキュメントに貼り付けてください。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://chat-downloader.com/ja/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://chat-downloader.com/ja/guides/"},{"@type":"ListItem","position":3,"name":"Claudeの回答やプロンプトを選んで保存する方法","item":"https://chat-downloader.com/ja/export-selected-claude-messages/"}]}</script>
+</head><body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/ja/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/ja/how-to-download-claude-chat/">ダウンロード方法</a><a href="/ja/how-to-export-claude-chat/">エクスポート</a><a href="/ja/bulk/">一括保存</a><a href="/ja/formats/">形式</a><a href="/ja/guides/">ガイド</a><a href="/ja/#faq">よくある質問</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-export-selected-claude-messages" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chromeに追加</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-export-selected-claude-messages" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chromeに追加</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="言語: 日本語"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">日本語</span><span class="lang-code" aria-hidden="true">ja</span></summary><ul><li><a href="/export-selected-claude-messages/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-nachrichten-auswaehlen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/exporter-messages-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/exportar-mensajes-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/esportare-messaggi-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/exportar-mensagens-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-berichten-exporteren/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/exportera-valda-claude-meddelanden/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/eksportere-valgte-claude-meldinger/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/eksporter-valgte-claude-beskeder/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/valittujen-claude-viestien-vienti/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/eksport-wybranych-wiadomosci-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/export-vybranych-zprav-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/export-vybranych-sprav-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/kijelolt-claude-uzenetek-exportalasa/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/export-mesaje-selectate-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/export-selected-claude-messages/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/secilen-claude-mesajlarini-disa-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/export-selected-claude-messages/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="/ko/export-selected-claude-messages/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/export-selected-claude-messages/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/export-selected-claude-messages/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/export-selected-claude-messages/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="パンくずリスト" class="crumbs"><a href="/ja/">ホーム</a> / <a href="/ja/guides/">ガイド</a> / Claudeの回答やプロンプトを選んで保存する方法</nav><main id="main"><article class="band prose">
+<p class="article-meta">最終更新 <time datetime="2026-12-18">2026年12月</time> · PDFと印刷 · 読了目安 約10分</p>
+<h1 class="page-h1">Claudeの回答やプロンプトを選んで保存する方法</h1>
+<p class="lead">選択したClaudeメッセージをエクスポートするには、会話画面でPikを開き、<strong>メッセージを個別に選択…</strong>をクリックし、<strong>なし</strong>を選択して、エクスポートしたいターンにチェックを入れます。フォーマットを選択し、<strong>コピー</strong>または<strong>ダウンロード</strong>をクリックします。現在のスレッド内のすべてのプロンプトまたはすべての返信をエクスポートするには、<strong>ユーザー</strong>または<strong>アシスタント</strong>フィルターを使用します。</p>
+<aside aria-label="パソコン版Chrome向けPik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>パソコン版Chrome向けPik 1.24.1</strong><span>Download Claude conversations 1.16.2をお使いの場合、このガイドで紹介する一部の機能には新しいバージョンが必要です。バージョンはChromeの「拡張機能」→「拡張機能を管理」で確認できます。</span></div></aside>
+<nav aria-label="このページの内容" class="toc"><p>このページの内容</p><ol><li><a href="#pick-the-messages-your-reader-needs">読者が必要とするメッセージを選択してください</a></li><li><a href="#export-part-of-a-claude-conversation">Claudeの会話の一部をエクスポートする</a></li><li><a href="#select-a-range-or-exclude-a-few-messages">範囲を選択するか、一部のメッセージを除外します。</a></li><li><a href="#save-prompts-only-or-claude-replies-only">プロンプトのみ、またはClaudeの返信のみを保存する</a></li><li><a href="#choose-between-copy-and-download">コピーまたはダウンロードを選択してください</a></li><li><a href="#know-what-stays-in-a-partial-json-export">部分的なJSONエクスポートに含まれる内容を把握しましょう。</a></li><li><a href="#check-a-selection-in-a-spreadsheet">スプレッドシートで選択を確認する</a></li><li><a href="#review-a-selection-before-sharing-it">共有する前に選択内容を確認してください。</a></li><li><a href="#faq">Claudeのメッセージに関するよくある質問</a></li></ol></nav>
+<h2 id="pick-the-messages-your-reader-needs">読者が必要とするメッセージを選択してください</h2>
+<p>例えば、Claudeチャットを使って展覧会の企画を行ったとします。キュレーターに展示ラベルと作品リストを送り、文章作成に役立った質問を保存し、日付に関するやり取りを1つ保存したいとします。それぞれのタスクには、異なる選択が必要です。</p>
+<table>
+<thead>
+<tr>
+<th>必要なもの</th>
+<th>開始点</th>
+<th>保存するもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最後の2つの文章</td>
+<td>なし</td>
+<td>2つの具体的な返信</td>
+</tr>
+<tr>
+<td>再利用可能なプロンプトリスト</td>
+<td>人間</td>
+<td>指示（簡単なフォローアップを除く）</td>
+</tr>
+<tr>
+<td>下書きの比較</td>
+<td>アシスタント</td>
+<td>競合するバージョンを含む返信</td>
+</tr>
+<tr>
+<td>修正の記録</td>
+<td>なし</td>
+<td>質問、修正、および修正後の回答</td>
+</tr>
+<tr>
+<td>会話の大部分</td>
+<td>すべて</td>
+<td>省略したい数件のやり取りのチェックを外す</td>
+</tr>
+</tbody>
+</table>
+<p>返信内の1文だけをコピーする場合は、チャットでその文を選択して直接コピーしてください。Pikのチェックボックスはメッセージ単位で機能します。1つの返信に、必要な下書き、編集内容の説明、および別の読者向けの2つ目の下書きを含めることができます。</p>
+<h2 id="export-part-of-a-claude-conversation">Claudeの会話の一部をエクスポートする</h2>
+<ol>
+<li>Chromeでclaude.aiの会話を開きます。画面に表示されているバージョンに、必要なメッセージが含まれていることを確認してください。特に、プロンプトを編集したり、別の回答を求めたりした場合は、必ず確認してください。</li>
+<li><strong>チャットをエクスポート</strong>またはPikバードをクリックします。<strong>このチャット</strong>の下にある会話のタイトルを確認します。<strong>思考</strong>を、コピーに含める内容に合わせて設定します。</li>
+<li><strong>メッセージを個別に選択…</strong>をクリックします。セレクターが開き、現在の<strong>メッセージ</strong>フィルターが適用されます。<strong>なし</strong>を選択すると、まっさらな状態から開始できます。</li>
+<li>必要なメッセージの横にあるチェックボックスをオンにします。プレビューテキストをクリックすると、チェックボックスを変更せずに行を展開できます。<strong>展開</strong>を使用すると、プレビューをまとめて開くことができます。</li>
+<li>カウントを確認します。質問を1つ、回答を2つ選択した場合、選択されたメッセージが3つ表示されます。各返信の冒頭と末尾を元のメッセージと照らし合わせて確認してください。特に、複数の修正が同じ文で始まっている場合は注意が必要です。</li>
+<li><strong>プレーンテキスト</strong>、<strong>Markdown</strong>、または別の形式を選択してください。コピーアイコンを使用してテキストをクリップボードにコピーするか、選択したカウントの横にある<strong>ダウンロード</strong>をクリックしてファイルを保存します。</li>
+<li>プライベートな下書きに貼り付けるか、ダウンロードしたファイルを開きます。共有する前に、発言順、タイトル、および追加資料を確認してください。</li>
+</ol>
+<p>エクスポートは会話の順序に従います。最初に最終回答を確認してから、質問に戻ることができます。出力では質問が最初に表示されます。要約を先頭に表示したい場合は、エクスポート後にエディターで移動してください。</p>
+<figure class="in-guide-shot"><div style="width:min(100%,440px)"><img alt="Pikで6件のメッセージのうちClaudeの回答3件を選択した画面" decoding="async" height="1496" loading="lazy" src="/assets/pik/ja/chat.png" style="position:static;width:100%;height:auto" width="880"/></div><figcaption>この例では、アシスタントフィルターにより3つの返信が保持されます。返信を除外するには、チェックを外してください。</figcaption></figure><h2 id="select-a-range-or-exclude-a-few-messages">範囲を選択するか、一部のメッセージを除外します。</h2>
+<p>連続したメッセージのやり取りを選択するには、<strong>なし</strong>を選択し、最初のメッセージのチェックボックスをクリックします。次に<strong>Shift</strong>を押したまま最後のチェックボックスをクリックします。これにより、途中のメッセージも選択されます。この操作にはチェックボックスを使用してください。プレビューテキストをクリックすると、プレビューが開閉します。</p>
+<p>範囲は、最後のチェックボックスの状態によって決まります。長いメッセージを省略するには、<strong>すべて</strong>から始め、省略するメッセージの最初のメッセージのチェックを外し、最後にチェックされたままのチェックボックスをShiftキーを押しながらクリックします。カウントが減っていることを確認してください。</p>
+<p><strong>反転</strong>は、チェックされている行とチェックされていない行を入れ替えます。たとえば、非公開にしたい3つのメッセージを既に選択している場合、<strong>反転</strong>をクリックして残りのメッセージをすべて選択します。結果として得られる選択範囲の両端をチェックしてください。除外されたセクションのすぐ外側にある短い返信は、除外されたセクションの行を繰り返す場合があります。</p>
+<p><strong>ユーザー</strong>と<strong>アシスタント</strong>ボタンは、現在の選択を上書きします。まずこれらのボタンを使用し、その後個別に調整してください。例えば、3つの返信を選択して<strong>アシスタント</strong>を押すと、他の返信も選択されます。</p>
+<h2 id="save-prompts-only-or-claude-replies-only">プロンプトのみ、またはClaudeの返信のみを保存する</h2>
+<h3>独自のプロンプトリストを作成する</h3>
+<p><strong>このチャット</strong>で、<strong>メッセージ</strong>を<strong>ユーザー</strong>に設定します。<strong>プレーンテキスト</strong>を選択し、<strong>コピー</strong>をクリックすると、作業用ドキュメントをすばやく作成できます。スプレッドシートでプロンプトを比較するには、<strong>CSV</strong>と<strong>ダウンロード</strong>を選択します。CSVファイルには、選択したメッセージごとに1行が作成され、タイムスタンプ、送信者、テキスト、思考、成果物、ツール、ソースの列があります。</p>
+<p>再利用可能なプロンプトライブラリを作成するには、<strong>ユーザー</strong>を設定した後、個別のセレクターを開きます。選択を確認するだけのメッセージや、上位の項目を参照するメッセージは削除してください。アップロードに依存するプロンプトを確認してください。添付のカタログエントリの書き換え依頼には、再利用する前に入力例またはプレースホルダーが必要です。</p>
+<p>展覧会の例では、一般向けに70語の美術館ラベルを作成するという指示はそのまま残してください。配布予定のコピーでは、アーティストの作業メモを、明確にマークされたプレースホルダーに置き換えてください。</p>
+<h3>完成した返信はそのまま残してください。</h3>
+<p><strong>メッセージ</strong>を<strong>アシスタント</strong>に設定してください。スレッドに複数のドラフトが含まれている場合は、セレクターを開いて古いドラフトを削除してください。残りの各返信の最初の文を読んでください。以前のバージョンへの言及があると、読者はClaudeがどのドラフトを修正したのか推測しにくくなります。</p>
+<p>PDFの場合は、<strong>ダウンロード</strong>をクリックし、PDFダイアログの<strong>メッセージ</strong>フィールドを確認してください。選択範囲に両方の発言者が含まれている場合は、<strong>Claude の回答のみ</strong>でさらに絞り込むことができます。返信のみが含まれている場合は、Pikでは発言者の選択肢は1つだけです。発言者の見出しやその他のドキュメントの追加要素を含まないコピーを作成するには、<strong>メッセージ本文のみ</strong>をオンにしてください。レイアウトの詳細については、<a href="/ja/how-to-print-a-claude-conversation/">Claudeの回答のみを印刷する方法</a>をご覧ください。</p>
+<h2 id="choose-between-copy-and-download">コピーまたはダウンロードを選択してください</h2>
+<p><strong>コピー</strong>は、レポート、メモ、または下書きメールの見出し部分に便利です。<strong>ダウンロード</strong>は、後で開いて確認できるファイルを作成します。テキスト形式の場合、どちらの操作でも同じ選択メッセージが使用されます。</p>
+<table>
+<thead>
+<tr>
+<th>フォーマット</th>
+<th>選択内容の概要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>プレーンテキスト</td>
+<td>発言者ラベルとメッセージ本文（編集可能）</td>
+</tr>
+<tr>
+<td>Markdown</td>
+<td>会話タイトル、発言者見出し、およびメッセージのMarkdown</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>選択したメッセージごとに1行表示（並べ替えや確認に便利）</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>構造化されたメッセージと、部分的なエクスポート用の限定された会話フィールド</td>
+</tr>
+<tr>
+<td>XML</td>
+<td>メタデータとメッセージ要素を含む構造化ドキュメント</td>
+</tr>
+<tr>
+<td>PDFまたはPNG</td>
+<td>実際のドキュメントまたは画像をダウンロードするには「ダウンロード」を使用してください</td>
+</tr>
+</tbody>
+</table>
+<p><strong>PDF</strong>または<strong>PNG</strong>を選択した場合、コピー操作では<strong>Markdown</strong>が使用されます。コピーアイコンにカーソルを合わせるとフォーマットを確認できます。フォーマットメニューでPDFを選択していても、貼り付け時に見出しと発言者名が表示されるのはそのためです。</p>
+<p>抜粋を<a href="/ja/export-claude-to-word/">WordまたはGoogleドキュメント</a>で編集する予定がある場合は、まず空白のドキュメントに貼り付けてください。既存の原稿の途中に貼り付けるよりも、空白のドキュメントの方が、不要な添付ファイル名や古い見出しを見つけやすくなります。</p>
+<h2 id="know-what-stays-in-a-partial-json-export">部分的なJSONエクスポートに含まれる内容を把握しましょう。</h2>
+<p>通常のClaudeウェブチャットでは、Pikは送信者フィルターまたはチェック済みのメッセージリストを現在のブランチに適用します。部分的なJSONエクスポートでは、選択されたターンが<code>chat_messages</code>に表示されます。最上位レベルには、識別情報が含まれる場合があります。</p>
+<table>
+<thead>
+<tr>
+<th>フィールドまたはグループ</th>
+<th>部分的なチャットのエクスポートにおける動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>, <code>uuid</code>, <code>session_id</code>, <code>kind</code></td>
+<td>文字列または数値として利用可能な場合は保持されます</td>
+</tr>
+<tr>
+<td><code>name</code>, <code>title</code>, <code>model</code>, <code>created_at</code>, <code>updated_at</code></td>
+<td>ファイル内に残すことも可能</td>
+</tr>
+<tr>
+<td><code>summary</code>, <code>preview</code>, <code>settings</code></td>
+<td>トップレベルから省略されます</td>
+</tr>
+<tr>
+<td><code>current_leaf_message_uuid</code></td>
+<td>個別の選択項目を順番に読み込めるように省略されます</td>
+</tr>
+<tr>
+<td><code>parent_message_uuid</code></td>
+<td>除外された親項目を指している場合は<code>null</code>に設定されます</td>
+</tr>
+</tbody>
+</table>
+<p>例えば、プロンプト、最初の回答、修正、最終回答を考えてみましょう。両方の回答を選択した場合、それぞれが前後のプロンプトへの参照を失う可能性があります。ファイルを読み込むプログラムは、エクスポートされたリストを順番に処理する必要があります。親項目の参照から欠落した質問を再構築することはできません。</p>
+<p><strong>思考</strong>をオフにすると、思考のブロックが解消されます。選択されたメッセージには、ツールの入力と結果、引用、添付ファイルデータが含まれる場合があります。会話のタイトルだけでクライアントを特定できる場合もあります。 JSONを他の人に渡す予定がある場合は、レコード自体を確認してください。</p>
+<p>メインパネルで<strong>すべて</strong>、<strong>思考</strong>を有効にした状態でフィルタリングされていないJSONをダウンロードすると、現在のブランチ以外のフィールドを含む元の会話データが保持されます。セレクターですべての行を明示的にチェックしても、選択パスは使用されます。インポート時にこの違いが重要な場合は、<a href="/ja/formats/json/">Claude JSONエクスポートガイド</a>を参照してください。</p>
+<h2 id="check-a-selection-in-a-spreadsheet">スプレッドシートで選択を確認する</h2>
+<p>複数のレビュー担当者がいるプロジェクトでは、小さなCSVファイルを使用すると、どのプロンプトがどの決定につながったかを追跡するのに役立ちます。ダウンロードしたCSVをスプレッドシートで開き、<strong>sender</strong>と<strong>text</strong>の列を一緒に確認してください。Pikはこの形式で、プロンプトに<code>user</code>、Claudeの返信に<code>assistant</code>を使用します。複数の段落を含む長い返信は、1つのセルに収まる場合があります。ファイルと選択数を比較する場合は、ヘッダーの下にあるメッセージ行数を数えてください。</p>
+<p>展覧会の例を考えてみましょう。学芸員は、作品の展示ラベルに日付の範囲が記載されている理由を知りたいと考えています。あなたは4つのメッセージを選択し、展覧会カタログに関する長いやり取りは除外します。作業メモを追加した後のレビューシートは、次のようになるでしょう。</p>
+<table>
+<thead>
+<tr>
+<th>ヘッダーの次の行</th>
+<th>送信者</th>
+<th>選択したメッセージの件名</th>
+<th>レビューメモ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>利用者</td>
+<td>絵画に関するラベルの依頼</td>
+<td>作品と鑑賞者の特定</td>
+</tr>
+<tr>
+<td>2</td>
+<td>アシスタント</td>
+<td>単一の年が記載された最初のラベル</td>
+<td>初期草案</td>
+</tr>
+<tr>
+<td>3</td>
+<td>利用者</td>
+<td>貸出者の記録に基づく修正</td>
+<td>日付が変更された理由の説明</td>
+</tr>
+<tr>
+<td>4</td>
+<td>アシスタント</td>
+<td>複数の年が記載された改訂版ラベル</td>
+<td>承認候補</td>
+</tr>
+</tbody>
+</table>
+<p>レビューメモは別の列に記入してください。これらは、あなたが解釈したやり取りです。シートをキュレーターに送る場合は、その列をエクスポートしたテキストと区別しやすくしてください。</p>
+<p>ソートする前に、作業用コピーの各行に連番を付けてください。タイムスタンプはソースの転換点を見つけるのに役立ちますが、時間の空白だけでは、除外したメッセージの数についてはほとんど分かりません。スプレッドシートの隣り合う2つの行は、Claudeの著作では複数のやり取りによって隔てられている可能性があります。</p>
+<p>日付変更の理由をすべて示す必要がある場合は、貸出記録が修正内容に引用されているか、または別途添付されているかを確認してください。CSVファイルの「アーティファクト」列では、タイトルまたはファイル名でアーティファクトを識別できます。ソース文書の実際の文言を確認するには、引用する前に該当箇所を文書に戻って検証してください。</p>
+<p>プロンプトを後で再利用する予定がある場合は、ユーザーの行と割り当てたシーケンス番号のみを含む別のワークシートを用意してください。各プロンプトの入力に必要な内容を説明する簡単なメモを追加してください。短縮版を求めるプロンプトには、短縮する下書きが必要です。日付修正を求めるプロンプトには、信頼できる日付範囲が必要です。これらの入力を今記録しておくことで、次の展示を開始する際に不足しているコンテキストを再構築する必要がなくなります。</p>
+<h2 id="review-a-selection-before-sharing-it">共有する前に選択内容を確認してください。</h2>
+<p>選択したメッセージのファイルとClaudeの共有リンクは、対象者と内容が異なります。 <a href="https://support.claude.com/en/articles/10593882-share-and-unshare-chats">Anthropicのチャット共有ガイド</a>によると、公開リンクを持っている人は誰でも共有されたスナップショットを見ることができます。以前のメッセージや資料が含まれる場合もありますが、新しい共有コピーでは資料の内容が省略されている場合もあります。Pikで選択しても、そのリンクに表示される内容は変わりません。</p>
+<p>展示の引き渡し時には、確認済みの壁面ラベルと作品リストを別の文書として送信してください。添付する前に、ファイルを3回確認してください。</p>
+<ol>
+<li><strong>開示事項を確認してください。</strong> 仮題、個人貸出者の名前、除外された質問からのフレーズを検索してください。Claudeが、あなたが保存した返信の中でそれらを繰り返している可能性があります。</li>
+<li><strong>端を確認してください。</strong> ファイル名、タイトル、発言者の見出し、最後の段落以降のセクションを読んでください。Markdownエクスポートには、添付ファイル名と選択したメッセージから抽出されたテキストが含まれる場合があります。</li>
+<li><strong>意味を確認してください。</strong> 日付、単位、資格を元のやり取りと比較してください。日付についてまだ議論が続いている場合は、議論の内容を省略しても、その不確実性は表示したままにしておいてください。</li>
+</ol>
+<h2 id="faq">Claudeのメッセージに関するよくある質問</h2>
+<h3>間隔の長い2つのメッセージをエクスポートできますか？</h3>
+<p>はい。<strong>なし</strong>をクリックして、各メッセージを個別に選択してください。Pikは選択されたターンを会話順に保持し、選択されていない行はスキップします。</p>
+<h3>1つの回答の一部だけをコピーできますか？</h3>
+<p>チャットで直接単語を選択するか、Pikで返信全体をコピーしてエディタでトリミングしてください。個別のセレクタには、選択したメッセージ全体が含まれます。</p>
+<h3>すべての返信が再び選択されたのはなぜですか？</h3>
+<p><strong>アシスタント</strong>ボタンは、そのグループの選択をリセットします。個々の下書きのチェックを外す前に適用してください。返信が少数の場合は、<strong>なし</strong>から始める方が速い場合があります。</p>
+<h3>プロンプトをダウンロードすると、Claudeの回答も含まれますか？</h3>
+<p><strong>ユーザー</strong>フィルターは、Claudeからの個別の返信を除外します。自分のプロンプト内で回答から引用したテキストは、そのプロンプトの一部として残るため、引用した箇所も確認してください。</p>
+<h3>セレクターでダウンロードが無効になっているのはなぜですか？</h3>
+<p>選択数を確認してください。Pikは少なくとも1つのメッセージを選択する必要があります。コピーまたはエクスポートの実行中は、コントロールが一時的に無効になる場合もあります。</p>
+<h3>Pikが選択したメッセージが利用できないと表示した場合はどうすればよいですか？</h3>
+<p>チャットを再読み込みし、必要なバージョンを確認してから、メッセージを再度選択してください。Pikはエクスポート時に会話と照合して選択内容を確認します。分岐が異なると、以前の選択内容が利用できなくなる場合があります。</p>
+<h3>Claudeの公開リンクで、選択した内容だけを共有できますか？</h3>
+<p>Pikのチェックボックスはエクスポートされたコピーに適用されます。Claudeは独自の共有スナップショットを管理します。抜粋部分のみを共有するには、レビュー済みのファイルを共有するか、編集したテキストを別のドキュメントに貼り付けてください。</p>
+<aside aria-label="関連ガイド" class="next"><p class="kicker">関連ガイド</p><ul><li><a href="/ja/claude-pdf-export-problems/">ClaudeのPDF出力で文字切れや空白が生じたときの対処法</a></li><li><a href="/ja/claude-shared-chat-to-pdf/">Claudeの共有リンクから会話をPDFで保存する方法</a></li></ul><a href="/ja/guides/">Pikのガイド一覧 →</a></aside>
+</article></main>
+<section aria-label="インストール" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>次のClaudeの会話もPikで保存しましょう</h2>
+<p>必要な回答を選び、ChromeでPDF、Markdown、JSON、テキスト、CSV、XML、PNGのいずれかの形式で保存できます。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-export-selected-claude-messages" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Chromeに追加</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/ja/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Claude.aiのチャットをPDF、Markdown、JSON、プレーンテキスト、CSV、XML、PNGでダウンロードできるChrome拡張機能。</p>
+    </div>
+    <div>
+      <h2>インストール</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome拡張機能</a>
+    </div>
+    <div>
+      <h2>製品</h2>
+      <a href="/ja/features/">機能</a>
+      <a href="/ja/formats/">形式</a>
+      <a href="/ja/bulk/">一括ダウンロード</a>
+      <a href="/ja/how-it-works/">仕組み</a>
+    </div>
+    <div>
+      <h2>ガイド</h2>
+      <a href="/ja/guides/">Pikのガイド一覧</a>
+      <a href="/ja/how-to-download-claude-chat/">Claudeのチャットをダウンロードする方法</a>
+      <a href="/ja/how-to-export-claude-chat/">Claudeのチャットをエクスポートする方法</a>
+      <a href="/ja/export-claude-chat/">Claudeのチャットをエクスポート</a>
+      <a href="/ja/claude-conversation-extractor/">Claudeの会話抽出ツール</a>
+      <a href="/ja/claude-code-export/">Claude Codeのエクスポート</a>
+      <a href="/ja/download-claude-chat-as-pdf/">ClaudeのチャットをPDFで保存</a>
+      <a href="/ja/export-claude-chat-to-pdf/">ClaudeのチャットをPDFにエクスポート</a>
+      <a href="/ja/export-claude-desktop-chat/">Claude Desktopのエクスポート</a>
+      <a href="/ja/claude-export-conversation/">Claudeの会話エクスポート</a>
+      <a href="/ja/how-to-save-claude-conversation/">Claudeの会話を保存する方法</a>
+      <a href="/ja/download-claude-conversation/">Claudeの会話をダウンロード</a>
+    </div>
+    <div>
+      <h2>法的情報</h2>
+      <a href="/ja/about/">運営者情報</a>
+      <a href="/ja/about/#contact">お問い合わせ</a>
+      <a href="/privacy/" hreflang="en">プライバシー （英語）</a>
+      <a href="/terms/" hreflang="en">利用規約 （英語）</a>
+      <a href="/refund/" hreflang="en">返金 （英語）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. All rights reserved.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">プライバシーポリシー （英語）</a>
+      <a href="/terms/" hreflang="en">利用規約 （英語）</a>
+      <a href="/refund/" hreflang="en">返金 （英語）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/export-selected-claude-messages/" hreflang="en" lang="en">English</a> <a href="/de/claude-nachrichten-auswaehlen/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/exporter-messages-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/exportar-mensajes-claude/" hreflang="es" lang="es">Español</a> <a href="/it/esportare-messaggi-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/exportar-mensagens-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-berichten-exporteren/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/exportera-valda-claude-meddelanden/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/eksportere-valgte-claude-meldinger/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/eksporter-valgte-claude-beskeder/" hreflang="da" lang="da">Dansk</a> <a href="/fi/valittujen-claude-viestien-vienti/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/eksport-wybranych-wiadomosci-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/export-vybranych-zprav-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/export-vybranych-sprav-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/kijelolt-claude-uzenetek-exportalasa/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/export-mesaje-selectate-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/export-selected-claude-messages/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/secilen-claude-mesajlarini-disa-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/export-selected-claude-messages/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/export-selected-claude-messages/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/export-selected-claude-messages/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/export-selected-claude-messages/" hreflang="he" lang="he">עברית</a> <a href="/ar/export-selected-claude-messages/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Google ドライブへのバックアップは任意です。Pikは独立して開発されたChrome拡張機能です。ClaudeはAnthropic, PBCの商標です。サポート： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

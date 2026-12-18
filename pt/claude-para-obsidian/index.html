@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="pt"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salvar conversas do Claude em Markdown no Obsidian</title>
+<meta name="description" content="Adicione a conversa ao cofre do Obsidian, vincule respostas às notas de pesquisa e revise tabelas, código e imagens antes de importar mais arquivos.">
+<link rel="canonical" href="https://chat-downloader.com/pt/claude-para-obsidian/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-to-obsidian/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-in-obsidian/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/claude-vers-obsidian/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/claude-a-obsidian/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/claude-in-obsidian/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/claude-para-obsidian/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-naar-obsidian/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-till-obsidian/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-til-obsidian/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/claude-til-obsidian/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-obsidianiin/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/claude-do-obsidian/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/claude-do-obsidianu/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/claude-do-obsidianu/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-mentes-obsidian/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/claude-in-obsidian/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-to-obsidian/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbetlerini-obsidiana-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-to-obsidian/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-to-obsidian/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-to-obsidian/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-to-obsidian/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-to-obsidian/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-to-obsidian/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Salvar conversas do Claude em Markdown no Obsidian">
+<meta property="og:description" content="Adicione a conversa ao cofre do Obsidian, vincule respostas às notas de pesquisa e revise tabelas, código e imagens antes de importar mais arquivos.">
+<meta property="og:url" content="https://chat-downloader.com/pt/claude-para-obsidian/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/pt/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Exporte conversas e projetos · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salvar conversas do Claude em Markdown no Obsidian">
+<meta name="twitter:description" content="Adicione a conversa ao cofre do Obsidian, vincule respostas às notas de pesquisa e revise tabelas, código e imagens antes de importar mais arquivos.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/pt/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Exporte conversas e projetos · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Salvar conversas do Claude em Markdown no Obsidian","description":"Adicione a conversa ao cofre do Obsidian, vincule respostas às notas de pesquisa e revise tabelas, código e imagens antes de importar mais arquivos.","inLanguage":"pt","articleSection":"Formatos e integrações","mainEntityOfPage":"https://chat-downloader.com/pt/claude-para-obsidian/","url":"https://chat-downloader.com/pt/claude-para-obsidian/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/pt/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/pt/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/pt/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Preciso de um plugin do Obsidian?","acceptedAnswer":{"@type":"Answer","text":"Não. Colocar um arquivo Markdown em um cofre existente é suficiente para o fluxo de trabalho básico."}},{"@type":"Question","name":"O Pik pode gravar automaticamente no meu cofre?","acceptedAnswer":{"@type":"Answer","text":"Este guia usa um download de arquivo e uma movimentação manual. As configurações de backup do Google Drive do Pik não selecionam um cofre do Obsidian nem mantêm uma nota local sincronizada com um chat."}},{"@type":"Question","name":"Posso manter apenas as perguntas?","acceptedAnswer":{"@type":"Answer","text":"Selecione Humano em Mensagens. Uma nota contendo apenas as perguntas funciona bem para uma lista de perguntas reutilizável. Inclua uma breve explicação se uma pergunta posterior depender de uma resposta anterior."}},{"@type":"Question","name":"Um link para claude.ai funcionará para outros leitores do cofre?","acceptedAnswer":{"@type":"Answer","text":"Um link de volta para sua conversa pode exigir acesso à conta. Verifique o que alguém pode ler no próprio Markdown antes de entregar a nota."}},{"@type":"Question","name":"Posso manter as notas privadas?","acceptedAnswer":{"@type":"Answer","text":"Verifique onde seu cofre está localizado e quais serviços de sincronização ou compartilhamento usam essa pasta. Uma nota que você move para um cofre compartilhado pode estar disponível para outras pessoas com acesso."}},{"@type":"Question","name":"E se eu também precisar de um registro imprimível?","acceptedAnswer":{"@type":"Answer","text":"Mantenha o arquivo fonte Markdown para edição e salve um PDF separado para a versão revisada. Dê a ambos o mesmo nome de arquivo base para que o par seja fácil de encontrar."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://chat-downloader.com/pt/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://chat-downloader.com/pt/guias/"},{"@type":"ListItem","position":3,"name":"Salvar conversas do Claude em Markdown no Obsidian","item":"https://chat-downloader.com/pt/claude-para-obsidian/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/pt/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/pt/como-baixar-conversa-claude/">Como baixar</a><a href="/pt/como-exportar-conversa-claude/">Exportar</a><a href="/pt/exportar-todas-conversas-claude/">Em lote</a><a href="/pt/formatos/">Formatos</a><a href="/pt/guias/">Guias</a><a href="/pt/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=pt-claude-to-obsidian" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Adicionar ao Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=pt-claude-to-obsidian" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Adicionar ao Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Idioma: Português"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Português</span><span class="lang-code" aria-hidden="true">pt</span></summary><ul><li><a href="/claude-to-obsidian/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-in-obsidian/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/claude-vers-obsidian/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/claude-a-obsidian/" hreflang="es" lang="es">Español</a></li><li><a href="/it/claude-in-obsidian/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/claude-para-obsidian/" hreflang="pt" lang="pt" aria-current="true">Português</a></li><li><a href="/nl/claude-naar-obsidian/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-till-obsidian/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/claude-til-obsidian/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/claude-til-obsidian/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-obsidianiin/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/claude-do-obsidian/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/claude-do-obsidianu/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/claude-do-obsidianu/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-mentes-obsidian/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/claude-in-obsidian/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-to-obsidian/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbetlerini-obsidiana-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-to-obsidian/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-to-obsidian/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-to-obsidian/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-to-obsidian/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-to-obsidian/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Caminho de navegação" class="crumbs"><a href="/pt/">Início</a> / <a href="/pt/guias/">Guias</a> / Salvar conversas do Claude em Markdown no Obsidian</nav><main id="main"><article class="band prose">
+<p class="article-meta">Última atualização <time datetime="2026-12-18">dezembro de 2026</time> · Formatos e integrações · 10 min de leitura</p>
+<h1 class="page-h1">Salvar conversas do Claude em Markdown no Obsidian</h1>
+<p class="lead">Escolha <strong>Markdown</strong> no Pik, baixe um chat do Claude e mova o arquivo <code>.md</code> resultante para o seu cofre do Obsidian. Abra-o no Obsidian e verifique os títulos e blocos de código. Para pesquisas que você espera revisitar, mantenha a transcrição completa junto com uma breve nota que contenha um link para ela.</p>
+<aside aria-label="Pik 1.24.1 para Chrome no computador" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 para Chrome no computador</strong><span>Você usa o Download Claude conversations 1.16.2? Alguns recursos deste guia exigem uma versão mais recente. Confira sua versão no Chrome em Extensões → Gerenciar extensões.</span></div></aside>
+<nav aria-label="Nesta página" class="toc"><p>Nesta página</p><ol><li><a href="#where-does-the-markdown-file-go-in-obsidian">Onde o arquivo Markdown deve ser armazenado no Obsidian?</a></li><li><a href="#how-to-export-a-conversation-for-an-obsidian-vault">Como exportar uma conversa para um arquivo do Obsidian</a></li><li><a href="#how-to-link-a-useful-answer-to-a-research-note">Como vincular uma resposta útil a uma nota de pesquisa</a></li><li><a href="#what-happens-to-code-tables-and-pictures">O que acontece com código, tabelas e imagens?</a></li><li><a href="#how-to-add-several-chats-without-duplicating-notes">Como adicionar vários chats sem duplicar notas</a></li><li><a href="#how-to-track-a-claim-from-a-chat-to-a-source">Como rastrear uma reivindicação de um bate-papo até uma fonte</a></li><li><a href="#how-to-find-an-answer-when-you-forget-the-title">Como encontrar uma resposta quando você esquece o título</a></li><li><a href="#build-a-starting-note-for-the-next-research-day">Crie uma nota inicial para o próximo dia de pesquisa</a></li><li><a href="#what-to-do-when-a-later-chat-changes-the-answer">O que fazer quando uma conversa posterior altera a resposta</a></li><li><a href="#faq">Perguntas frequentes sobre Claude para Obsidian</a></li></ol></nav>
+<h2 id="where-does-the-markdown-file-go-in-obsidian">Onde o arquivo Markdown deve ser armazenado no Obsidian?</h2>
+<p>Um cofre do Obsidian é uma pasta que contém notas. Se você já usa o Obsidian, encontre o cofre ao qual o projeto pertence e crie uma caixa de entrada dentro dele. Você pode mover o arquivo Markdown baixado para lá com o seu gerenciador de arquivos. O Obsidian <a href="https://obsidian.md/help/data-storage">detecta alterações nos arquivos em um cofre</a>.</p>
+<p>Suponha que você esteja pesquisando a história de um teatro local. Uma conversa longa pode conter pistas úteis, perguntas de entrevista, palpites e várias correções. Uma única anotação genérica dificulta a distinção entre elas. Comece com uma estrutura de pastas simples que separe a conversa de suas conclusões.</p>
+<pre dir="ltr"><code class="language-text">Theater research/
+  Sources/
+    Claude/
+      2026-04-14 — Opening night research.md
+  Notes/
+    Opening night — questions for the archive.md
+  Evidence/
+    Opening night — newspaper clipping.pdf
+</code></pre>
+<p>Aqui, <strong>Pesquisa teatral</strong> é o arquivo existente. As outras pastas são subpastas comuns. Você pode começar com um arquivo em <strong>Fontes</strong> e adicionar pastas posteriormente.</p>
+<h2 id="how-to-export-a-conversation-for-an-obsidian-vault">Como exportar uma conversa para um arquivo do Obsidian</h2>
+<ol>
+<li>Abra a conversa original em claude.ai no Chrome e verifique a resposta visível. Se você tentou várias respostas, mantenha a versão que corresponde às suas anotações.</li>
+<li>Abra o Pik, escolha <strong>Este chat</strong> e defina <strong>Formato</strong> para <strong>Markdown</strong>.</li>
+<li>Escolha <strong>Todas</strong> em <strong>Mensagens</strong> quando as perguntas explicarem as respostas. Selecione turnos individuais para um trecho mais curto. O <a href="/pt/exportar-mensagens-claude/">guia de seleção de mensagens</a> mostra como verificar o escopo.</li>
+<li>Decida se deseja incluir material extra. Se uma conversa contiver uma pesquisa na web, você pode querer <strong>Incluir fontes da pesquisa na web</strong> em Configurações. Verifique esses links você mesmo antes de citá-los.</li>
+<li>Clique em <strong>Baixar</strong>, encontre o arquivo <code>.md</code> e mova-o para a pasta escolhida em seu cofre.</li>
+<li>Abra a nota no Obsidian. Procure o título, uma pergunta que você reconheça e a resposta final. Alterne entre o editor e a visualização de leitura para inspecionar quaisquer tabelas ou código delimitado.</li>
+</ol>
+<p>O download direto do Markdown tem um título de conversa e cabeçalhos de orador. Isso facilita a navegação, mas o título também pode revelar informações sobre o restante da discussão. Leia as linhas iniciais antes de compartilhar um trecho.</p>
+<h2 id="how-to-link-a-useful-answer-to-a-research-note">Como vincular uma resposta útil a uma nota de pesquisa</h2>
+<p>Uma transcrição normalmente tem vários cabeçalhos nomeados <strong>Claude</strong>. Um link para um cabeçalho ambíguo é uma maneira ruim de identificar a única resposta que você precisa. Dê à sua própria nota de pesquisa um nome específico. Vincule ao arquivo de origem e, em seguida, grave uma frase curta que você possa pesquisar dentro dele.</p>
+<p>Para o projeto de teatro, a nota de trabalho pode ter esta aparência.</p>
+<pre dir="ltr"><code class="language-markdown"># Opening night — questions for the archive
+
+Working hypothesis
+The preview and the public opening may have been on different dates.
+
+Conversation
+[[2026-04-14 — Opening night research]]
+
+Find the passage
+Search for “two dates on the playbill”.
+
+Check next
+- Compare the box-office notice with the review date.
+- Ask whether the invitation was for a private performance.
+</code></pre>
+<p>O Obsidian suporta <a href="https://obsidian.md/help/links">links internos nos formatos Wikilink e Markdown</a>. Usar o seletor de notas reduz a chance de criar um link para um arquivo com um nome semelhante. Se o seu cofre tiver duas notas chamadas “Pesquisa da noite de estreia”, escolha aquela que está na pasta desejada.</p>
+<p>Você também pode adicionar um novo título descritivo acima de uma passagem em uma <strong>cópia de trabalho</strong> da transcrição e criar um link para esse título. Mantenha uma fonte intacta se precisar mostrar o que foi dito de fato. O novo título é a sua descrição da troca de informações.</p>
+<h2 id="what-happens-to-code-tables-and-pictures">O que acontece com código, tabelas e imagens?</h2>
+<p>Um visualizador de Markdown interpreta caracteres familiares como formatação. Isso é útil para listas e código-fonte, mas uma resposta sobre a sintaxe do Markdown pode conter títulos, delimitadores ou links literais. Verifique uma resposta complexa em relação à original antes de importar uma grande coleção.</p>
+<table>
+<thead>
+<tr>
+<th>O que você percebe</th>
+<th>O que verificar</th>
+<th>Solução prática</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O restante da nota aparece como código</td>
+<td>Os acentos graves de fechamento do último trecho</td>
+<td>Corrija a cerca na sua cópia de trabalho.</td>
+</tr>
+<tr>
+<td>Uma tabela tem uma coluna extra</td>
+<td>Um caractere de barra vertical dentro de uma célula</td>
+<td>Compare a linha bruta com a fonte e escape a barra vertical literal.</td>
+</tr>
+<tr>
+<td>Uma imagem está faltando</td>
+<td>Se o arquivo contém um link, um valor incorporado ou apenas uma legenda</td>
+<td>Salve o original disponível separadamente e anexe-o à nota.</td>
+</tr>
+<tr>
+<td>Um título parece não ter relação com o assunto</td>
+<td>Qual resposta ou ramificação você exportou</td>
+<td>Reabra o tópico original e compare uma frase exata.</td>
+</tr>
+</tbody>
+</table>
+<p>O Pik oferece <strong>Incorporar imagens no Markdown</strong> em Configurações. Ele tenta incluir imagens disponíveis como URLs de dados. Um valor codificado longo pode tornar uma nota difícil de manejar, e a renderização depende do visualizador. Teste uma imagem antes de decidir se deve usar essa opção em todo o seu cofre.</p>
+<h2 id="how-to-add-several-chats-without-duplicating-notes">Como adicionar vários chats sem duplicar notas</h2>
+<p>Para uma coleção de pesquisa, escolha um pequeno grupo na Biblioteca e exporte-o como um ZIP Markdown. Extraia esse ZIP <strong>fora</strong> do cofre primeiro. Revise os nomes dos arquivos e remova os itens que já estão no cofre. Mova apenas os arquivos que você deseja manter para sua caixa de entrada.</p>
+<p>Considere o que deve acontecer quando uma conversa muda. Se você costuma anotar a transcrição em si, substituí-la pode descartar seu trabalho. Uma nota de pesquisa vinculada separada permite que você mantenha essas anotações enquanto atualiza a fonte. Se uma versão anterior for importante, date os dois arquivos e diga qual versão a nota de trabalho usa.</p>
+<p>Para downloads futuros, o <a href="/pt/exportar-conversas-novas-claude/">guia de chats novos e atualizados</a> aborda o histórico de exportação do Pik. Esse histórico não consegue dizer se você posteriormente moveu, renomeou ou editou um arquivo no Obsidian. Seu cofre continua sendo o local para verificar o que você possui.</p>
+<h2 id="how-to-track-a-claim-from-a-chat-to-a-source">Como rastrear uma reivindicação de um bate-papo até uma fonte</h2>
+<p>Imagine que você voltou do arquivo com uma digitalização de um recorte de jornal. O bate-papo sugeriu que o teatro realizou uma pré-estreia privada antes da abertura ao público. Sua digitalização contém um anúncio de bilheteria e uma crítica. Quanta da história você pode agora colocar no artigo?</p>
+<p>Comece uma nota em <strong>Notas</strong> chamada <code>Opening night — evidence.md</code>. Coloque a pergunta que você precisa responder no topo. Dê a cada evidência seu próprio título para que você possa criar um link para ela em seu rascunho. Aqui está um exemplo prático usando um teatro imaginário e uma digitalização de três páginas.</p>
+<pre dir="ltr"><code class="language-markdown"># Opening night — evidence
+
+Did the public opening follow a private preview?
+
+## How the question came up
+
+[[2026-04-14 — Opening night research]]
+Find “two dates on the playbill” in the conversation.
+
+## Box-office notice
+
+Page 2 advertises tickets for Friday, May 8.
+The notice establishes the advertised date.
+
+![[Opening night — newspaper clipping.pdf#page=2]]
+
+## Review
+
+Page 3 describes Friday’s performance.
+The reviewer mentions an earlier gathering for invited guests.
+
+## Still to check
+
+- [ ] Ask the archive for the guest invitation.
+- [ ] Check whether the invitation mentions a performance.
+- [ ] Look for a dated program from the earlier gathering.
+</code></pre>
+<p>Em sua própria nota, substitua as observações pelo que você pode realmente ler na digitalização. Adicione o nome da publicação, a data da edição, o número da página impressa e a referência do arquivo enquanto você os tem em mãos. A segunda página do seu PDF pode ser a página 17 do jornal. Manter ambos os números ajudará um leitor que tenha acesso a uma digitalização diferente.</p>
+<p>A linha que começa com <code>!</code> exibe o PDF na página especificada. Coloque o PDF em <strong>Evidência</strong> primeiro e verifique o nome do arquivo. O <a href="https://obsidian.md/help/embeds">guia de incorporação de arquivos</a> do Obsidian mostra como funciona o número da página. Se você tiver um recorte de uma página, remova <code>#page=2</code> do exemplo.</p>
+<p>Agora abra o rascunho do artigo. Você pode apontar para a seção exata da nota de evidência usando um link de título.</p>
+<pre dir="ltr"><code class="language-markdown">The theater advertised tickets for Friday, May 8.
+[[Opening night — evidence#Box-office notice]]
+
+An earlier gathering appears in the review.
+[[Opening night — evidence#Review]]
+</code></pre>
+<p>Neste ponto, chamar o evento anterior de apresentação privada iria além das evidências. Deixe essa afirmação na lista de perguntas. Se o arquivista encontrar posteriormente um convite para uma recepção, você saberá exatamente qual frase precisa de atenção e por que a primeira ideia pareceu plausível.</p>
+<h2 id="how-to-find-an-answer-when-you-forget-the-title">Como encontrar uma resposta quando você esquece o título</h2>
+<p>Meses depois, você pode se lembrar de uma frase sobre o programa e não ter ideia de qual conversa ela veio. Abra a Pesquisa na barra lateral esquerda do Obsidian. Experimente cada uma das seguintes pesquisas separadamente, substituindo os nomes das pastas se o seu cofre usar uma estrutura diferente.</p>
+<pre dir="ltr"><code class="language-text">path:"Sources/Claude" "two dates on the playbill"
+</code></pre>
+<p>As aspas procuram essa frase exata. Limitar a pesquisa à pasta de transcrição impede que suas anotações de trabalho apareçam nos resultados. Isso é importante quando você copiou uma passagem interessante para vários rascunhos.</p>
+<p>Se você não se lembrar da frase exata, procure por duas palavras na mesma seção.</p>
+<pre dir="ltr"><code class="language-text">path:"Sources/Claude" section:(invitation preview)
+</code></pre>
+<p>Abra um resultado e leia a mensagem acima dele. Uma correspondência em uma resposta a uma solicitação de possíveis explicações tem um peso diferente de uma correspondência na transcrição de um documento. Se os termos ocorrerem em lados opostos de um cabeçalho de orador, amplie a pesquisa para <code>path:"Sources/Claude" invitation preview</code> para encontrar anotações que contenham ambas as palavras em qualquer lugar.</p>
+<p>Antes da sua próxima visita ao arquivo, encontre os itens inacabados que você anotou.</p>
+<pre dir="ltr"><code class="language-text">path:"Notes" task-todo:invitation
+</code></pre>
+<p>Essa pesquisa encontra tarefas não verificadas que mencionam o convite. Depois de visualizar o documento, registre o que aprendeu na nota de evidência e marque a tarefa como concluída. Tente a pesquisa novamente. O item concluído deve desaparecer dos resultados. A <a href="https://obsidian.md/help/plugins/search">Referência de pesquisa</a> do Obsidian abrange frases exatas, caminhos de pastas, seções e pesquisas de tarefas.</p>
+<h2 id="build-a-starting-note-for-the-next-research-day">Crie uma nota inicial para o próximo dia de pesquisa</h2>
+<p>Quando tiver várias conversas sobre uma história, faça uma nota chamada <code>Theater research — start here.md</code>. Pense no que você vai querer saber quando se sentar na próxima semana. Qual pergunta ainda está em aberto? Onde você deixou a fonte mais útil? O que você poderia fazer nos próximos quinze minutos?</p>
+<p>Aqui está uma nota inicial que você pode copiar e adaptar.</p>
+<pre dir="ltr"><code class="language-markdown"># Theater research — start here
+
+## Current question
+
+Was the invitation for a reception or a performance?
+
+## Open these first
+
+- [[Opening night — evidence#Review]]
+- [[Opening night — questions for the archive]]
+
+## Conversations worth revisiting
+
+- [[2026-04-14 — Opening night research]] — two possible dates
+
+## Next visit
+
+- [ ] Bring the clipping reference and a copy of the playbill.
+- [ ] Ask for the invitation file under the theater’s former name.
+
+## Where I stopped
+
+I checked the advertisement and the review.
+The Friday performance is ready to describe in the draft.
+I still need the invitation before describing the earlier event.
+</code></pre>
+<p>Mantenha o último parágrafo curto o suficiente para ser lido antes de abrir uma única transcrição. Quando uma nova conversa mudar sua próxima etapa, adicione o link com algumas palavras sobre o que mudou. Você pode deixar o restante do arquivo em <strong>Fontes</strong> até precisar dele.</p>
+<h2 id="what-to-do-when-a-later-chat-changes-the-answer">O que fazer quando uma conversa posterior altera a resposta</h2>
+<p>Suponha que o convite chegue. Você retorna à mesma conversa com Claude e pergunta como revisar o parágrafo. Desta vez, você deseja manter tanto a sugestão original quanto a correção. Salve a conversa atualizada com um segundo nome datado e adicione esta entrada à sua nota de trabalho.</p>
+<pre dir="ltr"><code class="language-markdown">## Revision after the archive visit
+
+Earlier suggestion — [[2026-04-14 — Opening night research]]
+Follow-up — [[2026-04-21 — Opening night research]]
+Source — [[Guest invitation.pdf]]
+
+The invitation describes a reception. I removed the reference
+to a private performance from the opening paragraph.
+</code></pre>
+<p>Use datas de forma consistente. Neste exemplo, elas identificam os dias em que você salvou as duas cópias. A data do evento pertence à nota de evidência. Se a transcrição incluir uma data de conversa separada, mantenha-a com o título original e outros detalhes.</p>
+<p>Abra cada link da nota de trabalho e verifique a última troca de mensagens. O primeiro arquivo deve terminar antes da chegada do convite. O segundo deve incluir a correção. Se você acidentalmente vinculou a mesma cópia duas vezes, corrigir os links agora evita uma comparação confusa mais tarde.</p>
+<h2 id="faq">Perguntas frequentes sobre Claude para Obsidian</h2>
+<h3>Preciso de um plugin do Obsidian?</h3>
+<p>Não. Colocar um arquivo Markdown em um cofre existente é suficiente para o fluxo de trabalho básico.</p>
+<h3>O Pik pode gravar automaticamente no meu cofre?</h3>
+<p>Este guia usa um download de arquivo e uma movimentação manual. As configurações de backup do Google Drive do Pik não selecionam um cofre do Obsidian nem mantêm uma nota local sincronizada com um chat.</p>
+<h3>Posso manter apenas as perguntas?</h3>
+<p>Selecione <strong>Humano</strong> em <strong>Mensagens</strong>. Uma nota contendo apenas as perguntas funciona bem para uma lista de perguntas reutilizável. Inclua uma breve explicação se uma pergunta posterior depender de uma resposta anterior.</p>
+<h3>Um link para claude.ai funcionará para outros leitores do cofre?</h3>
+<p>Um link de volta para sua conversa pode exigir acesso à conta. Verifique o que alguém pode ler no próprio Markdown antes de entregar a nota.</p>
+<h3>Posso manter as notas privadas?</h3>
+<p>Verifique onde seu cofre está localizado e quais serviços de sincronização ou compartilhamento usam essa pasta. Uma nota que você move para um cofre compartilhado pode estar disponível para outras pessoas com acesso.</p>
+<h3>E se eu também precisar de um registro imprimível?</h3>
+<p>Mantenha o <a href="/pt/formatos/markdown/">arquivo fonte Markdown</a> para edição e salve um PDF separado para a versão revisada. Dê a ambos o mesmo nome de arquivo base para que o par seja fácil de encontrar.</p>
+<aside aria-label="Guias relacionados" class="next"><p class="kicker">Guias relacionados</p><ul><li><a href="/pt/claude-para-notion/">Exportar conversas do Claude para o Notion</a></li><li><a href="/pt/formatos/csv/">Exportar chats do Claude em CSV para Excel ou Google Sheets</a></li></ul><a href="/pt/guias/">Todos os guias do Pik →</a></aside>
+</article></main>
+<section aria-label="Instalar" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Salve sua próxima conversa do Claude com o Pik</h2>
+<p>Escolha as respostas que você quer guardar e salve-as no Chrome em PDF, Markdown, JSON, texto, CSV, XML ou PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=pt-claude-to-obsidian" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Adicionar ao Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/pt/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Extensão do Chrome para baixar conversas do Claude.ai em PDF, Markdown, JSON, texto simples, CSV, XML ou PNG.</p>
+    </div>
+    <div>
+      <h2>Instalar</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=pt-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Extensão do Chrome</a>
+    </div>
+    <div>
+      <h2>Produto</h2>
+      <a href="/pt/recursos/">Recursos</a>
+      <a href="/pt/formatos/">Formatos</a>
+      <a href="/pt/exportar-todas-conversas-claude/">Exportar todas as conversas</a>
+      <a href="/pt/como-funciona/">Como funciona</a>
+    </div>
+    <div>
+      <h2>Guias</h2>
+      <a href="/pt/guias/">Todos os guias do Pik</a>
+      <a href="/pt/como-baixar-conversa-claude/">Como baixar uma conversa do Claude</a>
+      <a href="/pt/como-exportar-conversa-claude/">Como exportar uma conversa do Claude</a>
+      <a href="/pt/exportar-chat-claude/">Exportar chat do Claude</a>
+      <a href="/pt/extrator-conversas-claude/">Extrator de conversas do Claude</a>
+      <a href="/pt/exportar-conversa-claude-code/">Exportar conversa do Claude Code</a>
+      <a href="/pt/conversa-claude-em-pdf/">Conversa do Claude em PDF</a>
+      <a href="/pt/exportar-conversa-claude-para-pdf/">Exportar conversa do Claude para PDF</a>
+      <a href="/pt/exportar-chat-claude-desktop/">Exportar chat do Claude Desktop</a>
+      <a href="/pt/exportar-conversa-claude/">Exportar conversa do Claude</a>
+      <a href="/pt/como-salvar-conversa-claude/">Como salvar uma conversa do Claude</a>
+      <a href="/pt/baixar-conversa-claude/">Baixar conversa do Claude</a>
+    </div>
+    <div>
+      <h2>Informações legais</h2>
+      <a href="/pt/sobre/">Sobre</a>
+      <a href="/pt/sobre/#contact">Contato</a>
+      <a href="/privacy/" hreflang="en">Privacidade (em inglês)</a>
+      <a href="/terms/" hreflang="en">Termos (em inglês)</a>
+      <a href="/refund/" hreflang="en">Reembolsos (em inglês)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Todos os direitos reservados.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Política de Privacidade (em inglês)</a>
+      <a href="/terms/" hreflang="en">Termos de Serviço (em inglês)</a>
+      <a href="/refund/" hreflang="en">Reembolsos (em inglês)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-to-obsidian/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-in-obsidian/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/claude-vers-obsidian/" hreflang="fr" lang="fr">Français</a> <a href="/es/claude-a-obsidian/" hreflang="es" lang="es">Español</a> <a href="/it/claude-in-obsidian/" hreflang="it" lang="it">Italiano</a> <a href="/pt/claude-para-obsidian/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-naar-obsidian/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-till-obsidian/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-til-obsidian/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/claude-til-obsidian/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-obsidianiin/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/claude-do-obsidian/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/claude-do-obsidianu/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/claude-do-obsidianu/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-mentes-obsidian/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/claude-in-obsidian/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-to-obsidian/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbetlerini-obsidiana-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-to-obsidian/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-to-obsidian/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-to-obsidian/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-to-obsidian/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-to-obsidian/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Os backups no Google Drive são opcionais. O Pik é uma extensão independente do Chrome. Claude é uma marca comercial da Anthropic, PBC. Suporte: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

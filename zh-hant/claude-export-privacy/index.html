@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 Pik 匯出 Claude 對話時如何保護隱私</title>
+<meta name="description" content="確認對話文字、下載檔案與搜尋索引的儲存位置，檢視 Google 雲端硬碟設定，並在分享前檢查對話摘錄。">
+<link rel="canonical" href="https://chat-downloader.com/zh-hant/claude-export-privacy/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-export-privacy/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chat-datenschutz/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/confidentialite-export-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/privacidad-exportar-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/privacy-esportazione-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/privacidade-exportacao-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/privacy-claude-chats-exporteren/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/integritet-claude-export/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-eksport-personvern/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/privatliv-ved-claude-eksport/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-keskustelujen-vienti-tietosuoja/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/prywatnosc-eksport-rozmow-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/soukromi-pri-exportu-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/sukromie-pri-exporte-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-export-adatvedelem/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/confidentialitate-export-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-export-privacy/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbet-disa-aktarma-gizlilik/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-export-privacy/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-export-privacy/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-export-privacy/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-export-privacy/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-export-privacy/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-export-privacy/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="用 Pik 匯出 Claude 對話時如何保護隱私">
+<meta property="og:description" content="確認對話文字、下載檔案與搜尋索引的儲存位置，檢視 Google 雲端硬碟設定，並在分享前檢查對話摘錄。">
+<meta property="og:url" content="https://chat-downloader.com/zh-hant/claude-export-privacy/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="用 Pik 匯出 Claude 對話時如何保護隱私">
+<meta name="twitter:description" content="確認對話文字、下載檔案與搜尋索引的儲存位置，檢視 Google 雲端硬碟設定，並在分享前檢查對話摘錄。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"用 Pik 匯出 Claude 對話時如何保護隱私","description":"確認對話文字、下載檔案與搜尋索引的儲存位置，檢視 Google 雲端硬碟設定，並在分享前檢查對話摘錄。","inLanguage":"zh-Hant","articleSection":"帳戶與隱私權","mainEntityOfPage":"https://chat-downloader.com/zh-hant/claude-export-privacy/","url":"https://chat-downloader.com/zh-hant/claude-export-privacy/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/zh-hant/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Pik 會在我下載 PDF 時上傳我的聊天記錄嗎？","acceptedAnswer":{"@type":"Answer","text":"Pik 會在您的瀏覽器中建立下載檔案。其許可檢查不包括聊天記錄和項目內容。請檢查您儲存或列印 PDF 的位置，尤其是在您選擇的資料夾透過其他服務同步的情況下。"}},{"@type":"Question","name":"Pik 可以在我打開「庫」之前索引聊天記錄嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。訊息搜尋預設為啟用，並且可以在背景運行。在 Pik 的「庫」設定中關閉 Search the text of messages 即可停止索引並刪除已儲存的搜尋文字。"}},{"@type":"Question","name":"關閉搜尋功能會刪除我在 Claude 中的聊天記錄嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。它會刪除此 Chrome 設定檔中的搜尋資料庫。原始對話、「庫」資料夾、已儲存的下載內容和先前的雲端硬碟副本將保持獨立。"}},{"@type":"Question","name":"我需要 Google 雲端硬碟才能匯出對話嗎？","acceptedAnswer":{"@type":"Answer","text":"不需要。您可以儲存本機檔案而無需連接雲端硬碟。訂閱或一次性完整專案下載的 Google 登入與選擇加入雲端硬碟備份是分開的。"}},{"@type":"Question","name":"我可以只將選定的對話傳送到雲端硬碟嗎？","acceptedAnswer":{"@type":"Answer","text":"完整的雲端硬碟備份會忽略庫選擇。要將備份範圍限制在幾個聊天記錄，請將選定的文件匯出到本機，檢查這些文件，然後僅將這些文件放入目標雲端硬碟資料夾。"}},{"@type":"Question","name":"卸載 Pik 會刪除我的所有副本嗎？","acceptedAnswer":{"@type":"Answer","text":"卸載會刪除本機擴充功能資料。下載的檔案、現有的雲端硬碟備份和授權記錄可能會保留。請單獨檢查這些位置以及任何同步的 Chrome 資料。"}},{"@type":"Question","name":"停用元資料會使匯出的檔案匿名嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。標題、檔案名稱、訊息文字、附件詳細資料或代碼可能會識別出個人或項目。共享之前，請閱讀實際文件並檢查 ZIP 中包含的每個額外文件。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chat-downloader.com/zh-hant/"},{"@type":"ListItem","position":2,"name":"教學","item":"https://chat-downloader.com/zh-hant/guides/"},{"@type":"ListItem","position":3,"name":"用 Pik 匯出 Claude 對話時如何保護隱私","item":"https://chat-downloader.com/zh-hant/claude-export-privacy/"}]}</script>
+</head><body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/zh-hant/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/zh-hant/how-to-download-claude-chat/">下載教學</a><a href="/zh-hant/how-to-export-claude-chat/">匯出</a><a href="/zh-hant/bulk/">批次</a><a href="/zh-hant/formats/">格式</a><a href="/zh-hant/guides/">教學</a><a href="/zh-hant/#faq">常見問題</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-export-privacy" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-export-privacy" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="語言: 繁體中文"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span><span class="lang-code" aria-hidden="true">zh</span></summary><ul><li><a href="/claude-export-privacy/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chat-datenschutz/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/confidentialite-export-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/privacidad-exportar-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/privacy-esportazione-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/privacidade-exportacao-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/privacy-claude-chats-exporteren/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/integritet-claude-export/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/claude-eksport-personvern/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/privatliv-ved-claude-eksport/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-keskustelujen-vienti-tietosuoja/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/prywatnosc-eksport-rozmow-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/soukromi-pri-exportu-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/sukromie-pri-exporte-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-export-adatvedelem/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/confidentialitate-export-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-export-privacy/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbet-disa-aktarma-gizlilik/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-export-privacy/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-export-privacy/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-export-privacy/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="/he/claude-export-privacy/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-export-privacy/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="導覽路徑" class="crumbs"><a href="/zh-hant/">首頁</a> / <a href="/zh-hant/guides/">教學</a> / 用 Pik 匯出 Claude 對話時如何保護隱私</nav><main id="main"><article class="band prose">
+<p class="article-meta">上次更新 <time datetime="2026-12-18">2026 年 12 月</time> · 帳戶與隱私權 · 閱讀時間約 9 分鐘</p>
+<h1 class="page-h1">用 Pik 匯出 Claude 對話時如何保護隱私</h1>
+<p class="lead">Pik 會在瀏覽器中建立 Claude 聊天記錄下載。預設情況下，它還會將可用聊天文字的可搜尋副本保留在您的裝置上。若要停止後台索引並刪除已儲存的搜尋文本，請關閉 <strong lang="en">Settings → Library → Search the text of messages</strong>。 Google 雲端硬碟備份有單獨的控制選項。</p>
+<aside aria-label="電腦版 Chrome 適用的 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>電腦版 Chrome 適用的 Pik 1.24.1</strong><span>你正在使用 Download Claude conversations 1.16.2 嗎？這篇教學中的部分功能需要較新的版本。你可以在 Chrome 的「擴充功能」→「管理擴充功能」查看版本。</span></div></aside>
+<nav aria-label="本頁內容" class="toc"><p>本頁內容</p><ol><li><a href="#where-a-copy-of-your-conversation-can-exist">對話副本可以保存在哪裡</a></li><li><a href="#what-pik-reads-when-you-open-claude">開啟 Claude 時 Pik 讀取的內容</a></li><li><a href="#turn-off-message-search-and-delete-its-local-text">關閉訊息搜尋並刪除其本機文本</a></li><li><a href="#what-chrome-can-store-and-sync">Chrome 可以儲存和同步的內容</a></li><li><a href="#what-pik-sends-for-plan-and-quota-checks">Pik 發送的套餐和配額檢查訊息</a></li><li><a href="#check-what-goes-to-google-drive">查看哪些內容會備份到 Google 雲端硬碟</a></li><li><a href="#choose-what-goes-into-a-file-you-plan-to-share">選擇您計劃分享的文件內容。</a></li><li><a href="#example-review-before-sharing-one-answer">分享答案前的範例審核</a></li><li><a href="#faq">Claude 聊天隱私常見問題解答</a></li></ol></nav>
+<h2 id="where-a-copy-of-your-conversation-can-exist">對話副本可以保存在哪裡</h2>
+<p>想想您上次下載對話分享某個回應的情況。原始對話仍然保存在 Claude 中。下載的檔案保存在您儲存的位置。 Pik 的訊息搜尋功能可以將文字保留在您的 Chrome 設定檔中，而您單獨建立的備份可以將另一個副本保存在 Google 雲端硬碟中。</p>
+<p>使用此表格決定您要管理的副本。 <a href="/privacy/">Pik隱私權聲明</a>涵蓋了擴充功能及其所聯繫的服務所使用的資料。</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>可能包含的內容</th>
+<th>您的控制位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude</td>
+<td>原始聊天記錄、項目和可用的會話材料</td>
+<td>您的 Claude 帳戶或工作區</td>
+</tr>
+<tr>
+<td>Pik 的訊息搜索</td>
+<td>聊天文字、可搜尋的文字、名稱和搜尋索引</td>
+<td>Pik 中的 <strong lang="en">Settings → Library</strong></td>
+</tr>
+<tr>
+<td>瀏覽器擴充功能存儲</td>
+<td>首選項、資料夾分配、匯出歷史記錄、使用次數和其他設置</td>
+<td>Pik 和您的 Chrome 個人資料</td>
+</tr>
+<tr>
+<td>下載的文件</td>
+<td>記錄、選定的訊息、項目資料或提取的文件</td>
+<td>您選擇的資料夾或瀏覽器的下載位置</td>
+</tr>
+<tr>
+<td>剪貼簿或列印目標位置</td>
+<td>您複製或傳送到列印的內容</td>
+<td>您的裝置以及您使用的應用程式或印表機已使用</td>
+</tr>
+<tr>
+<td>Google Drive</td>
+<td>來自已確認備份的副本以及檔案和識別碼索引</td>
+<td>Pik 的雲端硬碟控制和雲端硬碟中的目標資料夾</td>
+</tr>
+</tbody>
+</table>
+<p>改變其中一個位置可能不會影響其他位置。如果您正在清理項目，請先記下您實際使用了哪些位置。</p>
+<h2 id="what-pik-reads-when-you-open-claude">開啟 Claude 時 Pik 讀取的內容</h2>
+<p>Pik 使用您已登入的 claude.ai 工作階段來讀取您可用的對話和項目資料。它會檢查目前啟動的 Claude 頁面，以決定顯示 <strong lang="en">This chat</strong> 還是 <strong lang="en">This project</strong>。對話匯出可以使用標題、日期、訊息、可用工件和附件資訊。專案匯出還可以讀取專案說明和知識庫文件。</p>
+<p>單一下載的範圍和背景搜尋的範圍不同。選擇三個訊息會限制該轉錄文字。啟用訊息搜尋後，Pik 仍然可以讀取其他可用的聊天記錄，使其文字可搜尋。</p>
+<p>如果您的電腦用於多個工作區，這種差異就非常重要。即使您只為單一對話開啟面板，也不表示只有該對話符合索引條件。請檢查您使用 Pik 的每個 Chrome 設定檔中的搜尋設定。</p>
+<h2 id="turn-off-message-search-and-delete-its-local-text">關閉訊息搜尋並刪除其本機文本</h2>
+<p>Pik 1.24.1 預設啟用訊息搜尋。即使您從未打開過庫，該擴充功能也可以在安裝或更新後開始建立索引。它會在 Chrome 啟動時以及 Chrome 運行時定期刷新索引。</p>
+<p>搜尋資料庫會將文字儲存在此裝置上。它可能包含提示、回覆、可搜尋的內容、附件檔案名稱以及 Claude 從附件中提供的文字。因此，搜尋結果可能會顯示從未出現在對話標題中的字詞。</p>
+<p>若要刪除已儲存的搜尋文字並停止在此設定檔中進行索引，請按照下列步驟操作。</p>
+<ol>
+<li>開啟 Pik，然後在面板標題中選擇 <strong lang="en">Settings</strong>。</li>
+<li>找到 <strong lang="en">Library</strong> 部分。</li>
+<li>清除 <strong lang="en">Search the text of messages</strong>。</li>
+<li>閱讀確認訊息，如果您想從此計算機刪除已儲存的訊息文本，請接受。</li>
+<li>重新開啟「設定」並確認選項已關閉。</li>
+</ol>
+<p>Pik 將停止建立索引並刪除該設定檔的本機搜尋資料庫。您的“庫”資料夾仍然保留。您仍然可以打開聊天記錄並下載，這需要 Pik 讀取您要匯出的對話。重新啟用搜尋功能後，Pik 將再次建立索引。</p>
+<p>如果您還想刪除先前匯出的副本，請分別檢查您的下載和備份位置。搜尋開關會保留這些文件和原始的 Claude 對話。</p>
+<h2 id="what-chrome-can-store-and-sync">Chrome 可以儲存和同步的內容</h2>
+<p>Pik 會保留一些訊息，以幫助「庫」和匯出工具在兩次訪問之間正常運作。例如，模型資訊、對話標識符、匯出時間戳記、資料夾分配、偏好設定、備份狀態和最近的錯誤資訊都包含在內。</p>
+<p>部分擴充功能設定使用 Chrome 的同步儲存。啟用 Chrome 同步後，安裝識別碼、Claude 工作區識別碼、關聯的 Google 信箱、訂閱詳情和匯出計數器等資訊可以在不同瀏覽器之間跟隨同一個 Chrome 帳戶。 Google 在其 <a href="https://developer.chrome.com/docs/extensions/reference/api/storage">Chrome 儲存文件</a> 中解釋了本機儲存和同步擴充功能儲存之間的差異。</p>
+<p>訊息搜尋資料庫保留在裝置上。 Chrome 的擴充功能設定同步和 Google 雲端硬碟備份是兩個獨立的功能。在另一台電腦上查看您的計劃或偏好設定並不能說明對話記錄是否已複製到雲端硬碟。</p>
+<p>Pik 也提供 <strong lang="en">Settings → Backup &amp; Restore → Export Backup</strong> 功能。此功能會建立一個 JSON 文件，用於移動擴充功能數據，例如偏好設定、模型快照和匯出歷史記錄。它可以包含資料夾名稱以及分配給這些資料夾的對話標識符。即使資料夾中沒有任何訊息，以客戶命名的資料夾也可能洩漏資訊。</p>
+<p>請將該設定檔與您打算分享的對話存檔分開存放。如需取得可讀的聊天記錄副本，請使用<a href="/zh-hant/backup-claude-chats/">Claude 聊天備份指南</a>。</p>
+<h2 id="what-pik-sends-for-plan-and-quota-checks">Pik 發送的套餐和配額檢查訊息</h2>
+<p>您可以透過 Pik 下載單一 Markdown 對話，無需登入 Google。您仍然需要在 Claude 中存取該對話。即使您已登出 Pik，Pik 仍可在後台聯絡其授權服務。</p>
+<p>本服務會接收一個隨機產生的安裝識別碼來檢查存取權限。如果您透過 Chrome 使用 Google 登錄，Pik 會向授權服務發送臨時的 Google 存取權令牌進行驗證。驗證後的電子郵件地址有助於檢查資格並關聯或恢復訂閱。 Pik 會將聊天記錄和項目內容排除在這些許可請求之外。</p>
+<p>有兩個限制值得注意。</p>
+<ul>
+<li><strong>PDF 和批次匯出</strong> 分享每日三個對話的免費額度。 Pik 會將使用情況記錄在本地日曆日。在免費額度內，您無需登入 Google 即可使用這些匯出功能。</li>
+<li><strong>一次完整專案下載</strong> 會進行 Google 帳號驗證。許可服務會保留包含預訂或使用狀態和時間的電子郵件雜湊值。該記錄不包含項目名稱和內容。</li>
+</ul>
+<p>用於專案額度或訂閱的 Google 登入和 Google 雲端硬碟連線用途不同。若要查看是否已設定雲端硬碟備份，請直接查看雲端硬碟面板。</p>
+<h2 id="check-what-goes-to-google-drive">查看哪些內容會備份到 Google 雲端硬碟</h2>
+<p>打開 <strong lang="en">Library → Backup to Google Drive</strong>。 Pik Pro 的雲端硬碟連線會要求存取您的 Google 帳戶信箱以及與 Pik 一起使用的雲端硬碟檔案和資料夾。連線將以手動模式啟動。每個操作都有不同的權限範圍。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>您授權的內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong lang="en">Save a sample</strong></td>
+<td>在「我的雲端硬碟」中儲存或重複使用虛擬範例</td>
+</tr>
+<tr>
+<td><strong lang="en">Back up projects now</strong></td>
+<td>複製已儲存選擇中的項目的說明和文件</td>
+</tr>
+<tr>
+<td><strong lang="en">Enable schedule</strong></td>
+<td>每日、每週或每月重複項目備份</td>
+</tr>
+<tr>
+<td><strong lang="en">Full backup with chats</strong></td>
+<td>複製已連接工作區中的所有常規聊天記錄、可用工件材料以及您的專案說明和文件</td>
+</tr>
+</tbody>
+</table>
+<p>完整備份會排除 Cowork 和 Claude Code 會話。它會忽略庫中已選中的行、搜尋和篩選器。即使螢幕上只顯示一個聊天記錄，確認完整備份也可能會將其他常規對話傳送到雲端硬碟。</p>
+<p>確認前，請檢查雲端硬碟位址和目標位置的父資料夾。 Google 在其<a href="https://support.google.com/drive/answer/7166529?hl=en">雲端硬碟共用和繼承指南</a>中解釋了資料夾存取權限如何擴展到資料夾內的檔案。對於特定的交接，請查看實際目標位置的收件者清單。</p>
+<p>使用 <strong lang="en">Pause schedule</strong> 停止未來計畫的運行，或使用 <strong lang="en">Disconnect</strong> 結束 Pik 中的連線。您也可以<a href="https://support.google.com/accounts/answer/13533235?hl=en">檢視或移除 Google 關聯的應用程式存取權限</a>。現有備份將保留在雲端硬碟中，直到您在雲端硬碟中管理這些檔案。如果您之前曾更改過目標位置，也請檢查先前的資料夾。</p>
+<h2 id="choose-what-goes-into-a-file-you-plan-to-share">選擇您計劃分享的文件內容。</h2>
+<p>記錄可能包含您記憶中閱讀內容以外的詳細資訊。在轉發之前，請檢查文件格式和產生的文件。</p>
+<ol>
+<li><strong>從最小的有用選項開始。 </strong> 在 <strong lang="en">This chat</strong> 中，選擇 <strong lang="en">Select individual messages…</strong>，並僅勾選理解答案所需的對話。下載前請閱讀所選對話。</li>
+<li><strong>查看Claude回覆的上下文。 </strong> 選擇 <strong lang="en">Assistant</strong> 可以留下引用您原始問題或重複附件中詳細資訊的回覆。</li>
+<li><strong>查看選用內容。 </strong> 在庫中，<strong lang="en">Advanced Options</strong> 包含 <strong lang="en">Metadata</strong>、<strong lang="en">Thinking</strong>、<strong lang="en">Tools</strong> 和 <strong lang="en">Sources</strong>。刪除收件人不需要的資料。勾選 <strong lang="en">Inline</strong>、<strong lang="en">Nested</strong> 和 <strong lang="en">Flat</strong> 以查看工件內容或單獨的檔案。</li>
+<li><strong>查看標題和檔名。 </strong> 即使元資料關閉，Markdown 檔案仍以對話標題開頭。預設檔名也可以使用該標題。</li>
+<li><strong>檢查附件和連結。 </strong> Markdown 可以包含附件名稱和擷取的文字。啟用元資料後，它還可以包含日期、模型詳細資訊以及返回對話的連結。</li>
+<li><strong>開啟已儲存的副本。 </strong> 搜尋您預期會省略的名稱、內部術語和檔案名稱。如果您下載的是 ZIP 文件，請在選擇要傳送的內容之前檢查整個文件清單。</li>
+</ol>
+<p>JSON 檔案可能包含閱讀副本中省略的結構化對話欄位。如果您的收件者只需要一個段落，請先查看可編輯的摘錄。更改檔案名稱或停用元資料不會刪除答案本身中已寫入的資訊。</p>
+<h2 id="example-review-before-sharing-one-answer">分享答案前的範例審核</h2>
+<p>一位研究者想將已核准的問卷措詞提供給設計師。 Claude 聊天記錄中還包含參與者筆記、早期草稿和一個電子表格附件。對話標題包含研究的內在名稱。</p>
+<p>研究者選擇包含最終措詞的訊息並將其儲存為 Markdown 格式。在下載的文件中，標題仍然標識著該研究。答案開頭還包含一句話，解釋了為什麼一位參與者不喜歡早期版本。</p>
+<p>研究人員為設計師單獨製作一份副本，替換標題，刪除開頭那句話，並將最終措辭與已批准的版本進行核對。使用中性檔案名稱完成交接。原始文字保留在研究資料夾中。</p>
+<p>如果同一人還想從電腦中刪除可搜尋的訊息文本，則需要執行第二個任務。關閉訊息搜尋功能會清除本機索引。研究文本和編輯後的交接副本將保留在它們各自的保存位置。</p>
+<p>一個有用的最終檢查方法是從您計劃共享的資料夾中開啟要傳送的檔案。如果您在同一個目錄中同時包含 <code>survey-original.md</code> 和 <code>survey-approved.md</code>，共用該資料夾將使設計師獲得兩個版本。僅共享已審核的文件，並檢查誰可以打開它。</p>
+<h2 id="faq">Claude 聊天隱私常見問題解答</h2>
+<h3>Pik 會在我下載 PDF 時上傳我的聊天記錄嗎？</h3>
+<p>Pik 會在您的瀏覽器中建立下載檔案。其許可檢查不包括聊天記錄和項目內容。請檢查您儲存或列印 PDF 的位置，尤其是在您選擇的資料夾透過其他服務同步的情況下。</p>
+<h3>Pik 可以在我打開「庫」之前索引聊天記錄嗎？</h3>
+<p>可以。訊息搜尋預設為啟用，並且可以在背景運行。在 Pik 的「庫」設定中關閉 <strong lang="en">Search the text of messages</strong> 即可停止索引並刪除已儲存的搜尋文字。</p>
+<h3>關閉搜尋功能會刪除我在 Claude 中的聊天記錄嗎？</h3>
+<p>不會。它會刪除此 Chrome 設定檔中的搜尋資料庫。原始對話、「庫」資料夾、已儲存的下載內容和先前的雲端硬碟副本將保持獨立。</p>
+<h3>我需要 Google 雲端硬碟才能匯出對話嗎？</h3>
+<p>不需要。您可以儲存本機檔案而無需連接雲端硬碟。訂閱或一次性完整專案下載的 Google 登入與選擇加入雲端硬碟備份是分開的。</p>
+<h3>我可以只將選定的對話傳送到雲端硬碟嗎？</h3>
+<p>完整的雲端硬碟備份會忽略庫選擇。要將備份範圍限制在幾個聊天記錄，請將選定的文件匯出到本機，檢查這些文件，然後僅將這些文件放入目標雲端硬碟資料夾。</p>
+<h3>卸載 Pik 會刪除我的所有副本嗎？</h3>
+<p>卸載會刪除本機擴充功能資料。下載的檔案、現有的雲端硬碟備份和授權記錄可能會保留。請單獨檢查這些位置以及任何同步的 Chrome 資料。</p>
+<h3>停用元資料會使匯出的檔案匿名嗎？</h3>
+<p>不會。標題、檔案名稱、訊息文字、附件詳細資料或代碼可能會識別出個人或項目。共享之前，請閱讀實際文件並檢查 ZIP 中包含的每個額外文件。</p>
+<aside aria-label="相關教學" class="next"><p class="kicker">相關教學</p><ul><li><a href="/zh-hant/how-to-open-claude-data-export/">如何開啟 Claude 匯出的資料並找出對話</a></li><li><a href="/zh-hant/transfer-claude-chats-to-another-account/">Claude 對話可以轉移到另一個帳戶嗎？</a></li></ul><a href="/zh-hant/guides/">所有 Pik 教學 →</a></aside>
+</article></main>
+<section aria-label="安裝" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>用 Pik 儲存你與 Claude 的下一段對話</h2>
+<p>選取需要的回覆，在 Chrome 中以 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 格式儲存。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-export-privacy" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> 加到 Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/zh-hant/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">把 Claude.ai 聊天下載成 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 的 Chrome 擴充功能。</p>
+    </div>
+    <div>
+      <h2>安裝</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 擴充功能</a>
+    </div>
+    <div>
+      <h2>產品</h2>
+      <a href="/zh-hant/features/">功能</a>
+      <a href="/zh-hant/formats/">格式</a>
+      <a href="/zh-hant/bulk/">批次下載</a>
+      <a href="/zh-hant/how-it-works/">運作方式</a>
+    </div>
+    <div>
+      <h2>教學</h2>
+      <a href="/zh-hant/guides/">所有 Pik 教學</a>
+      <a href="/zh-hant/how-to-download-claude-chat/">如何下載 Claude 聊天</a>
+      <a href="/zh-hant/how-to-export-claude-chat/">如何匯出 Claude 聊天</a>
+      <a href="/zh-hant/export-claude-chat/">匯出 Claude 聊天</a>
+      <a href="/zh-hant/claude-conversation-extractor/">Claude 對話擷取工具</a>
+      <a href="/zh-hant/claude-code-export/">Claude Code 匯出</a>
+      <a href="/zh-hant/download-claude-chat-as-pdf/">Claude 聊天存成 PDF</a>
+      <a href="/zh-hant/export-claude-chat-to-pdf/">Claude 聊天匯出 PDF</a>
+      <a href="/zh-hant/export-claude-desktop-chat/">Claude Desktop 匯出</a>
+      <a href="/zh-hant/claude-export-conversation/">Claude 對話匯出</a>
+      <a href="/zh-hant/how-to-save-claude-conversation/">如何儲存 Claude 對話</a>
+      <a href="/zh-hant/download-claude-conversation/">下載 Claude 對話</a>
+    </div>
+    <div>
+      <h2>法律資訊</h2>
+      <a href="/zh-hant/about/">關於我們</a>
+      <a href="/zh-hant/about/#contact">聯絡我們</a>
+      <a href="/privacy/" hreflang="en">隱私權 （英文）</a>
+      <a href="/terms/" hreflang="en">條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 保留所有權利。</div>
+    <div>
+      <a href="/privacy/" hreflang="en">隱私權政策 （英文）</a>
+      <a href="/terms/" hreflang="en">服務條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-export-privacy/" hreflang="en" lang="en">English</a> <a href="/de/claude-chat-datenschutz/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/confidentialite-export-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/privacidad-exportar-claude/" hreflang="es" lang="es">Español</a> <a href="/it/privacy-esportazione-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/privacidade-exportacao-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/privacy-claude-chats-exporteren/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/integritet-claude-export/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-eksport-personvern/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/privatliv-ved-claude-eksport/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-keskustelujen-vienti-tietosuoja/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/prywatnosc-eksport-rozmow-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/soukromi-pri-exportu-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/sukromie-pri-exporte-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-export-adatvedelem/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/confidentialitate-export-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-export-privacy/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbet-disa-aktarma-gizlilik/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-export-privacy/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-export-privacy/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-export-privacy/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-export-privacy/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-export-privacy/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">你可以自行選擇是否備份到 Google 雲端硬碟。Pik 是獨立開發的 Chrome 擴充功能。Claude 是 Anthropic, PBC 的商標。客服： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

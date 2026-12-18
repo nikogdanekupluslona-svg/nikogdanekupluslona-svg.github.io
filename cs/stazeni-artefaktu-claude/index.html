@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak stáhnout artefakty z Claude jako samostatné soubory</title>
+<meta name="description" content="Uložte artefakt, najděte správnou verzi v archivu a zjistěte, jak rozlišit vygenerované soubory a původní přílohy projektu.">
+<link rel="canonical" href="https://chat-downloader.com/cs/stazeni-artefaktu-claude/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/download-claude-artifacts/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-artefakte-herunterladen/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/telecharger-artefacts-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/descargar-artefactos-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/scaricare-artefatti-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/baixar-artefatos-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-artefacten-downloaden/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/ladda-ner-claude-artefakter/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/laste-ned-claude-artefakter/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/download-claude-artefakter/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/lataa-claude-artefaktit/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/pobieranie-artefaktow-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/stazeni-artefaktu-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/stiahnutie-artefaktov-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-artefaktumok-letoltese/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/descarcare-artefacte-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/download-claude-artifacts/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-artifacts-dosyalarini-indirme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/download-claude-artifacts/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/download-claude-artifacts/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/download-claude-artifacts/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/download-claude-artifacts/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/download-claude-artifacts/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/download-claude-artifacts/">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Jak stáhnout artefakty z Claude jako samostatné soubory">
+<meta property="og:description" content="Uložte artefakt, najděte správnou verzi v archivu a zjistěte, jak rozlišit vygenerované soubory a původní přílohy projektu.">
+<meta property="og:url" content="https://chat-downloader.com/cs/stazeni-artefaktu-claude/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/cs/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Exportujte chaty a projekty · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jak stáhnout artefakty z Claude jako samostatné soubory">
+<meta name="twitter:description" content="Uložte artefakt, najděte správnou verzi v archivu a zjistěte, jak rozlišit vygenerované soubory a původní přílohy projektu.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/cs/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Exportujte chaty a projekty · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Jak stáhnout artefakty z Claude jako samostatné soubory","description":"Uložte artefakt, najděte správnou verzi v archivu a zjistěte, jak rozlišit vygenerované soubory a původní přílohy projektu.","inLanguage":"cs","articleSection":"Soubory a vývoj","mainEntityOfPage":"https://chat-downloader.com/cs/stazeni-artefaktu-claude/","url":"https://chat-downloader.com/cs/stazeni-artefaktu-claude/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/cs/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/cs/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/cs/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mohu si stáhnout všechny artefakty Claude v jednom ZIP souboru?","acceptedAnswer":{"@type":"Answer","text":"Podporované artefakty můžete exportovat z více vybraných chatů najednou. Pik čte obsah dostupný v těchto konverzacích. Zkontrolujte Claudeovu vlastní knihovnu artefaktů samostatně, zda neobsahuje položky, které se nacházejí mimo zprávy."}},{"@type":"Question","name":"Jak stáhnu artefakty bez chatu?","acceptedAnswer":{"@type":"Answer","text":"V knihovně Pik otevřete Advanced Options, vyberte Nested nebo Flat a zrušte zaškrtnutí Chats. Exportujte vybranou konverzaci nebo konverzace. Vložený obsah je zakázán, když je přepis vypnutý."}},{"@type":"Question","name":"Proč Pik hlásí Žádné artefakty?","acceptedAnswer":{"@type":"Answer","text":"Chat může obsahovat běžné bloky kódu, přílohu nebo odkaz na samostatně uložený artefakt. Otevřete původní odpověď a podívejte se, který z nich máte. Pokud kód existuje pouze ve zprávě, uložte si přepis Markdownu."}},{"@type":"Question","name":"Převede výběr PDF mé artefakty na PDF?","acceptedAnswer":{"@type":"Answer","text":"PDF řídí přepis konverzace. Samostatné soubory artefaktů si zachovávají své podporované zdrojové formáty. Pro PDF hotového dokumentu použijte jeho vlastní exportní nabídku, pokud je k dispozici."}},{"@type":"Question","name":"Mohu si stáhnout artefakt Reactu jako funkční webovou stránku?","acceptedAnswer":{"@type":"Answer","text":"Rozpoznaný artefakt Reactu může poskytnout zdroj JSX. Zkontrolujte jeho importy, assety a závislosti. U návrhu, který nabízí samostatný export HTML, může tato možnost vyhovovat někomu, kdo chce výsledek jednoduše otevřít v prohlížeči."}},{"@type":"Question","name":"Zahrnuje export Claudeova účtu soubory artefaktů?","acceptedAnswer":{"@type":"Answer","text":"Anthropicův průvodce exportem účtů popisuje seznam artefaktů s odkazy. Ukládejte důležité soubory přímo, dokud k nim máte přístup. Odkaz může přestat fungovat poté, co artefakt nebo účet zmizí."}},{"@type":"Question","name":"Mohu exportovat artefakty z jednoho chatu zdarma?","acceptedAnswer":{"@type":"Answer","text":"Ano. ZIP soubor pouze pro jeden chat je oddělený od denního PDF a hromadného exportu. Výběrem více chatů se použije povolený hromadný export, i když vynecháte přepisy."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Domů","item":"https://chat-downloader.com/cs/"},{"@type":"ListItem","position":2,"name":"Návody","item":"https://chat-downloader.com/cs/navody/"},{"@type":"ListItem","position":3,"name":"Jak stáhnout artefakty z Claude jako samostatné soubory","item":"https://chat-downloader.com/cs/stazeni-artefaktu-claude/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Přejít na obsah</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/cs/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/cs/jak-stahnout-chat-claude/">Stažení</a><a href="/cs/jak-exportovat-chat-claude/">Export</a><a href="/cs/export-vsech-chatu-claude/">Všechny chaty</a><a href="/cs/formaty/">Formáty</a><a href="/cs/navody/">Návody</a><a href="/cs/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-download-claude-artifacts" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Přidat do Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-download-claude-artifacts" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Přidat do Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Jazyk: Čeština"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Čeština</span><span class="lang-code" aria-hidden="true">cs</span></summary><ul><li><a href="/download-claude-artifacts/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-artefakte-herunterladen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/telecharger-artefacts-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/descargar-artefactos-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/scaricare-artefatti-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/baixar-artefatos-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-artefacten-downloaden/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/ladda-ner-claude-artefakter/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/laste-ned-claude-artefakter/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/download-claude-artefakter/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/lataa-claude-artefaktit/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/pobieranie-artefaktow-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/stazeni-artefaktu-claude/" hreflang="cs" lang="cs" aria-current="true">Čeština</a></li><li><a href="/sk/stiahnutie-artefaktov-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-artefaktumok-letoltese/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/descarcare-artefacte-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/download-claude-artifacts/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-artifacts-dosyalarini-indirme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/download-claude-artifacts/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/download-claude-artifacts/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/download-claude-artifacts/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/download-claude-artifacts/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/download-claude-artifacts/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Drobečková navigace" class="crumbs"><a href="/cs/">Domů</a> / <a href="/cs/navody/">Návody</a> / Jak stáhnout artefakty z Claude jako samostatné soubory</nav><main id="main"><article class="band prose">
+<p class="article-meta">Aktualizováno <time datetime="2026-12-18">prosinec 2026</time> · Soubory a vývoj · Doba čtení 9 min</p>
+<h1 class="page-h1">Jak stáhnout artefakty z Claude jako samostatné soubory</h1>
+<p class="lead">Chcete-li stáhnout jeden artefakt Claude, otevřete ho a použijte jeho ovládací prvek <strong lang="en">Export</strong> nebo stahování. Chcete-li shromáždit podporované soubory artefaktů z několika konverzací, otevřete Pikův <strong lang="en">Library</strong>, vyberte chaty a zvolte <strong lang="en">Advanced Options → Nested</strong> nebo <strong lang="en">Flat</strong>. Zrušte zaškrtnutí <strong lang="en">Chats</strong>, pokud chcete ZIP soubor obsahující pouze extrahované soubory.</p>
+<aside aria-label="Pik 1.24.1 pro Chrome v počítači" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 pro Chrome v počítači</strong><span>Používáte Download Claude conversations 1.16.2? Některé funkce v tomto návodu vyžadují novější verzi. Verzi si v Chromu ověříte v nabídce Rozšíření → Spravovat rozšíření.</span></div></aside>
+<nav aria-label="Na této stránce" class="toc"><p>Na této stránce</p><ol><li><a href="#start-with-the-file-you-actually-need">Začněte se souborem, který skutečně potřebujete.</a></li><li><a href="#download-one-artifact-directly-from-claude">Stáhněte si jeden artefakt přímo od Clauda.</a></li><li><a href="#export-artifacts-from-one-or-more-chats-in-pik">Export artefaktů z jednoho nebo více chatů v Piku</a></li><li><a href="#compare-inline-nested-and-flat">Porovnání vloženého, vnořeného a plochého formátu</a></li><li><a href="#what-the-artifact-format-setting-changes">Co se mění nastavením formátu artefaktů</a></li><li><a href="#which-files-can-pik-extract">Které soubory dokáže Pik extrahovat?</a></li><li><a href="#separate-attachments-from-project-knowledge">Oddělte přílohy od souboru Knowledge projektu</a></li><li><a href="#worked-example-for-a-library-display">Practický příklad pro zobrazení v knihovně</a></li><li><a href="#verify-the-files-before-you-close-claude">Před zavřením Claude ověřte soubory.</a></li><li><a href="#how-do-i-label-the-final-artifact-revision">Jak označím finální revizi artefaktu?</a></li><li><a href="#faq">Často kladené otázky ke stahování artefaktů Claude</a></li></ol></nav>
+<h2 id="start-with-the-file-you-actually-need">Začněte se souborem, který skutečně potřebujete.</h2>
+<p>Prezentační balíček, skript Pythonu a tabulka, kterou jste připojili k výzvě, se mohou objevit ve stejné konverzaci. Mají různé cesty ke stahování. Začněte tím, že určíte, kde se obsah nachází a co chcete po dokončení stahování otevřít.</p>
+<table>
+<thead>
+<tr>
+<th>Co hledáte</th>
+<th>Kde začít</th>
+<th>Co uložit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dokončený dokument Claude nebo balíček snímek</td>
+<td>Vlastní menu <strong lang="en">Export</strong> artefaktu</td>
+<td>Kompatibilní dokument, prezentace nebo PDF</td>
+</tr>
+<tr>
+<td>Kód nebo text dokumentu uložený v artefaktu chatu</td>
+<td>Pikova knihovna</td>
+<td>Samostatné zdrojové soubory nebo přepis s vloženým obsahem</td>
+</tr>
+<tr>
+<td>Soubor, který jste připojili k jedné zprávě</td>
+<td>Původní nahrání nebo dostupné ovládací prvky pro přílohy</td>
+<td>Původní soubor</td>
+</tr>
+<tr>
+<td>Referenční soubor přidaný do znalostí projektu</td>
+<td><strong lang="en">This project → Download project</strong></td>
+<td><strong lang="en">Files only (ZIP)</strong></td>
+</tr>
+<tr>
+<td>Vygenerovaný soubor ke stažení odkazovaný z odpovědi</td>
+<td>Ovládací prvek stahování souboru v dané odpovědi</td>
+<td>Výstup v nabízeném formátu</td>
+</tr>
+</tbody>
+</table>
+<p>Častým zdrojem nejasností je PDF. Možná budete chtít finální zprávu ve formátu PDF nebo PDF konverzace, ze které zpráva vznikla. Pro první úlohu vyberte vlastní exportní ovládací prvek zprávy. Pro druhou úlohu vyberte PDF jako formát chatu v Piku.</p>
+<h2 id="download-one-artifact-directly-from-claude">Stáhněte si jeden artefakt přímo od Clauda.</h2>
+<p>Otevřete artefakt z jeho konverzace nebo jej najděte v <a href="https://claude.ai/artifacts">Claudově knihovně artefaktů</a>. Ujistěte se, že se díváte na zamýšlenou verzi, zejména pokud jste požádali o několik revizí.</p>
+<p>U artefaktu vytvořeného ze šablony vyberte <strong lang="en">Export</strong> a prohlédněte si dostupné formáty. Dokument může nabízet Word, Markdown nebo PDF. Balíček může nabízet PowerPoint nebo PDF. Návrh může nabízet ZIP nebo samostatný HTML. U starších artefaktů chatu se podívejte v horní části panelu artefaktů na ovládací prvky pro kontrolu, kopírování nebo stahování obsahu. Anthropic popisuje tyto možnosti ve svém <a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">průvodci prohlížením a exportem artefaktů</a>.</p>
+<p>Po stažení otevřete soubor v aplikaci, kde jej budete používat. Pokud jste exportovali snímky pro kolegu k revizi, zkuste vybrat text na jednom snímku. Pokud potřebujete tisknutelnou zprávu, zkontrolujte konce stránek kolem obrázků. Tím se odhalí problémy, které rychlý pohled na název souboru neodhalí.</p>
+<h2 id="export-artifacts-from-one-or-more-chats-in-pik">Export artefaktů z jednoho nebo více chatů v Piku</h2>
+<p>Pik čte podporovaný obsah artefaktů dostupný v konverzaci. To je obzvláště užitečné, pokud si pamatujete název chatu a chcete si zachovat několik zdrojových souborů s instrukcemi, které je vytvořily.</p>
+<ol>
+<li>Otevřete claude.ai v Chromu a otevřete Pikův <strong lang="en">Library</strong>. Vyberte zobrazení <strong lang="en">Chats</strong>.</li>
+<li>Vyhledejte konverzaci podle názvu. Zaškrtněte políčko a poté vyberte další chaty, které chcete zahrnout. Zkontrolujte počet vybraných položek a případná upozornění na skryté výběry.</li>
+<li>Vyberte formát chatu, například Markdown, pokud ukládáte i přepisy. Otevřete <strong lang="en">Advanced Options</strong> pomocí posuvníků vedle voliče formátu.</li>
+<li>Pro první průchod vyberte <strong lang="en">Original</strong> v části <strong>Formát artefaktu</strong>. Tím se zachovají rozpoznatelné zdrojové formáty a dokumenty Markdown v jejich obvyklých formách.</li>
+<li>Zaškrtněte políčko <strong lang="en">Nested</strong> nebo <strong lang="en">Flat</strong> pro vytvoření samostatných souborů. Vyberte jedno rozvržení, abyste věděli, kam po extrakci hledat.</li>
+<li>Nechte políčko <strong lang="en">Chats</strong> zaškrtnuté, chcete-li zahrnout konverzace, nebo jej zrušte, chcete-li archiv pouze s artefakty. Pokud jsou chaty povoleny, můžete také zapnout políčko <strong lang="en">Inline</strong>, abyste zahrnuli podporovaný obsah artefaktů do čitelného přepisu.</li>
+<li>Klikněte na <strong lang="en">Export Selected</strong>. Nechte stahování dokončit a extrahujte soubor ZIP do prázdné složky. Ve výsledcích zkontrolujte, zda Pik některé chaty nevynechal.</li>
+</ol>
+<p>Pro jednu konverzaci použijte tlačítko exportovat, pokud chcete soubory. Akce <strong lang="en">Copy</strong> umístí text do schránky a nevytvoří soubor ZIP s artefakty. Další informace o výběru a kontrole větších dávek naleznete v <a href="/cs/export-vsech-chatu-claude/">průvodci hromadným exportem</a>.</p>
+<h2 id="compare-inline-nested-and-flat">Porovnání vloženého, vnořeného a plochého formátu</h2>
+<p>Tyto ovládací prvky odpovídají na dvě otázky. Měl by se artefakt objevit v přepisu? A měl by Pik vytvořit samostatný soubor, který lze otevřít v jiné aplikaci?</p>
+<p><strong lang="en">Inline</strong> uchovává podporovaný obsah v toku konverzace. Funguje to dobře pro přepis Markdownu, kde čtenář potřebuje vidět požadavek, výsledný kód a další otázku společně. Samotné vložení neposkytuje žádný samostatný zdrojový soubor.</p>
+<p><strong lang="en">Nested</strong> seskupuje soubory podle konverzace. V exportu více chatů se zapnutým <strong lang="en">Chats</strong> může ZIP soubor vypadat takto.</p>
+<pre dir="ltr"><code class="language-text">Reading list/
+├── Reading list.md
+└── artifacts/
+    ├── notes.md
+    └── references.py
+Book display/
+├── Book display.md
+└── artifacts/
+    └── display.html
+</code></pre>
+<p>Toto rozvržení uchovává důvod změny blízko souboru, kterého se dotkla. Pokud obě konverzace vytvoří něco s názvem <code>notes.md</code>, přiložené složky vám sdělí, ze kterého chatu každý soubor pochází.</p>
+<p><strong lang="en">Flat</strong> sestaví extrahované soubory dohromady a před jejich názvy přidá název chatu. Stejný výběr může vytvořit toto rozvržení.</p>
+<pre dir="ltr"><code class="language-text">Chats/
+├── Reading list.md
+└── Book display.md
+Artifacts/
+├── Reading list_notes.md
+├── Reading list_references.py
+└── Book display_display.html
+</code></pre>
+<p>Plochý režim usnadňuje procházení podle typu souboru. Může také změnit názvy, které zdrojové soubory používají k vzájemnému odkazování. Pokud <code>display.html</code> očekává sousední soubor s názvem <code>style.css</code>, může předpona názvu souboru narušit odkaz. Předtím, než budete složku považovat za pracovní projekt, zkontrolujte tyto cesty.</p>
+<p>Pro jeden chat může být ZIP jednodušší. Vnořené stažení Markdownu s povoleným přepisem umístí přepis a jeho složku <code>artifacts/</code> přímo do ZIP souboru. Pokud je zaškrtnuto <strong lang="en">Chats</strong>, extrahované soubory se mohou nacházet na nejvyšší úrovni. Pro více chatů s vypnutými <strong lang="en">Nested</strong> a <strong lang="en">Chats</strong> má každá konverzace stále svou složku.</p>
+<h2 id="what-the-artifact-format-setting-changes">Co se mění nastavením formátu artefaktů</h2>
+<p>Formát chatu a formát artefaktů jsou oddělené volby. Diskusi můžete uložit jako PDF a zároveň ponechat skript Pythonu jako <code>.py</code> a koncept Markdownu jako <code>.md</code>.</p>
+<p>Pokud do exportu PDF jednoho chatu zahrnete přepis a samostatné artefakty, zaškrtněte režim PDF. Pro <strong lang="en">With text (via Print)</strong> uložte PDF v dialogovém okně tisku a hledejte samostatný ZIP soubor s artefakty ve složce Stažení. S <strong lang="en">As image</strong> může Pik spojit PDF a artefakty do jednoho ZIP souboru.</p>
+<table>
+<thead>
+<tr>
+<th>Formát artefaktů</th>
+<th>Vliv na dokument Markdown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong lang="en">Original</strong></td>
+<td>Zachovává zdrojový kód Markdown v souboru <code>.md</code></td>
+</tr>
+<tr>
+<td><strong lang="en">Markdown</strong></td>
+<td>Zachovává formátování dokumentu Markdown</td>
+</tr>
+<tr>
+<td><strong lang="en">Plain Text</strong></td>
+<td>Vytvoří kopii <code>.txt</code> bez běžného formátování Markdown</td>
+</tr>
+<tr>
+<td><strong>JSON</strong></td>
+<td>Zalomí text dokumentu poli pro název, jazyk, obsah a formát</td>
+</tr>
+</tbody>
+</table>
+<p>Volby konverze platí pro dokumenty Markdown. Pik zachovává ostatní rozpoznané typy souborů v jejich detekovaných formátech. Soubor JavaScript zůstává <code>.js</code>, i když pro dokumenty zvolíte JSON. Diagram Mermaid může dorazit jako <code>.mmd</code>, kresba SVG jako <code>.svg</code> a zdrojový kód React jako <code>.jsx</code>. Nerozpoznaný jazyk se může vrátit k formátu <code>.txt</code>.</p>
+<p>Pokud na odkazech a vložených obrázcích záleží, zvolte Markdown nebo Original. Prostý text dokáže odstranit cílové adresáře odkazů a značky obrázků. V JSON tělo dokumentu stále obsahuje Markdown, takže program, který soubor čte, by se měl podívat do pole obsahu.</p>
+<h2 id="which-files-can-pik-extract">Které soubory dokáže Pik extrahovat?</h2>
+<p>Pik dokáže rozpoznat starší artefakty chatu a podporované záznamy o vytváření souborů obsahující zdrojový text. Dokáže také zachytit některé zápisy a úpravy souborů ve zprávách webových relací. Z původu obsahu vyplývá několik omezení.</p>
+<ul>
+<li><strong>Příklad kódu v odpovědi</strong> může být běžný text zprávy. Uschovejte si přepis, pokud potřebujete každý blok kódu, včetně příkladů, které Claude nikdy nepřevedl do souboru.</li>
+<li><strong>Záznam úprav</strong> může obsahovat pouze náhradní odstavec nebo funkci. Před použitím extrahovaného souboru jako kompletního dokumentu zkontrolujte jeho začátek a konec.</li>
+<li><strong>Interaktivní artefakt</strong> může záviset na knihovnách, externích službách nebo uložených datech. Samotný zdrojový soubor může postrádat to, co živá verze potřebuje k fungování.</li>
+<li><strong>Novější artefakt uložený mimo konverzaci</strong> se může zobrazit jako odkaz. Otevřete samotný artefakt a použijte jeho dostupné ovládací prvky exportu.</li>
+<li><strong>Jiná větev konverzace</strong> může obsahovat verzi, kterou již nevidíte. Pik extrahuje z aktuální větve. Uložte ostatní verze samostatně, dokud je stále můžete otevřít.</li>
+</ul>
+<p>Pik může opakovaně přiřazovat názvy souborů s příponami, například <code>notes_1.md</code>. Tyto přípony rozlišují soubory, které by jinak kolidovaly. Přečtěte si obsah, než se rozhodnete, která z nich představuje finální verzi.</p>
+<h2 id="separate-attachments-from-project-knowledge">Oddělte přílohy od souboru Knowledge projektu</h2>
+<p>Předpokládejme, že jste do výzvy nahráli soubor <code>catalog.csv</code>, přidali stylistický průvodce do souboru Knowledge projektu a požádali Clauda o vytvoření souboru <code>display.html</code>. Chat může zobrazit všechny tři názvy. ZIP soubor pouze s artefakty může obsahovat pouze zdrojový kód HTML.</p>
+<p>Načtěte soubor CSV z původního nahraného souboru nebo z vlastního úložiště souborů. Pro stylistickou příručku otevřete stránku projektu a použijte <strong lang="en">Download project → Files only (ZIP)</strong>. Pro HTML zkuste <strong lang="en">Nested</strong> v knihovně a zkontrolujte, zda extrahovaný soubor obsahuje očekávané značky. <a href="/cs/stazeni-projektu-claude/">Průvodce stahováním projektu Claude</a> vysvětluje, které soubory mohou být doručeny jako extrahovaný text nebo náhledy obrázků.</p>
+<p>Pokud konverzace obsahuje obrázky, <strong lang="en">Settings → Export defaults → Embed images in Markdown</strong> se může pokusit zahrnout dostupné obrázky zpráv do přepisu Markdownu. Původní obrázky uchovávejte odděleně, pokud potřebujete zdrojové soubory nebo plné rozlišení.</p>
+<h2 id="worked-example-for-a-library-display">Practický příklad pro zobrazení v knihovně</h2>
+<p>Knihovník chce přesunout seznam četby a prototyp zobrazení na jiný počítač. Chat seznamu četby obsahuje redakční poznámky a skript pro organizaci odkazů. Prototyp chatu obsahuje HTML. K výzvě byl připojen samostatný obrázek obálky.</p>
+<p>Knihovník exportuje oba chaty s <strong>Markdown</strong>, <strong lang="en">Chats</strong>, <strong lang="en">Original</strong> a <strong lang="en">Nested</strong>. To dává dalšímu editorovi prostor pro vyhledání, proč skript přeskakuje určité položky. Knihovník načte obrázek obálky samostatně a zkontroluje, jaký název souboru HTML očekává.</p>
+<p>Rychlá kontrola odhalí dvě kopie skriptu odkazů. Jedna obsahuje importy, definice funkcí a hlavní rutinu. Druhá obsahuje pouze revidovanou třídicí funkci. Knihovník před předáním porovná finální funkční skript se zdrojovým kódem. Výběr souboru s vyšší příponou by dalšímu editorovi zanechal neúplný program.</p>
+<h2 id="verify-the-files-before-you-close-claude">Před zavřením Claude ověřte soubory.</h2>
+<ul>
+<li>Porovnejte extrahované soubory s výstupy, které jste chtěli ponechat.</li>
+<li>Zkontrolujte ZIP sestavu, zda v ní nechybí chaty nebo položka <strong lang="en">No artifacts</strong>.</li>
+<li>Otevřete zdrojový soubor v textovém editoru a ověřte jeho první a poslední část.</li>
+<li>Hledejte odkazy na obrázky, styly, datové sady nebo jiné chybějící soubory.</li>
+<li>Porovnejte nejnovější revizi s verzí zobrazenou v Claude.</li>
+<li>Uložte samostatnou hotovou kopii, pokud je vzhled stejně důležitý jako zdroj.</li>
+</ul>
+<h2 id="how-do-i-label-the-final-artifact-revision">Jak označím finální revizi artefaktu?</h2>
+<p>Uložte pracovní verze odděleně a poté jedné zkontrolované kopie dejte jasný název. Například <code>museum-map-review-2.svg</code> a <code>museum-map-approved.svg</code> sdělí dalšímu designérovi, který soubor má použít. Zkontrolujte skutečný název a detail, který jste změnili v poslední revizi. Pozdější název souboru vám sám o sobě nemůže říct, zda Claude znovu vytvořil dřívější koncept.</p>
+<h2 id="faq">Často kladené otázky ke stahování artefaktů Claude</h2>
+<h3>Mohu si stáhnout všechny artefakty Claude v jednom ZIP souboru?</h3>
+<p>Podporované artefakty můžete exportovat z více vybraných chatů najednou. Pik čte obsah dostupný v těchto konverzacích. Zkontrolujte Claudeovu vlastní knihovnu artefaktů samostatně, zda neobsahuje položky, které se nacházejí mimo zprávy.</p>
+<h3>Jak stáhnu artefakty bez chatu?</h3>
+<p>V knihovně Pik otevřete <strong lang="en">Advanced Options</strong>, vyberte <strong lang="en">Nested</strong> nebo <strong lang="en">Flat</strong> a zrušte zaškrtnutí <strong lang="en">Chats</strong>. Exportujte vybranou konverzaci nebo konverzace. Vložený obsah je zakázán, když je přepis vypnutý.</p>
+<h3>Proč Pik hlásí Žádné artefakty?</h3>
+<p>Chat může obsahovat běžné bloky kódu, přílohu nebo odkaz na samostatně uložený artefakt. Otevřete původní odpověď a podívejte se, který z nich máte. Pokud kód existuje pouze ve zprávě, uložte si přepis Markdownu.</p>
+<h3>Převede výběr PDF mé artefakty na PDF?</h3>
+<p>PDF řídí přepis konverzace. Samostatné soubory artefaktů si zachovávají své podporované zdrojové formáty. Pro PDF hotového dokumentu použijte jeho vlastní exportní nabídku, pokud je k dispozici.</p>
+<h3>Mohu si stáhnout artefakt Reactu jako funkční webovou stránku?</h3>
+<p>Rozpoznaný artefakt Reactu může poskytnout zdroj JSX. Zkontrolujte jeho importy, assety a závislosti. U návrhu, který nabízí samostatný export HTML, může tato možnost vyhovovat někomu, kdo chce výsledek jednoduše otevřít v prohlížeči.</p>
+<h3>Zahrnuje export Claudeova účtu soubory artefaktů?</h3>
+<p>Anthropicův <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">průvodce exportem účtů</a> popisuje seznam artefaktů s odkazy. Ukládejte důležité soubory přímo, dokud k nim máte přístup. Odkaz může přestat fungovat poté, co artefakt nebo účet zmizí.</p>
+<h3>Mohu exportovat artefakty z jednoho chatu zdarma?</h3>
+<p>Ano. ZIP soubor pouze pro jeden chat je oddělený od denního PDF a hromadného exportu. Výběrem více chatů se použije povolený hromadný export, i když vynecháte přepisy.</p>
+<aside aria-label="Související návody" class="next"><p class="kicker">Související návody</p><ul><li><a href="/cs/stazeni-souboru-z-relace-claude/">Jak uložit soubory z relací Claude Cowork a Claude Code</a></li><li><a href="/cs/claude-code-podrobny-prepis-relace/">Jak exportovat podrobný přepis relace v Claude Code</a></li></ul><a href="/cs/navody/">Všechny návody k rozšíření Pik →</a></aside>
+</article></main>
+<section aria-label="Instalace" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Uložte si další konverzaci s Claude pomocí rozšíření Pik</h2>
+<p>Vyberte odpovědi, které potřebujete, a uložte je v Chromu jako PDF, Markdown, JSON, text, CSV, XML nebo PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-download-claude-artifacts" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Přidat do Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/cs/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Rozšíření pro Chrome ke stažení chatů z Claude.ai jako PDF, Markdown, JSON, prostý text, CSV, XML nebo PNG.</p>
+    </div>
+    <div>
+      <h2>Instalace</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Rozšíření pro Chrome</a>
+    </div>
+    <div>
+      <h2>Produkt</h2>
+      <a href="/cs/funkce/">Funkce</a>
+      <a href="/cs/formaty/">Formáty</a>
+      <a href="/cs/export-vsech-chatu-claude/">Export všech chatů</a>
+      <a href="/cs/jak-to-funguje/">Jak to funguje</a>
+    </div>
+    <div>
+      <h2>Návody</h2>
+      <a href="/cs/navody/">Všechny návody k rozšíření Pik</a>
+      <a href="/cs/jak-stahnout-chat-claude/">Jak stáhnout chat Claude</a>
+      <a href="/cs/jak-exportovat-chat-claude/">Jak exportovat chat Claude</a>
+      <a href="/cs/export-chatu-claude/">Export chatu Claude</a>
+      <a href="/cs/extraktor-konverzaci-claude/">Extraktor konverzací Claude</a>
+      <a href="/cs/export-konverzace-claude-code/">Export z Claude Code</a>
+      <a href="/cs/chat-claude-do-pdf/">Chat Claude do PDF</a>
+      <a href="/cs/export-chatu-claude-do-pdf/">Export chatu Claude do PDF</a>
+      <a href="/cs/export-chatu-claude-desktop/">Export chatu z Claude Desktop</a>
+      <a href="/cs/export-konverzace-claude/">Export konverzace Claude</a>
+      <a href="/cs/jak-ulozit-konverzaci-claude/">Jak uložit konverzaci Claude</a>
+      <a href="/cs/stahnout-konverzaci-claude/">Stáhnout konverzaci Claude</a>
+    </div>
+    <div>
+      <h2>Právní informace</h2>
+      <a href="/cs/o-nas/">O nás</a>
+      <a href="/cs/o-nas/#contact">Kontakt</a>
+      <a href="/privacy/" hreflang="en">Soukromí (anglicky)</a>
+      <a href="/terms/" hreflang="en">Podmínky (anglicky)</a>
+      <a href="/refund/" hreflang="en">Vrácení peněz (anglicky)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Všechna práva vyhrazena.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Zásady ochrany soukromí (anglicky)</a>
+      <a href="/terms/" hreflang="en">Podmínky služby (anglicky)</a>
+      <a href="/refund/" hreflang="en">Vrácení peněz (anglicky)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/download-claude-artifacts/" hreflang="en" lang="en">English</a> <a href="/de/claude-artefakte-herunterladen/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/telecharger-artefacts-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/descargar-artefactos-claude/" hreflang="es" lang="es">Español</a> <a href="/it/scaricare-artefatti-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/baixar-artefatos-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-artefacten-downloaden/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/ladda-ner-claude-artefakter/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/laste-ned-claude-artefakter/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/download-claude-artefakter/" hreflang="da" lang="da">Dansk</a> <a href="/fi/lataa-claude-artefaktit/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/pobieranie-artefaktow-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/stazeni-artefaktu-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/stiahnutie-artefaktov-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-artefaktumok-letoltese/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/descarcare-artefacte-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/download-claude-artifacts/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-artifacts-dosyalarini-indirme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/download-claude-artifacts/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/download-claude-artifacts/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/download-claude-artifacts/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/download-claude-artifacts/" hreflang="he" lang="he">עברית</a> <a href="/ar/download-claude-artifacts/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Zálohování na Disk Google je volitelné. Pik je nezávislé rozšíření pro Chrome. Claude je ochranná známka společnosti Anthropic, PBC. Podpora: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

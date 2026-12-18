@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="sv"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordna Claude-chattar i mappar</title>
+<meta name="description" content="Skapa mappar i Pik, flytta valda konversationer och se varför sortering efter mapp ibland lämnar ordningen i listan oförändrad.">
+<link rel="canonical" href="https://chat-downloader.com/sv/ordna-claude-chattar-mappar/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-in-ordnern/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/classer-conversations-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/organizar-chats-claude-carpetas/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/organizzare-chat-claude-cartelle/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/organizar-conversas-claude-pastas/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-chats-in-mappen/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/ordna-claude-chattar-mappar/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/organisere-claude-samtaler-i-mapper/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/organiser-claude-chats-i-mapper/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-keskustelut-kansioihin/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/organizacja-rozmow-claude-w-folderach/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/usporadani-chatu-claude-do-slozek/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/usporiadanie-chatov-claude-do-priecinkov/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-beszelgetesek-mappakban/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/organizare-conversatii-claude-in-dosare/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbetlerini-klasorlerde-duzenleme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/organize-claude-chats-in-folders/">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Ordna Claude-chattar i mappar">
+<meta property="og:description" content="Skapa mappar i Pik, flytta valda konversationer och se varför sortering efter mapp ibland lämnar ordningen i listan oförändrad.">
+<meta property="og:url" content="https://chat-downloader.com/sv/ordna-claude-chattar-mappar/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/sv/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Exportera chattar och projekt · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ordna Claude-chattar i mappar">
+<meta name="twitter:description" content="Skapa mappar i Pik, flytta valda konversationer och se varför sortering efter mapp ibland lämnar ordningen i listan oförändrad.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/sv/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Exportera chattar och projekt · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Ordna Claude-chattar i mappar","description":"Skapa mappar i Pik, flytta valda konversationer och se varför sortering efter mapp ibland lämnar ordningen i listan oförändrad.","inLanguage":"sv","articleSection":"Bibliotek och felsökning","mainEntityOfPage":"https://chat-downloader.com/sv/ordna-claude-chattar-mappar/","url":"https://chat-downloader.com/sv/ordna-claude-chattar-mappar/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/sv/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/sv/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/sv/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Var är knappen för ny mapp i Pik?","acceptedAnswer":{"@type":"Answer","text":"Öppna Library → Messages och rensa frågan och alla filter. + New folder visas ovanför mapplistan. Du kan också skapa en mapp från fältet Folder i en öppen chatt."}},{"@type":"Question","name":"Kan en Claude-chatt tillhöra två Pik-mappar?","acceptedAnswer":{"@type":"Answer","text":"Nej. Om du väljer en andra mapp flyttas chatten från den första. Använd Claude-projektet eller ett sökbart ord i titeln för ett andra sätt att hitta den."}},{"@type":"Question","name":"Kan jag skapa undermappar?","acceptedAnswer":{"@type":"Answer","text":"Pik stöder en mappnivå. Relaterade namn som Research – Ljud och Research – Foton sorteras tillsammans. Var och en räknas som en separat mapp."}},{"@type":"Question","name":"Varför försvann en chatt direkt efter att jag flyttade den?","acceptedAnswer":{"@type":"Answer","text":"Om du tittade på No folder eller den föregående mappen uppfyller inte chatten längre det filtret. Välj destinationsmappen eller All folders och rensa alla andra filter."}},{"@type":"Question","name":"Kan jag behålla mappar med meddelandesökning avstängd?","acceptedAnswer":{"@type":"Answer","text":"Ja. Om du stänger av meddelandesökning tas det lokala textindexet bort. Mappar och tilldelningar är fortfarande tillgängliga, och du kan fortfarande bläddra bland dem eller söka efter chatttitlar."}},{"@type":"Question","name":"Döljer gränsen för gratis sökning chattar i en mapp?","acceptedAnswer":{"@type":"Answer","text":"Gränsen på 20 resultat gäller för indexerade textfrågor. Rensa söktexten och öppna mappen för att bläddra bland dess innehåll utan den gränsen."}},{"@type":"Question","name":"Kan kollegor se mina Pik-mappar i ett delat projekt?","acceptedAnswer":{"@type":"Answer","text":"Pik sparar mapptilldelningar i dina lokala anknytningsdata. Att skapa en mapp publicerar den inte i projektet och ändrar inte heller någons åtkomst till Claude-chattar."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startsida","item":"https://chat-downloader.com/sv/"},{"@type":"ListItem","position":2,"name":"Guider","item":"https://chat-downloader.com/sv/guider/"},{"@type":"ListItem","position":3,"name":"Ordna Claude-chattar i mappar","item":"https://chat-downloader.com/sv/ordna-claude-chattar-mappar/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/sv/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/sv/ladda-ner-claude-chatt/">Ladda ner</a><a href="/sv/sa-exporterar-du-claude-chatt/">Exportera</a><a href="/sv/exportera-alla-claude-chattar/">Alla chattar</a><a href="/sv/format/">Format</a><a href="/sv/guider/">Guider</a><a href="/sv/#faq">Vanliga frågor</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=sv-organize-claude-chats-in-folders" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Lägg till i Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=sv-organize-claude-chats-in-folders" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Lägg till i Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Språk: Svenska"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Svenska</span><span class="lang-code" aria-hidden="true">sv</span></summary><ul><li><a href="/organize-claude-chats-in-folders/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-in-ordnern/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/classer-conversations-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/organizar-chats-claude-carpetas/" hreflang="es" lang="es">Español</a></li><li><a href="/it/organizzare-chat-claude-cartelle/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/organizar-conversas-claude-pastas/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-chats-in-mappen/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/ordna-claude-chattar-mappar/" hreflang="sv" lang="sv" aria-current="true">Svenska</a></li><li><a href="/nb/organisere-claude-samtaler-i-mapper/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/organiser-claude-chats-i-mapper/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-keskustelut-kansioihin/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/organizacja-rozmow-claude-w-folderach/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/usporadani-chatu-claude-do-slozek/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/usporiadanie-chatov-claude-do-priecinkov/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-beszelgetesek-mappakban/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/organizare-conversatii-claude-in-dosare/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/organize-claude-chats-in-folders/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbetlerini-klasorlerde-duzenleme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/organize-claude-chats-in-folders/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/organize-claude-chats-in-folders/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/organize-claude-chats-in-folders/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/organize-claude-chats-in-folders/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/organize-claude-chats-in-folders/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Meny">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Brödsmulor" class="crumbs"><a href="/sv/">Startsida</a> / <a href="/sv/guider/">Guider</a> / Ordna Claude-chattar i mappar</nav><main id="main"><article class="band prose">
+<p class="article-meta">Uppdaterad <time datetime="2026-12-18">december 2026</time> · Bibliotek och felsökning · 9 min läsning</p>
+<h1 class="page-h1">Ordna Claude-chattar i mappar</h1>
+<p class="lead">Öppna en Claude-konversation i Chrome, öppna Pik och välj <strong lang="en">This chat</strong> → <strong lang="en">Folder</strong> → <strong lang="en">New folder…</strong>. Namnge mappen och spara den. För flera konversationer samtidigt, använd <strong lang="en">Library</strong> → <strong lang="en">Chats</strong>, markera de rader du vill ha och välj <strong lang="en">Move to folder…</strong>. Dina Claude-projektuppgifter finns kvar.</p>
+<aside aria-label="Pik 1.24.1 för Chrome på datorn" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 för Chrome på datorn</strong><span>Använder du Download Claude conversations 1.16.2? Vissa funktioner i den här guiden kräver en nyare version. Du hittar din version i Chrome under Tillägg → Hantera tillägg.</span></div></aside>
+<nav aria-label="På den här sidan" class="toc"><p>På den här sidan</p><ol><li><a href="#choose-between-folders-projects-and-tags">Välj mellan mappar, projekt och taggar</a></li><li><a href="#create-a-folder-from-an-open-chat">Skapa en mapp från en öppen chatt</a></li><li><a href="#make-empty-folders-before-sorting-your-history">Skapa tomma mappar innan du sorterar din historik</a></li><li><a href="#move-several-claude-chats-at-once">Flytta flera Claude-chattar samtidigt</a></li><li><a href="#sort-chats-by-folder-project-or-date">Sortera chattar efter mapp, projekt eller datum</a></li><li><a href="#a-weekly-workflow-for-a-podcast-producer">Ett veckovis arbetsflöde för en podcastproducent</a></li><li><a href="#rename-remove-or-consolidate-folders">Byt namn på, ta bort eller slå samman mappar</a></li><li><a href="#keep-your-folders-when-changing-computers">Behåll dina mappar när du byter dator</a></li><li><a href="#faq">Vanliga frågor om Claude-chattmappar</a></li></ol></nav>
+<h2 id="choose-between-folders-projects-and-tags">Välj mellan mappar, projekt och taggar</h2>
+<p>En mapp fungerar bäst när du kan svara på en fråga om en chatt. Vilken klient tillhör den? Vad ska du göra med den härnäst? Vilken klass kommer du att undervisa i den? Välj den fråga du ställer oftast när du öppnar din historik.</p>
+<p>Om du bara behöver en rubrik i Claudes sidofält, kontrollera om du har <strong>Avsnitt</strong>. I <a href="https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude">Claudes nya layout</a> kan du dra en chatt till en sektion eller använda dess trepunktsmeny och välja <strong>Flytta till sektion</strong>. Det här alternativet lanseras gradvis. En sektion kan gruppera projekt, chattar och artefakter tillsammans.</p>
+<p>Ett Claude-projekt tjänar ett annat syfte. Ett projekt kan innehålla instruktioner och referensmaterial som Claude behöver för relaterat arbete. I ett klassiskt projekt kan du förvara en radiostations stilguide tillsammans med flera konversationer om kommande avsnitt. Anthropics <a href="https://support.claude.com/en/articles/9517075-what-are-projects">översikt över Claude-projekt</a> beskriver också den nyare projektupplevelsen som lanseras till vissa konton.</p>
+<p>Pik-mappar ger dig ett separat sätt att gruppera vanliga konversationer i ditt lokala bibliotek. Du kan samla varje chatt som väntar på en faktakontroll, inklusive chattar från radioprojektet och chattar från orelaterade projekt. Att flytta en chatt mellan Pik-mappar lämnar dess Claude-projekt, instruktioner och delningsinställningar oförändrade.</p>
+<table>
+<thead>
+<tr>
+<th>Om du vill…</th>
+<th>Användning</th>
+<th>Exempel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ge Claude återkommande sammanhang</td>
+<td>Ett Claude-projekt</td>
+<td>Husstil och godkänd terminologi</td>
+</tr>
+<tr>
+<td>Grupparbete efter nästa steg</td>
+<td>En Pik-mapp</td>
+<td>Behöver granskas</td>
+</tr>
+<tr>
+<td>Hitta ett ämne i flera mappar</td>
+<td>Ett nyckelord i en chattitel eller ett meddelande</td>
+<td>Syndikering</td>
+</tr>
+<tr>
+<td>Behåll flera oberoende etiketter på en post</td>
+<td>Taggar i ditt eget anteckningssystem</td>
+<td>Radio, musik, rättigheter</td>
+</tr>
+</tbody>
+</table>
+<p>Varje vanlig chatt kan ha en Pik-mapp. Mappar har en enda nivå. Om du gillar taggar, använd en mapp för huvudkategorin och sökbara ord för återkommande ämnen. En chatt som heter <em>Musiktexter för pilotavsnittet</em> kan finnas i <strong>Behöver granskning</strong> och ändå dyka upp när du letar efter <em>musiktexter</em>.</p>
+<h2 id="create-a-folder-from-an-open-chat">Skapa en mapp från en öppen chatt</h2>
+<p>Börja med en konversation som du förväntar dig att behöva igen. Att arkivera ett verkligt exempel gör det lättare att avgöra om mappnamnet kommer att vara logiskt om en månad.</p>
+<ol>
+<li>Öppna chatten på claude.ai i Chrome-profilen där du använder Pik.</li>
+<li>Öppna Pik från webbläsarens verktygsfält eller startprogrammet i chatten.</li>
+<li>Välj <strong lang="en">This chat</strong> och hitta fältet <strong lang="en">Folder</strong> under chattåtgärderna.</li>
+<li>Välj <strong lang="en">New folder…</strong> och ange ett namn, till exempel <strong>Behöver granskning</strong>.</li>
+<li>Klicka på <strong lang="en">Save</strong>. Pik skapar mappen och tilldelar den öppna chatten till den.</li>
+<li>Öppna <strong lang="en">Library</strong> → <strong lang="en">Chats</strong> och välj den mappen från mappmenyn för att kontrollera resultatet.</li>
+</ol>
+<p>För nästa chatt, välj det befintliga namnet i fältet <strong lang="en">Folder</strong>. För att ta bort en konversation från dess mapp, välj <strong lang="en">No folder</strong>. Du kan göra detta medan du läser chatten, utan att starta en nedladdning.</p>
+<p>Om fältet saknas, ge Pik en stund att identifiera chatten och dess arbetsyta. Väljaren visas för vanliga chattar. En projektsida, en Cowork-session eller en Claude Code-session ger dig inte samma väljare.</p>
+<h2 id="make-empty-folders-before-sorting-your-history">Skapa tomma mappar innan du sorterar din historik</h2>
+<p>Du kan ställa in flera destinationer innan du flyttar något. Mapphanteraren finns i <strong lang="en">Messages</strong>-vyn i biblioteket, och den tomma sökrutan är nyckeln till att hitta den.</p>
+<ol>
+<li>Öppna <strong lang="en">Library</strong> och växla till <strong lang="en">Messages</strong>.</li>
+<li>Rensa söktexten. Ta bort alla aktiva filter <strong lang="en">Date</strong>, <strong lang="en">Model</strong>, <strong lang="en">Project</strong> eller <strong lang="en">Folder</strong>. Om du öppnade en mapp använder du <strong lang="en">Back</strong> för att lämna den.</li>
+<li>Välj <strong lang="en">+ New folder</strong>, ange ett namn och klicka på <strong lang="en">Save</strong>.</li>
+<li>Upprepa för alla andra kategorier som du redan vet att du behöver.</li>
+</ol>
+<p>Namn kan vara upp till 60 tecken långa. Pik tar bort omgivande mellanslag och kontrollerar dubbletter utan att skilja mellan versaler och gemener. Om <strong>Research</strong> redan finns, kommer du inte att få en separat kategori om du ändrar det till <strong>research</strong> när du skapar en andra mapp.</p>
+<p>Pik listar mappar alfabetiskt. Om ordningen spelar roll, skriv ett kort nummer i början. <strong>01 Utkast</strong>, <strong>02 Granskning</strong> och <strong>03 Klar</strong> visas i den ordning du arbetar igenom dem. Lämna <strong lang="en">No folder</strong> för allt du inte har sorterat än. Den vyn är inbyggd.</p>
+<h2 id="move-several-claude-chats-at-once">Flytta flera Claude-chattar samtidigt</h2>
+<p>Använd <strong lang="en">Chats</strong>-vyn för att arbeta igenom en eftersläpning. Börja med ett projekt eller en igenkännbar uppsättning titlar så att du snabbt kan kontrollera varje val.</p>
+<ol>
+<li>Öppna <strong lang="en">Library</strong> → <strong lang="en">Chats</strong>. Välj <strong lang="en">All folders</strong> för att även se tidigare arkiverade chattar, eller <strong lang="en">No folder</strong> för att fokusera på oarkiverade.</li>
+<li>Ange en del av en titel eller sammanfattning. Om du bara vet projektnamnet, öppna <strong lang="en">Filter conversations</strong>, välj <strong lang="en">Search projects</strong> och skriv en del av namnet.</li>
+<li>Markera varje chatt du vill flytta. För ett kontinuerligt intervall, markera den första raden och Skift-klicka på den sista kryssrutan. Använd <strong lang="en">Select all shown</strong> när alla synliga konversationer hör ihop.</li>
+<li>Leta efter en varning om valda konversationer som dolts av sökningen eller filtren. Om valet är fel, välj <strong lang="en">Clear selection</strong> och välj de avsedda chattarna igen.</li>
+<li>Välj <strong lang="en">Move to folder…</strong> och välj en destination. Du kan också välja <strong lang="en">New folder…</strong> för att skapa en för valet.</li>
+<li>Kontrollera meddelandet som rapporterar hur många chattar som flyttats. Avmarkera alla markeringar du inte längre behöver innan du startar en andra batch.</li>
+</ol>
+<p>En användbar genväg kan också orsaka misstag här. Pik håller markerade rader markerade medan du ändrar filter. Du kan välja en chatt om musikrättigheter, söka efter <em>behörigheter</em> och lägga till en andra chatt i samma drag. <strong lang="en">Select all shown</strong> påverkar endast de synliga raderna. En tidigare markerad chatt som dolts av den nya sökningen förblir en del av flytten.</p>
+<p>Om ett blandat urval inkluderar Cowork- eller Claude Code-sessioner hoppar Pik över dessa sessioner och rapporterar antalet. För att arbeta uteslutande med vanliga chattar, välj <strong lang="en">Chat</strong> under <strong lang="en">Filter conversations</strong> innan du börjar kontrollera rader.</p>
+<h2 id="sort-chats-by-folder-project-or-date">Sortera chattar efter mapp, projekt eller datum</h2>
+<p>Mappmenyn filtrerar listan ner till en grupp. Sortering efter <strong lang="en">Folder</strong> håller de andra grupperna synliga och placerar angränsande chattar från samma mapp tillsammans. Oarkiverade konversationer kommer sist i endera riktningen.</p>
+<p>I den kompakta chattvyn använder du <strong lang="en">Sort by</strong> nära listrubriken. Välj en uppåt- eller nedåtpil för önskad riktning. I en bredare tabell använder du kolumnrubrikerna. Du kan sortera efter <strong lang="en">Name</strong>, <strong lang="en">Project</strong>, <strong lang="en">Folder</strong>, <strong lang="en">Updated</strong>, <strong lang="en">Created</strong> eller <strong lang="en">Model</strong>.</p>
+<p>Prova dessa kombinationer i ett bibliotek med mycket folk.</p>
+<ul>
+<li><strong lang="en">No folder</strong> med <strong lang="en">Updated</strong> fallande visar nyligen aktiva, oarkiverade chattar överst.</li>
+<li><strong lang="en">All folders</strong> med <strong lang="en">Folder</strong> stigande ger dig en översikt över arkiveringssystemet. Leta efter liknande namn och grupper som du aldrig använder.</li>
+<li><strong>Behöver granskning</strong> med <strong lang="en">Created</strong> stigande visar de konversationer du startade för länge sedan. Ett nyligen svar kan få en gammal uppgift att se ny ut om du sorterar efter <strong lang="en">Updated</strong>.</li>
+<li><strong>Klar</strong> med <strong lang="en">Project</strong> stigande grupperar avslutade konversationer efter projekt för en överlämning.</li>
+</ul>
+<p>När titeln ger dig lite att gå vidare på, byt till <strong lang="en">Messages</strong> och kombinera <strong lang="en">Folder</strong> med ett nyckelord eller <strong lang="en">Project</strong>. <a href="/sv/sok-claude-historik/">Guiden för att söka i Claudes chatthistorik</a> täcker matchande ord i prompter, svar och artefakter. För att arkivera ett resultat direkt, öppna dess <strong lang="en">Actions</strong>-meny och välj <strong lang="en">Move to folder…</strong>.</p>
+<h2 id="a-weekly-workflow-for-a-podcast-producer">Ett veckovis arbetsflöde för en podcastproducent</h2>
+<p>Tänk dig att du producerar två podcaster varje vecka. Projektet City Stories innehåller intervjuer med lokala invånare, och projektet Live Music innehåller sessionsanteckningar och artistbiografier. Varje fredag behöver du veta vilka manus som väntar på att en gäst ska kontrollera ett faktum, vilka du kan redigera och vilka programledaren kan spela in.</p>
+<p>Skapa tre Pik-mappar som heter <strong>Väntar på gäst</strong>, <strong>Redigering</strong> och <strong>Klar att spela in</strong>. Lämna tillfälliga frågor oarkiverade. Varje mapp besvarar nu en fråga du ställer på fredagen, i båda programmen.</p>
+<p>På måndag, öppna <strong lang="en">Chats</strong>, välj <strong lang="en">No folder</strong> och sortera efter <strong lang="en">Updated</strong> fallande. Markera de manus som fortfarande behöver ett datum eller en låtskrivarkredit. Flytta dem tillsammans till <strong>Väntar på gäst</strong>. Kontrollera markeringen innan du flyttar dina återstående utkast till <strong>Redigering</strong>.</p>
+<p>På onsdag skickar en musiker den saknade krediten för en låt. Du kommer ihåg gästens efternamn, Rivera, men samtalstiteln säger bara <em>Andra vers</em>. I <strong lang="en">Messages</strong> väljer du <strong>Väntar på gäst</strong>, väljer projektet Livemusik och söker efter <strong>Rivera</strong>. Öppna matchande chatt, kontrollera den reviderade formuleringen och ändra dess mapp till <strong>Redigering</strong>.</p>
+<p>På fredag, filtrera <strong lang="en">Chats</strong> till <strong>Klar att spela in</strong> och sortera efter <strong lang="en">Project</strong>. Kontrollera raderna mot ditt inspelningsschema. Om värden behöver en kopia av de relevanta samtalen, granska innehållet för interna anteckningar innan du <a href="/sv/exportera-alla-claude-chattar/">exporterar de valda chattarna</a>. Mappnamnet i sig ger värden ingen åtkomst till samtalen.</p>
+<p>Nästa vecka kommer en korrigering. Flytta tillbaka den relevanta chatten till <strong>Redigering</strong>. Projektet visar fortfarande vilken podcast det tillhör, och mappen visar vad som behöver åtgärdas.</p>
+<h2 id="rename-remove-or-consolidate-folders">Byt namn på, ta bort eller slå samman mappar</h2>
+<p>Gå till <strong lang="en">Library</strong> → <strong lang="en">Messages</strong> och rensa sökfiltret och de aktiva filtren. Öppna <strong lang="en">Actions</strong> bredvid mappnamnet. <strong lang="en">Rename</strong> uppdaterar etiketten och behåller de tilldelade chattarna. <strong lang="en">Delete</strong> ber om bekräftelse och returnerar mappens chattar till <strong lang="en">No folder</strong>. De ursprungliga konversationerna finns kvar i Claude.</p>
+<p>För att kombinera två mappar, filtrera först <strong lang="en">Chats</strong> till den gamla mappen. Rensa alla titelsöknings- eller projektbegränsningar som kan dölja delar av den. Sök efter ett tidigare val, välj <strong lang="en">Select all shown</strong> och flytta dessa chattar till destinationsmappen. Gå tillbaka till mapphanteraren och kontrollera den gamla mappen innan du tar bort den.</p>
+<p>Pik Free tillåter upp till 10 mappar per Claude-arbetsyta. Pik Pro tar bort den gränsen för skapande. Om du återgår till Free med mer än 10 mappar kan du fortfarande använda de befintliga. Du behöver färre än 10 innan du skapar en ny på Free, så kontrollera innehållet i en mapp innan du ger upp den.</p>
+<h2 id="keep-your-folders-when-changing-computers">Behåll dina mappar när du byter dator</h2>
+<p>Pik lagrar mappnamn och chattilldelningar i tilläggets lokala data, separat för varje Claude-arbetsyta. Att logga in på Claude på en annan dator ger dig ett annat lokalt bibliotek. Flytta mappinformationen med en Pik-säkerhetskopia.</p>
+<ol>
+<li>På den ursprungliga datorn öppnar du Pik <strong lang="en">Settings</strong> → <strong lang="en">Backup &amp; Restore</strong> och väljer <strong lang="en">Export Backup</strong>.</li>
+<li>Förvara säkerhetskopian någonstans privat. Den innehåller också tilläggsdata som inställningar och exporthistorik.</li>
+<li>På destinationsdatorn använder du <strong lang="en">Import Backup</strong>. Välj <strong lang="en">Merge with current data</strong> för att behålla befintliga val när samma chatt redan har en mapp. Välj sedan din säkerhetskopia.</li>
+<li>Öppna biblioteket igen i samma Claude-arbetsyta och kontrollera en bekant mapp och konversation.</li>
+</ol>
+<p><strong lang="en">Replace all current data</strong> kan ta bort lokala mappar som saknas i filen. Spara en separat säkerhetskopia av destinationen först om du behöver det alternativet. För själva konversationstexten, behåll separata chattexporter. En mappsäkerhetskopia registrerar vilka chattar som hör hemma var.</p>
+<h2 id="faq">Vanliga frågor om Claude-chattmappar</h2>
+<h3>Var är knappen för ny mapp i Pik?</h3>
+<p>Öppna <strong lang="en">Library</strong> → <strong lang="en">Messages</strong> och rensa frågan och alla filter. <strong lang="en">+ New folder</strong> visas ovanför mapplistan. Du kan också skapa en mapp från fältet <strong lang="en">Folder</strong> i en öppen chatt.</p>
+<h3>Kan en Claude-chatt tillhöra två Pik-mappar?</h3>
+<p>Nej. Om du väljer en andra mapp flyttas chatten från den första. Använd Claude-projektet eller ett sökbart ord i titeln för ett andra sätt att hitta den.</p>
+<h3>Kan jag skapa undermappar?</h3>
+<p>Pik stöder en mappnivå. Relaterade namn som <strong>Research – Ljud</strong> och <strong>Research – Foton</strong> sorteras tillsammans. Var och en räknas som en separat mapp.</p>
+<h3>Varför försvann en chatt direkt efter att jag flyttade den?</h3>
+<p>Om du tittade på <strong lang="en">No folder</strong> eller den föregående mappen uppfyller inte chatten längre det filtret. Välj destinationsmappen eller <strong lang="en">All folders</strong> och rensa alla andra filter.</p>
+<h3>Kan jag behålla mappar med meddelandesökning avstängd?</h3>
+<p>Ja. Om du stänger av meddelandesökning tas det lokala textindexet bort. Mappar och tilldelningar är fortfarande tillgängliga, och du kan fortfarande bläddra bland dem eller söka efter chatttitlar.</p>
+<h3>Döljer gränsen för gratis sökning chattar i en mapp?</h3>
+<p>Gränsen på 20 resultat gäller för indexerade textfrågor. Rensa söktexten och öppna mappen för att bläddra bland dess innehåll utan den gränsen.</p>
+<h3>Kan kollegor se mina Pik-mappar i ett delat projekt?</h3>
+<p>Pik sparar mapptilldelningar i dina lokala anknytningsdata. Att skapa en mapp publicerar den inte i projektet och ändrar inte heller någons åtkomst till Claude-chattar.</p>
+<aside aria-label="Relaterade guider" class="next"><p class="kicker">Relaterade guider</p><ul><li><a href="/sv/exportera-nya-claude-chattar/">Exportera bara nya och uppdaterade Claude-chattar</a></li><li><a href="/sv/claude-chatt-for-lang/">Är Claude-chatten för lång? Fortsätt i en ny chatt</a></li></ul><a href="/sv/guider/">Alla Pik-guider →</a></aside>
+</article></main>
+<section aria-label="Installera" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Spara din nästa Claude-konversation med Pik</h2>
+<p>Välj de svar du behöver och spara dem i Chrome som PDF, Markdown, JSON, text, CSV, XML eller PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=sv-organize-claude-chats-in-folders" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Lägg till i Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/sv/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Chrome-tillägg för att ladda ner Claude.ai-chattar som PDF, Markdown, JSON, ren text, CSV, XML eller PNG.</p>
+    </div>
+    <div>
+      <h2>Installera</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=sv-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome-tillägg</a>
+    </div>
+    <div>
+      <h2>Produkt</h2>
+      <a href="/sv/funktioner/">Funktioner</a>
+      <a href="/sv/format/">Format</a>
+      <a href="/sv/exportera-alla-claude-chattar/">Exportera alla chattar</a>
+      <a href="/sv/sa-fungerar-det/">Så fungerar det</a>
+    </div>
+    <div>
+      <h2>Guider</h2>
+      <a href="/sv/guider/">Alla Pik-guider</a>
+      <a href="/sv/ladda-ner-claude-chatt/">Ladda ner Claude-chatt</a>
+      <a href="/sv/sa-exporterar-du-claude-chatt/">Så exporterar du en Claude-chatt</a>
+      <a href="/sv/exportera-claude-chatt/">Exportera Claude-chatt</a>
+      <a href="/sv/claude-konversation-extractor/">Claude conversation extractor</a>
+      <a href="/sv/exportera-claude-code-konversation/">Exportera Claude Code-konversation</a>
+      <a href="/sv/claude-chatt-som-pdf/">Claude-chatt som PDF</a>
+      <a href="/sv/exportera-claude-chatt-till-pdf/">Exportera Claude-chatt till PDF</a>
+      <a href="/sv/exportera-claude-desktop-chatt/">Exportera Claude Desktop-chatt</a>
+      <a href="/sv/exportera-claude-konversation/">Exportera Claude-konversation</a>
+      <a href="/sv/spara-claude-konversation/">Spara Claude-konversation</a>
+      <a href="/sv/ladda-ner-claude-konversation/">Ladda ner Claude-konversation</a>
+    </div>
+    <div>
+      <h2>Juridiskt</h2>
+      <a href="/sv/om-oss/">Om oss</a>
+      <a href="/sv/om-oss/#contact">Kontakt</a>
+      <a href="/privacy/" hreflang="en">Integritet (på engelska)</a>
+      <a href="/terms/" hreflang="en">Villkor (på engelska)</a>
+      <a href="/refund/" hreflang="en">Återbetalning (på engelska)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Alla rättigheter förbehållna.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Integritetspolicy (på engelska)</a>
+      <a href="/terms/" hreflang="en">Användarvillkor (på engelska)</a>
+      <a href="/refund/" hreflang="en">Återbetalning (på engelska)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/organize-claude-chats-in-folders/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-in-ordnern/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/classer-conversations-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/organizar-chats-claude-carpetas/" hreflang="es" lang="es">Español</a> <a href="/it/organizzare-chat-claude-cartelle/" hreflang="it" lang="it">Italiano</a> <a href="/pt/organizar-conversas-claude-pastas/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-chats-in-mappen/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/ordna-claude-chattar-mappar/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/organisere-claude-samtaler-i-mapper/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/organiser-claude-chats-i-mapper/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-keskustelut-kansioihin/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/organizacja-rozmow-claude-w-folderach/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/usporadani-chatu-claude-do-slozek/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/usporiadanie-chatov-claude-do-priecinkov/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-beszelgetesek-mappakban/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/organizare-conversatii-claude-in-dosare/" hreflang="ro" lang="ro">Română</a> <a href="/el/organize-claude-chats-in-folders/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbetlerini-klasorlerde-duzenleme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/organize-claude-chats-in-folders/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/organize-claude-chats-in-folders/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/organize-claude-chats-in-folders/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/organize-claude-chats-in-folders/" hreflang="he" lang="he">עברית</a> <a href="/ar/organize-claude-chats-in-folders/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Det är valfritt att säkerhetskopiera till Google Drive. Pik är ett fristående Chrome-tillägg. Claude är ett varumärke som tillhör Anthropic, PBC. Support: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

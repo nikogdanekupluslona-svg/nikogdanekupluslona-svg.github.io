@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>將 Claude 對話存為 Obsidian 筆記</title>
+<meta name="description" content="把對話加入 Obsidian 儲存庫，將實用回覆連結到研究筆記，並在大量匯入前確認表格、程式碼與圖片的顯示效果。">
+<link rel="canonical" href="https://chat-downloader.com/zh-hant/claude-to-obsidian/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-to-obsidian/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-in-obsidian/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/claude-vers-obsidian/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/claude-a-obsidian/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/claude-in-obsidian/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/claude-para-obsidian/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-naar-obsidian/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-till-obsidian/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-til-obsidian/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/claude-til-obsidian/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-obsidianiin/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/claude-do-obsidian/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/claude-do-obsidianu/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/claude-do-obsidianu/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-mentes-obsidian/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/claude-in-obsidian/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-to-obsidian/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbetlerini-obsidiana-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-to-obsidian/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-to-obsidian/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-to-obsidian/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-to-obsidian/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-to-obsidian/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-to-obsidian/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="將 Claude 對話存為 Obsidian 筆記">
+<meta property="og:description" content="把對話加入 Obsidian 儲存庫，將實用回覆連結到研究筆記，並在大量匯入前確認表格、程式碼與圖片的顯示效果。">
+<meta property="og:url" content="https://chat-downloader.com/zh-hant/claude-to-obsidian/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="將 Claude 對話存為 Obsidian 筆記">
+<meta name="twitter:description" content="把對話加入 Obsidian 儲存庫，將實用回覆連結到研究筆記，並在大量匯入前確認表格、程式碼與圖片的顯示效果。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"將 Claude 對話存為 Obsidian 筆記","description":"把對話加入 Obsidian 儲存庫，將實用回覆連結到研究筆記，並在大量匯入前確認表格、程式碼與圖片的顯示效果。","inLanguage":"zh-Hant","articleSection":"格式與應用程式整合","mainEntityOfPage":"https://chat-downloader.com/zh-hant/claude-to-obsidian/","url":"https://chat-downloader.com/zh-hant/claude-to-obsidian/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/zh-hant/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"我需要 Obsidian 外掛嗎？","acceptedAnswer":{"@type":"Answer","text":"不需要。將 Markdown 檔案放入現有資料庫中即可滿足基本工作流程。"}},{"@type":"Question","name":"Pik 可以自動將內容寫入我的庫嗎？","acceptedAnswer":{"@type":"Answer","text":"本指南使用檔案下載和手動移動的方式。 Pik 的 Google 雲端硬碟備份設定不會選擇 Obsidian 函式庫，也不會將本機筆記與聊天記錄同步。"}},{"@type":"Question","name":"我可以只保留提示嗎？","acceptedAnswer":{"@type":"Answer","text":"在 Messages 下選擇 Human。僅包含提示的筆記非常適合用於建立可重複使用的問題清單。如果後面的提示依賴前面的答案，請加入簡短的解釋。"}},{"@type":"Question","name":"指向 claude.ai 的連結對其他函式庫讀者有效嗎？","acceptedAnswer":{"@type":"Answer","text":"指向您對話的連結可能需要帳戶存取權限。在提供筆記之前，請檢查其他人可以從 Markdown 本身讀取哪些內容。"}},{"@type":"Question","name":"我可以將筆記設為私密嗎？","acceptedAnswer":{"@type":"Answer","text":"檢查您的庫存放位置以及哪些同步或共用服務正在使用該資料夾。您移動到共享庫中的筆記可能對其他有存取權限的人可見。"}},{"@type":"Question","name":"如果我還需要一份可列印的記錄怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"保留 Markdown 原始檔 用於編輯，並將審閱版本儲存為 PDF 檔案。使用相同的檔案名，以便於尋找。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chat-downloader.com/zh-hant/"},{"@type":"ListItem","position":2,"name":"教學","item":"https://chat-downloader.com/zh-hant/guides/"},{"@type":"ListItem","position":3,"name":"將 Claude 對話存為 Obsidian 筆記","item":"https://chat-downloader.com/zh-hant/claude-to-obsidian/"}]}</script>
+</head><body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/zh-hant/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/zh-hant/how-to-download-claude-chat/">下載教學</a><a href="/zh-hant/how-to-export-claude-chat/">匯出</a><a href="/zh-hant/bulk/">批次</a><a href="/zh-hant/formats/">格式</a><a href="/zh-hant/guides/">教學</a><a href="/zh-hant/#faq">常見問題</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-to-obsidian" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-to-obsidian" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="語言: 繁體中文"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span><span class="lang-code" aria-hidden="true">zh</span></summary><ul><li><a href="/claude-to-obsidian/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-in-obsidian/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/claude-vers-obsidian/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/claude-a-obsidian/" hreflang="es" lang="es">Español</a></li><li><a href="/it/claude-in-obsidian/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/claude-para-obsidian/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-naar-obsidian/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-till-obsidian/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/claude-til-obsidian/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/claude-til-obsidian/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-obsidianiin/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/claude-do-obsidian/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/claude-do-obsidianu/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/claude-do-obsidianu/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-mentes-obsidian/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/claude-in-obsidian/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-to-obsidian/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbetlerini-obsidiana-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-to-obsidian/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-to-obsidian/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-to-obsidian/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="/he/claude-to-obsidian/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-to-obsidian/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="導覽路徑" class="crumbs"><a href="/zh-hant/">首頁</a> / <a href="/zh-hant/guides/">教學</a> / 將 Claude 對話存為 Obsidian 筆記</nav><main id="main"><article class="band prose">
+<p class="article-meta">上次更新 <time datetime="2026-12-18">2026 年 12 月</time> · 格式與應用程式整合 · 閱讀時間約 10 分鐘</p>
+<h1 class="page-h1">將 Claude 對話存為 Obsidian 筆記</h1>
+<p class="lead">在 Pik 中選擇 <strong>Markdown</strong>，下載 Claude 聊天記錄，然後將產生的 <code>.md</code> 檔案移至您的 Obsidian 庫中。在 Obsidian 中開啟該文件，並檢查標題和程式碼區塊。對於您預期會再次查閱的研究，請保留完整的聊天記錄以及指向該記錄的簡短註釋。</p>
+<aside aria-label="電腦版 Chrome 適用的 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>電腦版 Chrome 適用的 Pik 1.24.1</strong><span>你正在使用 Download Claude conversations 1.16.2 嗎？這篇教學中的部分功能需要較新的版本。你可以在 Chrome 的「擴充功能」→「管理擴充功能」查看版本。</span></div></aside>
+<nav aria-label="本頁內容" class="toc"><p>本頁內容</p><ol><li><a href="#where-does-the-markdown-file-go-in-obsidian">Markdown 檔案在 Obsidian 中應該放在哪裡？</a></li><li><a href="#how-to-export-a-conversation-for-an-obsidian-vault">如何將對話匯出到 Obsidian 資料庫</a></li><li><a href="#how-to-link-a-useful-answer-to-a-research-note">如何將有用的答案連結到研究筆記</a></li><li><a href="#what-happens-to-code-tables-and-pictures">代碼、表格和圖片會如何處理？</a></li><li><a href="#how-to-add-several-chats-without-duplicating-notes">如何新增多個聊天記錄而不重複建立筆記</a></li><li><a href="#how-to-track-a-claim-from-a-chat-to-a-source">如何從聊天記錄追蹤索賠來源</a></li><li><a href="#how-to-find-an-answer-when-you-forget-the-title">忘記標題時如何找到答案</a></li><li><a href="#build-a-starting-note-for-the-next-research-day">為下一次研究日建立初始筆記</a></li><li><a href="#what-to-do-when-a-later-chat-changes-the-answer">如果後續的聊天改變了答案該怎麼辦</a></li><li><a href="#faq">Claude 到 Obsidian 常見問題解答</a></li></ol></nav>
+<h2 id="where-does-the-markdown-file-go-in-obsidian">Markdown 檔案在 Obsidian 中應該放在哪裡？</h2>
+<p>Obsidian 函式庫是一個包含筆記的資料夾。如果您已經在使用 Obsidian，請尋找專案所屬的庫，並在其中建立一個收件匣。您可以使用檔案總管將下載的 Markdown 檔案移至該收件匣。 Obsidian <a href="https://obsidian.md/help/data-storage">會偵測資料庫中檔案的變更</a>。</p>
+<p>假設您正在研究當地劇院的歷史。一段較長的聊天記錄可能包含有用的線索、訪談問題、猜測和一些更正。如果只用一個總結筆記，就很難區分這些資訊。建議先建立一個簡單的資料夾結構，將對話內容與你的結論分開。</p>
+<pre dir="ltr"><code class="language-text">Theater research/
+  Sources/
+    Claude/
+      2026-04-14 — Opening night research.md
+  Notes/
+    Opening night — questions for the archive.md
+  Evidence/
+    Opening night — newspaper clipping.pdf
+</code></pre>
+<p>此處「劇場研究」是現有的資料庫。其他資料夾是普通的子資料夾。你可以先在 <strong lang="en">Sources</strong> 中建立一個文件，之後再加入其他資料夾。</p>
+<h2 id="how-to-export-a-conversation-for-an-obsidian-vault">如何將對話匯出到 Obsidian 資料庫</h2>
+<ol>
+<li>在 Chrome 瀏覽器中開啟 claude.ai 上的來源對話，並查看可見的答案。如果你嘗試了多個回复，請保留與你的筆記相符的版本。</li>
+<li>開啟 Pik，選擇 <strong lang="en">This chat</strong>，並將 <strong lang="en">Format</strong> 設定為 <strong>Markdown</strong>。</li>
+<li>當問題解釋了答案時，請在 <strong lang="en">Messages</strong> 下選擇 <strong lang="en">All</strong>。選擇單一回合可以截取更短的摘錄。 <a href="/zh-hant/export-selected-claude-messages/">訊息選擇指南</a> 展示如何檢查範圍。</li>
+<li>決定是否要增加額外材料。如果對話中包含網路搜索，您可能需要在「設定」中啟用 <strong lang="en">Include web search sources</strong>。在引用這些連結之前，請自行檢查。</li>
+<li>點選 <strong lang="en">Download</strong>，找到 <code>.md</code> 文件，並將其移至您庫中選定的資料夾。</li>
+<li>在 Obsidian 中開啟筆記。尋找其標題、您認識的問題以及最終回應。在編輯器視圖和閱讀視圖之間切換，以檢查任何表格或程式碼區塊。</li>
+</ol>
+<p>直接下載的 Markdown 檔案包含對話標題和講者標題。這使得導航更加便捷，但標題也可能洩露有關討論其餘部分的資訊。在分享摘錄之前，請先閱讀開頭幾行。</p>
+<h2 id="how-to-link-a-useful-answer-to-a-research-note">如何將有用的答案連結到研究筆記</h2>
+<p>記錄通常包含多個名為 <strong>Claude</strong> 的標題。連結到含義模糊的標題並不能幫助您找到所需的答案。請為您的研究筆記指定一個具體的名稱。連結到來源文件，然後記錄一個您可以在其中搜尋的短語。</p>
+<p>對於戲劇項目，工作筆記可能如下所示。</p>
+<pre dir="ltr"><code class="language-markdown"># Opening night — questions for the archive
+
+Working hypothesis
+The preview and the public opening may have been on different dates.
+
+Conversation
+[[2026-04-14 — Opening night research]]
+
+Find the passage
+Search for “two dates on the playbill”.
+
+Check next
+- Compare the box-office notice with the review date.
+- Ask whether the invitation was for a private performance.
+</code></pre>
+<p>Obsidian 支援 <a href="https://obsidian.md/help/links">Wikilink 和 Markdown 格式的內部連結</a>。使用筆記選擇器可以降低連結到同名檔案的機率。如果您的資料庫中有兩個名為「首演之夜研究」的筆記，請選擇目標資料夾中的那條。</p>
+<p>您也可以在轉錄稿的<strong>工作副本</strong>中，在段落上方新增一個新的描述性標題，並連結到該標題。如果您需要展示實際對話內容，請保留未修改的來源文件。新標題是您對對話的描述。</p>
+<h2 id="what-happens-to-code-tables-and-pictures">代碼、表格和圖片會如何處理？</h2>
+<p>Markdown 檢視器會將常用字元解釋為格式。這對於清單和原始程式碼非常有用，但關於 Markdown 語法的回應可能包含字面標題、分隔符號或連結。在匯入大量回覆之前，請先將一個複雜的回覆與原文進行比對。</p>
+<table>
+<thead>
+<tr>
+<th>你注意到了什麼</th>
+<th>需要檢查什麼</th>
+<th>實際修復方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>筆記的其餘部分顯示為代碼</td>
+<td>最後一段代碼的結束反引號</td>
+<td>修正工作副本中的程式碼區塊。</td>
+</tr>
+<tr>
+<td>表格多了一列</td>
+<td>單元格內有豎線字符</td>
+<td>將原始行與原始碼進行比較，並轉義字面豎線字元。</td>
+</tr>
+<tr>
+<td>圖片缺失</td>
+<td>文件包含的是連結、嵌入值還是標題</td>
+<td>將可用的原始文件單獨保存，並將其附加到筆記中。</td>
+</tr>
+<tr>
+<td>標題看起來不相關</td>
+<td>你導出的是哪個答案或分支？</td>
+<td>重新開啟原始帖子，並比較其中的一句話。</td>
+</tr>
+</tbody>
+</table>
+<p>Pik 在設定中提供 <strong lang="en">Embed images in Markdown</strong>。它會嘗試將可用的圖像作為資料 URL 包含在內。過長的編碼值可能會使筆記變得難以管理，而且渲染效果取決於檢視器。在決定是否在整個庫中使用此選項之前，請先測試一張圖片。</p>
+<h2 id="how-to-add-several-chats-without-duplicating-notes">如何新增多個聊天記錄而不重複建立筆記</h2>
+<p>對於研究集合，請在「庫」中選擇一個小組，並將其匯出為 Markdown ZIP 檔案。首先將該 ZIP 檔案解壓縮到庫之外。檢查檔案名稱並刪除庫中已有的項目。僅將您想要保留的文件移至收件匣。</p>
+<p>考慮對話變更時應該如何處理。如果您經常對文字本身進行註釋，則替換文字可能會導致您的工作遺失。單獨的連結研究筆記可以讓您在更新來源文件的同時保留這些註釋。如果早期版本很重要，請同時為兩個文件新增日期，並註明工作筆記所使用的版本。</p>
+<p>對於未來的下載，<a href="/zh-hant/export-new-claude-chats/">新的、更新的聊天指南</a>涵蓋了 Pik 的匯出歷史記錄。此歷史記錄無法顯示您是否曾在 Obsidian 中移動、重新命名或編輯過檔案。您的保險庫仍然是驗證您所擁有內容的最佳場所。</p>
+<h2 id="how-to-track-a-claim-from-a-chat-to-a-source">如何從聊天記錄追蹤索賠來源</h2>
+<p>假設你從檔案館帶回了一份報紙剪報的掃描件。聊天記錄顯示，這家劇院在正式對外開放前舉辦了一場私人預演。你的掃描件包含一則票房廣告和一篇評論。現在你能把多少資訊寫進文章裡呢？</p>
+<p>在「筆記」中新建一個名為 <code>Opening night — evidence.md</code> 的筆記。把你需要解決的問題寫在頂部。給每個證據都加上一個標題，以便你可以在草稿中連結到它。這裡有一個使用虛構劇院和三頁掃描件的範例。</p>
+<pre dir="ltr"><code class="language-markdown"># Opening night — evidence
+
+Did the public opening follow a private preview?
+
+## How the question came up
+
+[[2026-04-14 — Opening night research]]
+Find “two dates on the playbill” in the conversation.
+
+## Box-office notice
+
+Page 2 advertises tickets for Friday, May 8.
+The notice establishes the advertised date.
+
+![[Opening night — newspaper clipping.pdf#page=2]]
+
+## Review
+
+Page 3 describes Friday’s performance.
+The reviewer mentions an earlier gathering for invited guests.
+
+## Still to check
+
+- [ ] Ask the archive for the guest invitation.
+- [ ] Check whether the invitation mentions a performance.
+- [ ] Look for a dated program from the earlier gathering.
+</code></pre>
+<p>在你的筆記中，用你在掃描件中實際讀到的內容替換掉先前的觀察結果。趁著掃描件在你手邊，加上出版品名稱、期號、印刷頁碼和檔案館參考編號。你的PDF文件的第二頁可能是報紙的第17頁。保留這兩個頁碼有助於讀者查閱不同的掃描件。</p>
+<p>以 <code>!</code> 開頭的行會顯示您指定的PDF頁面。請先將PDF放入<strong>證據</strong>資料夾並檢查檔案名稱。 Obsidian的<a href="https://obsidian.md/help/embeds">文件嵌入指南</a>展示了頁碼的工作原理。如果您只有一頁剪報，請從範例中移除 <code>#page=2</code>。</p>
+<p>現在開啟文章草稿。您可以使用標題連結指向證據註釋的確切部分。</p>
+<pre dir="ltr"><code class="language-markdown">The theater advertised tickets for Friday, May 8.
+[[Opening night — evidence#Box-office notice]]
+
+An earlier gathering appears in the review.
+[[Opening night — evidence#Review]]
+</code></pre>
+<p>此時，將先前的事件稱為私人演出超出了證據範圍。請將該說法保留在問題清單中。如果檔案管理員之後找到招待會邀請函，您就能準確地知道是哪句話需要注意，以及為什麼最初的想法聽起來合情合理。</p>
+<h2 id="how-to-find-an-answer-when-you-forget-the-title">忘記標題時如何找到答案</h2>
+<p>幾個月後，您可能想起一句關於節目單的話，卻想不起它出自哪次談話。開啟Obsidian左側邊欄中的「搜尋」功能。請分別嘗試以下搜索，如果您的檔案庫結構不同，請替換資料夾名稱。</p>
+<pre dir="ltr"><code class="language-text">path:"Sources/Claude" "two dates on the playbill"
+</code></pre>
+<p>引號會找出確切的短語。將搜尋範圍限定在轉錄資料夾內，可以避免將您的工作筆記包含在搜尋結果中。如果您將一段有趣的文字複製到多個草稿中，這一點尤其重要。</p>
+<p>如果您記不清確切的措辭，請在同一部分中查找兩個相同的單字。</p>
+<pre dir="ltr"><code class="language-text">path:"Sources/Claude" section:(invitation preview)
+</code></pre>
+<p>開啟搜尋結果並閱讀其上方的提示。在對可能解釋的請求的回覆中出現的匹配項，與在文件轉錄中出現的匹配項的權重不同。如果這兩個字詞出現在發言者標題的兩側，請將搜尋範圍擴大到 <code>path:"Sources/Claude" invitation preview</code>，以查找包含這兩個字詞的任何筆記。</p>
+<p>在您下次造訪檔案庫之前，請先找到您記錄的未完成事項。</p>
+<pre dir="ltr"><code class="language-text">path:"Notes" task-todo:invitation
+</code></pre>
+<p>此搜尋會尋找提及邀請的未勾選任務。查看文件後，請將您所了解的資訊記錄在證據筆記中，並勾選相應的任務。然後再次嘗試搜尋。已完成的項目應該會從搜尋結果中消失。 Obsidian 的 <a href="https://obsidian.md/help/plugins/search">搜尋參考</a> 涵蓋了精確短語、資料夾路徑、章節和任務搜尋。</p>
+<h2 id="build-a-starting-note-for-the-next-research-day">為下一次研究日建立初始筆記</h2>
+<p>當你就同一個故事進行多次對話時，建立一個名為 <code>Theater research — start here.md</code> 的筆記。想想你下週坐下來時想知道什麼。哪些問題尚未解決？你把最有用的資料放在哪裡了？接下來十五分鐘你可以做什麼？</p>
+<p>這裡有一個你可以複製並修改的初始筆記。</p>
+<pre dir="ltr"><code class="language-markdown"># Theater research — start here
+
+## Current question
+
+Was the invitation for a reception or a performance?
+
+## Open these first
+
+- [[Opening night — evidence#Review]]
+- [[Opening night — questions for the archive]]
+
+## Conversations worth revisiting
+
+- [[2026-04-14 — Opening night research]] — two possible dates
+
+## Next visit
+
+- [ ] Bring the clipping reference and a copy of the playbill.
+- [ ] Ask for the invitation file under the theater’s former name.
+
+## Where I stopped
+
+I checked the advertisement and the review.
+The Friday performance is ready to describe in the draft.
+I still need the invitation before describing the earlier event.
+</code></pre>
+<p>確保最後一段足夠簡短，以便在打開任何一份記錄之前閱讀。當新的對話改變了你的下一步計劃時，請添加其連結並簡要說明發生了什麼變化。你可以將其餘的存檔保留在 <strong lang="en">Sources</strong> 中，直到需要時再打開。</p>
+<h2 id="what-to-do-when-a-later-chat-changes-the-answer">如果後續的聊天改變了答案該怎麼辦</h2>
+<p>假設邀請函到了。你回到先前的 Claude 對話主題，詢問如何修改段落。這次你想同時保留原有的建議和修改過的版本。將更新後的對話以第二個日期名稱儲存，並將此條目加入你的工作筆記中。</p>
+<pre dir="ltr"><code class="language-markdown">## Revision after the archive visit
+
+Earlier suggestion — [[2026-04-14 — Opening night research]]
+Follow-up — [[2026-04-21 — Opening night research]]
+Source — [[Guest invitation.pdf]]
+
+The invitation describes a reception. I removed the reference
+to a private performance from the opening paragraph.
+</code></pre>
+<p>始終使用日期。在本例中，日期標識了你保存兩個副本的日期。事件日期應記錄在證據筆記中。如果記錄包含單獨的對話日期，請將其與原始標題和其他詳細資訊保留。</p>
+<p>打開工作筆記中的每個鏈接，並檢查最後一次對話。第一份文件應該在收到邀請函之前結束。第二個檔案應該包含修改後的版本。如果你不小心兩次連結到同一個副本，現在修復連結可以避免以後出現混淆。</p>
+<h2 id="faq">Claude 到 Obsidian 常見問題解答</h2>
+<h3>我需要 Obsidian 外掛嗎？</h3>
+<p>不需要。將 Markdown 檔案放入現有資料庫中即可滿足基本工作流程。</p>
+<h3>Pik 可以自動將內容寫入我的庫嗎？</h3>
+<p>本指南使用檔案下載和手動移動的方式。 Pik 的 Google 雲端硬碟備份設定不會選擇 Obsidian 函式庫，也不會將本機筆記與聊天記錄同步。</p>
+<h3>我可以只保留提示嗎？</h3>
+<p>在 <strong lang="en">Messages</strong> 下選擇 <strong lang="en">Human</strong>。僅包含提示的筆記非常適合用於建立可重複使用的問題清單。如果後面的提示依賴前面的答案，請加入簡短的解釋。</p>
+<h3>指向 claude.ai 的連結對其他函式庫讀者有效嗎？</h3>
+<p>指向您對話的連結可能需要帳戶存取權限。在提供筆記之前，請檢查其他人可以從 Markdown 本身讀取哪些內容。</p>
+<h3>我可以將筆記設為私密嗎？</h3>
+<p>檢查您的庫存放位置以及哪些同步或共用服務正在使用該資料夾。您移動到共享庫中的筆記可能對其他有存取權限的人可見。</p>
+<h3>如果我還需要一份可列印的記錄怎麼辦？</h3>
+<p>保留 <a href="/zh-hant/formats/markdown/">Markdown 原始檔</a> 用於編輯，並將審閱版本儲存為 PDF 檔案。使用相同的檔案名，以便於尋找。</p>
+<aside aria-label="相關教學" class="next"><p class="kicker">相關教學</p><ul><li><a href="/zh-hant/claude-to-notion/">將 Claude 對話匯入 Notion 頁面或資料庫</a></li><li><a href="/zh-hant/formats/csv/">將 Claude 對話匯出成 CSV，方便在 Excel 中分析</a></li></ul><a href="/zh-hant/guides/">所有 Pik 教學 →</a></aside>
+</article></main>
+<section aria-label="安裝" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>用 Pik 儲存你與 Claude 的下一段對話</h2>
+<p>選取需要的回覆，在 Chrome 中以 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 格式儲存。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-to-obsidian" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> 加到 Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/zh-hant/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">把 Claude.ai 聊天下載成 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 的 Chrome 擴充功能。</p>
+    </div>
+    <div>
+      <h2>安裝</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 擴充功能</a>
+    </div>
+    <div>
+      <h2>產品</h2>
+      <a href="/zh-hant/features/">功能</a>
+      <a href="/zh-hant/formats/">格式</a>
+      <a href="/zh-hant/bulk/">批次下載</a>
+      <a href="/zh-hant/how-it-works/">運作方式</a>
+    </div>
+    <div>
+      <h2>教學</h2>
+      <a href="/zh-hant/guides/">所有 Pik 教學</a>
+      <a href="/zh-hant/how-to-download-claude-chat/">如何下載 Claude 聊天</a>
+      <a href="/zh-hant/how-to-export-claude-chat/">如何匯出 Claude 聊天</a>
+      <a href="/zh-hant/export-claude-chat/">匯出 Claude 聊天</a>
+      <a href="/zh-hant/claude-conversation-extractor/">Claude 對話擷取工具</a>
+      <a href="/zh-hant/claude-code-export/">Claude Code 匯出</a>
+      <a href="/zh-hant/download-claude-chat-as-pdf/">Claude 聊天存成 PDF</a>
+      <a href="/zh-hant/export-claude-chat-to-pdf/">Claude 聊天匯出 PDF</a>
+      <a href="/zh-hant/export-claude-desktop-chat/">Claude Desktop 匯出</a>
+      <a href="/zh-hant/claude-export-conversation/">Claude 對話匯出</a>
+      <a href="/zh-hant/how-to-save-claude-conversation/">如何儲存 Claude 對話</a>
+      <a href="/zh-hant/download-claude-conversation/">下載 Claude 對話</a>
+    </div>
+    <div>
+      <h2>法律資訊</h2>
+      <a href="/zh-hant/about/">關於我們</a>
+      <a href="/zh-hant/about/#contact">聯絡我們</a>
+      <a href="/privacy/" hreflang="en">隱私權 （英文）</a>
+      <a href="/terms/" hreflang="en">條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 保留所有權利。</div>
+    <div>
+      <a href="/privacy/" hreflang="en">隱私權政策 （英文）</a>
+      <a href="/terms/" hreflang="en">服務條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-to-obsidian/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-in-obsidian/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/claude-vers-obsidian/" hreflang="fr" lang="fr">Français</a> <a href="/es/claude-a-obsidian/" hreflang="es" lang="es">Español</a> <a href="/it/claude-in-obsidian/" hreflang="it" lang="it">Italiano</a> <a href="/pt/claude-para-obsidian/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-naar-obsidian/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-till-obsidian/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-til-obsidian/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/claude-til-obsidian/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-obsidianiin/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/claude-do-obsidian/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/claude-do-obsidianu/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/claude-do-obsidianu/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-mentes-obsidian/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/claude-in-obsidian/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-to-obsidian/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbetlerini-obsidiana-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-to-obsidian/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-to-obsidian/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-to-obsidian/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-to-obsidian/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-to-obsidian/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">你可以自行選擇是否備份到 Google 雲端硬碟。Pik 是獨立開發的 Chrome 擴充功能。Claude 是 Anthropic, PBC 的商標。客服： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

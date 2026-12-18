@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak vytisknout celou konverzaci z Claude nebo jen odpovědi</title>
+<meta name="description" content="Vytiskněte celý chat nebo vybrané odpovědi, skryjte jména a časy, zkontrolujte rozvržení stránek a zjistěte, kdy čerpáte limit PDF.">
+<link rel="canonical" href="https://chat-downloader.com/cs/tisk-konverzace-claude/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chat-drucken/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/imprimer-conversation-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/imprimir-chat-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/stampare-chat-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/imprimir-conversa-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-chat-afdrukken/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/skriv-ut-claude-chatt/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/skrive-ut-claude-samtale/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/udskriv-claude-samtale/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/tulosta-claude-keskustelu/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/drukowanie-rozmowy-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/tisk-konverzace-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/tlac-konverzacie-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-cseveges-nyomtatasa/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/imprimare-conversatie-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbeti-yazdirma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/how-to-print-a-claude-conversation/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/how-to-print-a-claude-conversation/">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Jak vytisknout celou konverzaci z Claude nebo jen odpovědi">
+<meta property="og:description" content="Vytiskněte celý chat nebo vybrané odpovědi, skryjte jména a časy, zkontrolujte rozvržení stránek a zjistěte, kdy čerpáte limit PDF.">
+<meta property="og:url" content="https://chat-downloader.com/cs/tisk-konverzace-claude/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/cs/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Exportujte chaty a projekty · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jak vytisknout celou konverzaci z Claude nebo jen odpovědi">
+<meta name="twitter:description" content="Vytiskněte celý chat nebo vybrané odpovědi, skryjte jména a časy, zkontrolujte rozvržení stránek a zjistěte, kdy čerpáte limit PDF.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/cs/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Exportujte chaty a projekty · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Jak vytisknout celou konverzaci z Claude nebo jen odpovědi","description":"Vytiskněte celý chat nebo vybrané odpovědi, skryjte jména a časy, zkontrolujte rozvržení stránek a zjistěte, kdy čerpáte limit PDF.","inLanguage":"cs","articleSection":"PDF a tisk","mainEntityOfPage":"https://chat-downloader.com/cs/tisk-konverzace-claude/","url":"https://chat-downloader.com/cs/tisk-konverzace-claude/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/cs/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/cs/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/cs/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mohu vytisknout konverzaci Claude bez přípony?","acceptedAnswer":{"@type":"Answer","text":"Ano. Otevřete konverzaci v Chromu a použijte zkratku pro tisk. Pokud potřebujete pouze krátkou pasáž, zkopírujte ji do prázdného dokumentu a vytiskněte ji. Zkontrolujte náhled, zda nechybí řádky a nežádoucí prvky stránky."}},{"@type":"Question","name":"Jak vytisknu jednu Claudovu odpověď bez mé otázky?","acceptedAnswer":{"@type":"Answer","text":"V Piku otevřete Select individual messages…, vyberte None a zkontrolujte odpověď. Vyberte PDF, klikněte na Download a zapněte Message text only. Použijte With text (via Print) a vyberte tiskárnu v Chromu."}},{"@type":"Question","name":"Proč se v mém letáku stále zobrazuje Claude?","acceptedAnswer":{"@type":"Answer","text":"Hide role icons ponechává jména řečníků na místě. Zapněte Message text only, chcete-li odstranit záhlaví řečníků. Pokud se jméno objevuje v těle odpovědi, upravte tuto pasáž samostatně."}},{"@type":"Question","name":"Mohu si zachovat čísla stránek i po odstranění všech popisků?","acceptedAnswer":{"@type":"Answer","text":"Rozvržení Message text only v aplikaci Pik odstraňuje čísla stránek spolu se záhlavími. Pro číslovaný leták bez jmen řečníků zkopírujte text do editoru dokumentů a přidejte tam čísla stránek."}},{"@type":"Question","name":"Obnoví zrušení okna tisku bezplatný export?","acceptedAnswer":{"@type":"Answer","text":"Ne. Otevření náhledu se počítá u bezplatného exportu. Zrušení v aplikaci Pik před otevřením náhledu vám umožní vrátit se zpět a změnit výběr. Pokud je dialogové okno v Chromu již otevřené, ponechte si kartu náhledu pro další pokus."}},{"@type":"Question","name":"Jak mohu znovu tisknout po zavření dialogového okna?","acceptedAnswer":{"@type":"Answer","text":"Klikněte na Print again na otevřené kartě náhledu v aplikaci Pik. Pokud jste kartu obnovili nebo zavřeli a platnost úlohy vypršela, vraťte se do chatu Claude a spusťte nový export."}},{"@type":"Question","name":"Co když tiskárna ořízne tabulku?","acceptedAnswer":{"@type":"Answer","text":"Zkontrolujte velikost papíru, zkuste orientaci na šířku a znovu se podívejte na buňky úplně vpravo. Pokud v náhledu chybí stejný sloupec, před tiskem další kopie zkontrolujte zdroj a rozvržení stránky pomocí Průvodce řešením problémů s Claude PDF."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Domů","item":"https://chat-downloader.com/cs/"},{"@type":"ListItem","position":2,"name":"Návody","item":"https://chat-downloader.com/cs/navody/"},{"@type":"ListItem","position":3,"name":"Jak vytisknout celou konverzaci z Claude nebo jen odpovědi","item":"https://chat-downloader.com/cs/tisk-konverzace-claude/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Přejít na obsah</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/cs/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/cs/jak-stahnout-chat-claude/">Stažení</a><a href="/cs/jak-exportovat-chat-claude/">Export</a><a href="/cs/export-vsech-chatu-claude/">Všechny chaty</a><a href="/cs/formaty/">Formáty</a><a href="/cs/navody/">Návody</a><a href="/cs/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-how-to-print-a-claude-conversation" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Přidat do Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-how-to-print-a-claude-conversation" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Přidat do Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Jazyk: Čeština"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Čeština</span><span class="lang-code" aria-hidden="true">cs</span></summary><ul><li><a href="/how-to-print-a-claude-conversation/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chat-drucken/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/imprimer-conversation-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/imprimir-chat-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/stampare-chat-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/imprimir-conversa-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-chat-afdrukken/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/skriv-ut-claude-chatt/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/skrive-ut-claude-samtale/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/udskriv-claude-samtale/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/tulosta-claude-keskustelu/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/drukowanie-rozmowy-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/tisk-konverzace-claude/" hreflang="cs" lang="cs" aria-current="true">Čeština</a></li><li><a href="/sk/tlac-konverzacie-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-cseveges-nyomtatasa/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/imprimare-conversatie-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/how-to-print-a-claude-conversation/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbeti-yazdirma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/how-to-print-a-claude-conversation/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/how-to-print-a-claude-conversation/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/how-to-print-a-claude-conversation/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/how-to-print-a-claude-conversation/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/how-to-print-a-claude-conversation/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Drobečková navigace" class="crumbs"><a href="/cs/">Domů</a> / <a href="/cs/navody/">Návody</a> / Jak vytisknout celou konverzaci z Claude nebo jen odpovědi</nav><main id="main"><article class="band prose">
+<p class="article-meta">Aktualizováno <time datetime="2026-12-18">prosinec 2026</time> · PDF a tisk · Doba čtení 9 min</p>
+<h1 class="page-h1">Jak vytisknout celou konverzaci z Claude nebo jen odpovědi</h1>
+<p class="lead">Chcete-li vytisknout konverzaci s Claudem, otevřete chat v Chromu a stiskněte <strong lang="en">Ctrl+P</strong> ve Windows nebo Linuxu, nebo <strong lang="en">Command+P</strong> na Macu. Před tiskem zkontrolujte náhled. Pokud chcete pouze Claudovy odpovědi, otevřete Pik, vyberte <strong>PDF</strong>, poté vyberte <strong lang="en">With text (via Print)</strong> a <strong lang="en">Claude replies only</strong>.</p>
+<aside aria-label="Pik 1.24.1 pro Chrome v počítači" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 pro Chrome v počítači</strong><span>Používáte Download Claude conversations 1.16.2? Některé funkce v tomto návodu vyžadují novější verzi. Verzi si v Chromu ověříte v nabídce Rozšíření → Spravovat rozšíření.</span></div></aside>
+<nav aria-label="Na této stránce" class="toc"><p>Na této stránce</p><ol><li><a href="#print-directly-from-chrome">Tisk přímo z Chromu</a></li><li><a href="#print-from-pik-in-six-steps">Tisk z Piku v šesti krocích</a></li><li><a href="#print-only-claude-s-answers">Vytiskněte pouze odpovědi od Clauda</a></li><li><a href="#remove-labels-dates-and-the-chat-title">Odebrání štítků, dat a názvu chatu</a></li><li><a href="#choose-a-layout-that-works-on-paper">Vyberte rozvržení, které funguje na papíře</a></li><li><a href="#example-of-a-workshop-handout">Příklad pracovního materiálu pro workshop</a></li><li><a href="#check-the-preview-before-making-extra-copies">Před vytvořením dalších kopií zkontrolujte náhled.</a></li><li><a href="#print-a-page-range-from-a-longer-transcript">Tisk rozsahu stránek z delšího přepisu</a></li><li><a href="#faq">Často kladené otázky k tisku konverzací Claude</a></li></ol></nav>
+<h2 id="print-directly-from-chrome">Tisk přímo z Chromu</h2>
+<p>Pokud chcete rychlou kopii krátké výměny názorů, začněte v prohlížeči. Otevřete konverzaci na claude.ai, počkejte na dokončení poslední odpovědi a poznamenejte si poslední větu. Stiskněte zkratku pro tisk, vyberte tiskárnu a zkontrolujte poslední stránku, zda se daná věta nenachází. <a href="https://support.google.com/chrome/answer/1069693?hl=en">Pokyny k tisku v prohlížeči Google Chrome</a> pokrývají zkratky a nastavení cíle.</p>
+<p>Podívejte se také na první stránku. Vidíte otázku, která dává odpovědi její význam? Vejde se text do okrajů papíru? Pokud jsou oba konce tam a stránky vypadají dobře, klikněte na tlačítko <strong>Tisk</strong>. Zde můžete dokončit.</p>
+<p>Pokud náhled obsahuje ovládací prvky, vynechává část chatu nebo používá několik stránek pro materiál, který chcete vyhodit, zrušte jej. Máte dvě praktické možnosti.</p>
+<ul>
+<li>Pro jeden nebo dva odstavce vyberte text myší, zkopírujte jej do prázdného dokumentu a tiskněte odtud. To vám také umožní přidat nadpis, opravit překlep nebo ponechat místo pro ručně psané odpovědi.</li>
+<li>Pro několik kompletních zpráv použijte Pikův výběr zpráv. Pik vytvoří z konverzace samostatný dokument, takže si můžete vybrat, které výměny se mají vytisknout a kolik místa zaberou.</li>
+</ul>
+<h2 id="print-from-pik-in-six-steps">Tisk z Piku v šesti krocích</h2>
+<p>Pik používá stejné okno pro tisk na papír a ukládání PDF. Nastavení <strong>PDF</strong> vás do tohoto okna dostane. Dokument můžete odeslat přímo na fyzickou tiskárnu, aniž byste museli nejprve ukládat soubor.</p>
+<p><strong>V aplikaci Pik Free se při otevření náhledu tisku použije jeden export, i když zrušíte export v Chromu.</strong> Před otevřením vyberte zprávy a rozvržení. Okno tisku můžete znovu otevřít ze stejné karty živého náhledu.</p>
+<ol>
+<li>Otevřete konverzaci v Chromu. Klikněte na <strong lang="en">Export chat</strong> nebo na ptáčka Piku v chatu. V <strong lang="en">This chat</strong> zkontrolujte název, abyste se ujistili, že máte správné vlákno.</li>
+<li>Nastavte <strong lang="en">Messages</strong> na <strong lang="en">All</strong>, pokud chcete v dalším okně volit mezi otázkami a odpověďmi. Pro několik konkrétních kroků klikněte na <strong lang="en">Select individual messages…</strong> a zaškrtněte ty, které chcete.</li>
+<li>V části <strong lang="en">Format</strong> vyberte <strong>PDF</strong> a klikněte na <strong lang="en">Download</strong>. V okně <strong lang="en">Export to PDF</strong> vyberte <strong lang="en">With text (via Print)</strong>.</li>
+<li>Znovu zaškrtněte <strong lang="en">Messages</strong>. Vyberte <strong lang="en">Entire conversation</strong>, <strong lang="en">Claude replies only</strong> nebo <strong lang="en">My messages only</strong> podle toho, co potřebujete. Ručně vybraná skupina s oběma řečníky se zobrazí jako <strong lang="en">Selected messages</strong>.</li>
+<li>Pro přehledný leták zapněte <strong lang="en">Message text only</strong>. Otevřete <strong lang="en">Page and font</strong>, přiřaďte <strong lang="en">Page size</strong> k papíru v zásobníku a vyberte <strong lang="en">Light</strong>. Klikněte na <strong lang="en">Open print window</strong>.</li>
+<li>V Chromu vyberte jako cíl tiskárnu, i když nápověda na kartě Pik doporučuje uložení PDF. Zkontrolujte počet stránek, velikost papíru, počet kopií a orientaci. Klikněte na <strong>Tisk</strong>.</li>
+</ol>
+<p>Pokud se v pátém kroku zobrazí <strong lang="en">Download PDF</strong>, zkontrolujte typ PDF. <strong lang="en">As image (instant download)</strong> vytvoří soubor s obrázky stránek. Přepněte na <strong lang="en">With text (via Print)</strong> a přejděte přímo do nastavení tiskárny.</p>
+<figure class="in-guide-shot"><div style="width:min(100%,424px)"><img alt="Nastavení tisku s vybranou možností Pouze odpovědi Claude a Pouze text zprávy" decoding="async" height="856" loading="lazy" src="/assets/pik/cs/pdf.png" style="position:static;width:100%;height:auto" width="848"/></div><figcaption>Vyberte možnost Pouze odpovědi od Clauda, chcete-li odstranit výzvy. Možnost Pouze text zprávy také odstraní název, data a popisky autora.</figcaption></figure><h2 id="print-only-claude-s-answers">Vytiskněte pouze odpovědi od Clauda</h2>
+<p>Zde existují dvě různá rozhodnutí. Zaprvé, čí zprávy by se měly zobrazit? Zadruhé, má čtenář vidět jména řečníků, data a název konverzace? Nastavte je nezávisle na sobě.</p>
+<table>
+<thead>
+<tr>
+<th>Co chcete na papíře</th>
+<th>Zprávy</th>
+<th>Pouze text zprávy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Záznam toho, kdo co řekl</td>
+<td>Celá konverzace</td>
+<td>Vypnuto</td>
+</tr>
+<tr>
+<td>Sada odpovědí s daty a popisky</td>
+<td>Pouze Claudovy odpovědi</td>
+<td>Vypnuto</td>
+</tr>
+<tr>
+<td>Leták pouze s odpověďmi</td>
+<td>Pouze Claudovy odpovědi</td>
+<td>Zapnuto</td>
+</tr>
+<tr>
+<td>Seznam vašich vlastních výzev</td>
+<td>Pouze mé zprávy</td>
+<td>Zapnuto</td>
+</tr>
+<tr>
+<td>Jeden dokončený koncept</td>
+<td>Vyberte tuto odpověď jednotlivě</td>
+<td>Zapnuto</td>
+</tr>
+</tbody>
+</table>
+<p><strong lang="en">Claude replies only</strong> zahrnuje dřívější pokusy. Pokud jste požádali o zkrácenou verzi, formální verzi a finální verzi s jednou opravou, filtr vám může zobrazit všechny tři. Pro hotový koncept otevřete <strong lang="en">Select individual messages…</strong>, klikněte na <strong lang="en">None</strong> a zaškrtněte pouze odpověď obsahující opravenou kopii. Předtím, než se k odpovědi zavážete, si přečtěte úvodní řádek a poslední odstavec.</p>
+<p>V případě odpovědi, která začíná nevysvětleným odkazem na druhou možnost, uveďte otázku, která definuje možnosti. Případně odpověď zkopírujte do dokumentu a přidejte popisný nadpis. List papíru ztrácí kontext, který můžete obnovit posouváním nahoru v chatu.</p>
+<p>Viz <a href="/cs/export-vybranych-zprav-claude/">jak vybrat jednotlivé zprávy Claude</a>, kde najdete způsoby, jak zachovat několik výměn z různých částí vlákna.</p>
+<h2 id="remove-labels-dates-and-the-chat-title">Odebrání štítků, dat a názvu chatu</h2>
+<p><strong lang="en">Message text only</strong> odstraní záhlaví řečníků, název, data, obsah, odkaz na konverzaci, čísla stránek a doplňky, jako jsou samostatné bloky artefaktů v aplikaci Pik. Zachová formátování podporovaného obsahu zpráv, včetně nadpisů, seznamů a tabulek. Toto je užitečná kombinace pro balicí seznam nebo sadu pokynů k workshopu.</p>
+<p>Nechte přepínač vypnutý, pokud potřebujete název, čísla stránek nebo jména autorů. Stále můžete omezit nepořádek.</p>
+<ul>
+<li>V části <strong lang="en">Labels and dates</strong> vyberte <strong lang="en">Hidden</strong> pro <strong lang="en">Dates</strong>, chcete-li odstranit data dokumentů. Vypněte samostatně <strong lang="en">Message timestamps</strong>, chcete-li odstranit časy vedle jednotlivých zpráv.</li>
+<li>Zaškrtněte <strong lang="en">Hide role icons</strong>, chcete-li odstranit malé ikony. Jména řečníků zůstanou, což čtenářům pomůže sledovat vzájemnou komunikaci.</li>
+<li>Vymažte <strong lang="en">Your name</strong>, <strong lang="en">Your email</strong> a <strong lang="en">Conversation link</strong>, pokud tyto údaje nemají v podkladech místo. Zaškrtněte <strong lang="en">Content title</strong> pro jména projektů nebo klientů.</li>
+<li>V části <strong lang="en">Contents and extras</strong> vypněte <strong lang="en">Table of contents</strong> pro krátký výtisk. Před tiskem pro někoho jiného si projděte <strong lang="en">Thinking</strong>, <strong lang="en">Artifacts</strong>, <strong lang="en">Web sources (search + citations)</strong> a <strong lang="en">Tool steps</strong>.</li>
+</ul>
+<p>Tato nastavení ovlivňují dokument kolem zprávy. Jméno, e-mailová adresa nebo citace, které Claude v odpovědi opakuje, jsou stále součástí textu. Před rozesláním kopií si přečtěte samotnou odpověď.</p>
+<h2 id="choose-a-layout-that-works-on-paper">Vyberte rozvržení, které funguje na papíře</h2>
+<p>Začněte s okraji <strong lang="en">Portrait</strong>, <strong lang="en">Normal</strong>, motivem <strong lang="en">Light</strong> a velikostí písma <strong>100 %</strong> pro běžnou prózu. Pro papír formátu US Letter zvolte <strong>LETTER</strong> nebo pro papír formátu A4 <strong>A4</strong>. Na sladění listu s přihrádkou je nejdůležitější, když tabulka nebo diagram již dosahuje k okraji.</p>
+<p>Upravte rozvržení podle toho, jak bude někdo výtisk používat.</p>
+<table>
+<thead>
+<tr>
+<th>Použití</th>
+<th>Výchozí bod</th>
+<th>Co zkontrolovat v náhledu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Korektura konceptu</td>
+<td>Široké okraje, 110% písma</td>
+<td>Místo pro poznámky vedle odstavců</td>
+</tr>
+<tr>
+<td>Dodržování kontrolního seznamu ve stoje</td>
+<td>120% písma, světlé téma</td>
+<td>Každý pokyn je čitelný na délku paže</td>
+</tr>
+<tr>
+<td>Porovnání několika sloupců</td>
+<td>Na šířku, úzké okraje</td>
+<td>Poslední sloupec a jeho jednotky jsou viditelné</td>
+</tr>
+<tr>
+<td>Kontrola rozhovoru</td>
+<td>Jména řečníků a čísla stránek na</td>
+<td>Otázky a odpovědi lze snadno párovat</td>
+</tr>
+</tbody>
+</table>
+<p>Pik nabízí okraje 10 mm, 18 mm a 28 mm pro <strong lang="en">Narrow</strong>, <strong lang="en">Normal</strong> a <strong lang="en">Wide</strong>. Tiskárna může mít svá vlastní omezení poblíž okraje. U tabulky zkuste před zmenšením písma orientovat text na šířku. U ručně psaných oprav širší okraj často pomůže více než dvojnásobné řádkování textu.</p>
+<p>Pokud krátká výměna otázek stále začíná na nové stránce, otevřete <strong lang="en">Contents and extras</strong> a vymažte <strong lang="en">Page break on each prompt</strong>. Ponechte toto nastavení zapnuté, když každá výzva začíná samostatné cvičení, které plánujete rozdávat jednotlivě. Toto nastavení platí pro výzvy, takže samotná série odpovědí vám nedá jedno cvičení na list.</p>
+<h2 id="example-of-a-workshop-handout">Příklad pracovního materiálu pro workshop</h2>
+<p>Představte si rozhovor o pořádání sousedské výměny knih. První odpověď uvádí možná místa konání. Druhá navrhuje harmonogram. Změníte otevírací dobu a Claude dodá upravený harmonogram a následně samostatný kontrolní seznam dobrovolníků. Potřebujete kopii pro každou osobu obsluhující dveře.</p>
+<ol>
+<li>Vyberte upravený harmonogram a kontrolní seznam dobrovolníků. Vynechte dřívější harmonogram. Dvě různé otevírací doby na jednom listu by mohly poslat dobrovolníky na místo konání o hodinu dříve.</li>
+<li>Zapněte <strong lang="en">Message text only</strong>. Přečtěte si obě odpovědi společně. Pokud kontrolní seznam odkazuje na tabulku v dřívější odpovědi, rozhodněte se, zda tuto tabulku zahrnete, nebo zda přidáte řádek v editoru dokumentů.</li>
+<li>Vyberte světlé téma a orientaci na výšku. Podívejte se v náhledu na to, kde kontrolní seznam začíná. Pokud jsou stránky dvě, zkontrolujte, zda si lidé potřebují prohlédnout oba seznamy najednou, než zvolíte oboustranný tisk.</li>
+<li>Vytiskněte jednu kopii. Položte ji na odbavovací stůl a zjistěte, zda je snadno najít čas, místo a první úkol. Během kontroly nechte otevřenou záložku náhledu Pik.</li>
+<li>Pro zbývající kopie použijte <strong lang="en">Print again</strong> z této záložky. Pokud potřebujete změnit samotné znění, <a href="/cs/claude-do-wordu-a-dokumentu-google/">přesuňte koncept nejprve do Wordu nebo Dokumentů Google</a>.</li>
+</ol>
+<h2 id="check-the-preview-before-making-extra-copies">Před vytvořením dalších kopií zkontrolujte náhled.</h2>
+<p>Náhled v Chromu zobrazuje konce stránek pro vybraný cíl. Změna tiskárny, velikosti papíru nebo měřítka může přesunout nadpis nebo seznam na jinou stránku. Konečnou kontrolu proveďte po výběru tiskárny.</p>
+<ul>
+<li><strong>První stránka.</strong> Před první odpovědí hledejte soukromý název, nežádoucí datum nebo celou stránku obsahu.</li>
+<li><strong>Prostřední stránky.</strong> Najděte nejširší tabulku a nejdelší řádek kódu. Zkontrolujte pravý okraj i přechod mezi listy.</li>
+<li><strong>Poslední stránka.</strong> Porovnejte poslední kompletní instrukci s chatem. Pokud se na nový list rozlije jen pár slov, zkuste malou změnu měřítka tisku, pokud to vaše tiskárna nabízí.</li>
+<li><strong>Okraje.</strong> Pokud prohlížeč přidá datum nebo URL, vyhledejte v dialogovém okně tisku možnost <strong>Záhlaví a zápatí</strong> a vypněte ji. <a href="https://developer.chrome.com/blog/print-margins">Průvodce Chrome k okrajům tištěných stránek</a> vysvětluje, jak záhlaví prohlížeče interagují s nastavením dokumentu.</li>
+</ul>
+<p>Na Pik Free sdílejí PDF soubory a chaty uložené v hromadném ZIP souboru denní limit tří chatů. Nový náhled se počítá znovu, a to i pro stejnou konverzaci. Tisk dalších kopií z existující karty používá dokument, který jste již připravili. Nechte tuto kartu otevřenou, dokud nebudete hotovi, a vyhněte se jejímu obnovování.</p>
+<h2 id="print-a-page-range-from-a-longer-transcript">Tisk rozsahu stránek z delšího přepisu</h2>
+<p>Rozsah stránek je užitečný, když již máte otevřený správný dokument a potřebujete další kopii určité části. Předpokládejme, že kontrolní seznam dobrovolníků zabírá stránky čtyři a pět delšího balíčku a koordinátor potřebuje jednu kopii navíc. V otevřené kartě náhledu Pik klikněte na tlačítko <strong lang="en">Print again</strong>, vyberte tiskárnu a v dialogovém okně tisku vyhledejte ovládací prvek rozsahu stránek.</p>
+<p>Po výběru konečné velikosti a měřítka papíru zkontrolujte pozice stránek v náhledu. Počítejte od prvního listu obsahu, včetně titulní nebo obsahové stránky. Před zadáním rozsahu znovu vyhledejte první instrukci a poslední položku kontrolního seznamu. Pokud tiskárna nabízí oboustranný tisk, zkontrolujte, zda chcete tyto stránky na stole umístit zády k sobě nebo vedle sebe.</p>
+<p>Přečtěte si materiál těsně nad a pod kontrolním seznamem. Rozsah stránek zahrnuje vše na každé vybrané stránce. Pokud spodní část posledního listu obsahuje také soukromé poznámky organizátora, vraťte se do výběru zpráv a připravte verzi obsahující pouze kontrolní seznam. Pro poznámku uvnitř samotné odpovědi na kontrolní seznam upravte kopii v editoru dokumentů před tiskem.</p>
+<h2 id="faq">Často kladené otázky k tisku konverzací Claude</h2>
+<h3>Mohu vytisknout konverzaci Claude bez přípony?</h3>
+<p>Ano. Otevřete konverzaci v Chromu a použijte zkratku pro tisk. Pokud potřebujete pouze krátkou pasáž, zkopírujte ji do prázdného dokumentu a vytiskněte ji. Zkontrolujte náhled, zda nechybí řádky a nežádoucí prvky stránky.</p>
+<h3>Jak vytisknu jednu Claudovu odpověď bez mé otázky?</h3>
+<p>V Piku otevřete <strong lang="en">Select individual messages…</strong>, vyberte <strong lang="en">None</strong> a zkontrolujte odpověď. Vyberte <strong>PDF</strong>, klikněte na <strong lang="en">Download</strong> a zapněte <strong lang="en">Message text only</strong>. Použijte <strong lang="en">With text (via Print)</strong> a vyberte tiskárnu v Chromu.</p>
+<h3>Proč se v mém letáku stále zobrazuje Claude?</h3>
+<p><strong lang="en">Hide role icons</strong> ponechává jména řečníků na místě. Zapněte <strong lang="en">Message text only</strong>, chcete-li odstranit záhlaví řečníků. Pokud se jméno objevuje v těle odpovědi, upravte tuto pasáž samostatně.</p>
+<h3>Mohu si zachovat čísla stránek i po odstranění všech popisků?</h3>
+<p>Rozvržení <strong lang="en">Message text only</strong> v aplikaci Pik odstraňuje čísla stránek spolu se záhlavími. Pro číslovaný leták bez jmen řečníků zkopírujte text do editoru dokumentů a přidejte tam čísla stránek.</p>
+<h3>Obnoví zrušení okna tisku bezplatný export?</h3>
+<p>Ne. Otevření náhledu se počítá u bezplatného exportu. Zrušení v aplikaci Pik před otevřením náhledu vám umožní vrátit se zpět a změnit výběr. Pokud je dialogové okno v Chromu již otevřené, ponechte si kartu náhledu pro další pokus.</p>
+<h3>Jak mohu znovu tisknout po zavření dialogového okna?</h3>
+<p>Klikněte na <strong lang="en">Print again</strong> na otevřené kartě náhledu v aplikaci Pik. Pokud jste kartu obnovili nebo zavřeli a platnost úlohy vypršela, vraťte se do chatu Claude a spusťte nový export.</p>
+<h3>Co když tiskárna ořízne tabulku?</h3>
+<p>Zkontrolujte velikost papíru, zkuste orientaci na šířku a znovu se podívejte na buňky úplně vpravo. Pokud v náhledu chybí stejný sloupec, před tiskem další kopie zkontrolujte zdroj a rozvržení stránky pomocí <a href="/cs/problemy-s-exportem-claude-do-pdf/">Průvodce řešením problémů s Claude PDF</a>.</p>
+<aside aria-label="Související návody" class="next"><p class="kicker">Související návody</p><ul><li><a href="/cs/export-vybranych-zprav-claude/">Jak exportovat vybrané zprávy, odpovědi a zadání z Claude</a></li><li><a href="/cs/problemy-s-exportem-claude-do-pdf/">Jak vyřešit potíže s exportem z Claude do PDF</a></li></ul><a href="/cs/navody/">Všechny návody k rozšíření Pik →</a></aside>
+</article></main>
+<section aria-label="Instalace" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Uložte si další konverzaci s Claude pomocí rozšíření Pik</h2>
+<p>Vyberte odpovědi, které potřebujete, a uložte je v Chromu jako PDF, Markdown, JSON, text, CSV, XML nebo PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-how-to-print-a-claude-conversation" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Přidat do Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/cs/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Rozšíření pro Chrome ke stažení chatů z Claude.ai jako PDF, Markdown, JSON, prostý text, CSV, XML nebo PNG.</p>
+    </div>
+    <div>
+      <h2>Instalace</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Rozšíření pro Chrome</a>
+    </div>
+    <div>
+      <h2>Produkt</h2>
+      <a href="/cs/funkce/">Funkce</a>
+      <a href="/cs/formaty/">Formáty</a>
+      <a href="/cs/export-vsech-chatu-claude/">Export všech chatů</a>
+      <a href="/cs/jak-to-funguje/">Jak to funguje</a>
+    </div>
+    <div>
+      <h2>Návody</h2>
+      <a href="/cs/navody/">Všechny návody k rozšíření Pik</a>
+      <a href="/cs/jak-stahnout-chat-claude/">Jak stáhnout chat Claude</a>
+      <a href="/cs/jak-exportovat-chat-claude/">Jak exportovat chat Claude</a>
+      <a href="/cs/export-chatu-claude/">Export chatu Claude</a>
+      <a href="/cs/extraktor-konverzaci-claude/">Extraktor konverzací Claude</a>
+      <a href="/cs/export-konverzace-claude-code/">Export z Claude Code</a>
+      <a href="/cs/chat-claude-do-pdf/">Chat Claude do PDF</a>
+      <a href="/cs/export-chatu-claude-do-pdf/">Export chatu Claude do PDF</a>
+      <a href="/cs/export-chatu-claude-desktop/">Export chatu z Claude Desktop</a>
+      <a href="/cs/export-konverzace-claude/">Export konverzace Claude</a>
+      <a href="/cs/jak-ulozit-konverzaci-claude/">Jak uložit konverzaci Claude</a>
+      <a href="/cs/stahnout-konverzaci-claude/">Stáhnout konverzaci Claude</a>
+    </div>
+    <div>
+      <h2>Právní informace</h2>
+      <a href="/cs/o-nas/">O nás</a>
+      <a href="/cs/o-nas/#contact">Kontakt</a>
+      <a href="/privacy/" hreflang="en">Soukromí (anglicky)</a>
+      <a href="/terms/" hreflang="en">Podmínky (anglicky)</a>
+      <a href="/refund/" hreflang="en">Vrácení peněz (anglicky)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Všechna práva vyhrazena.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Zásady ochrany soukromí (anglicky)</a>
+      <a href="/terms/" hreflang="en">Podmínky služby (anglicky)</a>
+      <a href="/refund/" hreflang="en">Vrácení peněz (anglicky)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/how-to-print-a-claude-conversation/" hreflang="en" lang="en">English</a> <a href="/de/claude-chat-drucken/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/imprimer-conversation-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/imprimir-chat-claude/" hreflang="es" lang="es">Español</a> <a href="/it/stampare-chat-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/imprimir-conversa-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-chat-afdrukken/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/skriv-ut-claude-chatt/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/skrive-ut-claude-samtale/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/udskriv-claude-samtale/" hreflang="da" lang="da">Dansk</a> <a href="/fi/tulosta-claude-keskustelu/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/drukowanie-rozmowy-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/tisk-konverzace-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/tlac-konverzacie-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-cseveges-nyomtatasa/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/imprimare-conversatie-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/how-to-print-a-claude-conversation/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbeti-yazdirma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/how-to-print-a-claude-conversation/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/how-to-print-a-claude-conversation/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/how-to-print-a-claude-conversation/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/how-to-print-a-claude-conversation/" hreflang="he" lang="he">עברית</a> <a href="/ar/how-to-print-a-claude-conversation/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Zálohování na Disk Google je volitelné. Pik je nezávislé rozšíření pro Chrome. Claude je ochranná známka společnosti Anthropic, PBC. Podpora: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

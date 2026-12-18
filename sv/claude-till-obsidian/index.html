@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="sv"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spara Claude-chattar som Markdown-anteckningar i Obsidian</title>
+<meta name="description" content="Lägg till en chatt i ditt Obsidian-valv, länka svar till anteckningar och kontrollera tabeller, kod och bilder före en större import.">
+<link rel="canonical" href="https://chat-downloader.com/sv/claude-till-obsidian/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-to-obsidian/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-in-obsidian/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/claude-vers-obsidian/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/claude-a-obsidian/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/claude-in-obsidian/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/claude-para-obsidian/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-naar-obsidian/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-till-obsidian/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-til-obsidian/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/claude-til-obsidian/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-obsidianiin/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/claude-do-obsidian/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/claude-do-obsidianu/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/claude-do-obsidianu/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-mentes-obsidian/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/claude-in-obsidian/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-to-obsidian/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbetlerini-obsidiana-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-to-obsidian/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-to-obsidian/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-to-obsidian/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-to-obsidian/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-to-obsidian/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-to-obsidian/">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Spara Claude-chattar som Markdown-anteckningar i Obsidian">
+<meta property="og:description" content="Lägg till en chatt i ditt Obsidian-valv, länka svar till anteckningar och kontrollera tabeller, kod och bilder före en större import.">
+<meta property="og:url" content="https://chat-downloader.com/sv/claude-till-obsidian/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/sv/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Exportera chattar och projekt · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spara Claude-chattar som Markdown-anteckningar i Obsidian">
+<meta name="twitter:description" content="Lägg till en chatt i ditt Obsidian-valv, länka svar till anteckningar och kontrollera tabeller, kod och bilder före en större import.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/sv/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Exportera chattar och projekt · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Spara Claude-chattar som Markdown-anteckningar i Obsidian","description":"Lägg till en chatt i ditt Obsidian-valv, länka svar till anteckningar och kontrollera tabeller, kod och bilder före en större import.","inLanguage":"sv","articleSection":"Format och integrationer","mainEntityOfPage":"https://chat-downloader.com/sv/claude-till-obsidian/","url":"https://chat-downloader.com/sv/claude-till-obsidian/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/sv/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/sv/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/sv/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Behöver jag ett Obsidian-plugin?","acceptedAnswer":{"@type":"Answer","text":"Nej. Att lägga en Markdown-fil i ett befintligt valv räcker för det grundläggande arbetsflödet."}},{"@type":"Question","name":"Kan Pik skriva in i mitt valv automatiskt?","acceptedAnswer":{"@type":"Answer","text":"Den här guiden använder en filnedladdning och en manuell flytt. Piks säkerhetskopieringsinställningar för Google Drive väljer inte ett Obsidian-valv eller håller en lokal anteckning synkroniserad med en chatt."}},{"@type":"Question","name":"Kan jag bara behålla uppmaningarna?","acceptedAnswer":{"@type":"Answer","text":"Välj Human under Messages. En anteckning endast för uppmaningar fungerar bra för en återanvändbar frågelista. Inkludera en kort förklaring om en senare uppmaning är beroende av ett tidigare svar."}},{"@type":"Question","name":"Fungerar en länk till claude.ai för andra valvläsare?","acceptedAnswer":{"@type":"Answer","text":"En länk tillbaka till din konversation kan kräva kontoåtkomst. Kontrollera vad någon kan läsa från själva Markdown innan du lämnar över anteckningen."}},{"@type":"Question","name":"Kan jag hålla anteckningar privata?","acceptedAnswer":{"@type":"Answer","text":"Kontrollera var ditt valv finns och vilka synkroniserings- eller delningstjänster som använder den mappen. En anteckning som du flyttar till ett delat valv kan vara tillgänglig för andra personer med åtkomst."}},{"@type":"Question","name":"Vad händer om jag också behöver en utskrivbar post?","acceptedAnswer":{"@type":"Answer","text":"Behåll Markdown-källkoden för redigering och spara en separat PDF för den granskade versionen. Ge dem samma basfilnamn så att paret är lätt att hitta."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startsida","item":"https://chat-downloader.com/sv/"},{"@type":"ListItem","position":2,"name":"Guider","item":"https://chat-downloader.com/sv/guider/"},{"@type":"ListItem","position":3,"name":"Spara Claude-chattar som Markdown-anteckningar i Obsidian","item":"https://chat-downloader.com/sv/claude-till-obsidian/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/sv/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/sv/ladda-ner-claude-chatt/">Ladda ner</a><a href="/sv/sa-exporterar-du-claude-chatt/">Exportera</a><a href="/sv/exportera-alla-claude-chattar/">Alla chattar</a><a href="/sv/format/">Format</a><a href="/sv/guider/">Guider</a><a href="/sv/#faq">Vanliga frågor</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=sv-claude-to-obsidian" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Lägg till i Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=sv-claude-to-obsidian" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Lägg till i Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Språk: Svenska"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Svenska</span><span class="lang-code" aria-hidden="true">sv</span></summary><ul><li><a href="/claude-to-obsidian/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-in-obsidian/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/claude-vers-obsidian/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/claude-a-obsidian/" hreflang="es" lang="es">Español</a></li><li><a href="/it/claude-in-obsidian/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/claude-para-obsidian/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-naar-obsidian/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-till-obsidian/" hreflang="sv" lang="sv" aria-current="true">Svenska</a></li><li><a href="/nb/claude-til-obsidian/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/claude-til-obsidian/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-obsidianiin/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/claude-do-obsidian/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/claude-do-obsidianu/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/claude-do-obsidianu/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-mentes-obsidian/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/claude-in-obsidian/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-to-obsidian/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbetlerini-obsidiana-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-to-obsidian/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-to-obsidian/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-to-obsidian/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-to-obsidian/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-to-obsidian/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Meny">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Brödsmulor" class="crumbs"><a href="/sv/">Startsida</a> / <a href="/sv/guider/">Guider</a> / Spara Claude-chattar som Markdown-anteckningar i Obsidian</nav><main id="main"><article class="band prose">
+<p class="article-meta">Uppdaterad <time datetime="2026-12-18">december 2026</time> · Format och integrationer · 10 min läsning</p>
+<h1 class="page-h1">Spara Claude-chattar som Markdown-anteckningar i Obsidian</h1>
+<p class="lead">Välj <strong>Markdown</strong> i Pik, ladda ner en Claude-chatt och flytta sedan den resulterande <code>.md</code>-filen till ditt Obsidian-valv. Öppna den i Obsidian och kontrollera rubrikerna och kodblocken. För forskning som du förväntar dig att återvända till, behåll hela transkriptet tillsammans med en kort anteckning som länkar till den.</p>
+<aside aria-label="Pik 1.24.1 för Chrome på datorn" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 för Chrome på datorn</strong><span>Använder du Download Claude conversations 1.16.2? Vissa funktioner i den här guiden kräver en nyare version. Du hittar din version i Chrome under Tillägg → Hantera tillägg.</span></div></aside>
+<nav aria-label="På den här sidan" class="toc"><p>På den här sidan</p><ol><li><a href="#where-does-the-markdown-file-go-in-obsidian">Var hamnar Markdown-filen i Obsidian?</a></li><li><a href="#how-to-export-a-conversation-for-an-obsidian-vault">Hur man exporterar en konversation för ett Obsidian-valv</a></li><li><a href="#how-to-link-a-useful-answer-to-a-research-note">Hur man länkar ett användbart svar till en forskningsanteckning</a></li><li><a href="#what-happens-to-code-tables-and-pictures">Vad händer med kod, tabeller och bilder?</a></li><li><a href="#how-to-add-several-chats-without-duplicating-notes">Hur man lägger till flera chattar utan att duplicera anteckningar</a></li><li><a href="#how-to-track-a-claim-from-a-chat-to-a-source">Hur man spårar ett anspråk från en chatt till en källa.</a></li><li><a href="#how-to-find-an-answer-when-you-forget-the-title">Hur man hittar ett svar när du glömmer titeln</a></li><li><a href="#build-a-starting-note-for-the-next-research-day">Skapa en startanteckning för nästa forskningsdag</a></li><li><a href="#what-to-do-when-a-later-chat-changes-the-answer">Vad du ska göra när en senare chatt ändrar svaret</a></li><li><a href="#faq">Vanliga frågor om Claude till Obsidian</a></li></ol></nav>
+<h2 id="where-does-the-markdown-file-go-in-obsidian">Var hamnar Markdown-filen i Obsidian?</h2>
+<p>Ett Obsidian-valv är en mapp som innehåller anteckningar. Om du redan använder Obsidian, hitta valvet där projektet hör hemma och skapa en inkorg inuti det. Du kan flytta den nedladdade Markdown-filen dit med din filhanterare. Obsidian <a href="https://obsidian.md/help/data-storage">upptäcker ändringar i filerna i ett valv</a>.</p>
+<p>Anta att du forskar om historien om en lokal teater. En lång chatt kan innehålla användbara ledtrådar, intervjufrågor, gissningar och flera korrigeringar. En enda samlad anteckning gör det svårt att skilja dessa åt. Börja med en enkel mappstruktur som skiljer samtalet från dina slutsatser.</p>
+<pre dir="ltr"><code class="language-text">Theater research/
+  Sources/
+    Claude/
+      2026-04-14 — Opening night research.md
+  Notes/
+    Opening night — questions for the archive.md
+  Evidence/
+    Opening night — newspaper clipping.pdf
+</code></pre>
+<p>Här <strong>Teaterforskning</strong> finns det befintliga valvet. De andra mapparna är vanliga undermappar. Du kan börja med en fil i <strong lang="en">Sources</strong> och lägga till mappar senare.</p>
+<h2 id="how-to-export-a-conversation-for-an-obsidian-vault">Hur man exporterar en konversation för ett Obsidian-valv</h2>
+<ol>
+<li>Öppna källkonversationen på claude.ai i Chrome och kontrollera det synliga svaret. Om du har provat flera svar, behåll den version som hör till dina anteckningar.</li>
+<li>Öppna Pik, välj <strong lang="en">This chat</strong> och ställ in <strong lang="en">Format</strong> till <strong>Markdown</strong>.</li>
+<li>Välj <strong lang="en">All</strong> under <strong lang="en">Messages</strong> när frågorna förklarar svaren. Välj enskilda turer för ett kortare utdrag. <a href="/sv/exportera-valda-claude-meddelanden/">Guiden för meddelandeval</a> visar hur du kontrollerar omfattningen.</li>
+<li>Bestäm om du vill inkludera extra material. Om en konversation innehåller en webbsökning kanske du vill använda <strong lang="en">Include web search sources</strong> i Inställningar. Kontrollera dessa länkar själv innan du citerar dem.</li>
+<li>Klicka på <strong lang="en">Download</strong>, hitta filen <code>.md</code> och flytta den till den valda mappen i ditt valv.</li>
+<li>Öppna anteckningen i Obsidian. Leta efter dess titel, en fråga du känner igen och det slutliga svaret. Växla mellan redigerings- och läsvyn för att granska eventuella tabeller eller inhägnad kod.</li>
+</ol>
+<p>Den direkta Markdown-nedladdningen har en konversationstitel och talarrubriker. Det gör navigeringen enklare, men titeln kan också avslöja information om resten av diskussionen. Läs de inledande raderna innan du delar ett utdrag.</p>
+<h2 id="how-to-link-a-useful-answer-to-a-research-note">Hur man länkar ett användbart svar till en forskningsanteckning</h2>
+<p>En transkription har vanligtvis flera rubriker med namnet <strong>Claude</strong>. En länk till en tvetydig rubrik är ett dåligt sätt att identifiera det enda svaret du behöver. Ge din egen forskningsanteckning ett specifikt namn. Länka till källfilen och spela sedan in en kort fras som du kan söka efter i den.</p>
+<p>För teaterprojektet kan arbetsanteckningen se ut så här.</p>
+<pre dir="ltr"><code class="language-markdown"># Opening night — questions for the archive
+
+Working hypothesis
+The preview and the public opening may have been on different dates.
+
+Conversation
+[[2026-04-14 — Opening night research]]
+
+Find the passage
+Search for “two dates on the playbill”.
+
+Check next
+- Compare the box-office notice with the review date.
+- Ask whether the invitation was for a private performance.
+</code></pre>
+<p>Obsidian stöder <a href="https://obsidian.md/help/links">interna länkar i både Wikilink- och Markdown-format</a>. Att använda anteckningsväljaren minskar risken för att länka till en fil med ett liknande namn. Om ditt valv har två anteckningar som heter "Pressing night research", välj den i den avsedda mappen.</p>
+<p>Du kan också lägga till en ny beskrivande rubrik ovanför ett avsnitt i en <strong>arbetskopia</strong> av transkriptet och länka till den rubriken. Behåll en orörd källa om du behöver visa vad som faktiskt sades. Den nya rubriken är din beskrivning av utbytet.</p>
+<h2 id="what-happens-to-code-tables-and-pictures">Vad händer med kod, tabeller och bilder?</h2>
+<p>En Markdown-läsare tolkar bekanta tecken som formatering. Detta är användbart för listor och källkod, men ett svar om Markdown-syntax kan innehålla bokstavliga rubriker, staket eller länkar. Jämför ett komplext svar mot originalet innan du importerar en stor samling.</p>
+<table>
+<thead>
+<tr>
+<th>Vad du märker</th>
+<th>Vad du bör kontrollera</th>
+<th>Praktisk lösning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resten av anteckningen visas som kod</td>
+<td>De avslutande bakåttickningarna i det sista utdraget</td>
+<td>Reparera staketet i din arbetskopia.</td>
+</tr>
+<tr>
+<td>En tabell har en extra kolumn</td>
+<td>Ett rörtecken inuti en cell</td>
+<td>Jämför den råa raden med källkoden och escape den bokstavliga rörteckenet.</td>
+</tr>
+<tr>
+<td>En bild saknas</td>
+<td>Om filen innehåller en länk, ett inbäddat värde eller bara en bildtext</td>
+<td>Spara det tillgängliga originalet separat och bifoga det till anteckningen.</td>
+</tr>
+<tr>
+<td>En titel ser orelaterad ut</td>
+<td>Vilket svar eller vilken gren du exporterade</td>
+<td>Öppna den ursprungliga tråden igen och jämför en exakt mening.</td>
+</tr>
+</tbody>
+</table>
+<p>Pik erbjuder <strong lang="en">Embed images in Markdown</strong> i Inställningar. Den försöker inkludera tillgängliga bilder som data-URL:er. Ett långt kodat värde kan göra en anteckning otymplig, och renderingen beror på tittaren. Testa en bild innan du bestämmer dig för om du ska använda det alternativet i hela ditt valv.</p>
+<h2 id="how-to-add-several-chats-without-duplicating-notes">Hur man lägger till flera chattar utan att duplicera anteckningar</h2>
+<p>För en forskningssamling, välj en liten grupp i biblioteket och exportera den som en Markdown ZIP. Extrahera den ZIP-filen <strong>utanför</strong> valvet först. Granska filnamnen och ta bort objekt som redan finns i valvet. Flytta bara de filer du vill behålla till din inkorg.</p>
+<p>Tänk på vad som ska hända när en konversation ändras. Om du regelbundet antecknar själva transkriptet kan ditt arbete förkastas om du ersätter det. En separat länkad forskningsanteckning låter dig behålla dessa anteckningar medan du uppdaterar källan. Om en tidigare version är viktig, datera båda filerna och ange vilken version arbetsanteckningen använder.</p>
+<p>För framtida nedladdningar täcker den <a href="/sv/exportera-nya-claude-chattar/">nya och uppdaterade chattguiden</a> Piks exporthistorik. Den historiken kan inte avgöra om du senare flyttade, döpte om eller redigerade en fil i Obsidian. Ditt valv förblir platsen för att verifiera vad du har.</p>
+<h2 id="how-to-track-a-claim-from-a-chat-to-a-source">Hur man spårar ett anspråk från en chatt till en källa.</h2>
+<p>Tänk dig att du har kommit hem från arkivet med en skannad tidningsurklipp. Chatten föreslog att teatern hade en privat förhandsvisning innan den offentliga öppningen. Din skanning innehåller en biljettreklam och en recension. Hur mycket av historien kan du nu lägga in i artikeln?</p>
+<p>Börja en anteckning i <strong>Anteckningar</strong> som heter <code>Opening night — evidence.md</code>. Skriv den fråga du behöver lösa högst upp. Ge varje bevis en egen rubrik så att du kan länka till den från ditt utkast. Här är ett fungerande exempel med en imaginär teater och en tresidig skanning.</p>
+<pre dir="ltr"><code class="language-markdown"># Opening night — evidence
+
+Did the public opening follow a private preview?
+
+## How the question came up
+
+[[2026-04-14 — Opening night research]]
+Find “two dates on the playbill” in the conversation.
+
+## Box-office notice
+
+Page 2 advertises tickets for Friday, May 8.
+The notice establishes the advertised date.
+
+![[Opening night — newspaper clipping.pdf#page=2]]
+
+## Review
+
+Page 3 describes Friday’s performance.
+The reviewer mentions an earlier gathering for invited guests.
+
+## Still to check
+
+- [ ] Ask the archive for the guest invitation.
+- [ ] Check whether the invitation mentions a performance.
+- [ ] Look for a dated program from the earlier gathering.
+</code></pre>
+<p>I din egen anteckning, ersätt observationerna med vad du faktiskt kan läsa i skanningen. Lägg till publikationsnamn, utgivningsdatum, tryckt sidnummer och arkivreferens medan du har dem framför dig. Den andra sidan i din PDF kan vara sidan 17 i tidningen. Att behålla båda numren hjälper en läsare som har tillgång till en annan skanning.</p>
+<p>Raden som börjar med <code>!</code> visar PDF-filen på den sida du angav. Lägg först PDF-filen i <strong>Bevis</strong> och kontrollera filnamnet. Obsidians <a href="https://obsidian.md/help/embeds">guide för filinbäddning</a> visar hur sidnumret fungerar. Om du har ett urklipp på en sida, ta bort <code>#page=2</code> från exemplet.</p>
+<p>Öppna nu artikelutkastet. Du kan peka på exakt det avsnittet i bevisnoten med hjälp av en rubriklänk.</p>
+<pre dir="ltr"><code class="language-markdown">The theater advertised tickets for Friday, May 8.
+[[Opening night — evidence#Box-office notice]]
+
+An earlier gathering appears in the review.
+[[Opening night — evidence#Review]]
+</code></pre>
+<p>Vid det här laget skulle det gå utöver bevisen att kalla det tidigare evenemanget för ett privat framträdande. Lämna det påståendet i frågelistan. Om arkivarien senare hittar en inbjudan till en mottagning vet du exakt vilken mening som behöver uppmärksammas och varför den första idén lät trovärdig.</p>
+<h2 id="how-to-find-an-answer-when-you-forget-the-title">Hur man hittar ett svar när du glömmer titeln</h2>
+<p>Månader senare kanske du kommer ihåg en fras om teateraffischen och inte har någon aning om vilken konversation den kom ifrån. Öppna Sök i Obsidians vänstra sidofält. Prova var och en av följande sökningar separat och ersätt mappnamnen om ditt valv använder en annan struktur.</p>
+<pre dir="ltr"><code class="language-text">path:"Sources/Claude" "two dates on the playbill"
+</code></pre>
+<p>Citattexterna letar efter exakt den frasen. Om du begränsar sökningen till transkriptionsmappen slipper du dina arbetsanteckningar i resultaten. Detta är viktigt när du har kopierat ett intressant avsnitt till flera utkast.</p>
+<p>Om den exakta formuleringen går dig förbi, leta efter två ord inom samma avsnitt.</p>
+<pre dir="ltr"><code class="language-text">path:"Sources/Claude" section:(invitation preview)
+</code></pre>
+<p>Öppna ett resultat och läs prompten ovanför. En matchning i ett svar på en begäran om möjliga förklaringar har en annan vikt än en matchning i en transkription av ett dokument. Om termerna förekommer på motsatta sidor av en talarrubrik, bredda sökningen till <code>path:"Sources/Claude" invitation preview</code> för att hitta anteckningar som innehåller båda orden var som helst.</p>
+<p>Innan ditt nästa arkivbesök, hitta de oavslutade objekten du skrev ner.</p>
+<pre dir="ltr"><code class="language-text">path:"Notes" task-todo:invitation
+</code></pre>
+<p>Den sökningen hittar okontrollerade uppgifter som nämner inbjudan. När du har sett dokumentet, registrera vad du lärde dig i bevisnoten och bocka av uppgiften. Försök söka igen. Det slutförda objektet bör tas bort från resultaten. Obsidians <a href="https://obsidian.md/help/plugins/search">Sökreferens</a> täcker exakta fraser, mappsökvägar, avsnitt och uppgiftssökningar.</p>
+<h2 id="build-a-starting-note-for-the-next-research-day">Skapa en startanteckning för nästa forskningsdag</h2>
+<p>När du har flera samtal om en berättelse, gör en anteckning som heter <code>Theater research — start here.md</code>. Tänk på vad du vill veta när du sätter dig ner nästa vecka. Vilken fråga är fortfarande öppen? Var lämnade du den mest användbara källan? Vad skulle du kunna göra under de kommande femton minuterna?</p>
+<p>Här är en startanteckning som du kan kopiera och anpassa.</p>
+<pre dir="ltr"><code class="language-markdown"># Theater research — start here
+
+## Current question
+
+Was the invitation for a reception or a performance?
+
+## Open these first
+
+- [[Opening night — evidence#Review]]
+- [[Opening night — questions for the archive]]
+
+## Conversations worth revisiting
+
+- [[2026-04-14 — Opening night research]] — two possible dates
+
+## Next visit
+
+- [ ] Bring the clipping reference and a copy of the playbill.
+- [ ] Ask for the invitation file under the theater’s former name.
+
+## Where I stopped
+
+I checked the advertisement and the review.
+The Friday performance is ready to describe in the draft.
+I still need the invitation before describing the earlier event.
+</code></pre>
+<p>Håll det sista stycket tillräckligt kort för att läsa innan du öppnar en enskild transkription. När en ny konversation ändrar ditt nästa steg, lägg till dess länk med några ord om vad som ändrades. Du kan lämna resten av arkivet i <strong lang="en">Sources</strong> tills du behöver det.</p>
+<h2 id="what-to-do-when-a-later-chat-changes-the-answer">Vad du ska göra när en senare chatt ändrar svaret</h2>
+<p>Anta att inbjudan dyker upp. Du återvänder till samma Claude-tråd och frågar hur du ska revidera stycket. Den här gången vill du behålla både det ursprungliga förslaget och korrigeringen. Spara den uppdaterade konversationen under ett andra daterat namn och lägg till denna post i din arbetsanteckning.</p>
+<pre dir="ltr"><code class="language-markdown">## Revision after the archive visit
+
+Earlier suggestion — [[2026-04-14 — Opening night research]]
+Follow-up — [[2026-04-21 — Opening night research]]
+Source — [[Guest invitation.pdf]]
+
+The invitation describes a reception. I removed the reference
+to a private performance from the opening paragraph.
+</code></pre>
+<p>Använd datum konsekvent. I det här exemplet identifierar de de dagar du sparade de två kopiorna. Händelsedatumet hör hemma i bevisanteckningen. Om transkriptet innehåller ett separat konversationsdatum, behåll det med den ursprungliga titeln och andra detaljer.</p>
+<p>Öppna varje länk från arbetsanteckningen och kontrollera det senaste utbytet. Den första filen ska sluta innan inbjudan kom. Den andra ska innehålla korrigeringen. Om du av misstag länkade till samma kopia två gånger, sparar korrigeringen av länkarna nu en förvirrande jämförelse senare.</p>
+<h2 id="faq">Vanliga frågor om Claude till Obsidian</h2>
+<h3>Behöver jag ett Obsidian-plugin?</h3>
+<p>Nej. Att lägga en Markdown-fil i ett befintligt valv räcker för det grundläggande arbetsflödet.</p>
+<h3>Kan Pik skriva in i mitt valv automatiskt?</h3>
+<p>Den här guiden använder en filnedladdning och en manuell flytt. Piks säkerhetskopieringsinställningar för Google Drive väljer inte ett Obsidian-valv eller håller en lokal anteckning synkroniserad med en chatt.</p>
+<h3>Kan jag bara behålla uppmaningarna?</h3>
+<p>Välj <strong lang="en">Human</strong> under <strong lang="en">Messages</strong>. En anteckning endast för uppmaningar fungerar bra för en återanvändbar frågelista. Inkludera en kort förklaring om en senare uppmaning är beroende av ett tidigare svar.</p>
+<h3>Fungerar en länk till claude.ai för andra valvläsare?</h3>
+<p>En länk tillbaka till din konversation kan kräva kontoåtkomst. Kontrollera vad någon kan läsa från själva Markdown innan du lämnar över anteckningen.</p>
+<h3>Kan jag hålla anteckningar privata?</h3>
+<p>Kontrollera var ditt valv finns och vilka synkroniserings- eller delningstjänster som använder den mappen. En anteckning som du flyttar till ett delat valv kan vara tillgänglig för andra personer med åtkomst.</p>
+<h3>Vad händer om jag också behöver en utskrivbar post?</h3>
+<p>Behåll <a href="/sv/format/markdown/">Markdown-källkoden</a> för redigering och spara en separat PDF för den granskade versionen. Ge dem samma basfilnamn så att paret är lätt att hitta.</p>
+<aside aria-label="Relaterade guider" class="next"><p class="kicker">Relaterade guider</p><ul><li><a href="/sv/claude-till-notion/">Exportera Claude-chattar till sidor och databaser i Notion</a></li><li><a href="/sv/format/csv/">Exportera Claude-chattar som CSV för Excel eller Kalkylark</a></li></ul><a href="/sv/guider/">Alla Pik-guider →</a></aside>
+</article></main>
+<section aria-label="Installera" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Spara din nästa Claude-konversation med Pik</h2>
+<p>Välj de svar du behöver och spara dem i Chrome som PDF, Markdown, JSON, text, CSV, XML eller PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=sv-claude-to-obsidian" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Lägg till i Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/sv/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Chrome-tillägg för att ladda ner Claude.ai-chattar som PDF, Markdown, JSON, ren text, CSV, XML eller PNG.</p>
+    </div>
+    <div>
+      <h2>Installera</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=sv-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome-tillägg</a>
+    </div>
+    <div>
+      <h2>Produkt</h2>
+      <a href="/sv/funktioner/">Funktioner</a>
+      <a href="/sv/format/">Format</a>
+      <a href="/sv/exportera-alla-claude-chattar/">Exportera alla chattar</a>
+      <a href="/sv/sa-fungerar-det/">Så fungerar det</a>
+    </div>
+    <div>
+      <h2>Guider</h2>
+      <a href="/sv/guider/">Alla Pik-guider</a>
+      <a href="/sv/ladda-ner-claude-chatt/">Ladda ner Claude-chatt</a>
+      <a href="/sv/sa-exporterar-du-claude-chatt/">Så exporterar du en Claude-chatt</a>
+      <a href="/sv/exportera-claude-chatt/">Exportera Claude-chatt</a>
+      <a href="/sv/claude-konversation-extractor/">Claude conversation extractor</a>
+      <a href="/sv/exportera-claude-code-konversation/">Exportera Claude Code-konversation</a>
+      <a href="/sv/claude-chatt-som-pdf/">Claude-chatt som PDF</a>
+      <a href="/sv/exportera-claude-chatt-till-pdf/">Exportera Claude-chatt till PDF</a>
+      <a href="/sv/exportera-claude-desktop-chatt/">Exportera Claude Desktop-chatt</a>
+      <a href="/sv/exportera-claude-konversation/">Exportera Claude-konversation</a>
+      <a href="/sv/spara-claude-konversation/">Spara Claude-konversation</a>
+      <a href="/sv/ladda-ner-claude-konversation/">Ladda ner Claude-konversation</a>
+    </div>
+    <div>
+      <h2>Juridiskt</h2>
+      <a href="/sv/om-oss/">Om oss</a>
+      <a href="/sv/om-oss/#contact">Kontakt</a>
+      <a href="/privacy/" hreflang="en">Integritet (på engelska)</a>
+      <a href="/terms/" hreflang="en">Villkor (på engelska)</a>
+      <a href="/refund/" hreflang="en">Återbetalning (på engelska)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Alla rättigheter förbehållna.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Integritetspolicy (på engelska)</a>
+      <a href="/terms/" hreflang="en">Användarvillkor (på engelska)</a>
+      <a href="/refund/" hreflang="en">Återbetalning (på engelska)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-to-obsidian/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-in-obsidian/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/claude-vers-obsidian/" hreflang="fr" lang="fr">Français</a> <a href="/es/claude-a-obsidian/" hreflang="es" lang="es">Español</a> <a href="/it/claude-in-obsidian/" hreflang="it" lang="it">Italiano</a> <a href="/pt/claude-para-obsidian/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-naar-obsidian/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-till-obsidian/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-til-obsidian/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/claude-til-obsidian/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-obsidianiin/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/claude-do-obsidian/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/claude-do-obsidianu/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/claude-do-obsidianu/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-mentes-obsidian/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/claude-in-obsidian/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-to-obsidian/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbetlerini-obsidiana-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-to-obsidian/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-to-obsidian/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-to-obsidian/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-to-obsidian/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-to-obsidian/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Det är valfritt att säkerhetskopiera till Google Drive. Pik är ett fristående Chrome-tillägg. Claude är ett varumärke som tillhör Anthropic, PBC. Support: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

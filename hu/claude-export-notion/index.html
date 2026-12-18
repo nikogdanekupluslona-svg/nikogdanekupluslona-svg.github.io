@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="hu"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude-csevegések exportja Notion-oldalakra és adatbázisokba</title>
+<meta name="description" content="Importáld a beszélgetést oldalként vagy az utasításokat adatbázissorokként, és kerüld el a duplikációt a következő importáláskor.">
+<link rel="canonical" href="https://chat-downloader.com/hu/claude-export-notion/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-to-notion/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-in-notion/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/claude-vers-notion/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/claude-a-notion/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/claude-in-notion/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/claude-para-notion/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-naar-notion/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-till-notion/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-til-notion/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/claude-til-notion/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-notioniin/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/claude-do-notion/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/claude-do-notion/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/claude-do-notion/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-export-notion/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/claude-in-notion/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-to-notion/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbetlerini-notiona-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-to-notion/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-to-notion/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-to-notion/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-to-notion/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-to-notion/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-to-notion/">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claude-csevegések exportja Notion-oldalakra és adatbázisokba">
+<meta property="og:description" content="Importáld a beszélgetést oldalként vagy az utasításokat adatbázissorokként, és kerüld el a duplikációt a következő importáláskor.">
+<meta property="og:url" content="https://chat-downloader.com/hu/claude-export-notion/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/hu/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Csevegések és projektek exportálása · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude-csevegések exportja Notion-oldalakra és adatbázisokba">
+<meta name="twitter:description" content="Importáld a beszélgetést oldalként vagy az utasításokat adatbázissorokként, és kerüld el a duplikációt a következő importáláskor.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/hu/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Csevegések és projektek exportálása · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude-csevegések exportja Notion-oldalakra és adatbázisokba","description":"Importáld a beszélgetést oldalként vagy az utasításokat adatbázissorokként, és kerüld el a duplikációt a következő importáláskor.","inLanguage":"hu","articleSection":"Formátumok és integrációk","mainEntityOfPage":"https://chat-downloader.com/hu/claude-export-notion/","url":"https://chat-downloader.com/hu/claude-export-notion/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/hu/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/hu/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/hu/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Össze kell kapcsolnom a Notion fiókomat a Pik-kel?","acceptedAnswer":{"@type":"Answer","text":"Nem. Ebben a munkafolyamatban a Pik létrehoz egy helyi fájlt. Kiválasztod a Notion munkaterületet, és magad importálod oda a fájlt."}},{"@type":"Question","name":"Importálhatok csak egy választ?","acceptedAnswer":{"@type":"Answer","text":"Igen. Jelöld ki a választ a Pik panelen, és exportáld a Markdownt. Ellenőrizd a címet és a korábbi kérdésekre való hivatkozásokat, mielőtt megosztod a kapott oldalt."}},{"@type":"Question","name":"Átalakíthatok több csevegést különálló oldalakká?","acceptedAnswer":{"@type":"Answer","text":"Tölts le egy csoport csevegést a Markdownban, bontsd ki az archívumot, és válaszd ki az importálni kívánt fájlokat. Kezdj két fájllal, hogy megbizonyosodj arról, hogy az oldalnevek és az elhelyezés megfelelnek-e a munkaterületednek."}},{"@type":"Question","name":"Minden Claude-tábla ugyanúgy fog kinézni?","acceptedAnswer":{"@type":"Answer","text":"Az összetett táblázatok eltérően jelenhetnek meg. Hasonlítsd össze a fejlécet és az első sort az eredetivel. Szűrést igénylő táblázat esetén készítsd elő magát a táblázatot külön CSV fájlként."}},{"@type":"Question","name":"Mi történik a képekkel?","acceptedAnswer":{"@type":"Answer","text":"Ellenőrizd, hogy az exportált Markdown tartalmazza-e a képet, egy külső hivatkozást vagy egy fájlra mutató hivatkozást. Ha a kép fontos, ments el egy akadálymentesített másolatot, és ellenőrizd, hogy megjelenik-e a kívánt olvasó számára a Notionban."}},{"@type":"Question","name":"Hogyan tarthatok szinkronban egy élő másolatot?","acceptedAnswer":{"@type":"Answer","text":"Egy fájlimportálás egy időpontot rögzít. A Claude későbbi módosításai manuális frissítést igényelnek a Notionban. Ismétlődő ellenőrzésekhez adjon meg minden importáláshoz egy tulajdonost és egy ellenőrzési dátumot."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kezdőlap","item":"https://chat-downloader.com/hu/"},{"@type":"ListItem","position":2,"name":"Útmutatók","item":"https://chat-downloader.com/hu/utmutatok/"},{"@type":"ListItem","position":3,"name":"Claude-csevegések exportja Notion-oldalakra és adatbázisokba","item":"https://chat-downloader.com/hu/claude-export-notion/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Ugrás a tartalomra</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/hu/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/hu/claude-chat-letoltese/">Letöltés</a><a href="/hu/hogyan-exportaljam-a-claude-chatet/">Exportálás</a><a href="/hu/osszes-claude-chat-exportalasa/">Összes chat</a><a href="/hu/formatumok/">Formátumok</a><a href="/hu/utmutatok/">Útmutatók</a><a href="/hu/#faq">GYIK</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=hu-claude-to-notion" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Hozzáadás a Chrome-hoz</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=hu-claude-to-notion" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Hozzáadás a Chrome-hoz</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Nyelv: Magyar"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Magyar</span><span class="lang-code" aria-hidden="true">hu</span></summary><ul><li><a href="/claude-to-notion/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-in-notion/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/claude-vers-notion/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/claude-a-notion/" hreflang="es" lang="es">Español</a></li><li><a href="/it/claude-in-notion/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/claude-para-notion/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-naar-notion/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-till-notion/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/claude-til-notion/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/claude-til-notion/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-notioniin/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/claude-do-notion/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/claude-do-notion/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/claude-do-notion/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-export-notion/" hreflang="hu" lang="hu" aria-current="true">Magyar</a></li><li><a href="/ro/claude-in-notion/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-to-notion/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbetlerini-notiona-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-to-notion/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-to-notion/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-to-notion/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-to-notion/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-to-notion/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Navigációs útvonal" class="crumbs"><a href="/hu/">Kezdőlap</a> / <a href="/hu/utmutatok/">Útmutatók</a> / Claude-csevegések exportja Notion-oldalakra és adatbázisokba</nav><main id="main"><article class="band prose">
+<p class="article-meta">Frissítve <time datetime="2026-12-18">2026. december</time> · Formátumok és integrációk · 10 perc olvasás</p>
+<h1 class="page-h1">Claude-csevegések exportja Notion-oldalakra és adatbázisokba</h1>
+<p class="lead">Válaszd a Markdownt a Pikben, hogy egy Claude-beszélgetést olvasható Notion-oldallá alakíts. Válaszd a CSV-t, ha az egyes üzeneteket szűrni vagy osztályozni szeretnéd egy adatbázisban. Töltsd le a fájlt a megnyitott csevegésből, majd használd a Notion importálási menüjét abban a munkaterületen, ahová az anyagot szeretnéd helyezni.</p>
+<aside aria-label="Pik 1.24.1 az asztali Chrome-hoz" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 az asztali Chrome-hoz</strong><span>A Download Claude conversations 1.16.2-es verzióját használod? Az útmutatóban szereplő egyes funkciókhoz újabb verzió szükséges. A verziószámot a Chrome Bővítmények → Bővítmények kezelése menüpontjában nézheted meg.</span></div></aside>
+<nav aria-label="Ezen az oldalon" class="toc"><p>Ezen az oldalon</p><ol><li><a href="#do-you-want-a-notion-page-or-a-database">Notion-oldalt vagy adatbázist szeretnél?</a></li><li><a href="#how-to-turn-one-claude-conversation-into-a-page">Hogyan alakítson át egy Claude-beszélgetést oldallá</a></li><li><a href="#how-to-turn-prompts-into-a-notion-database">Hogyan alakítsa át a promptokat Notion adatbázissá</a></li><li><a href="#try-a-three-question-import-before-moving-your-archive">Próbáljon ki egy háromkérdéses importálást az archívum áthelyezése előtt.</a></li><li><a href="#how-do-i-avoid-duplicate-notion-entries">Hogyan kerülhetem el a Notion bejegyzések ismétlődését?</a></li><li><a href="#recover-from-a-failed-or-incomplete-import">Helyreállítás sikertelen vagy hiányos importálás után</a></li><li><a href="#what-should-i-check-before-sharing-the-notion-page">Mit kell ellenőriznem a Notion oldal megosztása előtt?</a></li><li><a href="#faq">Claude - Notion GYIK</a></li></ol></nav>
+<h2 id="do-you-want-a-notion-page-or-a-database">Notion-oldalt vagy adatbázist szeretnél?</h2>
+<p>Gondolja át, hogyan fogja valaki felhasználni a beszélgetést. Egy író esetleg látni szeretné, hogy mit kérdezett az ügyfél, és közvetlenül utána a választ. Egy támogatási vezető esetleg össze szeretné gyűjteni az összes vázlatos választ egy adott kérdésre. Ezekhez a feladatokhoz különböző fájlokra van szükség.</p>
+<table>
+<thead>
+<tr>
+<th>Cél a Notionban</th>
+<th>Kiválasztás a Pikben</th>
+<th>Mire számíthatsz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teljes beszélgetés olvasása</td>
+<td>Markdown, Összes</td>
+<td>Egy oldal a csere sorrendjében</td>
+</tr>
+<tr>
+<td>A vázlat legújabb verziójának megőrzése</td>
+<td>Markdown, egyéni kijelölés</td>
+<td>Egy rövid oldal, amelyet szerkeszthet</td>
+</tr>
+<tr>
+<td>Újrafelhasználható kérdések gyűjtése</td>
+<td>CSV, Ember</td>
+<td>Egy rekord kiválasztott promptonként</td>
+</tr>
+<tr>
+<td>Asszisztens válaszainak áttekintése</td>
+<td>CSV, Asszisztens</td>
+<td>Osztályozható vagy jegyzetekkel ellátható sorok</td>
+</tr>
+<tr>
+<td>Jóváhagyott dokumentum megjelenésének megőrzése</td>
+<td>PDF</td>
+<td>Egy rögzített referenciafájl az oldalhoz csatoláshoz</td>
+</tr>
+</tbody>
+</table>
+<p>A Pik CSV exportálása minden <strong>üzenetnek</strong> saját sort ad. Ha egy válasz 40 vállalatot tartalmazó táblázatot tartalmaz, a CSV egyetlen cellában tartalmazhatja a teljes választ. 40 cégből álló adatbázis létrehozásához először készítsen egy külön táblázatot, soronként egy céggel.</p>
+<h2 id="how-to-turn-one-claude-conversation-into-a-page">Hogyan alakítson át egy Claude-beszélgetést oldallá</h2>
+<ol>
+<li>Nyissa meg a megfelelő csevegést a claude.ai oldalon Chrome-ban. Ellenőrizze a legutóbbi választ és címet.</li>
+<li>Nyissa meg a <strong lang="en">This chat</strong> elemet a Pikben. Válassza a <strong>Markdown</strong> elemet a <strong lang="en">Format</strong> alatt.</li>
+<li>Válassza a <strong lang="en">All</strong> elemet, ha a kérdések fontosak. Ha csak két vagy három beszélgetést szeretne megtartani, válassza a <strong lang="en">Select individual messages…</strong> elemet, és tekintse át a kiválasztást.</li>
+<li>Kattintson a <strong lang="en">Download</strong> elemre, és nyissa meg a Markdown fájlt egy szövegszerkesztőben. Ellenőrizze a címet, a webes hivatkozásokat és az utolsó bekezdést.</li>
+<li>A Notionban ellenőrizze, hogy melyik munkaterület aktív. Nyissa meg a <strong lang="en">Settings → Import</strong> elemet, és válassza a <strong>Szöveg és Markdown</strong> lehetőséget. Válassza ki a <code>.md</code> fájlt.</li>
+<li>Vizsgálja meg a kapott oldalt, mielőtt áthelyezi egy megosztott szekcióba. Tekintse át a listát, egy idézetet és egy kódmintát, ha a beszélgetés tartalmazza őket.</li>
+</ol>
+<p>A Notion dokumentálja a <a href="https://www.notion.com/help/import-data-into-notion">támogatott importálási típusokat és a menük helyét</a>. Ha egy meglévő oldalról indul, az <strong>Importálás</strong> funkciót is megtalálhatja az adott oldal menüjében. Egy rövid teszt gyorsabban kiértékelhető, mint egy mappanyi nem kapcsolódó export.</p>
+<h2 id="how-to-turn-prompts-into-a-notion-database">Hogyan alakítsa át a promptokat Notion adatbázissá</h2>
+<p>Tegyük fel, hogy egy szerkesztőséget vezet, és kereshető kérdéslistát szeretne az interjúszerzők számára. Több verziót is kipróbált Claude-ban. Néhány hasznos, mások csak kisebb megfogalmazást kérnek. Kezdje a csevegés saját oldaláról érkező üzenetekkel.</p>
+<p>Válassza az <strong lang="en">Human</strong> és <strong>CSV</strong> lehetőséget a Pikben. A további kérdések, például a „Rövidítsd le” lehetőség kizárásához válassza ki az interjúkérdéseket egyenként. Töltse le a fájlt, és vizsgálja meg egy táblázatban. Tartson meg egy eredeti példányt az importálás előkészítése előtt.</p>
+<p>Adjon hozzá egy leíró első oszlopot, melynek neve <strong>Kérdés neve</strong>. Célja, hogy az adatbázis könnyen áttekinthető legyen. Az időbélyeg rossz oldalcím azok számára, akik téma szerint próbálnak megkeresni egy kérdést. A következő három sor egy előkészített munkalap példája.</p>
+<table>
+<thead>
+<tr>
+<th>Kérdés neve</th>
+<th>Eredeti kérdés</th>
+<th>Téma</th>
+<th>Véleményezés állapota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Az első oldal</td>
+<td>Miért változtatta meg a nyitójelenetet?</td>
+<td>Elkészített</td>
+<td>Jóváhagyva</td>
+</tr>
+<tr>
+<td>Olvasói meglepetés</td>
+<td>Melyik olvasói reakcióra számított a legkevésbé?</td>
+<td>Közönség</td>
+<td>Teszt</td>
+</tr>
+<tr>
+<td>Fejezet kivágása</td>
+<td>Honnan tudta, hogy a fejezet folytatódhat?</td>
+<td>Szerkesztés</td>
+<td>Jóváhagyva</td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>Téma</strong> és a <strong>Felülvizsgálati állapot</strong> szerkesztői kiegészítések. A Pik biztosítja az üzenet szövegét, a feladót, az időbélyeget és az opcionális kiegészítő mezőket. Az eredeti sémát lásd a <a href="/hu/formatumok/csv/">teljes CSV oszlop útmutatóban</a>.</p>
+<p>Mentse el a munkalapot CSV formátumban. A Notion részben válassza az <strong lang="en">Import → CSV</strong> lehetőséget. Ellenőrizze, hogy a kérdésnevek oldalcímekké válnak-e, és hogy a teljes prompt szöveg tulajdonságként elérhető-e. Nyisson meg egy rekordot, hogy megbizonyosodjon arról, hogy a hosszú kérdések megmaradtak. Rendelje hozzá a témához és a felülvizsgálati állapothoz a csapatának megfelelő tulajdonságtípusokat.</p>
+<h2 id="try-a-three-question-import-before-moving-your-archive">Próbáljon ki egy háromkérdéses importálást az archívum áthelyezése előtt.</h2>
+<p>Itt egy kis fájl, amelyet lemásolhat az interjúadatbázis teszteléséhez. Fiktív szerkesztői anyagokat használ, így az eredményt anélkül ellenőrizheti, hogy bármilyen ügyfélbeszélgetést elküldene a munkaterületére. Másolja az alábbi négy sort egy egyszerű szövegszerkesztőbe, és mentse el a fájlt <code>interview-questions-april.csv</code> néven UTF-8 kódolással. Hagyja el a környező kódkerítéseket.</p>
+<pre dir="ltr"><code class="language-csv">Question name,Original prompt,Topic,Review status,Question ID,Source batch
+The first page,"Thinking back to the first draft, what made you change the opening scene?",Craft,Approved,INT-001,author-interviews-april
+Reader surprise,"Which reader reaction did you least expect?",Audience,Test,INT-002,author-interviews-april
+Cutting a chapter,"How did you know the chapter could go?",Editing,Approved,INT-003,author-interviews-april
+</code></pre>
+<p>A példa kibővíti az első kérdést egy vesszővel. Az idézőjelek a prompt körül egyben tartják az egész kérdést. Az utolsó két oszlop lehetővé teszi a szerkesztő számára, hogy felismerje a kérdést a címének megváltozása után, és azonosítsa azt a csoportot, amelybe érkezett. Ezeket az értékeket a saját lapja elkészítésekor adja hozzá.</p>
+<ol>
+<li>Egy olyan munkaterületen, ahol privát módon tesztelheti az eredményt, válassza a <strong lang="en">Settings → Import → CSV</strong> lehetőséget, és töltse fel a mintafájlt.</li>
+<li>Használja a <strong>Kérdés neve</strong> tulajdonságot az adatbázis címe tulajdonsághoz. Rendelje hozzá az <strong>Eredeti prompt</strong>, <strong>Kérdésazonosító</strong> és <strong>Forrás köteg</strong> tulajdonságokat szöveges tulajdonságokhoz. A <strong>Téma</strong> és a <strong>Felülvizsgálati állapot</strong> tulajdonságokhoz próbáljon ki egy <strong>Select</strong> tulajdonságot mindegyikhez, így minden kérdéshez egy aktuális téma és egy felülvizsgálati döntés tartozhat.</li>
+<li>Keressen három rekordot. Nyissa meg <em>Az első oldalt</em>, és ellenőrizze, hogy a prompt a vessző után is folytatódik-e. A témájának a Kézművességnek, a kérdésazonosítójának pedig <code>INT-001</code>-nek kell lennie.</li>
+<li>Ellenőrizze a felülvizsgálati döntéseket. Az első és a harmadik kérdés jóváhagyott. Csak a <em>Olvasói meglepetés</em> értékének kell lennie Teszt. Ha ezek az értékek rossz oszlopokban jelennek meg, vizsgálja meg a CSV-t egy szövegszerkesztőben, mielőtt importálná a saját kérdéseit.</li>
+</ol>
+<p>Valódi exportáláshoz másolja Pik <strong>szöveg</strong> oszlopának tartalmát az <strong>Eredeti prompt</strong> oszlopba a munkalapján. Írj egy rövid címet minden kérdéshez. Rendelj hozzá egyedi azonosítót és kötegcímkét, majd add meg a témáidat és tekintsd át a döntéseket. Tartsd meg az eredeti időbélyegeket külön szövegoszlopban, ha egy kérdést egy adott beszélgetésig kell visszakövetned.</p>
+<h3>Tartsd meg a kontextust, amely újrafelhasználhatóvá teszi a kérdést</h3>
+<p>Egy interjúkérdés készen állhat arra, hogy a műsorvezető felolvassa. Egy olyan kérdés, amelyben Claude-ot arra kérik, hogy interjúkérdéseket fogalmazzon meg, általában egy kicsit több kontextust igényel. Vegyél figyelembe egy üzenetet, amely három alternatívát kér a második kérdésre. Egy kollégának, aki hat hónappal később megnyitja ezt a sort, meg kellene találnia az előző választ ahhoz, hogy megértse.</p>
+<p>Tartsd meg a pontos megfogalmazást az <strong>Eredeti kérdés</strong> mezőben. Adj hozzá egy külön <strong>Újrafelhasználható kérdés</strong> mezőt ahhoz a verzióhoz, amelyet egy kolléga adaptálhat. Íme egy módja a folytatás átírásának.</p>
+<pre dir="ltr"><code class="language-text">Write three alternatives to the following interview question.
+Which reader reaction did you least expect?
+The guest is an author discussing a first novel.
+The listeners have yet to read the book.
+Keep each question short enough to read aloud in one breath.
+Avoid revealing the ending.
+</code></pre>
+<p>A következő interjúhoz cseréld le a vendéget és a közönséget, majd tekintsd át a végső utasítást. Egy olyan könyvklubbal folytatott beszélgetés, amely már befejezte a regényt, hasznos lehet egy kérdés a befejezésről. Mindkét prompt verzió megtartásával a szerkesztő láthatja, hogy miért működött az eredeti, és mely részeket kell módosítani.</p>
+<h2 id="how-do-i-avoid-duplicate-notion-entries">Hogyan kerülhetem el a Notion bejegyzések ismétlődését?</h2>
+<p>Az importált fájlt pillanatképként kezelheti. Egy későbbi CSV-importálás során ugyanazon rekordok egy második példánya is hozzáadható. A <a href="https://www.notion.com/help/import-data-into-notion">Notion CSV dokumentáció</a> elmagyarázza, hogyan válnak a sorok elemekké, és miért nem módosítja az egyesítés a meglévő bejegyzéseket.</p>
+<p>Az interjúprojekt esetében döntse el, hogy minden módosításról állandó naplót szeretne-e, vagy egyetlen jóváhagyott kérdést. Ha egy jóváhagyott kérdést szeretne, szerkessze a meglévő rekordot az ellenőrzés után. Ha módosítási naplóra van szüksége, tartsa meg a régi kérdést, és az újon tüntesse fel a verziószámot vagy az ellenőrzés dátumát.</p>
+<p>Új köteg esetén az importálás előtt adjon hozzá egy forrásoszlopot, például <code>author-interviews-april</code>. Ha az utolsó köteget már ellenőrizték, kiszűrheti a sorokat ebből a forrásból, mielőtt újabb importálást hozna létre. Egy rövid kötegcímke lehetőséget ad a csoport újbóli megtalálására is, ha egy oszlopmegfeleltetés javításra szorul.</p>
+<h3>Második köteg hozzáadása az értékelési jegyzetek elvesztése nélkül</h3>
+<p>Tegyük fel, hogy a májusi export két kérdést tartalmaz. Módosította a <em>Reader surprise</em> megfogalmazását, és hozzáadott egy új kérdést a könyv borítójáról. Eközben egy szerkesztő megjegyzéseket fűzött az eredeti <em>Reader surprise</em> rekordhoz a Notionban.</p>
+<p>Ha az adatbázis minden kérdésből csak egy aktuális verziót tárol, keresse meg az <code>INT-002</code> pontot, és tekintse át az új megfogalmazást a szerkesztő megjegyzései mellett. A jóváhagyás után frissítse a rekord megfogalmazását. Tartsa meg a meglévő azonosítót, még akkor is, ha a szerkesztő a címet <em>Unexpected reactions</em>-ra módosítja. Készítsen egy CSV fájlt, amely csak az új borítókérdést és az áprilisi fájl oszlopneveit tartalmazza.</p>
+<pre dir="ltr"><code class="language-csv">Question name,Original prompt,Topic,Review status,Question ID,Source batch
+Judging the cover,"What did the designer notice in your story that you had missed?",Design,Test,INT-004,author-interviews-may
+</code></pre>
+<p>Nyissa meg a meglévő teljes oldalas adatbázist, válassza az <strong lang="en">••• → Merge with CSV</strong> pontot, és párosítsa az oszlopokat a meglévő tulajdonságokkal. Győződjön meg arról, hogy a CSV fejlécek pontosan megegyeznek az adatbázis tulajdonságneveivel. Ha az áprilisi import után módosított egy tulajdonságnevet, először frissítse az oszlopfejlécet a májusi fájlban.</p>
+<p>Az egyesítés után a minta adatbázisnak négy kérdést kell tartalmaznia. Keresse meg a <code>INT-002</code> karaktereket, hogy megbizonyosodjon arról, hogy a módosított kérdés még tartalmazza a szerkesztő megjegyzéseit. Ezután keresse meg a <code>INT-004</code> karaktereket, és ellenőrizze a forrásköteget. Ha öt rekordot lát, hasonlítsa össze az azonosítókat, mielőtt további módosításokat végezne. Lehetséges, hogy egy már áttekintett kérdés második verzióját importálta.</p>
+<h2 id="recover-from-a-failed-or-incomplete-import">Helyreállítás sikertelen vagy hiányos importálás után</h2>
+<p>Kezdje azzal, hogy ellenőrzi, mi érkezett a kívánt munkaterületre. Írja le, hogy mely oldalakat vagy kérdésazonosítókat találja. Az újrapróbálkozást könnyebb megtervezni, ha tudja, hogy a probléma egy teljes fájlt, egy sort vagy egyetlen tulajdonságot érintett-e.</p>
+<h3>Ha a CSV fájl összekevert oszlopokkal nyílik meg</h3>
+<p>Nyissa meg az előkészített fájlt egy táblázatban, és számolja meg az oszlopokat a fejlécben. Ellenőrizze az írásjeleket tartalmazó sort. A promptban lévő vesszőnek az idézőjelek között kell maradnia. Ha a cellák már eltolódtak a táblázatban, javítsa ki a munkalapot, és exportálja újra CSV formátumban. Hagyja, hogy a táblázat kezelje az idézőjeleket.</p>
+<p>Ha a munkalap helyesnek tűnik, de egy importált érték eltűnik, ellenőrizze a tulajdonság típusát. Egy olyan témakör, mint az <em>Étel, utazás és emlékirat</em>, vesszőt tartalmaz, ami problémát okozhat, ha a <strong>Select</strong> mezőre van leképezve. Importálja ezt a mezőt <strong lang="en">Text</strong>-ként, és az eredeti megfogalmazás ellenőrzése után rendezze a kategóriákat. Ha az ékezetes nevek zavarosnak tűnnek, exportálja újra a működő CSV-t UTF-8 formátumban. Mindkét javítást a <a href="https://www.notion.com/help/import-data-into-notion">Notion CSV hibaelhárítási útmutatója</a> tárgyalja.</p>
+<h3>Ha csak egy Markdown archívum egy része jelenik meg</h3>
+<p>Hasonlítsa össze az eredeti mappában található fájlneveket a megtalált oldalakkal. Ha tizenkét beszélgetésből három hiányzik, próbálja ki a három közül az egyiket önmagában a <strong>Szöveg és Markdown</strong> használatával. Ellenőrizze az első címsorát és az utolsó válaszát. Ha az importálás sikeres, próbálja meg újra a fennmaradó hiányzó fájlokat egy kisebb kötegben.</p>
+<p>Egy nagy fájl esetén, amely folyamatosan hibát jelez, ellenőrizze a méretét. <a href="https://www.notion.com/help/import-data-into-notion">A Notion fájlonkénti méretkorlátokat sorol fel a Markdown és a CSV fájlokhoz</a>, amelyek az ingyenes csomagban 5 MB, a fizetős csomagokban pedig 50 MB. Ossza szét a hosszú átiratokat a teljes üzenetek között. Tartsa együtt a kódblokk nyitó és záró sorait. CSV esetén ossza szét az üzenetrekordok között, és minden fájlba foglalja bele a fejlécsort.</p>
+<h3>Ha egy oldal megnyílik, de nem szerkeszthető</h3>
+<p>Egy helyi Markdown fájl megnyitása a Notion Desktop segítségével írásvédett másolatot hoz létre. Szerkeszthető munkaterület-oldal létrehozásához használja az <strong lang="en">Settings → Import → Text &amp; Markdown</strong> gombot. <a href="https://www.notion.com/help/import-data-into-notion">A Notion útmutatója a Markdown fájlok megnyitásához</a> elmagyarázza a különbséget. Ha már importálta az oldalt, és egy kolléga szerkesztheti, ellenőrizze az oldalhoz való hozzáférését, mielőtt újabb másolatot készítene.</p>
+<h2 id="what-should-i-check-before-sharing-the-notion-page">Mit kell ellenőriznem a Notion oldal megosztása előtt?</h2>
+<p>Először olvasd el a címet. Egy részlet tartalmazhat ártalmatlan választ egy olyan cím alatt, amely megnevezi az ügyfelet. Keress fióklinkeket, személyneveket, beillesztett jegyzeteket, műtermék tartalmat és korábbi, azóta lecserélt utasításokat. Ellenőrizd az oldal tényleges célközönségét a Notionban.</p>
+<p>Ellenőrizd az eredményt a célja szerint. Ha az oldal szerkesztésre szolgál, hasonlítsd össze a szakaszcímeket és a kódblokkokat a <a href="/hu/formatumok/markdown/">Markdown eredetivel</a>. Ha az oldal jóváhagyásra vár, csatold az áttekintett PDF-et, és mondd el, melyik verzió a végleges. Ha az emberek újra felhasználják a promptokat, nyisson meg egy rekordot, és erősítse meg, hogy a szükséges kontextus vele utazik.</p>
+<h2 id="faq">Claude - Notion GYIK</h2>
+<h3>Össze kell kapcsolnom a Notion fiókomat a Pik-kel?</h3>
+<p>Nem. Ebben a munkafolyamatban a Pik létrehoz egy helyi fájlt. Kiválasztod a Notion munkaterületet, és magad importálod oda a fájlt.</p>
+<h3>Importálhatok csak egy választ?</h3>
+<p>Igen. Jelöld ki a választ a Pik panelen, és exportáld a Markdownt. Ellenőrizd a címet és a korábbi kérdésekre való hivatkozásokat, mielőtt megosztod a kapott oldalt.</p>
+<h3>Átalakíthatok több csevegést különálló oldalakká?</h3>
+<p>Tölts le egy csoport csevegést a Markdownban, bontsd ki az archívumot, és válaszd ki az importálni kívánt fájlokat. Kezdj két fájllal, hogy megbizonyosodj arról, hogy az oldalnevek és az elhelyezés megfelelnek-e a munkaterületednek.</p>
+<h3>Minden Claude-tábla ugyanúgy fog kinézni?</h3>
+<p>Az összetett táblázatok eltérően jelenhetnek meg. Hasonlítsd össze a fejlécet és az első sort az eredetivel. Szűrést igénylő táblázat esetén készítsd elő magát a táblázatot külön CSV fájlként.</p>
+<h3>Mi történik a képekkel?</h3>
+<p>Ellenőrizd, hogy az exportált Markdown tartalmazza-e a képet, egy külső hivatkozást vagy egy fájlra mutató hivatkozást. Ha a kép fontos, ments el egy akadálymentesített másolatot, és ellenőrizd, hogy megjelenik-e a kívánt olvasó számára a Notionban.</p>
+<h3>Hogyan tarthatok szinkronban egy élő másolatot?</h3>
+<p>Egy fájlimportálás egy időpontot rögzít. A Claude későbbi módosításai manuális frissítést igényelnek a Notionban. Ismétlődő ellenőrzésekhez adjon meg minden importáláshoz egy tulajdonost és egy ellenőrzési dátumot.</p>
+<aside aria-label="Kapcsolódó útmutatók" class="next"><p class="kicker">Kapcsolódó útmutatók</p><ul><li><a href="/hu/formatumok/csv/">Claude-csevegések CSV-ben Excelhez és Google Táblázatokhoz</a></li><li><a href="/hu/formatumok/egyszeru-szoveg/">Claude-beszélgetés mentése egyszerű szövegként</a></li></ul><a href="/hu/utmutatok/">Az összes Pik-útmutató →</a></aside>
+</article></main>
+<section aria-label="Telepítés" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Mentsd el a következő Claude-beszélgetésedet a Pik segítségével</h2>
+<p>Válaszd ki a szükséges válaszokat, és mentsd őket a Chrome-ban PDF, Markdown, JSON, szöveg, CSV, XML vagy PNG formátumban.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=hu-claude-to-notion" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Hozzáadás a Chrome-hoz</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/hu/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Chrome-bővítmény Claude.ai-chatek letöltéséhez PDF, Markdown, JSON, egyszerű szöveg, CSV, XML vagy PNG formátumban.</p>
+    </div>
+    <div>
+      <h2>Telepítés</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=hu-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome-bővítmény</a>
+    </div>
+    <div>
+      <h2>Termék</h2>
+      <a href="/hu/funkciok/">Funkciók</a>
+      <a href="/hu/formatumok/">Formátumok</a>
+      <a href="/hu/osszes-claude-chat-exportalasa/">Összes chat exportálása</a>
+      <a href="/hu/hogyan-mukodik/">Hogyan működik</a>
+    </div>
+    <div>
+      <h2>Útmutatók</h2>
+      <a href="/hu/utmutatok/">Az összes Pik-útmutató</a>
+      <a href="/hu/claude-chat-letoltese/">Claude-chat letöltése</a>
+      <a href="/hu/hogyan-exportaljam-a-claude-chatet/">Hogyan exportáljam a Claude-chatet?</a>
+      <a href="/hu/claude-chat-exportalasa/">Claude-chat exportálása</a>
+      <a href="/hu/claude-beszelgetes-kinyero/">Claude-beszélgetés kinyerő</a>
+      <a href="/hu/claude-code-beszelgetes-exportalasa/">Claude Code-beszélgetés exportálása</a>
+      <a href="/hu/claude-chat-pdf-ben/">Claude-chat PDF-ben</a>
+      <a href="/hu/claude-chat-exportalasa-pdf-be/">Claude-chat exportálása PDF-be</a>
+      <a href="/hu/claude-desktop-chat-exportalasa/">Claude Desktop-chat exportálása</a>
+      <a href="/hu/claude-beszelgetes-exportalasa/">Claude-beszélgetés exportálása</a>
+      <a href="/hu/claude-beszelgetes-mentese/">Claude-beszélgetés mentése</a>
+      <a href="/hu/claude-beszelgetes-letoltese/">Claude-beszélgetés letöltése</a>
+    </div>
+    <div>
+      <h2>Jogi információk</h2>
+      <a href="/hu/rolunk/">Rólunk</a>
+      <a href="/hu/rolunk/#contact">Kapcsolat</a>
+      <a href="/privacy/" hreflang="en">Adatvédelem (angolul)</a>
+      <a href="/terms/" hreflang="en">Felhasználási feltételek (angolul)</a>
+      <a href="/refund/" hreflang="en">Visszatérítés (angolul)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Minden jog fenntartva.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Adatvédelmi irányelvek (angolul)</a>
+      <a href="/terms/" hreflang="en">Felhasználási feltételek (angolul)</a>
+      <a href="/refund/" hreflang="en">Visszatérítés (angolul)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-to-notion/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-in-notion/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/claude-vers-notion/" hreflang="fr" lang="fr">Français</a> <a href="/es/claude-a-notion/" hreflang="es" lang="es">Español</a> <a href="/it/claude-in-notion/" hreflang="it" lang="it">Italiano</a> <a href="/pt/claude-para-notion/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-naar-notion/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-till-notion/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-til-notion/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/claude-til-notion/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-notioniin/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/claude-do-notion/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/claude-do-notion/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/claude-do-notion/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-export-notion/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/claude-in-notion/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-to-notion/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbetlerini-notiona-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-to-notion/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-to-notion/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-to-notion/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-to-notion/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-to-notion/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">A Google Drive-ra történő biztonsági mentés választható. A Pik független Chrome-bővítmény. A Claude az Anthropic, PBC védjegye. Támogatás: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

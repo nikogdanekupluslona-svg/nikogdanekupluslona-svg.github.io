@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eksport wybranych wiadomości, odpowiedzi i promptów z Claude</title>
+<meta name="description" content="Zapisz jedną odpowiedź, kilka wiadomości lub własne prompty i sprawdź, co dokładnie Pik pobiera lub kopiuje do schowka.">
+<link rel="canonical" href="https://chat-downloader.com/pl/eksport-wybranych-wiadomosci-claude/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-nachrichten-auswaehlen/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/exporter-messages-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/exportar-mensajes-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/esportare-messaggi-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/exportar-mensagens-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-berichten-exporteren/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/exportera-valda-claude-meddelanden/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/eksportere-valgte-claude-meldinger/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/eksporter-valgte-claude-beskeder/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/valittujen-claude-viestien-vienti/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/eksport-wybranych-wiadomosci-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/export-vybranych-zprav-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/export-vybranych-sprav-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/kijelolt-claude-uzenetek-exportalasa/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/export-mesaje-selectate-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/secilen-claude-mesajlarini-disa-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/export-selected-claude-messages/">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Eksport wybranych wiadomości, odpowiedzi i promptów z Claude">
+<meta property="og:description" content="Zapisz jedną odpowiedź, kilka wiadomości lub własne prompty i sprawdź, co dokładnie Pik pobiera lub kopiuje do schowka.">
+<meta property="og:url" content="https://chat-downloader.com/pl/eksport-wybranych-wiadomosci-claude/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/pl/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Eksportuj czaty i projekty · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eksport wybranych wiadomości, odpowiedzi i promptów z Claude">
+<meta name="twitter:description" content="Zapisz jedną odpowiedź, kilka wiadomości lub własne prompty i sprawdź, co dokładnie Pik pobiera lub kopiuje do schowka.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/pl/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Eksportuj czaty i projekty · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Eksport wybranych wiadomości, odpowiedzi i promptów z Claude","description":"Zapisz jedną odpowiedź, kilka wiadomości lub własne prompty i sprawdź, co dokładnie Pik pobiera lub kopiuje do schowka.","inLanguage":"pl","articleSection":"PDF i drukowanie","mainEntityOfPage":"https://chat-downloader.com/pl/eksport-wybranych-wiadomosci-claude/","url":"https://chat-downloader.com/pl/eksport-wybranych-wiadomosci-claude/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/pl/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/pl/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/pl/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy mogę wyeksportować dwie wiadomości, które są od siebie oddalone?","acceptedAnswer":{"@type":"Answer","text":"Tak. Kliknij None, a następnie sprawdź każdą wiadomość osobno. Pik zachowuje wybrane tury w kolejności konwersacji i pomija niezaznaczone wiersze między nimi."}},{"@type":"Question","name":"Czy mogę skopiować tylko część jednej odpowiedzi?","acceptedAnswer":{"@type":"Answer","text":"Zaznacz słowa bezpośrednio na czacie lub skopiuj całą odpowiedź za pomocą Pik i przytnij ją w edytorze. Indywidualny selektor obejmuje całą zaznaczoną wiadomość."}},{"@type":"Question","name":"Dlaczego wszystkie odpowiedzi zostały ponownie zaznaczone?","acceptedAnswer":{"@type":"Answer","text":"Przycisk Assistant resetuje zaznaczenie do tej grupy. Zastosuj go przed odznaczeniem poszczególnych wersji roboczych. W przypadku kilku odpowiedzi, rozpoczęcie od None może być szybsze."}},{"@type":"Question","name":"Czy pobieranie moich podpowiedzi obejmuje odpowiedzi Claude'a?","acceptedAnswer":{"@type":"Answer","text":"Filtr Human wyklucza oddzielne odpowiedzi Claude'a. Każdy tekst zacytowany z odpowiedzi w ramach własnej podpowiedzi pozostaje częścią tej podpowiedzi, więc sprawdź również zacytowane fragmenty."}},{"@type":"Question","name":"Dlaczego opcja „Pobierz” jest wyłączona w selektorze?","acceptedAnswer":{"@type":"Answer","text":"Sprawdź liczbę zaznaczonych wiadomości. Pik wymaga co najmniej jednej zaznaczonej wiadomości. Kontrolki można również tymczasowo wyłączyć podczas kopiowania lub eksportowania."}},{"@type":"Question","name":"Co zrobić, jeśli Pik poinformuje, że wybrane wiadomości są niedostępne?","acceptedAnswer":{"@type":"Answer","text":"Odśwież czat, potwierdź żądaną wersję i ponownie zaznacz wiadomości. Pik sprawdza Twój wybór pod kątem konwersacji podczas eksportu. Inna gałąź może spowodować, że wcześniejsze wybory będą niedostępne."}},{"@type":"Question","name":"Czy mogę udostępnić tylko swój wybór za pomocą publicznego łącza Claude?","acceptedAnswer":{"@type":"Answer","text":"Pola wyboru Pika dotyczą wyeksportowanej kopii. Claude zarządza własną współdzieloną migawką. Aby ograniczyć materiał do fragmentu, udostępnij sprawdzony plik lub wklej edytowany tekst do osobnego dokumentu."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://chat-downloader.com/pl/"},{"@type":"ListItem","position":2,"name":"Poradniki","item":"https://chat-downloader.com/pl/poradniki/"},{"@type":"ListItem","position":3,"name":"Eksport wybranych wiadomości, odpowiedzi i promptów z Claude","item":"https://chat-downloader.com/pl/eksport-wybranych-wiadomosci-claude/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/pl/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/pl/jak-pobrac-czat-claude/">Pobieranie</a><a href="/pl/jak-eksportowac-czat-claude/">Eksport</a><a href="/pl/eksport-wszystkich-czatow-claude/">Wszystkie czaty</a><a href="/pl/formaty/">Formaty</a><a href="/pl/poradniki/">Poradniki</a><a href="/pl/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=pl-export-selected-claude-messages" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Dodaj do Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=pl-export-selected-claude-messages" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Dodaj do Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Język: Polski"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Polski</span><span class="lang-code" aria-hidden="true">pl</span></summary><ul><li><a href="/export-selected-claude-messages/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-nachrichten-auswaehlen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/exporter-messages-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/exportar-mensajes-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/esportare-messaggi-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/exportar-mensagens-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-berichten-exporteren/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/exportera-valda-claude-meddelanden/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/eksportere-valgte-claude-meldinger/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/eksporter-valgte-claude-beskeder/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/valittujen-claude-viestien-vienti/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/eksport-wybranych-wiadomosci-claude/" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="/cs/export-vybranych-zprav-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/export-vybranych-sprav-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/kijelolt-claude-uzenetek-exportalasa/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/export-mesaje-selectate-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/export-selected-claude-messages/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/secilen-claude-mesajlarini-disa-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/export-selected-claude-messages/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/export-selected-claude-messages/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/export-selected-claude-messages/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/export-selected-claude-messages/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/export-selected-claude-messages/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Ścieżka nawigacji" class="crumbs"><a href="/pl/">Strona główna</a> / <a href="/pl/poradniki/">Poradniki</a> / Eksport wybranych wiadomości, odpowiedzi i promptów z Claude</nav><main id="main"><article class="band prose">
+<p class="article-meta">Ostatnia aktualizacja <time datetime="2026-12-18">grudzień 2026</time> · PDF i drukowanie · Czas czytania 10 min</p>
+<h1 class="page-h1">Eksport wybranych wiadomości, odpowiedzi i promptów z Claude</h1>
+<p class="lead">Aby wyeksportować wybrane wiadomości Claude'a, otwórz Pik w konwersacji, kliknij <strong lang="en">Select individual messages…</strong>, wybierz <strong lang="en">None</strong> i zaznacz żądane zwroty. Wybierz format i kliknij <strong lang="en">Copy</strong> lub <strong lang="en">Download</strong>. Dla każdego komunikatu lub każdej odpowiedzi w bieżącym wątku użyj filtra <strong lang="en">Human</strong> lub <strong lang="en">Assistant</strong>.</p>
+<aside aria-label="Pik 1.24.1 do Chrome na komputerze" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 do Chrome na komputerze</strong><span>Używasz Download Claude conversations 1.16.2? Niektóre funkcje w tym poradniku wymagają nowszej wersji. W Chrome sprawdzisz wersję w sekcji Rozszerzenia → Zarządzaj rozszerzeniami.</span></div></aside>
+<nav aria-label="Na tej stronie" class="toc"><p>Na tej stronie</p><ol><li><a href="#pick-the-messages-your-reader-needs">Wybierz wiadomości, których potrzebuje czytelnik</a></li><li><a href="#export-part-of-a-claude-conversation">Eksportuj fragment konwersacji Claude</a></li><li><a href="#select-a-range-or-exclude-a-few-messages">Zaznacz zakres lub wyklucz kilka wiadomości</a></li><li><a href="#save-prompts-only-or-claude-replies-only">Zapisz tylko podpowiedzi lub tylko odpowiedzi Claude'a</a></li><li><a href="#choose-between-copy-and-download">Wybierz między Kopiowaniem a Pobieraniem</a></li><li><a href="#know-what-stays-in-a-partial-json-export">Dowiedz się, co pozostaje w częściowym eksporcie JSON</a></li><li><a href="#check-a-selection-in-a-spreadsheet">Sprawdź wybór w arkuszu kalkulacyjnym</a></li><li><a href="#review-a-selection-before-sharing-it">Przejrzyj wybór przed udostępnieniem</a></li><li><a href="#faq">FAQ dotyczące wybranych wiadomości Claude'a</a></li></ol></nav>
+<h2 id="pick-the-messages-your-reader-needs">Wybierz wiadomości, których potrzebuje czytelnik</h2>
+<p>Załóżmy, że użyłeś czatu Claude'a do zaplanowania wystawy. Chcesz wysłać kuratorowi etykietę ścienną i listę prac, zachować pytania użyte do ulepszenia tekstu i zapisać jedną wymianę zdań dotyczącą spornej daty. Każde zadanie wymaga innego wyboru.</p>
+<table>
+<thead>
+<tr>
+<th>Czego potrzebujesz</th>
+<th>Od czego zacząć</th>
+<th>Co zachować</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dwa ostatnie teksty</td>
+<td>Brak</td>
+<td>Dwie konkretne odpowiedzi</td>
+</tr>
+<tr>
+<td>Lista monitów wielokrotnego użytku</td>
+<td>Człowiek</td>
+<td>Twoje instrukcje, bez szybkich działań następczych</td>
+</tr>
+<tr>
+<td>Porównanie wersji roboczych</td>
+<td>Asystent</td>
+<td>Odpowiedzi zawierające konkurencyjne wersje</td>
+</tr>
+<tr>
+<td>Zapis poprawki</td>
+<td>Brak</td>
+<td>Pytanie, poprawka i poprawiona odpowiedź</td>
+</tr>
+<tr>
+<td>Większość rozmowy</td>
+<td>Całość</td>
+<td>Odznacz kilka tur, które chcesz pominąć</td>
+</tr>
+</tbody>
+</table>
+<p>Aby dodać pojedyncze zdanie do odpowiedzi, zaznacz je na czacie i skopiuj bezpośrednio. Pola wyboru Pika działają na poziomie wiadomości. Jedna odpowiedź może zawierać potrzebny Ci szkic, wyjaśnienie zmian i drugi szkic przeznaczony dla innej grupy odbiorców.</p>
+<h2 id="export-part-of-a-claude-conversation">Eksportuj fragment konwersacji Claude</h2>
+<ol>
+<li>Otwórz konwersację na claude.ai w Chrome. Sprawdź, czy wersja na ekranie zawiera interesujące Cię wiadomości, zwłaszcza jeśli edytowałeś/aś pytanie lub prosiłeś/aś o inną odpowiedź.</li>
+<li>Kliknij <strong lang="en">Export chat</strong> lub ptaka Pik. Pod <strong lang="en">This chat</strong> sprawdź tytuł konwersacji. Ustaw <strong lang="en">Thinking</strong> zgodnie z tym, co powinno znaleźć się w Twojej kopii.</li>
+<li>Kliknij <strong lang="en">Select individual messages…</strong>. Selektor otworzy się z zastosowanym bieżącym filtrem <strong lang="en">Messages</strong>. Wybierz <strong lang="en">None</strong>, aby zacząć od nowa.</li>
+<li>Zaznacz pola wyboru obok interesujących Cię wiadomości. Kliknij tekst podglądu, aby rozwinąć wiersz bez zmiany jego pola wyboru. Użyj <strong lang="en">Expand</strong>, aby otworzyć podglądy razem.</li>
+<li>Sprawdź liczbę. Jeśli wybrałeś/aś jedno pytanie i dwie odpowiedzi, powinieneś/powinnaś zobaczyć trzy zaznaczone wiadomości. Przeczytaj początek i koniec każdej odpowiedzi w porównaniu z oryginałem, zwłaszcza gdy kilka wersji zaczyna się od tego samego zdania.</li>
+<li>Wybierz <strong lang="en">Plain Text</strong>, <strong>Markdown</strong> lub inny format. Użyj ikony kopiowania, aby umieścić tekst w schowku, lub kliknij <strong lang="en">Download</strong> obok wybranej liczby, aby zapisać plik.</li>
+<li>Wklej do prywatnej wersji roboczej lub otwórz pobrany plik. Sprawdź kolejność mówców, tytuł i wszelkie dodatkowe materiały przed ich udostępnieniem.</li>
+</ol>
+<p>Eksport jest zgodny z kolejnością rozmowy. Możesz najpierw sprawdzić ostateczną odpowiedź, a następnie wrócić do pytania. Pytanie nadal pojawia się jako pierwsze w wynikach. Jeśli chcesz umieścić streszczenie na górze, przenieś je po wyeksportowaniu do edytora.</p>
+<figure class="in-guide-shot"><div style="width:min(100%,440px)"><img alt="W Pik spośród sześciu wiadomości zaznaczono trzy odpowiedzi Claude’a." decoding="async" height="1496" loading="lazy" src="/assets/pik/pl/chat.png" style="position:static;width:100%;height:auto" width="880"/></div><figcaption>Filtr Asystenta zachowuje trzy odpowiedzi w tym przykładzie. Możesz odznaczyć odpowiedź, aby ją pominąć.</figcaption></figure><h2 id="select-a-range-or-exclude-a-few-messages">Zaznacz zakres lub wyklucz kilka wiadomości</h2>
+<p>Aby kontynuować wymianę, wybierz <strong lang="en">None</strong>, kliknij pole wyboru pierwszej wiadomości, a następnie przytrzymaj <strong lang="en">Shift</strong> i kliknij ostatnie pole wyboru. Spowoduje to również zaznaczenie wiadomości pośrednich. Użyj pól wyboru dla tego gestu. Kliknięcie tekstu podglądu otwiera lub zamyka podgląd.</p>
+<p>Zakres jest zgodny ze stanem nadanym ostatniemu polu wyboru. Aby pominąć długie obejście, zacznij od <strong lang="en">All</strong>, odznacz pierwszą wiadomość obejścia, a następnie kliknij z wciśniętym klawiszem Shift pole wyboru na końcu, które nadal jest zaznaczone. Sprawdź, czy liczba wiadomości zmalała.</p>
+<p><strong lang="en">Invert</strong> zamienia wszystkie zaznaczone i niezaznaczone wiersze. Na przykład, jeśli wybrałeś już trzy wiadomości, które chcesz zachować jako prywatne, kliknij <strong lang="en">Invert</strong>, aby zaznaczyć wszystkie pozostałe. Zaznacz oba końce zaznaczenia. Krótka odpowiedź tuż poza wykluczoną sekcją może powtarzać wiersz z niej.</p>
+<p>Przyciski <strong lang="en">Human</strong> i <strong lang="en">Assistant</strong> zastępują bieżący wybór. Użyj ich najpierw, a następnie wprowadź indywidualne zmiany. Jeśli poświęcisz czas na wybranie trzech odpowiedzi i zakończysz naciśnięciem <strong lang="en">Assistant</strong>, zaznaczysz również pozostałe odpowiedzi.</p>
+<h2 id="save-prompts-only-or-claude-replies-only">Zapisz tylko podpowiedzi lub tylko odpowiedzi Claude'a</h2>
+<h3>Utwórz listę własnych podpowiedzi</h3>
+<p>W <strong lang="en">This chat</strong> ustaw <strong lang="en">Messages</strong> na <strong lang="en">Human</strong>. Wybierz <strong lang="en">Plain Text</strong> i kliknij <strong lang="en">Copy</strong>, aby szybko utworzyć dokument roboczy. Aby porównać podpowiedzi w arkuszu kalkulacyjnym, wybierz <strong>CSV</strong> i <strong lang="en">Download</strong>. Plik CSV ma jeden wiersz na wybraną wiadomość, z kolumnami dla znacznika czasu, nadawcy, tekstu, myślenia, artefaktów, narzędzi i źródeł.</p>
+<p>Aby uzyskać bibliotekę podpowiedzi wielokrotnego użytku, otwórz indywidualny selektor po ustawieniu <strong lang="en">Human</strong>. Usuń wiadomości, które tylko potwierdzają wybór lub odnoszą się do czegoś powyżej. Przejrzyj podpowiedzi, które zależą od przesłania. Prośba o przepisanie załączonego wpisu katalogowego będzie wymagała przykładu wejściowego lub symbolu zastępczego, zanim ktoś będzie mógł go ponownie wykorzystać.</p>
+<p>W przykładzie wystawy zachowaj instrukcję napisania 70-wyrazowej etykiety muzealnej dla szerokiej publiczności. Zastąp notatki robocze artysty wyraźnie oznaczonym symbolem zastępczym w kopii, którą zamierzasz rozesłać.</p>
+<h3>Zachowaj gotowe odpowiedzi</h3>
+<p>Ustaw <strong lang="en">Messages</strong> na <strong lang="en">Assistant</strong>. Jeśli wątek zawiera wiele wersji roboczych, otwórz selektor i usuń te, które zostały zastąpione. Przeczytaj pierwsze zdanie każdej pozostałej odpowiedzi. Odwołanie do poprzedniej wersji może sprawić, że czytelnik będzie zgadywał, który projekt poprawił Claude.</p>
+<p>W przypadku pliku PDF kliknij <strong lang="en">Download</strong> i sprawdź pole <strong lang="en">Messages</strong> w oknie dialogowym PDF. Jeśli wybór obejmuje obu mówców, <strong lang="en">Claude replies only</strong> zawęża ten wybór. Jeśli wybór obejmuje tylko odpowiedzi, Pik oferuje tylko jednego mówcę. Włącz <strong lang="en">Message text only</strong>, aby uzyskać kopię bez nagłówków mówców i innych dodatków do dokumentu. Szczegóły układu znajdziesz w sekcji <a href="/pl/drukowanie-rozmowy-claude/">Jak wydrukować tylko odpowiedzi Claude'a</a>.</p>
+<h2 id="choose-between-copy-and-download">Wybierz między Kopiowaniem a Pobieraniem</h2>
+<p><strong lang="en">Copy</strong> jest przydatne w przypadku fragmentu z nagłówkiem w raporcie, notatce lub wersji roboczej wiadomości e-mail. <strong lang="en">Download</strong> umożliwia ponowne otwarcie pliku i przejrzenie go. W przypadku formatu tekstowego obie akcje korzystają z tych samych wybranych wiadomości.</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Czego można oczekiwać od wyboru</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zwykły tekst</td>
+<td>Etykiety mówców i tekst wiadomości, nadające się do edycji</td>
+</tr>
+<tr>
+<td>Markdown</td>
+<td>Tytuł rozmowy, nagłówki mówców i Markdown z wiadomości</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>Wiersz dla każdej wybranej wiadomości, przydatny do sortowania lub przeglądania</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>Ustrukturyzowane wiadomości i ograniczony zestaw pól konwersacji do częściowego eksportu</td>
+</tr>
+<tr>
+<td>XML</td>
+<td>Ustrukturyzowany dokument z metadanymi i elementami wiadomości</td>
+</tr>
+<tr>
+<td>PDF lub PNG</td>
+<td>Użyj opcji Pobierz dla rzeczywistego dokumentu lub obrazu</td>
+</tr>
+</tbody>
+</table>
+<p>Po wybraniu opcji <strong>PDF</strong> lub <strong>PNG</strong> akcja kopiowania używa opcji <strong>Markdown</strong>. Najedź kursorem na ikonę kopiowania, aby sprawdzić format. To wyjaśnia, dlaczego wklejanie może spowodować utworzenie nagłówka i nazwisk mówców, nawet gdy przeglądasz plik PDF w menu formatowania.</p>
+<p>Jeśli planujesz <a href="/pl/claude-do-worda-i-dokumentow-google/">edycję fragmentu w Wordzie lub Dokumentach Google</a>, wklej go najpierw do pustego dokumentu. Łatwiej tam znaleźć nazwę załącznika lub stary nagłówek niż w środku istniejącego manuskryptu.</p>
+<h2 id="know-what-stays-in-a-partial-json-export">Dowiedz się, co pozostaje w częściowym eksporcie JSON</h2>
+<p>W przypadku zwykłego czatu internetowego Claude, Pik stosuje filtr nadawcy lub listę sprawdzonych wiadomości do bieżącej gałęzi. W częściowym eksporcie JSON wybrane zwroty pojawiają się w <code>chat_messages</code>. Najwyższy poziom może nadal zawierać szczegóły identyfikacyjne.</p>
+<table>
+<thead>
+<tr>
+<th>Pole lub grupa</th>
+<th>Zachowanie w częściowym eksporcie czatu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>, <code>uuid</code>, <code>session_id</code>, <code>kind</code></td>
+<td>Zachowywane, gdy dostępne jako ciągi znaków lub liczby</td>
+</tr>
+<tr>
+<td><code>name</code>, <code>title</code>, <code>model</code>, <code>created_at</code>, <code>updated_at</code></td>
+<td>Również może pozostać w pliku</td>
+</tr>
+<tr>
+<td><code>summary</code>, <code>preview</code>, <code>settings</code></td>
+<td>Pominięte na najwyższym poziomie</td>
+</tr>
+<tr>
+<td><code>current_leaf_message_uuid</code></td>
+<td>Pominięte, aby oddzielne wybory mogły być odczytywane sekwencyjnie</td>
+</tr>
+<tr>
+<td><code>parent_message_uuid</code></td>
+<td>Ustawione na <code>null</code>, gdy wskazuje na wykluczony element nadrzędny</td>
+</tr>
+</tbody>
+</table>
+<p>Na przykład, rozważmy monit, odpowiedź początkową, poprawkę i odpowiedź końcową. Jeśli wybierzesz obie odpowiedzi, każda z nich może utracić odniesienie do poprzedzającego lub pośredniego monitu. Program odczytujący plik powinien przejść przez wyeksportowaną listę po kolei. Nie może odtworzyć brakujących pytań na podstawie odniesień do elementów nadrzędnych.</p>
+<p>Wyłączenie <strong lang="en">Thinking</strong> usuwa blokady myślowe. Wybrana wiadomość może nadal zawierać dane wejściowe i wyniki narzędzia, cytaty lub dane załącznika. Sam tytuł rozmowy może identyfikować klienta. Sprawdź same rekordy, jeśli planujesz przekazać plik JSON komuś innemu.</p>
+<p>Niefiltrowane pobranie pliku JSON z opcją <strong lang="en">All</strong> w panelu głównym i włączoną opcją <strong lang="en">Thinking</strong> może zachować oryginalne dane konwersacji, w tym pola spoza bieżącej gałęzi. Jawne sprawdzenie każdego wiersza w selektorze nadal korzysta ze ścieżki wyboru. Zapoznaj się z <a href="/pl/formaty/json/">Przewodnikiem eksportu JSON Claude</a>, jeśli to rozróżnienie ma znaczenie dla importu.</p>
+<h2 id="check-a-selection-in-a-spreadsheet">Sprawdź wybór w arkuszu kalkulacyjnym</h2>
+<p>W przypadku projektu z kilkoma recenzentami, mały plik CSV może pomóc Ci śledzić, które monity doprowadziły do których decyzji. Otwórz pobrany plik CSV w arkuszu kalkulacyjnym i sprawdź kolumny <strong>sender</strong> i <strong>text</strong> razem. Pik używa <code>user</code> dla Twoich monitów i <code>assistant</code> dla odpowiedzi Claude'a w tym formacie. Długa odpowiedź z kilkoma akapitami może zajmować jedną komórkę. Policz wiersze wiadomości pod nagłówkiem, porównując plik z liczbą wybranych pozycji.</p>
+<p>Weźmy przykład wystawy. Kurator chce sprawdzić, dlaczego etykieta ścienna podaje zakres dat dla dzieła. Wybierasz cztery wiadomości i pomijasz długą wymianę zdań na temat katalogu wystawy. Twój arkusz recenzji może wyglądać tak po dodaniu własnych notatek roboczych.</p>
+<table>
+<thead>
+<tr>
+<th>Wiersz po nagłówku</th>
+<th>Nadawca</th>
+<th>Temat wybranej wiadomości</th>
+<th>Notatka z recenzji</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>użytkownik</td>
+<td>Prośba o etykietę obrazu</td>
+<td>Określa dzieło i odbiorców</td>
+</tr>
+<tr>
+<td>2</td>
+<td>asystent</td>
+<td>Pierwsza etykieta z jednym rokiem</td>
+<td>Wcześniejszy szkic</td>
+</tr>
+<tr>
+<td>3</td>
+<td>użytkownik</td>
+<td>Korekta oparta na danych pożyczkodawcy</td>
+<td>Wyjaśnia, dlaczego zmieniono datę</td>
+</tr>
+<tr>
+<td>4</td>
+<td>asystent</td>
+<td>Zmieniona etykieta z zakresem lat</td>
+<td>Kandydat do zatwierdzenia</td>
+</tr>
+</tbody>
+</table>
+<p>Notatki z recenzji należy przechowywać w osobnej kolumnie. Stanowią one Twoją interpretację wymiany. Jeśli wysyłasz arkusz do kuratora, zadbaj o to, aby ta kolumna była łatwa do odróżnienia od wyeksportowanego tekstu.</p>
+<p>Przed sortowaniem nadaj każdemu wierszowi numer sekwencyjny w kopii roboczej. Znacznik czasu może pomóc w zlokalizowaniu zwrotu w źródle, ale same luki w czasie niewiele mówią o liczbie wykluczonych wiadomości. Dwa sąsiednie wiersze w arkuszu kalkulacyjnym mogły być rozdzielone kilkoma wymianami zdań w Claude.</p>
+<p>Jeśli chcesz przedstawić pełne uzasadnienie zmiany daty, sprawdź, czy zapis pożyczkodawcy został zacytowany w korekcie, czy dołączony osobno. Kolumna „artefakty” w pliku CSV umożliwia identyfikację artefaktu po tytule lub nazwie pliku. Aby poznać treść dokumentu źródłowego, wróć do tego dokumentu i zweryfikuj odpowiedni fragment przed jego zacytowaniem.</p>
+<p>Jeśli planujesz ponownie wykorzystać polecenia w przyszłości, zachowaj drugi arkusz kalkulacyjny z wierszami użytkownika i przypisanym numerem sekwencyjnym. Dodaj krótką notatkę opisującą, czego wymaga każde polecenie jako danych wejściowych. Polecenie z prośbą o skrócenie wersji wymaga wersji roboczej. Polecenie z prośbą o korektę daty wymaga wiarygodnego zakresu dat. Zapisanie tych danych wejściowych teraz pozwala uniknąć konieczności rekonstrukcji brakującego kontekstu podczas rozpoczynania kolejnej wystawy.</p>
+<h2 id="review-a-selection-before-sharing-it">Przejrzyj wybór przed udostępnieniem</h2>
+<p>Plik z wybranymi wiadomościami i link do udostępniania Claude mają różne grupy odbiorców i treści. <a href="https://support.claude.com/en/articles/10593882-share-and-unshare-chats">Przewodnik Anthropica po udostępnianiu czatów</a> wyjaśnia, że każdy z publicznym linkiem może zobaczyć udostępnioną migawkę. Może ona zawierać wcześniejsze wiadomości i artefakty, chociaż niektóre nowsze udostępnione kopie pomijają zawartość artefaktów. Wybór w Pik nie zmieni tego, co pokazuje ten link.</p>
+<p>W celu przekazania wystawy prześlij recenzowaną etykietę ścienną i listę prac jako osobny dokument. Przed dołączeniem przejrzyj plik trzykrotnie.</p>
+<ol>
+<li><strong>Sprawdź ujawnienia.</strong> Wyszukaj tytuł roboczy, nazwę prywatnego pożyczkodawcy i frazę z wykluczonego pytania. Claude mógł je powtórzyć w odpowiedzi, którą zachowałeś.</li>
+<li><strong>Sprawdź krawędzie.</strong> Przeczytaj nazwę pliku, tytuł, nagłówki prelegentów i sekcje po ostatnim akapicie. Eksport Markdown może zawierać nazwy załączników i wyodrębniony tekst z wybranych wiadomości.</li>
+<li><strong>Sprawdź znaczenie.</strong> Porównaj daty, jednostki i kwalifikacje z oryginalną wymianą. Jeśli data nadal była sporna, pozostaw niepewność widoczną, nawet jeśli pominiesz debatę.</li>
+</ol>
+<h2 id="faq">FAQ dotyczące wybranych wiadomości Claude'a</h2>
+<h3>Czy mogę wyeksportować dwie wiadomości, które są od siebie oddalone?</h3>
+<p>Tak. Kliknij <strong lang="en">None</strong>, a następnie sprawdź każdą wiadomość osobno. Pik zachowuje wybrane tury w kolejności konwersacji i pomija niezaznaczone wiersze między nimi.</p>
+<h3>Czy mogę skopiować tylko część jednej odpowiedzi?</h3>
+<p>Zaznacz słowa bezpośrednio na czacie lub skopiuj całą odpowiedź za pomocą Pik i przytnij ją w edytorze. Indywidualny selektor obejmuje całą zaznaczoną wiadomość.</p>
+<h3>Dlaczego wszystkie odpowiedzi zostały ponownie zaznaczone?</h3>
+<p>Przycisk <strong lang="en">Assistant</strong> resetuje zaznaczenie do tej grupy. Zastosuj go przed odznaczeniem poszczególnych wersji roboczych. W przypadku kilku odpowiedzi, rozpoczęcie od <strong lang="en">None</strong> może być szybsze.</p>
+<h3>Czy pobieranie moich podpowiedzi obejmuje odpowiedzi Claude'a?</h3>
+<p>Filtr <strong lang="en">Human</strong> wyklucza oddzielne odpowiedzi Claude'a. Każdy tekst zacytowany z odpowiedzi w ramach własnej podpowiedzi pozostaje częścią tej podpowiedzi, więc sprawdź również zacytowane fragmenty.</p>
+<h3>Dlaczego opcja „Pobierz” jest wyłączona w selektorze?</h3>
+<p>Sprawdź liczbę zaznaczonych wiadomości. Pik wymaga co najmniej jednej zaznaczonej wiadomości. Kontrolki można również tymczasowo wyłączyć podczas kopiowania lub eksportowania.</p>
+<h3>Co zrobić, jeśli Pik poinformuje, że wybrane wiadomości są niedostępne?</h3>
+<p>Odśwież czat, potwierdź żądaną wersję i ponownie zaznacz wiadomości. Pik sprawdza Twój wybór pod kątem konwersacji podczas eksportu. Inna gałąź może spowodować, że wcześniejsze wybory będą niedostępne.</p>
+<h3>Czy mogę udostępnić tylko swój wybór za pomocą publicznego łącza Claude?</h3>
+<p>Pola wyboru Pika dotyczą wyeksportowanej kopii. Claude zarządza własną współdzieloną migawką. Aby ograniczyć materiał do fragmentu, udostępnij sprawdzony plik lub wklej edytowany tekst do osobnego dokumentu.</p>
+<aside aria-label="Powiązane poradniki" class="next"><p class="kicker">Powiązane poradniki</p><ul><li><a href="/pl/problemy-z-eksportem-claude-do-pdf/">Jak naprawić błędy eksportu z Claude do PDF</a></li><li><a href="/pl/rozmowa-claude-z-linku-do-pdf/">Jak zapisać rozmowę z Claude z linku jako PDF</a></li></ul><a href="/pl/poradniki/">Wszystkie poradniki Pik →</a></aside>
+</article></main>
+<section aria-label="Instalacja" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Zapisz kolejną rozmowę z Claude za pomocą Pik</h2>
+<p>Wybierz potrzebne odpowiedzi i zapisz je w Chrome jako PDF, Markdown, JSON, tekst, CSV, XML lub PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=pl-export-selected-claude-messages" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Dodaj do Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/pl/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Rozszerzenie Chrome do pobierania czatów z Claude.ai jako PDF, Markdown, JSON, zwykły tekst, CSV, XML lub PNG.</p>
+    </div>
+    <div>
+      <h2>Instalacja</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=pl-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Rozszerzenie Chrome</a>
+    </div>
+    <div>
+      <h2>Produkt</h2>
+      <a href="/pl/funkcje/">Funkcje</a>
+      <a href="/pl/formaty/">Formaty</a>
+      <a href="/pl/eksport-wszystkich-czatow-claude/">Eksport wszystkich czatów</a>
+      <a href="/pl/jak-to-dziala/">Jak to działa</a>
+    </div>
+    <div>
+      <h2>Poradniki</h2>
+      <a href="/pl/poradniki/">Wszystkie poradniki Pik</a>
+      <a href="/pl/jak-pobrac-czat-claude/">Jak pobrać czat Claude</a>
+      <a href="/pl/jak-eksportowac-czat-claude/">Jak eksportować czat Claude</a>
+      <a href="/pl/eksport-czatu-claude/">Eksport czatu Claude</a>
+      <a href="/pl/ekstraktor-rozmow-claude/">Ekstraktor rozmów Claude</a>
+      <a href="/pl/eksport-rozmowy-claude-code/">Eksport rozmowy Claude Code</a>
+      <a href="/pl/czat-claude-do-pdf/">Czat Claude jako PDF</a>
+      <a href="/pl/eksport-czatu-claude-do-pdf/">Eksport czatu Claude do PDF</a>
+      <a href="/pl/eksport-czatu-claude-desktop/">Eksport czatu Claude Desktop</a>
+      <a href="/pl/eksport-rozmowy-claude/">Eksport rozmowy Claude</a>
+      <a href="/pl/jak-zapisac-rozmowe-claude/">Jak zapisać rozmowę Claude</a>
+      <a href="/pl/pobierz-rozmowe-claude/">Pobierz rozmowę Claude</a>
+    </div>
+    <div>
+      <h2>Informacje prawne</h2>
+      <a href="/pl/o-nas/">O nas</a>
+      <a href="/pl/o-nas/#contact">Kontakt</a>
+      <a href="/privacy/" hreflang="en">Prywatność (po angielsku)</a>
+      <a href="/terms/" hreflang="en">Regulamin (po angielsku)</a>
+      <a href="/refund/" hreflang="en">Zwroty (po angielsku)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Wszelkie prawa zastrzeżone.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Polityka prywatności (po angielsku)</a>
+      <a href="/terms/" hreflang="en">Regulamin (po angielsku)</a>
+      <a href="/refund/" hreflang="en">Zwroty (po angielsku)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/export-selected-claude-messages/" hreflang="en" lang="en">English</a> <a href="/de/claude-nachrichten-auswaehlen/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/exporter-messages-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/exportar-mensajes-claude/" hreflang="es" lang="es">Español</a> <a href="/it/esportare-messaggi-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/exportar-mensagens-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-berichten-exporteren/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/exportera-valda-claude-meddelanden/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/eksportere-valgte-claude-meldinger/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/eksporter-valgte-claude-beskeder/" hreflang="da" lang="da">Dansk</a> <a href="/fi/valittujen-claude-viestien-vienti/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/eksport-wybranych-wiadomosci-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/export-vybranych-zprav-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/export-vybranych-sprav-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/kijelolt-claude-uzenetek-exportalasa/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/export-mesaje-selectate-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/export-selected-claude-messages/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/secilen-claude-mesajlarini-disa-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/export-selected-claude-messages/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/export-selected-claude-messages/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/export-selected-claude-messages/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/export-selected-claude-messages/" hreflang="he" lang="he">עברית</a> <a href="/ar/export-selected-claude-messages/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Tworzenie kopii zapasowych na Dysku Google jest opcjonalne. Pik to niezależne rozszerzenie Chrome. Claude jest znakiem towarowym firmy Anthropic, PBC. Pomoc: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

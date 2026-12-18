@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exporter des conversations Claude vers Notion</title>
+<meta name="description" content="Créez une page Notion en Markdown ou importez vos questions par CSV dans une base de données en évitant les doublons.">
+<link rel="canonical" href="https://chat-downloader.com/fr/claude-vers-notion/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-to-notion/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-in-notion/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/claude-vers-notion/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/claude-a-notion/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/claude-in-notion/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/claude-para-notion/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-naar-notion/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-till-notion/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-til-notion/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/claude-til-notion/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-notioniin/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/claude-do-notion/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/claude-do-notion/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/claude-do-notion/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-export-notion/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/claude-in-notion/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-to-notion/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbetlerini-notiona-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-to-notion/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-to-notion/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-to-notion/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-to-notion/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-to-notion/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-to-notion/">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Exporter des conversations Claude vers Notion">
+<meta property="og:description" content="Créez une page Notion en Markdown ou importez vos questions par CSV dans une base de données en évitant les doublons.">
+<meta property="og:url" content="https://chat-downloader.com/fr/claude-vers-notion/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/fr/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Exportez vos chats et projets · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exporter des conversations Claude vers Notion">
+<meta name="twitter:description" content="Créez une page Notion en Markdown ou importez vos questions par CSV dans une base de données en évitant les doublons.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/fr/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Exportez vos chats et projets · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Exporter des conversations Claude vers Notion","description":"Créez une page Notion en Markdown ou importez vos questions par CSV dans une base de données en évitant les doublons.","inLanguage":"fr","articleSection":"Formats et intégrations","mainEntityOfPage":"https://chat-downloader.com/fr/claude-vers-notion/","url":"https://chat-downloader.com/fr/claude-vers-notion/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/fr/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/fr/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/fr/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Dois-je connecter mon compte Notion à Pik ?","acceptedAnswer":{"@type":"Answer","text":"Non. Dans ce flux de travail, Pik crée un fichier local. Vous choisissez l'espace de travail Notion et y importez le fichier vous-même."}},{"@type":"Question","name":"Puis-je importer une seule réponse ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Sélectionnez cette réponse dans le panneau Pik et exportez-la en Markdown. Vérifiez le titre et toute référence à une question précédente avant de partager la page résultante."}},{"@type":"Question","name":"Puis-je convertir plusieurs conversations en pages distinctes ?","acceptedAnswer":{"@type":"Answer","text":"Téléchargez un groupe de conversations au format Markdown, extrayez l’archive et choisissez les fichiers à importer. Commencez par deux fichiers pour vérifier que les noms de page et leur emplacement conviennent à votre espace de travail."}},{"@type":"Question","name":"Tous les tableaux Claude auront-ils le même aspect ?","acceptedAnswer":{"@type":"Answer","text":"L’affichage des tableaux complexes peut varier. Comparez l’en-tête et la première ligne avec l’original. Pour un tableau nécessitant un filtrage, préparez-le dans un fichier CSV distinct."}},{"@type":"Question","name":"Qu’advient-il des images ?","acceptedAnswer":{"@type":"Answer","text":"Vérifiez si le Markdown exporté inclut l’image, un lien externe ou une référence à un fichier. Si l’image est importante, enregistrez une copie accessible et vérifiez qu’elle s’affiche correctement pour le lecteur prévu dans Notion."}},{"@type":"Question","name":"Comment synchroniser une copie en direct ?","acceptedAnswer":{"@type":"Answer","text":"L'importation d'un fichier enregistre un instant précis. Les modifications ultérieures dans Claude nécessitent une mise à jour manuelle dans Notion. Pour les révisions régulières, attribuez à chaque importation un responsable et une date de révision."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://chat-downloader.com/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://chat-downloader.com/fr/guides/"},{"@type":"ListItem","position":3,"name":"Exporter des conversations Claude vers Notion","item":"https://chat-downloader.com/fr/claude-vers-notion/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/fr/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/fr/telecharger-conversation-claude/">Télécharger</a><a href="/fr/comment-exporter-conversation-claude/">Exporter</a><a href="/fr/exporter-historique-claude/">Historique</a><a href="/fr/formats/">Formats</a><a href="/fr/guides/">Guides</a><a href="/fr/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=fr-claude-to-notion" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Ajouter à Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=fr-claude-to-notion" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Ajouter à Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Langue: Français"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Français</span><span class="lang-code" aria-hidden="true">fr</span></summary><ul><li><a href="/claude-to-notion/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-in-notion/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/claude-vers-notion/" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="/es/claude-a-notion/" hreflang="es" lang="es">Español</a></li><li><a href="/it/claude-in-notion/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/claude-para-notion/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-naar-notion/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-till-notion/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/claude-til-notion/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/claude-til-notion/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-notioniin/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/claude-do-notion/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/claude-do-notion/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/claude-do-notion/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-export-notion/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/claude-in-notion/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-to-notion/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbetlerini-notiona-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-to-notion/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-to-notion/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-to-notion/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-to-notion/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-to-notion/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Fil d’Ariane" class="crumbs"><a href="/fr/">Accueil</a> / <a href="/fr/guides/">Guides</a> / Exporter des conversations Claude vers Notion</nav><main id="main"><article class="band prose">
+<p class="article-meta">Mise à jour <time datetime="2026-12-18">décembre 2026</time> · Formats et intégrations · 10 min de lecture</p>
+<h1 class="page-h1">Exporter des conversations Claude vers Notion</h1>
+<p class="lead">Choisissez Markdown dans Pik pour convertir une conversation Claude en une page Notion lisible. Choisissez CSV si vous souhaitez filtrer ou classer les messages individuels dans une base de données. Téléchargez le fichier depuis la conversation ouverte, puis utilisez le menu Importer de Notion dans l'espace de travail où vous souhaitez enregistrer le contenu.</p>
+<aside aria-label="Pik 1.24.1 pour Chrome sur ordinateur" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 pour Chrome sur ordinateur</strong><span>Vous utilisez Download Claude conversations 1.16.2 ? Certaines fonctions de ce guide nécessitent une version plus récente. Vérifiez votre version dans Chrome sous Extensions → Gérer les extensions.</span></div></aside>
+<nav aria-label="Sur cette page" class="toc"><p>Sur cette page</p><ol><li><a href="#do-you-want-a-notion-page-or-a-database">Souhaitez-vous une page Notion ou une base de données ?</a></li><li><a href="#how-to-turn-one-claude-conversation-into-a-page">Comment transformer une conversation Claude en page</a></li><li><a href="#how-to-turn-prompts-into-a-notion-database">Comment transformer des invites en base de données Notion</a></li><li><a href="#try-a-three-question-import-before-moving-your-archive">Avant de déplacer vos archives, effectuez un test d'importation de trois questions.</a></li><li><a href="#how-do-i-avoid-duplicate-notion-entries">Comment éviter les doublons dans Notion ?</a></li><li><a href="#recover-from-a-failed-or-incomplete-import">Récupérer après une importation ayant échoué ou incomplète</a></li><li><a href="#what-should-i-check-before-sharing-the-notion-page">Que dois-je vérifier avant de partager la page Notion ?</a></li><li><a href="#faq">FAQ Claude vers Notion</a></li></ol></nav>
+<h2 id="do-you-want-a-notion-page-or-a-database">Souhaitez-vous une page Notion ou une base de données ?</h2>
+<p>Réfléchissez à l'utilisation que l'on fera de la conversation. Un rédacteur pourrait vouloir consulter la question du client suivie immédiatement de la réponse. Un responsable du support pourrait vouloir rassembler toutes les réponses préliminaires à un même type de question. Ces tâches nécessitent des fichiers différents.</p>
+<table>
+<thead>
+<tr>
+<th>Objectif dans Notion</th>
+<th>Choisir dans Pik</th>
+<th>À quoi s'attendre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lire une conversation complète</td>
+<td>Markdown, Tout</td>
+<td>Une page avec l'échange dans l'ordre</td>
+</tr>
+<tr>
+<td>Conserver la dernière version d'un brouillon</td>
+<td>Markdown, sélection individuelle</td>
+<td>Une page courte modifiable</td>
+</tr>
+<tr>
+<td>Collecter les questions réutilisables</td>
+<td>CSV, Humain</td>
+<td>Un enregistrement par invite sélectionnée</td>
+</tr>
+<tr>
+<td>Consulter les réponses de l'assistant</td>
+<td>CSV, Assistant</td>
+<td>Lignes classables ou annotables</td>
+</tr>
+<tr>
+<td>Conserver l'apparence d'un document approuvé</td>
+<td>PDF</td>
+<td>Un fichier de référence fixe à joindre à une page</td>
+</tr>
+</tbody>
+</table>
+<p>L'export CSV de Pik attribue une ligne à chaque message. Si une réponse contient un tableau de 40 entreprises, le fichier CSV peut contenir cette réponse complète dans une seule cellule. Pour créer une base de données de 40 entreprises, commencez par préparer un tableau distinct avec une entreprise par ligne.</p>
+<h2 id="how-to-turn-one-claude-conversation-into-a-page">Comment transformer une conversation Claude en page</h2>
+<ol>
+<li>Ouvrez la conversation concernée sur claude.ai dans Chrome. Vérifiez la dernière réponse et son titre.</li>
+<li>Ouvrez <strong>Cette conversation</strong> dans Pik. Choisissez <strong>Markdown</strong> sous <strong>Format</strong>.</li>
+<li>Choisissez <strong>Tous</strong> si les questions sont importantes. Pour ne conserver que deux ou trois échanges, choisissez <strong>Sélectionner des messages individuels…</strong> et vérifiez votre sélection.</li>
+<li>Cliquez sur <strong>Télécharger</strong> et ouvrez le fichier Markdown dans un éditeur de texte. Vérifiez le titre, les références web et le dernier paragraphe.</li>
+<li>Dans Notion, vérifiez quel espace de travail est actif. Ouvrez <strong>Settings → Import</strong> et choisissez <strong>Texte et Markdown</strong>. Sélectionnez le fichier <code>.md</code>.</li>
+<li>Examinez la page résultante avant de la déplacer dans une section partagée. Vérifiez la présence d'une liste, d'une citation et d'un exemple de code si la conversation en contient.</li>
+</ol>
+<p>Notion documente les <a href="https://www.notion.com/help/import-data-into-notion">types d'importation pris en charge et leurs emplacements dans le menu</a>. Si vous partez d'une page existante, vous trouverez peut-être également <strong>Importer</strong> dans le menu de cette page. Un petit test est plus rapide à évaluer qu'un dossier d'exportations sans rapport.</p>
+<h2 id="how-to-turn-prompts-into-a-notion-database">Comment transformer des invites en base de données Notion</h2>
+<p>Supposons que vous gériez une rédaction et que vous souhaitiez une liste consultable de questions pour interviewer des auteurs. Vous avez essayé plusieurs versions dans Claude. Certaines sont utiles, d'autres ne nécessitent qu'une légère modification de formulation. Commencez par les messages de votre côté de la conversation.</p>
+<p>Choisissez <strong>Humain</strong> et <strong>CSV</strong> dans Pik. Pour exclure les questions de suivi telles que « Raccourcissez », sélectionnez les questions d'entretien individuellement. Téléchargez le fichier et examinez-le dans un tableur. Conservez une copie originale avant de préparer l'importation.</p>
+<p>Ajoutez une première colonne descriptive intitulée <strong>Nom de la question</strong>. Son but est de faciliter la consultation de la base de données. Un horodatage n'est pas un titre de page approprié pour une personne cherchant une question par sujet. Les trois lignes suivantes sont un exemple de feuille de travail préparée.</p>
+<table>
+<thead>
+<tr>
+<th>Nom de la question</th>
+<th>Sujet initial</th>
+<th>Sujet</th>
+<th>Statut de la révision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Première page</td>
+<td>Qu'est-ce qui vous a fait modifier la scène d'ouverture ?</td>
+<td>Style</td>
+<td>Approuvé</td>
+</tr>
+<tr>
+<td>Surprise du lecteur</td>
+<td>Quelle réaction du lecteur vous a le plus surpris ?</td>
+<td>Public cible</td>
+<td>Test</td>
+</tr>
+<tr>
+<td>Suppression d'un chapitre</td>
+<td>Comment saviez-vous que le chapitre pouvait être développé ?</td>
+<td>Édition</td>
+<td>Approuvé</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sujet</strong> et <strong>Statut de révision</strong> sont des ajouts éditoriaux. Pik fournit le texte du message, l'expéditeur, l'horodatage et les champs complémentaires facultatifs. Consultez le <a href="/fr/formats/csv/">guide complet des colonnes CSV</a> pour le schéma original.</p>
+<p>Enregistrez la feuille de travail au format CSV. Dans Notion, choisissez <strong>Import → CSV</strong>. Vérifiez que les noms des questions deviennent les titres des pages et que le texte intégral de la question est disponible en tant que propriété. Ouvrez un enregistrement pour vous assurer que les questions longues ont été conservées. Attribuez aux champs Sujet et Statut de révision les types de propriétés appropriés pour votre équipe.</p>
+<h2 id="try-a-three-question-import-before-moving-your-archive">Avant de déplacer vos archives, effectuez un test d'importation de trois questions.</h2>
+<p>Voici un petit fichier que vous pouvez copier pour tester la base de données d'entretiens. Il utilise du contenu éditorial fictif, ce qui vous permet de vérifier le résultat sans envoyer de conversations client à votre espace de travail. Copiez les quatre lignes ci-dessous dans un éditeur de texte brut et enregistrez le fichier sous le nom <code>interview-questions-april.csv</code> en utilisant l'encodage UTF-8. Supprimez les balises de code.</p>
+<pre dir="ltr"><code class="language-csv">Question name,Original prompt,Topic,Review status,Question ID,Source batch
+The first page,"Thinking back to the first draft, what made you change the opening scene?",Craft,Approved,INT-001,author-interviews-april
+Reader surprise,"Which reader reaction did you least expect?",Audience,Test,INT-002,author-interviews-april
+Cutting a chapter,"How did you know the chapter could go?",Editing,Approved,INT-003,author-interviews-april
+</code></pre>
+<p>L'exemple ajoute une virgule à la première question. Les guillemets autour de cette question permettent de conserver l'intégralité du texte. Les deux dernières colonnes permettent à l'éditeur de reconnaître une question après une modification de son titre et d'identifier le groupe auquel elle appartient. Vous devrez ajouter ces valeurs lors de la préparation de votre propre feuille de calcul.</p>
+<ol>
+<li>Dans un espace de travail où vous pouvez tester le résultat en privé, sélectionnez <strong>Settings → Import → CSV</strong> et téléchargez le fichier d'exemple.</li>
+<li>Utilisez « Nom de la question » pour la propriété « Titre de la base de données ». Associez les propriétés Invite originale, ID de la question et Lot source à des propriétés de texte. Pour Sujet et Statut de révision, essayez une propriété Sélectionner afin que chaque question puisse avoir un sujet actuel et une décision de révision.</li>
+<li>Recherchez trois enregistrements. Ouvrez <em>La première page</em> et vérifiez que l'invite se poursuit après la virgule. Son sujet doit être « Création » et son ID de question doit être <code>INT-001</code>.</li>
+<li>Vérifiez les décisions de révision. Les première et troisième questions sont approuvées. Seule la propriété <em>Surprise du lecteur</em> doit avoir la valeur « Test ». Si ces valeurs apparaissent dans les mauvaises colonnes, examinez le fichier CSV dans un éditeur de texte avant d'importer vos propres questions.</li>
+</ol>
+<p>Pour une exportation réelle, copiez le contenu de la colonne <strong>texte</strong> de Pik dans <strong>Invite originale</strong> de votre feuille de travail. Donnez un titre court à chaque question. Attribuez un identifiant unique et une étiquette de lot, puis ajoutez vos sujets et vos décisions de révision. Conservez les horodatages originaux dans une colonne de texte distincte si vous devez retrouver une question à un échange précis.</p>
+<h3>Conservez le contexte qui rend une invite réutilisable.</h3>
+<p>Une question d'entretien peut être prête à être lue à voix haute par l'animateur. Une invite demandant à Claude de produire des questions d'entretien nécessite généralement un peu plus de contexte. Prenons l'exemple d'un message demandant trois alternatives à la deuxième question. Un collègue ouvrant cette ligne six mois plus tard devra retrouver la réponse précédente pour la comprendre.</p>
+<p>Conservez le libellé exact dans <strong>Invite originale</strong>. Ajoutez un champ <strong>Invite réutilisable</strong> distinct pour la version qu'un collègue peut adapter. Voici une façon de reformuler la question de suivi.</p>
+<pre dir="ltr"><code class="language-text">Write three alternatives to the following interview question.
+Which reader reaction did you least expect?
+The guest is an author discussing a first novel.
+The listeners have yet to read the book.
+Keep each question short enough to read aloud in one breath.
+Avoid revealing the ending.
+</code></pre>
+<p>Pour le prochain entretien, changez l'invité et le public, puis relisez la consigne finale. Une discussion avec un club de lecture ayant déjà terminé le roman pourrait être enrichie par une question sur la fin. Conserver les deux versions de la consigne permet à l'éditeur de comprendre pourquoi la version originale a fonctionné et quelles parties doivent être modifiées.</p>
+<h2 id="how-do-i-avoid-duplicate-notion-entries">Comment éviter les doublons dans Notion ?</h2>
+<p>Considérez un fichier importé comme un instantané. Une importation CSV ultérieure peut ajouter une deuxième copie des mêmes enregistrements. La <a href="https://www.notion.com/help/import-data-into-notion">documentation Notion CSV</a> explique comment les lignes deviennent des éléments et pourquoi la fusion ne modifie pas les entrées existantes.</p>
+<p>Pour le projet d'entretiens, décidez si vous souhaitez un historique permanent de chaque modification ou une seule question approuvée. Si vous souhaitez une seule question approuvée, modifiez l'enregistrement existant après relecture. Si vous avez besoin d'un historique des modifications, conservez l'ancienne question et ajoutez un numéro de version ou une date de relecture à la nouvelle.</p>
+<p>Pour un nouveau lot, ajoutez une colonne source, par exemple <code>author-interviews-april</code>, avant l'importation. Si le dernier lot a déjà été examiné, vous pouvez filtrer les lignes provenant de cette source avant de procéder à une nouvelle importation. Un libellé de lot court vous permet également de retrouver le groupe si un mappage de colonnes doit être corrigé.</p>
+<h3>Ajouter un deuxième lot sans perdre les notes de révision</h3>
+<p>Supposons que l'exportation de mai contienne deux questions. Vous avez modifié le libellé de « Surprise du lecteur » et ajouté une nouvelle question concernant la couverture du livre. Entre-temps, un éditeur a ajouté des commentaires à l'enregistrement original « Surprise du lecteur » dans Notion.</p>
+<p>Si votre base de données conserve une version à jour de chaque question, recherchez <code>INT-002</code> et examinez le nouveau libellé ainsi que les commentaires de l'éditeur. Mettez à jour le libellé dans cet enregistrement après approbation. Conservez l'identifiant existant même si l'éditeur modifie le titre en « Réactions inattendues ». Préparez un fichier CSV contenant uniquement la nouvelle question sur la couverture et les mêmes noms de colonnes que le fichier d'avril.</p>
+<pre dir="ltr"><code class="language-csv">Question name,Original prompt,Topic,Review status,Question ID,Source batch
+Judging the cover,"What did the designer notice in your story that you had missed?",Design,Test,INT-004,author-interviews-may
+</code></pre>
+<p>Ouvrez la base de données existante (pages complètes), sélectionnez <strong>••• → Merge with CSV</strong> et faites correspondre les colonnes aux propriétés existantes. Assurez-vous que les en-têtes du fichier CSV correspondent exactement aux noms des propriétés de la base de données. Si vous avez modifié le nom d'une propriété après l'importation d'avril, mettez d'abord à jour l'en-tête de colonne correspondant dans le fichier de mai.</p>
+<p>Après la fusion, la base de données d'exemple devrait contenir quatre questions. Recherchez <code>INT-002</code> pour confirmer que la question révisée comporte toujours ses notes de l'éditeur. Recherchez ensuite <code>INT-004</code> et vérifiez son lot source. Si vous voyez cinq enregistrements, comparez les identifiants avant d'apporter d'autres modifications. Il est possible que vous ayez importé une deuxième version d'une question déjà relue.</p>
+<h2 id="recover-from-a-failed-or-incomplete-import">Récupérer après une importation ayant échoué ou incomplète</h2>
+<p>Commencez par vérifier le contenu de l'espace de travail prévu. Notez les pages ou les identifiants de questions que vous pouvez trouver. Il est plus facile de planifier une nouvelle tentative si vous savez si le problème a affecté un fichier entier, une ligne ou une seule propriété.</p>
+<h3>Si le fichier CSV s'ouvre avec des colonnes désordonnées</h3>
+<p>Ouvrez le fichier préparé dans un tableur et comptez les colonnes de l'en-tête. Vérifiez une ligne contenant de la ponctuation. Une virgule à l'intérieur d'une invite doit rester dans le champ entre guillemets. Si les cellules se sont déjà décalées dans la feuille de calcul, réparez-la et exportez-la à nouveau au format CSV. Laissez la feuille de calcul gérer les guillemets.</p>
+<p>Si la feuille semble correcte mais qu'une valeur importée disparaît, vérifiez le type de propriété. Un sujet tel que « Nourriture, voyages et mémoires » contient une virgule qui peut poser problème lors de la conversion en « Sélection ». Importez ce champ comme « <strong>Texte</strong> » et organisez les catégories après avoir vérifié le libellé d'origine. Si les noms avec accents s'affichent incorrectement, exportez à nouveau le fichier CSV au format UTF-8. Ces deux solutions sont décrites dans le <a href="https://www.notion.com/help/import-data-into-notion">guide de dépannage CSV de Notion</a>.</p>
+<h3>Si seule une partie d'une archive Markdown apparaît :</h3>
+<p>Comparez les noms de fichiers dans le dossier d'origine avec les pages disponibles. Si trois des douze conversations sont manquantes, essayez d'ouvrir l'une d'entre elles séparément en utilisant « Texte et Markdown ». Vérifiez son premier titre et sa dernière réponse. Si l'importation réussit, réessayez avec un plus petit lot de fichiers manquants.</p>
+<p>Pour un fichier volumineux qui ne cesse d'échouer, vérifiez sa taille. <a href="https://www.notion.com/help/import-data-into-notion">Notion indique des limites par fichier pour Markdown et CSV</a> : 5 Mo pour la version gratuite et 50 Mo pour les versions payantes. Divisez une longue transcription en plusieurs échanges complets. Conservez les lignes d'ouverture et de fermeture d'un bloc de code ensemble. Pour les fichiers CSV, divisez-les en enregistrements de messages et incluez la ligne d'en-tête dans chaque fichier.</p>
+<h3>Si une page s'ouvre mais que vous ne pouvez pas la modifier</h3>
+<p>Ouvrir un fichier Markdown local avec Notion Desktop crée une copie en lecture seule. Pour créer une page d'espace de travail modifiable, utilisez <strong>Settings → Import → Text &amp; Markdown</strong>. <a href="https://www.notion.com/help/import-data-into-notion">Le guide de Notion pour l'ouverture des fichiers Markdown</a> explique la différence. Si vous avez déjà importé la page et qu'un collègue peut la modifier, vérifiez vos droits d'accès avant d'en créer une autre copie.</p>
+<h2 id="what-should-i-check-before-sharing-the-notion-page">Que dois-je vérifier avant de partager la page Notion ?</h2>
+<p>Commencez par lire le titre. Un extrait peut contenir une réponse anodine sous un titre mentionnant un client. Recherchez les liens vers des comptes, les noms de personnes, les notes collées, le contenu superflu et les instructions antérieures qui ont été remplacées. Vérifiez le public cible de la page dans Notion.</p>
+<p>Vérifiez le résultat en fonction de son objectif. Si la page est destinée à la modification, comparez les titres de section et les blocs de code avec le <a href="/fr/formats/markdown/">document Markdown original</a>. Si la page est destinée à l'approbation, joignez le PDF révisé et indiquez la version finale. Si les invites sont susceptibles d'être réutilisées, ouvrez un enregistrement et assurez-vous que le contexte nécessaire y est conservé.</p>
+<h2 id="faq">FAQ Claude vers Notion</h2>
+<h3>Dois-je connecter mon compte Notion à Pik ?</h3>
+<p>Non. Dans ce flux de travail, Pik crée un fichier local. Vous choisissez l'espace de travail Notion et y importez le fichier vous-même.</p>
+<h3>Puis-je importer une seule réponse ?</h3>
+<p>Oui. Sélectionnez cette réponse dans le panneau Pik et exportez-la en Markdown. Vérifiez le titre et toute référence à une question précédente avant de partager la page résultante.</p>
+<h3>Puis-je convertir plusieurs conversations en pages distinctes ?</h3>
+<p>Téléchargez un groupe de conversations au format Markdown, extrayez l’archive et choisissez les fichiers à importer. Commencez par deux fichiers pour vérifier que les noms de page et leur emplacement conviennent à votre espace de travail.</p>
+<h3>Tous les tableaux Claude auront-ils le même aspect ?</h3>
+<p>L’affichage des tableaux complexes peut varier. Comparez l’en-tête et la première ligne avec l’original. Pour un tableau nécessitant un filtrage, préparez-le dans un fichier CSV distinct.</p>
+<h3>Qu’advient-il des images ?</h3>
+<p>Vérifiez si le Markdown exporté inclut l’image, un lien externe ou une référence à un fichier. Si l’image est importante, enregistrez une copie accessible et vérifiez qu’elle s’affiche correctement pour le lecteur prévu dans Notion.</p>
+<h3>Comment synchroniser une copie en direct ?</h3>
+<p>L'importation d'un fichier enregistre un instant précis. Les modifications ultérieures dans Claude nécessitent une mise à jour manuelle dans Notion. Pour les révisions régulières, attribuez à chaque importation un responsable et une date de révision.</p>
+<aside aria-label="Guides associés" class="next"><p class="kicker">Guides associés</p><ul><li><a href="/fr/formats/csv/">Exporter Claude en CSV pour Excel ou Google Sheets</a></li><li><a href="/fr/formats/texte/">Enregistrer une conversation Claude en texte brut</a></li></ul><a href="/fr/guides/">Tous les guides Pik →</a></aside>
+</article></main>
+<section aria-label="Installer" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Enregistrez votre prochaine conversation Claude avec Pik</h2>
+<p>Sélectionnez les réponses à conserver et enregistrez-les dans Chrome au format PDF, Markdown, JSON, texte, CSV, XML ou PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=fr-claude-to-notion" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Ajouter à Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/fr/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Extension Chrome pour télécharger vos conversations Claude.ai en PDF, Markdown, JSON, texte brut, CSV, XML ou PNG.</p>
+    </div>
+    <div>
+      <h2>Installer</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=fr-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Extension Chrome</a>
+    </div>
+    <div>
+      <h2>Produit</h2>
+      <a href="/fr/fonctionnalites/">Fonctionnalités</a>
+      <a href="/fr/formats/">Formats</a>
+      <a href="/fr/exporter-historique-claude/">Exporter tout l’historique</a>
+      <a href="/fr/comment-ca-marche/">Comment ça marche</a>
+    </div>
+    <div>
+      <h2>Guides</h2>
+      <a href="/fr/guides/">Tous les guides Pik</a>
+      <a href="/fr/telecharger-conversation-claude/">Télécharger une conversation Claude</a>
+      <a href="/fr/comment-exporter-conversation-claude/">Comment exporter une conversation Claude</a>
+      <a href="/fr/exporter-conversation-claude/">Exporter une conversation Claude</a>
+      <a href="/fr/extracteur-conversation-claude/">Extracteur de conversations Claude</a>
+      <a href="/fr/exporter-conversation-claude-code/">Exporter une conversation Claude Code</a>
+      <a href="/fr/conversation-claude-en-pdf/">Conversation Claude en PDF</a>
+      <a href="/fr/exporter-conversation-claude-en-pdf/">Exporter une conversation Claude en PDF</a>
+      <a href="/fr/exporter-chat-claude-desktop/">Exporter depuis Claude Desktop</a>
+      <a href="/fr/exporter-discussion-claude/">Exporter une discussion Claude</a>
+      <a href="/fr/sauvegarder-conversation-claude/">Sauvegarder une conversation Claude</a>
+      <a href="/fr/telecharger-chat-claude/">Télécharger un chat Claude</a>
+    </div>
+    <div>
+      <h2>Mentions légales</h2>
+      <a href="/fr/a-propos/">À propos</a>
+      <a href="/fr/a-propos/#contact">Contact</a>
+      <a href="/privacy/" hreflang="en">Confidentialité (en anglais)</a>
+      <a href="/terms/" hreflang="en">Conditions (en anglais)</a>
+      <a href="/refund/" hreflang="en">Remboursements (en anglais)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Tous droits réservés.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Politique de confidentialité (en anglais)</a>
+      <a href="/terms/" hreflang="en">Conditions d’utilisation (en anglais)</a>
+      <a href="/refund/" hreflang="en">Remboursements (en anglais)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-to-notion/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-in-notion/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/claude-vers-notion/" hreflang="fr" lang="fr">Français</a> <a href="/es/claude-a-notion/" hreflang="es" lang="es">Español</a> <a href="/it/claude-in-notion/" hreflang="it" lang="it">Italiano</a> <a href="/pt/claude-para-notion/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-naar-notion/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-till-notion/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-til-notion/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/claude-til-notion/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-notioniin/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/claude-do-notion/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/claude-do-notion/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/claude-do-notion/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-export-notion/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/claude-in-notion/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-to-notion/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbetlerini-notiona-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-to-notion/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-to-notion/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-to-notion/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-to-notion/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-to-notion/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Les sauvegardes sur Google Drive sont facultatives. Pik est une extension Chrome indépendante. Claude est une marque d’Anthropic, PBC. Assistance : <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

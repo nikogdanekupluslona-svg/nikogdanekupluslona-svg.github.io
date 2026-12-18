@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何只匯出新增或更新過的 Claude 對話</title>
+<meta name="description" content="找出上次匯出後新增或修改的對話、檢查選取的檔案，並瞭解匯出紀錄如何影響下一次的批次備份。">
+<link rel="canonical" href="https://chat-downloader.com/zh-hant/export-new-claude-chats/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/export-new-claude-chats/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/neue-claude-chats-exportieren/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/exporter-nouvelles-conversations-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/exportar-chats-nuevos-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/esportare-chat-claude-aggiornate/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/exportar-conversas-novas-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/nieuwe-claude-chats-exporteren/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/exportera-nya-claude-chattar/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/eksportere-nye-claude-samtaler/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/eksporter-nye-claude-chats/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/uusien-claude-keskustelujen-vienti/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/eksport-nowych-rozmow-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/export-novych-chatu-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/export-novych-chatov-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/uj-claude-csevegesek-exportalasa/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/export-conversatii-claude-noi/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/export-new-claude-chats/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/yeni-claude-sohbetlerini-disa-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/export-new-claude-chats/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/export-new-claude-chats/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/export-new-claude-chats/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/export-new-claude-chats/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/export-new-claude-chats/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/export-new-claude-chats/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="如何只匯出新增或更新過的 Claude 對話">
+<meta property="og:description" content="找出上次匯出後新增或修改的對話、檢查選取的檔案，並瞭解匯出紀錄如何影響下一次的批次備份。">
+<meta property="og:url" content="https://chat-downloader.com/zh-hant/export-new-claude-chats/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何只匯出新增或更新過的 Claude 對話">
+<meta name="twitter:description" content="找出上次匯出後新增或修改的對話、檢查選取的檔案，並瞭解匯出紀錄如何影響下一次的批次備份。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"如何只匯出新增或更新過的 Claude 對話","description":"找出上次匯出後新增或修改的對話、檢查選取的檔案，並瞭解匯出紀錄如何影響下一次的批次備份。","inLanguage":"zh-Hant","articleSection":"資料庫與疑難排解","mainEntityOfPage":"https://chat-downloader.com/zh-hant/export-new-claude-chats/","url":"https://chat-downloader.com/zh-hant/export-new-claude-chats/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/zh-hant/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"我可以只下載昨天之後新增的訊息嗎？","acceptedAnswer":{"@type":"Answer","text":"此篩選器作用於對話。對於一些新的交流，請開啟單一聊天並使用 Select individual messages… 手動選擇這些對話。"}},{"@type":"Question","name":"我可以排除已更新的聊天，只匯出全新的聊天嗎？","acceptedAnswer":{"@type":"Answer","text":"Pik 會將這兩種類型的聊天都歸類到 New / Updated 下。按 Created 排序，然後選擇在您設定的截止時間之後開始的對話。導出前請檢查日期。"}},{"@type":"Question","name":"為什麼舊聊天會顯示為新聊天？","acceptedAnswer":{"@type":"Answer","text":"Pik 可能在此設定檔中沒有儲存該聊天的匯出時間。如果 Claude 報告的更新晚於其上次標記，也符合條件。創建日期可能早幾年。"}},{"@type":"Question","name":"我可以依照專案名稱篩選新聊天記錄嗎？","acceptedAnswer":{"@type":"Answer","text":"Search projects 和 New / Updated 是同一選單中的兩個獨立選項。請從專案頁面開啟專案聊天記錄以保留專案限制，然後套用 New / Updated 並檢查是否有隱藏選項。"}},{"@type":"Question","name":"將聊天記錄標記為新記錄會刪除現有下載嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。它會清除可見對話的最後匯出日期。您現有的文件和原始的 Claude 聊天記錄將保持不變。"}},{"@type":"Question","name":"為什麼篩選後匯出的聊天記錄仍然處於選取狀態？","acceptedAnswer":{"@type":"Answer","text":"導出狀態和複選框選擇是獨立運作的。已完成的聊天記錄可能會從篩選清單中移除，但仍保持選取狀態。在開始下一批操作之前，請清除隱藏選項。"}},{"@type":"Question","name":"我可以使用 Claude 帳戶匯出來恢復 Pik 的標記嗎？","acceptedAnswer":{"@type":"Answer","text":"Pik 的導入功能需要其自身的擴充備份。 Claude 帳戶匯出 包含帳戶和對話資料。如果您想匯出每次聊天記錄，請單獨備份 Pik。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chat-downloader.com/zh-hant/"},{"@type":"ListItem","position":2,"name":"教學","item":"https://chat-downloader.com/zh-hant/guides/"},{"@type":"ListItem","position":3,"name":"如何只匯出新增或更新過的 Claude 對話","item":"https://chat-downloader.com/zh-hant/export-new-claude-chats/"}]}</script>
+</head><body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/zh-hant/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/zh-hant/how-to-download-claude-chat/">下載教學</a><a href="/zh-hant/how-to-export-claude-chat/">匯出</a><a href="/zh-hant/bulk/">批次</a><a href="/zh-hant/formats/">格式</a><a href="/zh-hant/guides/">教學</a><a href="/zh-hant/#faq">常見問題</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-export-new-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-export-new-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="語言: 繁體中文"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span><span class="lang-code" aria-hidden="true">zh</span></summary><ul><li><a href="/export-new-claude-chats/" hreflang="en" lang="en">English</a></li><li><a href="/de/neue-claude-chats-exportieren/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/exporter-nouvelles-conversations-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/exportar-chats-nuevos-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/esportare-chat-claude-aggiornate/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/exportar-conversas-novas-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/nieuwe-claude-chats-exporteren/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/exportera-nya-claude-chattar/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/eksportere-nye-claude-samtaler/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/eksporter-nye-claude-chats/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/uusien-claude-keskustelujen-vienti/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/eksport-nowych-rozmow-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/export-novych-chatu-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/export-novych-chatov-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/uj-claude-csevegesek-exportalasa/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/export-conversatii-claude-noi/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/export-new-claude-chats/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/yeni-claude-sohbetlerini-disa-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/export-new-claude-chats/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/export-new-claude-chats/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/export-new-claude-chats/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="/he/export-new-claude-chats/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/export-new-claude-chats/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="導覽路徑" class="crumbs"><a href="/zh-hant/">首頁</a> / <a href="/zh-hant/guides/">教學</a> / 如何只匯出新增或更新過的 Claude 對話</nav><main id="main"><article class="band prose">
+<p class="article-meta">上次更新 <time datetime="2026-12-18">2026 年 12 月</time> · 資料庫與疑難排解 · 閱讀時間約 10 分鐘</p>
+<h1 class="page-h1">如何只匯出新增或更新過的 Claude 對話</h1>
+<p class="lead">若要匯出自上次下載以來發生變更的 Claude 聊天記錄，請開啟 Pik 的 <strong lang="en">Library</strong> → <strong lang="en">Chats</strong>，然後從 <strong lang="en">Filter conversations</strong> 中選擇 <strong lang="en">New / Updated</strong>。下載前請檢查行數和匯出次數。 Pik 會將每個對話與其自身的匯出歷史記錄進行比較，因此較早的聊天記錄可能會在收到新的回覆後重新出現。</p>
+<aside aria-label="電腦版 Chrome 適用的 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>電腦版 Chrome 適用的 Pik 1.24.1</strong><span>你正在使用 Download Claude conversations 1.16.2 嗎？這篇教學中的部分功能需要較新的版本。你可以在 Chrome 的「擴充功能」→「管理擴充功能」查看版本。</span></div></aside>
+<nav aria-label="本頁內容" class="toc"><p>本頁內容</p><ol><li><a href="#what-counts-as-a-new-or-updated-chat">什麼才算是新的或更新的聊天記錄？</a></li><li><a href="#set-a-starting-point-for-the-first-run">設定首次運行的起始點</a></li><li><a href="#download-the-changes-since-your-last-export">下載自上次匯出以來的更改</a></li><li><a href="#read-the-export-button-before-you-click">點選匯出按鈕前請先閱讀其內容。</a></li><li><a href="#a-weekly-archive-with-one-returning-conversation">包含一個回歸對話的每週存檔</a></li><li><a href="#why-an-export-mark-can-differ-from-your-files">為什麼匯出標記可能與您的檔案不同</a></li><li><a href="#how-to-reset-marks-and-undo-a-mistake">如何重設標記並撤銷錯誤</a></li><li><a href="#handle-skipped-chats-and-free-limits">處理跳過的聊天記錄和免費限制</a></li><li><a href="#back-up-the-history-separately-from-the-chats">將歷史記錄與聊天記錄分開備份</a></li><li><a href="#faq">新增和更新的 Claude 聊天常見問題解答</a></li></ol></nav>
+<h2 id="what-counts-as-a-new-or-updated-chat">什麼才算是新的或更新的聊天記錄？</h2>
+<p>Pik 會為它標記的每個對話保留一個最後導出時間。當您開啟「聊天記錄庫」時，它會將該時間與 Claude 報告的該對話的最後更新時間進行比較。標題旁邊的點表示該聊天記錄是新的或更新的。</p>
+<table>
+<thead>
+<tr>
+<th>Pik 所知道的對話內容</th>
+<th>出現位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>沒有已儲存的匯出時間</td>
+<td>新增/已更新</td>
+</tr>
+<tr>
+<td>Claude 報告在保存時間之後發生了更改</td>
+<td>新增/已更新</td>
+</tr>
+<tr>
+<td>最新更新時間等於或早於保存時間</td>
+<td>之前已匯出</td>
+</tr>
+<tr>
+<td>你使用 <strong lang="en">Mark all as new</strong> 清除了它的導出時間</td>
+<td>新增/已更新</td>
+</tr>
+<tr>
+<td>你剛剛對它使用了 <strong lang="en">Mark all as exported</strong></td>
+<td>之前已匯出，直到下次更新</td>
+</tr>
+</tbody>
+</table>
+<p>這是對話層級的增量導出。如果您儲存聊天記錄時有 30 則訊息，之後又新增了兩條，Pik 會將該聊天記錄標記為需要再次匯出。匯出時，包含雙方對話內容的新 Markdown 文字將包含目前的對話，包括先前的訊息。您不會獲得僅包含新增兩個訊息的單獨檔案。</p>
+<p>此檢查使用對話的更新時間。它不會逐行將您現有的文件與 Claude 進行比較。當您重新命名檔案、移動壓縮包或刪除舊下載時，這種區別至關重要。這些操作不會更改 Pik 中的標記。</p>
+<h2 id="set-a-starting-point-for-the-first-run">設定首次運行的起始點</h2>
+<p>當您使用全新的 Chrome 設定檔啟動 Pik 時，可能沒有任何匯出歷史記錄。幾年前的聊天記錄可能會與您今天建立的聊天記錄一起顯示。請決定首次運行要涵蓋哪些內容。</p>
+<p><strong>對於新存檔</strong>，請先儲存初始存檔並進行驗證，然後再使用篩選功能。如果您有大量的聊天記錄，<a href="/zh-hant/bulk/">批次匯出指南</a>將引導您如何選擇聊天記錄並整理首次下載的檔案。您也可以先從一個資料夾開始，然後逐步處理其餘資料夾。</p>
+<p><strong>對於現有檔案</strong>，請檢查您是否擁有原始個人資料的 Pik 設定備份。匯入備份可以保留每個聊天記錄的日期。如果您只有下載的文件，請使用這些文件驗證一小部分對話，然後再將該群組對話標記為已匯出。</p>
+<p>請謹慎處理舊存檔。例如，如果您在四月儲存了一組聊天記錄，而現在已經是六月了。如果今天將這些聊天記錄標記為已匯出，則會記錄六月的日期。這可能會隱藏五月所做的更改。對於任何無法與存檔進行比對的對話，請匯出新的副本。</p>
+<h2 id="download-the-changes-since-your-last-export">下載自上次匯出以來的更改</h2>
+<ol>
+<li>在 Chrome 瀏覽器中開啟 claude.ai 並檢查目前工作區。開啟 Pik，選擇 <strong lang="en">Library</strong>，然後切換到 <strong lang="en">Chats</strong>。</li>
+<li>從 <strong lang="en">All conversations</strong> 和 <strong lang="en">All folders</strong> 開始。除非您打算保留，否則請清除所有標題搜尋和項目限制。檢查先前工作中選定的行。</li>
+<li>開啟 <strong lang="en">Filter conversations</strong> 並選擇 <strong lang="en">New / Updated</strong>。查看標題，如果您想先查看最近的工作，請按 <strong lang="en">Updated</strong> 排序。</li>
+<li>如有需要，可使用資料夾選單或標題搜尋來縮小範圍。取消選取行以匯出可見列表，或選取特定對話以建立較小的批次。</li>
+<li>選擇用於存檔的格式。為了獲得易於閱讀的文本歷史記錄，請嘗試 <a href="/zh-hant/formats/markdown/">Markdown</a>。在 <strong lang="en">Advanced Options</strong> 下，保持 <strong lang="en">Chats</strong> 啟用狀態以包含對話本身。選擇是將工件內聯包含還是作為單獨的檔案包含。</li>
+<li>閱讀匯出按鈕並檢查計數。如果 Pik 報告有隱藏選項，請清除它們並重新選擇所需的行，然後再繼續。</li>
+<li>開始匯出並等待完成。對於多個對話，請開啟下載的 ZIP 檔案並檢查其內容。單一聊天記錄可以使用常規的單一檔案下載路徑。</li>
+<li>檢查任何跳過的聊天記錄，並將最近更新的對話與原始對話進行核對。在儲存壓縮檔案之前，請檢查最新回覆是否已包含在檔案中。</li>
+</ol>
+<p>將每次運行保存在以日期命名的資料夾中。這樣，在檢查更改內容時，可以同時存在兩個檔案名稱相同的對話副本。如果您只想在工作資料夾中保留最新版本，請在比較文件後取代舊版本。</p>
+<h2 id="read-the-export-button-before-you-click">點選匯出按鈕前請先閱讀其內容。</h2>
+<p>函式庫會區分篩選清單和明確選擇。如果您先選取一些複選框，然後再變更篩選條件，則很容易忽略這種差異。</p>
+<ul>
+<li><strong lang="en">Export shown</strong> 當清單縮小且沒有選取任何行時，使用可見結果。您也會在只有一個可見結果時看到它。</li>
+<li>當所有已載入的行都符合且未選取任何內容時，<strong lang="en">Export All</strong> 可能會出現。首次運行時，每個對話都可能被視為新對話。</li>
+<li><strong lang="en">Export Selected</strong> 會使用所有已選取的行，包括任何被後續搜尋或篩選隱藏的行。按鈕上的數字表示所選內容的大小。</li>
+</ul>
+<p>如果您是透過 <strong lang="en">All chats of this project</strong> 進入庫的，請特別注意這一點。 Pik 會預設選取項目的所有聊天記錄。切換到 <strong lang="en">New / Updated</strong> 可以隱藏較舊的行，但保留其選取狀態。當出現警告時，請使用 <strong lang="en">Clear selection</strong>，然後驗證可見的集合。</p>
+<p>庫標題中顯示的新增或更新對話的數量涵蓋了已載入的清單。如果某個資料夾將您的視圖縮小到其中兩個聊天記錄，請使用按鈕計數和可見行數來檢查下次下載的範圍。</p>
+<h2 id="a-weekly-archive-with-one-returning-conversation">包含一個回歸對話的每週存檔</h2>
+<p>假設您為培訓課程建立了一個名為「研討會」的資料夾。上週五，您匯出了「房間設置」、「參與者備註」和「開幕練習」。您檢查了所有三個文件，並將 ZIP 文件儲存到以日期命名的資料夾中。</p>
+<p>週一，您在「房間設置」中新增了修改後的座位安排。週三，您創建了一個名為“閉幕練習”的新聊天。您沒有修改其他兩個對話。週五，請同時選擇「研討會」和 <strong lang="en">New / Updated</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>對話</th>
+<th>本週的變化</th>
+<th>預期結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>房間佈置</td>
+<td>關於座位安排的後續交流</td>
+<td>再次加入</td>
+</tr>
+<tr>
+<td>參與者備註</td>
+<td>無</td>
+<td>已刪除</td>
+</tr>
+<tr>
+<td>開場練習</td>
+<td>無</td>
+<td>已刪除</td>
+</tr>
+<tr>
+<td>結束練習</td>
+<td>本週首次創建</td>
+<td>已包含</td>
+</tr>
+</tbody>
+</table>
+<p>由於之前沒有選擇，請儲存這兩個符合的聊天記錄。請將週五新建立的「房間佈置」檔案與先前的版本一起儲存。第一個文件記錄了場地最初同意的內容，而第二個文件顯示了修改後的版本。</p>
+<p>假設您在星期四的<em>結束練習</em>對話中按下 Pik 的「<strong lang="en">Copy</strong>」按鈕，將一段內容貼到筆記中。這也可能更新對話的匯出標記。如果對話內容自此沒有變更，請查看「<strong lang="en">Previously exported</strong>」，另行下載完整副本。只複製這段內容並不會在電腦上儲存完整的對話記錄。</p>
+<h2 id="why-an-export-mark-can-differ-from-your-files">為什麼匯出標記可能與您的檔案不同</h2>
+<p>Pik 對所有格式的對話都使用同一個標記。 Markdown 下載不會將相同對話留在單獨的 PDF 佇列中。如果您需要兩種格式，請準備相同的標題集，並明確匯出第二種格式。</p>
+<p>成功使用 Pik 複製或匯出選定訊息也會更新對話的標記。包含在已儲存項目存檔的聊天記錄也會被標記。在僅包含工件的 ZIP 文件中，即使存檔中不包含文字記錄，只要聊天記錄貢獻了文件，該聊天記錄仍可能被視為已匯出。</p>
+<p>對於重複存檔，請選擇一致的格式和選項。如果您經常在運行之間複製片段，請保留一份仍需完整副本的對話清單。在 <strong lang="en">All conversations</strong> 或 <strong lang="en">Previously exported</strong> 中找到這些對話並直接下載。</p>
+<p>無需重置匯出歷史記錄即可再次匯出。開啟 <strong lang="en">Chats</strong>，找到對話，選取它，然後再次匯出。已有的標記不會阻止手動下載。</p>
+<h2 id="how-to-reset-marks-and-undo-a-mistake">如何重設標記並撤銷錯誤</h2>
+<p>庫的三點選單 <strong lang="en">Actions</strong> 提供了兩種編輯歷史記錄的方法。這兩個指令都會作用於<strong>目前顯示的所有對話</strong>。在長列表中選取某一行並不會將指令範圍縮小到該行。</p>
+<ol>
+<li>切換到 <strong lang="en">Chats</strong>，並使用標題搜尋、資料夾或項目篩選器，僅顯示您想要變更的對話。</li>
+<li>檢查每一行可見的對話。如果兩個標題相同，請進一步縮小清單範圍，或直接下載目標對話。</li>
+<li>開啟 <strong lang="en">Actions</strong> 並選擇 <strong lang="en">Mark all as new</strong> 清除可見聊天記錄的日期。選擇 <strong lang="en">Mark all as exported</strong> 記錄目前時間，無需下載任何內容。</li>
+<li>查看確認資訊中的數字。如果與預期數量不同，請取消操作。否則，請選擇 <strong lang="en">Mark</strong>。</li>
+<li>若您操作錯誤，請點選簡短通知中的 <strong lang="en">Undo</strong>。該通知僅顯示約十秒鐘，請立即使用。</li>
+</ol>
+<p>「撤銷」操作會將與您剛剛所做的變更仍然相符的標記還原到先前的數值。之後的匯出操作可能會覆蓋手動標記。通知消失後，執行相反的命令將無法恢復舊日期的混合資料。如果這些確切的日期非常重要，請在進行大規模重置之前儲存設定備份。</p>
+<p>執行 <strong lang="en">Mark all as new</strong> 後，Pik 可以在目前視圖中選擇新符合條件的行。請再次檢查活動篩選器和選擇。如果您在查看 <strong lang="en">Previously exported</strong> 時重設了聊天記錄，則該聊天記錄將從該視圖中移出。</p>
+<h2 id="handle-skipped-chats-and-free-limits">處理跳過的聊天記錄和免費限制</h2>
+<p>對於包含多個聊天記錄的 ZIP 文件，Pik 會標記至少包含一個文件的對話。如果某些行下載失敗，程式庫會顯示已儲存的行數，並列出未儲存的標題及其原因。在開始下一個批次或關閉庫之前，請查看該報告。</p>
+<ul>
+<li><strong lang="en">Claude denied access</strong> 表示您應該檢查原始聊天記錄是否在目前工作區中開啟。</li>
+<li>當您只要求某個聊天記錄中的文件時，如果該聊天記錄沒有文件，則可能會出現 <strong lang="en">No artifacts</strong>。如果您還需要該聊天記錄的文本，請啟用 <strong lang="en">Chats</strong>。</li>
+<li><strong lang="en">Export failed</strong> 表示需要檢查原始對話並單獨嘗試下載受影響的行。</li>
+</ul>
+<p>如果沒有檔案被壓縮到 ZIP 檔案中，Pik 將跳過下載，並且不會為該批次記錄任何新標記。如果確實有文件下載成功，但 Pik 報告歷史記錄更新問題，請先檢查您保存的副本。聊天記錄下次運行時可能仍會顯示為新記錄。</p>
+<p>Pik Free 共享每日三個 PDF 和批次匯出名額。多聊天 ZIP 檔案中的每個對話都佔用一個名額。如果批次匯出的檔案超過剩餘名額，系統會在名額剩餘時提示您減少選擇的檔案數量。 Pik 不會自動減少批次匯出的檔案數量。名額會在下一個本地日曆日重設。單一普通 Markdown 下載檔案不佔用名額。</p>
+<h2 id="back-up-the-history-separately-from-the-chats">將歷史記錄與聊天記錄分開備份</h2>
+<p>在更改 Chrome 設定檔或重新安裝 Pik 之前，請依序開啟 <strong lang="en">Settings</strong> → <strong lang="en">Backup &amp; Restore</strong> → <strong lang="en">Export Backup</strong>。將產生的 JSON 檔案與您的私人記錄一起儲存。該文件包含匯出標記、資料夾分配和偏好設定。將下載的文字記錄和 ZIP 檔案分開儲存。</p>
+<p>在目標設定檔中，選擇 <strong lang="en">Import Backup</strong>。 <strong lang="en">Merge with current data</strong> 會保留本地記錄的重疊部分，即使檔案包含不同的日期。 <strong lang="en">Replace all current data</strong> 可以刪除傳入備份中不存在的本機記錄。選擇此選項前，請儲存目標設定檔的目前設定。</p>
+<p>Pik Pro 的 Google 雲端硬碟專案備份計畫涵蓋專案說明和檔案。 <strong lang="en">Full backup with chats</strong> 是一個單獨的手動操作，它會忽略庫中的選擇和篩選器。如需對 <a href="/zh-hant/organize-claude-chats-in-folders/">已整理的聊天資料夾</a> 進行小幅更新，請在庫中手動執行 <strong lang="en">New / Updated</strong>。</p>
+<h2 id="faq">新增和更新的 Claude 聊天常見問題解答</h2>
+<h3>我可以只下載昨天之後新增的訊息嗎？</h3>
+<p>此篩選器作用於對話。對於一些新的交流，請開啟單一聊天並使用 <strong lang="en">Select individual messages…</strong> 手動選擇這些對話。</p>
+<h3>我可以排除已更新的聊天，只匯出全新的聊天嗎？</h3>
+<p>Pik 會將這兩種類型的聊天都歸類到 <strong lang="en">New / Updated</strong> 下。按 <strong lang="en">Created</strong> 排序，然後選擇在您設定的截止時間之後開始的對話。導出前請檢查日期。</p>
+<h3>為什麼舊聊天會顯示為新聊天？</h3>
+<p>Pik 可能在此設定檔中沒有儲存該聊天的匯出時間。如果 Claude 報告的更新晚於其上次標記，也符合條件。創建日期可能早幾年。</p>
+<h3>我可以依照專案名稱篩選新聊天記錄嗎？</h3>
+<p><strong lang="en">Search projects</strong> 和 <strong lang="en">New / Updated</strong> 是同一選單中的兩個獨立選項。請從專案頁面開啟專案聊天記錄以保留專案限制，然後套用 <strong lang="en">New / Updated</strong> 並檢查是否有隱藏選項。</p>
+<h3>將聊天記錄標記為新記錄會刪除現有下載嗎？</h3>
+<p>不會。它會清除可見對話的最後匯出日期。您現有的文件和原始的 Claude 聊天記錄將保持不變。</p>
+<h3>為什麼篩選後匯出的聊天記錄仍然處於選取狀態？</h3>
+<p>導出狀態和複選框選擇是獨立運作的。已完成的聊天記錄可能會從篩選清單中移除，但仍保持選取狀態。在開始下一批操作之前，請清除隱藏選項。</p>
+<h3>我可以使用 Claude 帳戶匯出來恢復 Pik 的標記嗎？</h3>
+<p>Pik 的導入功能需要其自身的擴充備份。 <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Claude 帳戶匯出</a> 包含帳戶和對話資料。如果您想匯出每次聊天記錄，請單獨備份 Pik。</p>
+<aside aria-label="相關教學" class="next"><p class="kicker">相關教學</p><ul><li><a href="/zh-hant/claude-chat-too-long/">Claude 對話太長，如何在新對話中接續？</a></li><li><a href="/zh-hant/claude-export-not-working/">Claude 對話無法匯出？在 Chrome 找出原因</a></li></ul><a href="/zh-hant/guides/">所有 Pik 教學 →</a></aside>
+</article></main>
+<section aria-label="安裝" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>用 Pik 儲存你與 Claude 的下一段對話</h2>
+<p>選取需要的回覆，在 Chrome 中以 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 格式儲存。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-export-new-claude-chats" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> 加到 Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/zh-hant/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">把 Claude.ai 聊天下載成 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 的 Chrome 擴充功能。</p>
+    </div>
+    <div>
+      <h2>安裝</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 擴充功能</a>
+    </div>
+    <div>
+      <h2>產品</h2>
+      <a href="/zh-hant/features/">功能</a>
+      <a href="/zh-hant/formats/">格式</a>
+      <a href="/zh-hant/bulk/">批次下載</a>
+      <a href="/zh-hant/how-it-works/">運作方式</a>
+    </div>
+    <div>
+      <h2>教學</h2>
+      <a href="/zh-hant/guides/">所有 Pik 教學</a>
+      <a href="/zh-hant/how-to-download-claude-chat/">如何下載 Claude 聊天</a>
+      <a href="/zh-hant/how-to-export-claude-chat/">如何匯出 Claude 聊天</a>
+      <a href="/zh-hant/export-claude-chat/">匯出 Claude 聊天</a>
+      <a href="/zh-hant/claude-conversation-extractor/">Claude 對話擷取工具</a>
+      <a href="/zh-hant/claude-code-export/">Claude Code 匯出</a>
+      <a href="/zh-hant/download-claude-chat-as-pdf/">Claude 聊天存成 PDF</a>
+      <a href="/zh-hant/export-claude-chat-to-pdf/">Claude 聊天匯出 PDF</a>
+      <a href="/zh-hant/export-claude-desktop-chat/">Claude Desktop 匯出</a>
+      <a href="/zh-hant/claude-export-conversation/">Claude 對話匯出</a>
+      <a href="/zh-hant/how-to-save-claude-conversation/">如何儲存 Claude 對話</a>
+      <a href="/zh-hant/download-claude-conversation/">下載 Claude 對話</a>
+    </div>
+    <div>
+      <h2>法律資訊</h2>
+      <a href="/zh-hant/about/">關於我們</a>
+      <a href="/zh-hant/about/#contact">聯絡我們</a>
+      <a href="/privacy/" hreflang="en">隱私權 （英文）</a>
+      <a href="/terms/" hreflang="en">條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 保留所有權利。</div>
+    <div>
+      <a href="/privacy/" hreflang="en">隱私權政策 （英文）</a>
+      <a href="/terms/" hreflang="en">服務條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/export-new-claude-chats/" hreflang="en" lang="en">English</a> <a href="/de/neue-claude-chats-exportieren/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/exporter-nouvelles-conversations-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/exportar-chats-nuevos-claude/" hreflang="es" lang="es">Español</a> <a href="/it/esportare-chat-claude-aggiornate/" hreflang="it" lang="it">Italiano</a> <a href="/pt/exportar-conversas-novas-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/nieuwe-claude-chats-exporteren/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/exportera-nya-claude-chattar/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/eksportere-nye-claude-samtaler/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/eksporter-nye-claude-chats/" hreflang="da" lang="da">Dansk</a> <a href="/fi/uusien-claude-keskustelujen-vienti/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/eksport-nowych-rozmow-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/export-novych-chatu-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/export-novych-chatov-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/uj-claude-csevegesek-exportalasa/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/export-conversatii-claude-noi/" hreflang="ro" lang="ro">Română</a> <a href="/el/export-new-claude-chats/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/yeni-claude-sohbetlerini-disa-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/export-new-claude-chats/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/export-new-claude-chats/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/export-new-claude-chats/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/export-new-claude-chats/" hreflang="he" lang="he">עברית</a> <a href="/ar/export-new-claude-chats/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">你可以自行選擇是否備份到 Google 雲端硬碟。Pik 是獨立開發的 Chrome 擴充功能。Claude 是 Anthropic, PBC 的商標。客服： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

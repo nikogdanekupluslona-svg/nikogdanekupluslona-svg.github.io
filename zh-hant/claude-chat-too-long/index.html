@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude 對話太長，如何在新對話中接續？</title>
+<meta name="description" content="儲存原始對話、整理已做出的決定，再利用可自行修改的提示詞範例，在新對話中接續原本的工作。">
+<link rel="canonical" href="https://chat-downloader.com/zh-hant/claude-chat-too-long/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-chat-too-long/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chat-zu-lang/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/conversation-claude-trop-longue/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/chat-claude-demasiado-largo/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/chat-claude-troppo-lunga/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/conversa-claude-muito-longa/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-chat-te-lang/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-chatt-for-lang/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/fortsette-lang-claude-samtale/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/fortsaet-lang-claude-chat/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/pitkan-claude-keskustelun-jatkaminen/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/jak-kontynuowac-dluga-rozmowe-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/jak-pokracovat-v-dlouhem-chatu-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/ako-pokracovat-v-dlhom-chate-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/hosszu-claude-beszelgetes-folytatasa/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/continuare-conversatie-lunga-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-chat-too-long/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-uzun-sohbete-devam-etme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-chat-too-long/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-chat-too-long/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-chat-too-long/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-chat-too-long/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-chat-too-long/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-chat-too-long/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claude 對話太長，如何在新對話中接續？">
+<meta property="og:description" content="儲存原始對話、整理已做出的決定，再利用可自行修改的提示詞範例，在新對話中接續原本的工作。">
+<meta property="og:url" content="https://chat-downloader.com/zh-hant/claude-chat-too-long/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude 對話太長，如何在新對話中接續？">
+<meta name="twitter:description" content="儲存原始對話、整理已做出的決定，再利用可自行修改的提示詞範例，在新對話中接續原本的工作。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude 對話太長，如何在新對話中接續？","description":"儲存原始對話、整理已做出的決定，再利用可自行修改的提示詞範例，在新對話中接續原本的工作。","inLanguage":"zh-Hant","articleSection":"資料庫與疑難排解","mainEntityOfPage":"https://chat-downloader.com/zh-hant/claude-chat-too-long/","url":"https://chat-downloader.com/zh-hant/claude-chat-too-long/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/zh-hant/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"等幾個小時能讓我繼續進行長時間的聊天嗎？","acceptedAnswer":{"@type":"Answer","text":"等待可以解決使用時間限制的問題。但它不會縮短超出可用上下文長度的訊息。如果出現長度警告，請嘗試輸入較短的內容或建立包含簡潔摘要的新聊天。"}},{"@type":"Question","name":"Claude 會自動總結長篇對話嗎？","acceptedAnswer":{"@type":"Answer","text":"Anthropic 描述了啟用程式碼執行時的 自動情境管理。 Claude 可以在保留聊天記錄的同時總結先前的訊息。但非常長的輸入仍然可能達到長度限制。"}},{"@type":"Question","name":"新聊天能記住舊聊天的所有細節嗎？","acceptedAnswer":{"@type":"Answer","text":"不要依賴它來獲取確切的措詞或最新的已批准版本。即使 Claude 的聊天搜尋和記憶 可用，也請提供下一步操作所依賴的決策和原始資料。"}},{"@type":"Question","name":"我可以儲存一個無法接受新提示的聊天嗎？","acceptedAnswer":{"@type":"Answer","text":"如果 Claude 仍然能讀取對話內容，請嘗試下載或複製重要段落。在儲存的文件中驗證最後一次交流。匯出檔案只能包含其可存取的內容。"}},{"@type":"Question","name":"我應該上傳整個對話的 PDF 檔案嗎？","acceptedAnswer":{"@type":"Answer","text":"通常，截取重點內容較適合繼續完成任務。保留 PDF 檔案以供參考，並在新的聊天記錄中提供當前草稿或確切段落。過長的附件仍然會增加 Claude 需要處理的內容。"}},{"@type":"Question","name":"摘要中有錯誤怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"直接更正摘要，如果相關，請引用原文。說明它替換了哪個先前的值。請 Claude 在繼續處理其餘工作之前，將更正應用於一個小範例。"}},{"@type":"Question","name":"匯出 Claude 聊天記錄會釋放上下文嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。匯出會儲存一個單獨的副本。如果想繼續處理較少的上下文資料，請開啟新的對話，並帶上工作摘要和下一個任務所需的文件。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chat-downloader.com/zh-hant/"},{"@type":"ListItem","position":2,"name":"教學","item":"https://chat-downloader.com/zh-hant/guides/"},{"@type":"ListItem","position":3,"name":"Claude 對話太長，如何在新對話中接續？","item":"https://chat-downloader.com/zh-hant/claude-chat-too-long/"}]}</script>
+</head><body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/zh-hant/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/zh-hant/how-to-download-claude-chat/">下載教學</a><a href="/zh-hant/how-to-export-claude-chat/">匯出</a><a href="/zh-hant/bulk/">批次</a><a href="/zh-hant/formats/">格式</a><a href="/zh-hant/guides/">教學</a><a href="/zh-hant/#faq">常見問題</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-chat-too-long" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-chat-too-long" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="語言: 繁體中文"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span><span class="lang-code" aria-hidden="true">zh</span></summary><ul><li><a href="/claude-chat-too-long/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chat-zu-lang/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/conversation-claude-trop-longue/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/chat-claude-demasiado-largo/" hreflang="es" lang="es">Español</a></li><li><a href="/it/chat-claude-troppo-lunga/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/conversa-claude-muito-longa/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-chat-te-lang/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-chatt-for-lang/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/fortsette-lang-claude-samtale/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/fortsaet-lang-claude-chat/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/pitkan-claude-keskustelun-jatkaminen/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/jak-kontynuowac-dluga-rozmowe-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/jak-pokracovat-v-dlouhem-chatu-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/ako-pokracovat-v-dlhom-chate-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/hosszu-claude-beszelgetes-folytatasa/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/continuare-conversatie-lunga-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-chat-too-long/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-uzun-sohbete-devam-etme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-chat-too-long/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-chat-too-long/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-chat-too-long/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="/he/claude-chat-too-long/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-chat-too-long/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="導覽路徑" class="crumbs"><a href="/zh-hant/">首頁</a> / <a href="/zh-hant/guides/">教學</a> / Claude 對話太長，如何在新對話中接續？</nav><main id="main"><article class="band prose">
+<p class="article-meta">上次更新 <time datetime="2026-12-18">2026 年 12 月</time> · 資料庫與疑難排解 · 閱讀時間約 9 分鐘</p>
+<h1 class="page-h1">Claude 對話太長，如何在新對話中接續？</h1>
+<p class="lead">如果您與 Claude 的聊天記錄過長無法繼續，請儲存原始對話並新建一個對話，簡要總結工作內容。總結應包含最新已接受的草稿、關鍵決策以及一項後續任務。若原對話仍可接收訊息，請在切換前請 Claude 準備總結。</p>
+<aside aria-label="電腦版 Chrome 適用的 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>電腦版 Chrome 適用的 Pik 1.24.1</strong><span>你正在使用 Download Claude conversations 1.16.2 嗎？這篇教學中的部分功能需要較新的版本。你可以在 Chrome 的「擴充功能」→「管理擴充功能」查看版本。</span></div></aside>
+<nav aria-label="本頁內容" class="toc"><p>本頁內容</p><ol><li><a href="#check-which-limit-you-reached">檢查您已達到的通話時間限制</a></li><li><a href="#save-the-transcript-and-prepare-a-short-summary">儲存記錄並準備一份簡短的摘要。</a></li><li><a href="#save-a-readable-copy-of-the-old-claude-chat">保存一份可讀的舊版 Claude 聊天記錄副本</a></li><li><a href="#ask-claude-for-a-handoff-while-you-still-can">趁現在還能聯絡到Claude，請他幫忙交接工作。</a></li><li><a href="#if-claude-won-t-take-one-more-message">如果Claude不再接受任何消息</a></li><li><a href="#an-example-you-can-adapt-for-a-new-chat">您可以將其改編用於新聊天的範例</a></li><li><a href="#check-the-first-reply-before-resuming-the-project">在繼續專案之前，請檢查第一個回應。</a></li><li><a href="#why-pasting-the-whole-transcript-can-backfire">為什麼貼上整個文字記錄可能會適得其反</a></li><li><a href="#how-to-avoid-another-difficult-handoff">如何避免交接再次困難</a></li><li><a href="#faq">Claude長篇聊天常見問題解答</a></li></ol></nav>
+<h2 id="check-which-limit-you-reached">檢查您已達到的通話時間限制</h2>
+<p>在切換較長的對話之前，請將未傳送的訊息複製到私人筆記中。再次閱讀警告訊息。下一步操作取決於 Claude 是否需要更短的輸入、您的帳戶是否已達到使用時長限制，或服務是否發生故障。</p>
+<table>
+<thead>
+<tr>
+<th>警告內容</th>
+<th>首先嘗試的方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>訊息長度超過聊天限制</td>
+<td>縮短訊息或移除大型配件</td>
+</tr>
+<tr>
+<td>會話或每週使用量限制，有重置時間</td>
+<td>查看 <strong lang="en">Settings</strong> → <strong>使用量</strong> 和顯示的時間</td>
+</tr>
+<tr>
+<td>Claude 正在處理長時間對話</td>
+<td>等待對話結束，然後查看是否可以繼續</td>
+</tr>
+<tr>
+<td>容量或服務錯誤</td>
+<td>儲存草稿並檢視<a href="https://status.claude.com/">Claude 的狀態頁面</a></td>
+</tr>
+</tbody>
+</table>
+<p>長度限制是指 Claude 在一次對話中可以處理的資訊量。這部分空間稱為上下文視窗。其中一部分用於顯示回應。使用量限制是指您在一段時間內可以使用 Claude 的次數。開啟另一個聊天不會重設帳戶範圍內的使用量限制。 Anthropic 在「<a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">使用量和長度限制如何運作？</a>」中對此進行了解釋。</p>
+<p>如果您在附加大型文件後出現警告，請嘗試僅包含相關摘錄的簡短請求。如果即使是簡短的後續請求也出現長度警告，請將工作移至新的對話。 「<a href="https://support.claude.com/en/articles/12466728-troubleshoot-claude-error-messages">Anthropic 錯誤指南</a>」建議在這種情況下使用較小的輸入或建立新對話。</p>
+<h2 id="save-the-transcript-and-prepare-a-short-summary">儲存記錄並準備一份簡短的摘要。</h2>
+<p>記錄和摘要的作用不同。記錄可以幫助您核對所做承諾的確切內容、比較版本，或在幾週後回憶起某個決定的原因。摘要則為 Claude 提供足夠的信息，以便他立即處理下一個任務。</p>
+<p>想像一下，你們正在就一本社區食譜進行長時間的討論。討論進行到一半時，你們決定放棄餐廳介紹，轉而專注於家庭食譜。接近結尾時，一位貢獻者更正了一道菜的烤箱溫度。記錄會保存放棄的想法、幾個早期草稿以及更正後的內容。一份有用的摘要應闡明當前範圍並指向已修正的配方。</p>
+<p>請將這三項分開保存。</p>
+<ul>
+<li><strong>文字記錄</strong> 儲存了您仍可存取的對話。請將其儲存為可搜尋的格式，並保留原始聊天地址。</li>
+<li><strong>最新已接受的作品</strong> 是您希望繼續編輯的實際草稿、電子表格、程式碼或其他資料。請為目前版本指定一個易於識別的檔案名稱。</li>
+<li><strong>工作摘要</strong> 說明您已完成的工作、尚未完成的工作以及接下來要處理目前文件的哪個部分。</li>
+</ul>
+<p>如果您只需要對已完成的段落進行少量修改，那麼該段落加上一句指示性語句可能就足夠了。請將較長的記錄留給真正需要的問題。</p>
+<h2 id="save-a-readable-copy-of-the-old-claude-chat">保存一份可讀的舊版 Claude 聊天記錄副本</h2>
+<p>如果原始聊天記錄在 claude.ai 上打開，您可以使用 Chrome 瀏覽器中的 Pik 工具儲存聊天記錄，而無需讓 Claude 產生新的回應。</p>
+<ol>
+<li>開啟對話，查看標題和最後可見的聊天記錄。</li>
+<li>開啟 Pik 工具，選擇 <strong lang="en">This chat</strong>。將 <strong lang="en">Messages</strong> 設定為 <strong lang="en">All</strong>，以便檔案包含您的說明和 Claude 的回應。</li>
+<li>選擇 <strong>Markdown</strong> 可儲存包含標題、清單和程式碼區塊的文字文件，或選擇 <strong lang="en">Plain Text</strong> 可儲存簡單的文字記錄。</li>
+<li>選擇 <strong lang="en">Download</strong>。開啟文件，尋找最後一封回覆中的一個特殊短語以及先前討論中的一次更正。</li>
+<li>將重要的來源文件和目前草稿分別保存。在關閉原始標籤頁之前，請檢查您是否擁有計劃編輯的實際資料。</li>
+</ol>
+<p><a href="/zh-hant/formats/markdown/">Markdown導出</a>會跟隨目前對話分支。如果您還有其他需要的草稿，請將它們與已儲存的內容進行核對。您也可以使用 <strong lang="en">Select individual messages…</strong>，選擇 <strong lang="en">None</strong>，並檢查一些關鍵的交流，以建立一個更短的參考文件。</p>
+<p>如果原始檔案完全無法載入，請先檢視<a href="/zh-hant/claude-chat-history-missing/">缺少聊天記錄檢查清單</a>。發送提示時出現長度警告和對話從歷史記錄中消失的情況需要不同的檢查。</p>
+<h2 id="ask-claude-for-a-handoff-while-you-still-can">趁現在還能聯絡到Claude，請他幫忙交接工作。</h2>
+<p>如果先前的聊天記錄接受了簡短的請求，請他提供一個專注於下一個任務的摘要。讓 Claude 明白你批准的決定與它在過程中提出的選項之間的區別。</p>
+<p><strong>原始對話提示</strong></p>
+<p>準備一份不超過 250 字的新對話交接稿。說明目標、目標讀者以及我接受的最新版本。列出我明確確認的決定以及取代舊指示的更正。單獨列出仍需我批准的提案。保留準確的名稱、日期、檔案名稱和計量單位。標記任何不確定之處。最後列出第一個未完成的任務以及完成該任務所需的最小摘錄或文件。</p>
+<p>字數僅為建議的編輯目標。複雜的技術決策可能需要更長的解釋或單獨的摘錄。對於簡單的寫作任務，幾行就足夠了。</p>
+<p>將結果與原文對照閱讀。檢查你最後一次修改日期、拒絕草稿或更改範圍的位置。請特別注意「已核准」、「最終版」和「已完成」等字眼。Claude可能已經製作了一個你從未接受過的最終版本。請將這些描述替換為你實際同意的狀態。</p>
+<h2 id="if-claude-won-t-take-one-more-message">如果Claude不再接受任何消息</h2>
+<p>您可以從已儲存的聊天記錄或螢幕上的原始聊天記錄中自行撰寫摘要。從結尾開始，然後倒序撰寫。最有用的溝通往往是你最後一次改變主意的地方。</p>
+<ol>
+<li>找到最後一個可用的版本。尋找你批准或編輯過的最新草稿。儲存原文或找到其檔案名稱。</li>
+<li>找到最後一次修改。找出你用來否決先前選項的特殊術語、修改後的數字或措詞。將最終值及其單位放在一起。</li>
+<li><strong>恢復最初目的。 </strong>檢查最初的請求，包括受眾、預期格式以及任何仍然適用的限制。</li>
+<li><strong>區分未決問題。 </strong>記錄哪些決策仍需人工解答。將它們從已確認的事實清單中移除。</li>
+<li><strong>寫出下一步行動。 </strong>指出Claude應該先處理的部分、文件或決策，並描述一個有效的回應應該包含哪些內容。</li>
+</ol>
+<p>如果對話有多個草稿，<a href="/zh-hant/search-claude-chat-history/">搜尋Claude的聊天記錄</a>尋找不常見的術語，例如食譜名稱或內部檔案名稱。複製足夠的上下文文字來解釋其重要性。如果摘要可能引入錯誤，請保留原文。</p>
+<h2 id="an-example-you-can-adapt-for-a-new-chat">您可以將其改編用於新聊天的範例</h2>
+<p>假設您的食譜聊天記錄包含三個提綱、一個初稿和關於計量單位的長時間討論。你的下一個任務是在貢獻者審閱之前檢查第二章的內容是否前後一致。你手邊有當前章節的文本文件。</p>
+<p><strong>新對話的開始訊息</strong></p>
+<p>我正在編輯一本家庭烹飪新手的社區食譜。附件「Family Recipes v4.txt」是目前的草稿。請僅修改標題為「週日午餐」的章節。</p>
+<p>我們同意保留貢獻者的第一人稱介紹，按使用順序列出食材，並以華氏度為單位給出烤箱溫度。餐廳介紹已刪除。羅莎的南瓜派的烤箱溫度已更正為 375°F。之前的 350°F 是轉錄錯誤。</p>
+<p>我們仍需要貢獻者確認扁豆燉菜是四人份還是六人份。請暫時保留這個問題。首先，列出所有食材和步驟不一致的地方。請提供食譜名稱、衝突的行以及最小的修改建議。在修改章節之前，請等待我的審核。</p>
+<p>此訊息告知Claude應使用哪個版本、哪個決定優先、修改到哪裡為止。如果您只需要檢查一個食譜，請將該食譜貼在說明下方，無需上傳整個章節。關於文件附件，Anthropic 在「<a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude">上傳文件給 Claude</a>」中列出了支援的格式和上傳步驟。</p>
+<h2 id="check-the-first-reply-before-resuming-the-project">在繼續專案之前，請檢查第一個回應。</h2>
+<p>先從您可以檢查答案的小任務開始。在食譜範例中，查看 Claude 如何處理修正後的溫度和未知的份量。如果回覆默默地確定了份量，請在要求檢查整個章節之前修正這個假設。</p>
+<p>對於依賴特定段落的工作，請在編輯目前文件之前，要求 Claude 引用相關行。如果缺少該行，請檢查是否附加了正確的文件以及是否正確命名了章節。熟悉的檔案名稱可能隱藏著較早的草稿。</p>
+<p>對於程式碼，請包含當前函數、出錯的輸入、預期結果以及您實際執行的最後一個測試。對於研究，請包含論點背後的來源段落，並標記哪些內容仍需驗證。在每種情況下，都要給 Claude 足夠的信息，以便它能根據具體內容驗證其第一個答案。</p>
+<h2 id="why-pasting-the-whole-transcript-can-backfire">為什麼貼上整個文字記錄可能會適得其反</h2>
+<p>冗長的文字記錄會佔用新對話的空間。它還可能包含相互矛盾的指示、過時的數字以及從未被批准的建議。要求 Claude 從每個草稿中推斷最終狀態會重複你已經做過的工作。</p>
+<p>如果新聊天中的第一個訊息仍然太長，請只發送工作摘要和明確的請求。然後引入目前文件的相關部分。在有意義的邊界（例如章節或功能）處分割長文檔，並將它所依賴的定義放在附近。</p>
+<p>對於重複性工作，<a href="https://support.claude.com/en/articles/9517075-what-are-projects">Claude 專案</a> 可以存放穩定的參考資料和指令。將持久的約定（例如你的編輯風格）放在那裡。將更改的細節（例如本週的草稿和下一次的審閱任務）放在你的開場訊息或當前文件中。</p>
+<h2 id="how-to-avoid-another-difficult-handoff">如何避免交接再次困難</h2>
+<p>在工作會話結束時，儲存最新確認的輸出，並在工作筆記中加入幾行內容。記錄日期、檔案名稱、更改內容以及下一個待解決的問題。當有更正取代先前的決定時，在該筆記中更新該決定。</p>
+<p>對於食譜，一個有用的條目可能是：<em>週日午餐 v5 已保存。南瓜派溫度已修正。扁豆燉菜的份量仍在等待 Rosa 確認。下一個任務是根據修訂後的食譜核對購物清單。 </em></p>
+<p>即使先前的聊天記錄無法再產生摘要，像這樣的簡短記錄也能讓你找到繼續工作的起點。保留較長的聊天記錄，以備不時之需，例如有人詢問你是如何完成這項工作的。</p>
+<h2 id="faq">Claude長篇聊天常見問題解答</h2>
+<h3>等幾個小時能讓我繼續進行長時間的聊天嗎？</h3>
+<p>等待可以解決使用時間限制的問題。但它不會縮短超出可用上下文長度的訊息。如果出現長度警告，請嘗試輸入較短的內容或建立包含簡潔摘要的新聊天。</p>
+<h3>Claude 會自動總結長篇對話嗎？</h3>
+<p>Anthropic 描述了啟用程式碼執行時的 <a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">自動情境管理</a>。 Claude 可以在保留聊天記錄的同時總結先前的訊息。但非常長的輸入仍然可能達到長度限制。</p>
+<h3>新聊天能記住舊聊天的所有細節嗎？</h3>
+<p>不要依賴它來獲取確切的措詞或最新的已批准版本。即使 <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Claude 的聊天搜尋和記憶</a> 可用，也請提供下一步操作所依賴的決策和原始資料。</p>
+<h3>我可以儲存一個無法接受新提示的聊天嗎？</h3>
+<p>如果 Claude 仍然能讀取對話內容，請嘗試下載或複製重要段落。在儲存的文件中驗證最後一次交流。匯出檔案只能包含其可存取的內容。</p>
+<h3>我應該上傳整個對話的 PDF 檔案嗎？</h3>
+<p>通常，截取重點內容較適合繼續完成任務。保留 PDF 檔案以供參考，並在新的聊天記錄中提供當前草稿或確切段落。過長的附件仍然會增加 Claude 需要處理的內容。</p>
+<h3>摘要中有錯誤怎麼辦？</h3>
+<p>直接更正摘要，如果相關，請引用原文。說明它替換了哪個先前的值。請 Claude 在繼續處理其餘工作之前，將更正應用於一個小範例。</p>
+<h3>匯出 Claude 聊天記錄會釋放上下文嗎？</h3>
+<p>不會。匯出會儲存一個單獨的副本。如果想繼續處理較少的上下文資料，請開啟新的對話，並帶上工作摘要和下一個任務所需的文件。</p>
+<aside aria-label="相關教學" class="next"><p class="kicker">相關教學</p><ul><li><a href="/zh-hant/claude-export-not-working/">Claude 對話無法匯出？在 Chrome 找出原因</a></li><li><a href="/zh-hant/claude-chat-history-missing/">Claude 對話紀錄不見了？先檢查這幾個地方</a></li></ul><a href="/zh-hant/guides/">所有 Pik 教學 →</a></aside>
+</article></main>
+<section aria-label="安裝" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>用 Pik 儲存你與 Claude 的下一段對話</h2>
+<p>選取需要的回覆，在 Chrome 中以 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 格式儲存。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-chat-too-long" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> 加到 Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/zh-hant/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">把 Claude.ai 聊天下載成 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 的 Chrome 擴充功能。</p>
+    </div>
+    <div>
+      <h2>安裝</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 擴充功能</a>
+    </div>
+    <div>
+      <h2>產品</h2>
+      <a href="/zh-hant/features/">功能</a>
+      <a href="/zh-hant/formats/">格式</a>
+      <a href="/zh-hant/bulk/">批次下載</a>
+      <a href="/zh-hant/how-it-works/">運作方式</a>
+    </div>
+    <div>
+      <h2>教學</h2>
+      <a href="/zh-hant/guides/">所有 Pik 教學</a>
+      <a href="/zh-hant/how-to-download-claude-chat/">如何下載 Claude 聊天</a>
+      <a href="/zh-hant/how-to-export-claude-chat/">如何匯出 Claude 聊天</a>
+      <a href="/zh-hant/export-claude-chat/">匯出 Claude 聊天</a>
+      <a href="/zh-hant/claude-conversation-extractor/">Claude 對話擷取工具</a>
+      <a href="/zh-hant/claude-code-export/">Claude Code 匯出</a>
+      <a href="/zh-hant/download-claude-chat-as-pdf/">Claude 聊天存成 PDF</a>
+      <a href="/zh-hant/export-claude-chat-to-pdf/">Claude 聊天匯出 PDF</a>
+      <a href="/zh-hant/export-claude-desktop-chat/">Claude Desktop 匯出</a>
+      <a href="/zh-hant/claude-export-conversation/">Claude 對話匯出</a>
+      <a href="/zh-hant/how-to-save-claude-conversation/">如何儲存 Claude 對話</a>
+      <a href="/zh-hant/download-claude-conversation/">下載 Claude 對話</a>
+    </div>
+    <div>
+      <h2>法律資訊</h2>
+      <a href="/zh-hant/about/">關於我們</a>
+      <a href="/zh-hant/about/#contact">聯絡我們</a>
+      <a href="/privacy/" hreflang="en">隱私權 （英文）</a>
+      <a href="/terms/" hreflang="en">條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 保留所有權利。</div>
+    <div>
+      <a href="/privacy/" hreflang="en">隱私權政策 （英文）</a>
+      <a href="/terms/" hreflang="en">服務條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-chat-too-long/" hreflang="en" lang="en">English</a> <a href="/de/claude-chat-zu-lang/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/conversation-claude-trop-longue/" hreflang="fr" lang="fr">Français</a> <a href="/es/chat-claude-demasiado-largo/" hreflang="es" lang="es">Español</a> <a href="/it/chat-claude-troppo-lunga/" hreflang="it" lang="it">Italiano</a> <a href="/pt/conversa-claude-muito-longa/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-chat-te-lang/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-chatt-for-lang/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/fortsette-lang-claude-samtale/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/fortsaet-lang-claude-chat/" hreflang="da" lang="da">Dansk</a> <a href="/fi/pitkan-claude-keskustelun-jatkaminen/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/jak-kontynuowac-dluga-rozmowe-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/jak-pokracovat-v-dlouhem-chatu-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/ako-pokracovat-v-dlhom-chate-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/hosszu-claude-beszelgetes-folytatasa/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/continuare-conversatie-lunga-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-chat-too-long/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-uzun-sohbete-devam-etme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-chat-too-long/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-chat-too-long/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-chat-too-long/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-chat-too-long/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-chat-too-long/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">你可以自行選擇是否備份到 Google 雲端硬碟。Pik 是獨立開發的 Chrome 擴充功能。Claude 是 Anthropic, PBC 的商標。客服： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

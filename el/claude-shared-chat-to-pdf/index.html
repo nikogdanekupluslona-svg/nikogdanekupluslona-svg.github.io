@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="el"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Αποθήκευση κοινόχρηστης συνομιλίας Claude σε PDF</title>
+<meta name="description" content="Εκτυπώστε όσα εμφανίζονται στον κοινόχρηστο σύνδεσμο και δείτε πότε χρειάζεται να ζητήσετε αρχείο από τον κάτοχο της συνομιλίας.">
+<link rel="canonical" href="https://chat-downloader.com/el/claude-shared-chat-to-pdf/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/geteilten-claude-chat-als-pdf/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/lien-partage-claude-pdf/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/enlace-chat-claude-pdf/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/link-chat-claude-pdf/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/link-conversa-claude-pdf/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/gedeelde-claude-chat-als-pdf/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/delad-claude-chatt-pdf/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/delt-claude-samtale-til-pdf/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/delt-claude-chat-til-pdf/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/jaettu-claude-keskustelu-pdf-tiedostoksi/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/rozmowa-claude-z-linku-do-pdf/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/sdilena-konverzace-claude-do-pdf/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/zdielana-konverzacia-claude-do-pdf/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/megosztott-claude-beszelgetes-pdf/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/conversatie-claude-din-link-in-pdf/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/paylasilan-claude-sohbetini-pdf-kaydetme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-shared-chat-to-pdf/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-shared-chat-to-pdf/">
+  <meta property="og:locale" content="el_GR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Αποθήκευση κοινόχρηστης συνομιλίας Claude σε PDF">
+<meta property="og:description" content="Εκτυπώστε όσα εμφανίζονται στον κοινόχρηστο σύνδεσμο και δείτε πότε χρειάζεται να ζητήσετε αρχείο από τον κάτοχο της συνομιλίας.">
+<meta property="og:url" content="https://chat-downloader.com/el/claude-shared-chat-to-pdf/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/el/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Εξαγωγή συνομιλιών και έργων · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Αποθήκευση κοινόχρηστης συνομιλίας Claude σε PDF">
+<meta name="twitter:description" content="Εκτυπώστε όσα εμφανίζονται στον κοινόχρηστο σύνδεσμο και δείτε πότε χρειάζεται να ζητήσετε αρχείο από τον κάτοχο της συνομιλίας.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/el/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Εξαγωγή συνομιλιών και έργων · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Αποθήκευση κοινόχρηστης συνομιλίας Claude σε PDF","description":"Εκτυπώστε όσα εμφανίζονται στον κοινόχρηστο σύνδεσμο και δείτε πότε χρειάζεται να ζητήσετε αρχείο από τον κάτοχο της συνομιλίας.","inLanguage":"el","articleSection":"PDF και εκτύπωση","mainEntityOfPage":"https://chat-downloader.com/el/claude-shared-chat-to-pdf/","url":"https://chat-downloader.com/el/claude-shared-chat-to-pdf/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/el/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/el/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/el/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Μπορώ να μετατρέψω έναν σύνδεσμο συνομιλίας Claude σε PDF χωρίς να συνδεθώ;","acceptedAnswer":{"@type":"Answer","text":"Ναι, εάν είναι ένας λειτουργικός δημόσιος σύνδεσμος και η συνομιλία ανοίγει για εσάς. Χρησιμοποιήστε το παράθυρο εκτύπωσης του Chrome και επιλέξτε Αποθήκευση ως PDF. Μια πρόσκληση που περιορίζεται σε έναν συγκεκριμένο λογαριασμό απαιτεί την αντίστοιχη σύνδεση."}},{"@type":"Question","name":"Πρέπει να δημιουργήσω έναν δημόσιο σύνδεσμο για τη δική μου συνομιλία;","acceptedAnswer":{"@type":"Answer","text":"Όχι. Ανοίξτε την αρχική συνομιλία στον λογαριασμό σας Claude και εκτυπώστε ή εξαγάγετε την απευθείας. Η δημιουργία ενός δημόσιου συνδέσμου θα έδινε σε οποιονδήποτε τον λάβει πρόσβαση στην κοινόχρηστη έκδοση."}},{"@type":"Question","name":"Γιατί ο κοινόχρηστος σύνδεσμος τελειώνει πριν από την τελική απάντηση;","acceptedAnswer":{"@type":"Answer","text":"Ο κάτοχος μπορεί να συνέχισε τη συνομιλία μετά την κοινοποίησή της. Ελέγξτε το τελικό ορατό μήνυμα με τον κάτοχο και ζητήστε ένα ενημερωμένο στιγμιότυπο ή το σχετικό απόσπασμα."}},{"@type":"Question","name":"Μπορεί ο Pik να ανοίξει κάθε σύνδεσμο κοινής χρήσης Claude;","acceptedAnswer":{"@type":"Answer","text":"Όχι. Ο Pik αναγνωρίζει κοινόχρηστες σελίδες, αλλά ο πίνακας χρειάζεται επίσης ένα αναγνωριστικό οργανισμού Claude και προσβάσιμα δεδομένα μηνύματος. Ελέγξτε τον τίτλο, τον αριθμό μηνυμάτων και την πραγματική επιλογή πριν από την εξαγωγή."}},{"@type":"Question","name":"Μπορώ να κατεβάσω ένα συνημμένο αρχείο από το κοινόχρηστο PDF;","acceptedAnswer":{"@type":"Answer","text":"Ένα όνομα αρχείου ή μια σύνοψη στο PDF δεν περιέχει την αρχική μεταφόρτωση. Ζητήστε από τον κάτοχο το συνημμένο ξεχωριστά, εάν το χρειάζεστε. Η πρόσβαση στα αρχεία μπορεί να διαφέρει για τα μέλη του ίδιου οργανισμού."}},{"@type":"Question","name":"Θα ενημερωθεί το PDF μου εάν ο κάτοχος ενημερώσει τον σύνδεσμο;","acceptedAnswer":{"@type":"Answer","text":"Όχι. Ανοίξτε ξανά τον σύνδεσμο, επαληθεύστε την αναθεώρηση και αποθηκεύστε ένα νέο PDF. Δώστε του ένα ξεχωριστό όνομα αρχείου εάν χρειάζεται να συγκρίνετε και τις δύο εκδόσεις."}},{"@type":"Question","name":"Τι συμβαίνει στο PDF μου εάν ο κάτοχος καταργήσει την κοινοποίηση της συνομιλίας;","acceptedAnswer":{"@type":"Answer","text":"Το αποθηκευμένο αρχείο παραμένει στη συσκευή σας. Ένας σύνδεσμος μέσα σε αυτό ενδέχεται να σταματήσει να λειτουργεί. Διατηρήστε το αντίγραφο εντός του κοινού και του σκοπού που συμφωνήθηκε με τον κάτοχο."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Αρχική","item":"https://chat-downloader.com/el/"},{"@type":"ListItem","position":2,"name":"Οδηγοί","item":"https://chat-downloader.com/el/guides/"},{"@type":"ListItem","position":3,"name":"Αποθήκευση κοινόχρηστης συνομιλίας Claude σε PDF","item":"https://chat-downloader.com/el/claude-shared-chat-to-pdf/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/el/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/el/how-to-download-claude-chat/">Λήψη</a><a href="/el/how-to-export-claude-chat/">Εξαγωγή</a><a href="/el/bulk/">Ιστορικό</a><a href="/el/formats/">Μορφές</a><a href="/el/guides/">Οδηγοί</a><a href="/el/#faq">Ερωτήσεις</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=el-claude-shared-chat-to-pdf" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Προσθήκη στο Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=el-claude-shared-chat-to-pdf" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Προσθήκη στο Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Γλώσσα: Ελληνικά"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Ελληνικά</span><span class="lang-code" aria-hidden="true">el</span></summary><ul><li><a href="/claude-shared-chat-to-pdf/" hreflang="en" lang="en">English</a></li><li><a href="/de/geteilten-claude-chat-als-pdf/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/lien-partage-claude-pdf/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/enlace-chat-claude-pdf/" hreflang="es" lang="es">Español</a></li><li><a href="/it/link-chat-claude-pdf/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/link-conversa-claude-pdf/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/gedeelde-claude-chat-als-pdf/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/delad-claude-chatt-pdf/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/delt-claude-samtale-til-pdf/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/delt-claude-chat-til-pdf/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/jaettu-claude-keskustelu-pdf-tiedostoksi/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/rozmowa-claude-z-linku-do-pdf/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/sdilena-konverzace-claude-do-pdf/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/zdielana-konverzacia-claude-do-pdf/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/megosztott-claude-beszelgetes-pdf/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/conversatie-claude-din-link-in-pdf/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-shared-chat-to-pdf/" hreflang="el" lang="el" aria-current="true">Ελληνικά</a></li><li><a href="/tr/paylasilan-claude-sohbetini-pdf-kaydetme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-shared-chat-to-pdf/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-shared-chat-to-pdf/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-shared-chat-to-pdf/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-shared-chat-to-pdf/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-shared-chat-to-pdf/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Μενού">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Διαδρομή πλοήγησης" class="crumbs"><a href="/el/">Αρχική</a> / <a href="/el/guides/">Οδηγοί</a> / Αποθήκευση κοινόχρηστης συνομιλίας Claude σε PDF</nav><main id="main"><article class="band prose">
+<p class="article-meta">Τελευταία ενημέρωση <time datetime="2026-12-18">Δεκέμβριος 2026</time> · PDF και εκτύπωση · Χρόνος ανάγνωσης 9 λεπτά</p>
+<h1 class="page-h1">Αποθήκευση κοινόχρηστης συνομιλίας Claude σε PDF</h1>
+<p class="lead">Για να αποθηκεύσετε έναν σύνδεσμο συνομιλίας Claude ως PDF, ανοίξτε την κοινόχρηστη σελίδα στο Chrome, πατήστε <strong lang="en">Ctrl+P</strong> σε Windows ή Linux ή <strong lang="en">Command+P</strong> σε Mac και επιλέξτε <strong>Αποθήκευση ως PDF</strong>. Συγκρίνετε την προεπισκόπηση με την κοινόχρηστη σελίδα. Εάν είστε ο κάτοχος της συνομιλίας, ελέγξτε αν χρειάζεστε το αρχικό ή το κοινόχρηστο στιγμιότυπο.</p>
+<aside aria-label="Pik 1.24.1 για το Chrome σε υπολογιστή" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 για το Chrome σε υπολογιστή</strong><span>Χρησιμοποιείτε το Download Claude conversations 1.16.2; Ορισμένες λειτουργίες σε αυτόν τον οδηγό απαιτούν νεότερη έκδοση. Ελέγξτε την έκδοσή σας στο Chrome από τις Επεκτάσεις → Διαχείριση επεκτάσεων.</span></div></aside>
+<nav aria-label="Σε αυτή τη σελίδα" class="toc"><p>Σε αυτή τη σελίδα</p><ol><li><a href="#identify-the-version-you-want-to-keep">Προσδιορίστε την έκδοση που θέλετε να διατηρήσετε</a></li><li><a href="#save-the-visible-shared-page-in-chrome">Αποθηκεύστε την ορατή κοινόχρηστη σελίδα στο Chrome</a></li><li><a href="#check-what-claude-left-out-of-the-snapshot">Ελέγξτε τι παρέλειψε ο Claude από το στιγμιότυπο</a></li><li><a href="#when-pik-can-export-a-shared-conversation">Πότε το Pik μπορεί να εξάγει μια κοινόχρηστη συνομιλία</a></li><li><a href="#resolve-an-invitation-or-access-problem">Επίλυση προβλήματος πρόσκλησης ή πρόσβασης</a></li><li><a href="#compare-the-shared-version-with-the-original">Συγκρίνετε την κοινόχρηστη έκδοση με την αρχική</a></li><li><a href="#review-a-pdf-before-forwarding-it">Αξιολογήστε ένα PDF πριν το προωθήσετε</a></li><li><a href="#faq">Συχνές ερωτήσεις για την κοινή χρήση της συνομιλίας Claude σε PDF</a></li></ol></nav>
+<h2 id="identify-the-version-you-want-to-keep">Προσδιορίστε την έκδοση που θέλετε να διατηρήσετε</h2>
+<p>Ένας σύνδεσμος προς μια συνομιλία μπορεί να οδηγήσει σε διαφορετικές εκδόσεις της ίδιας ανταλλαγής. Πριν από την αποθήκευση, βρείτε μια λεπτομέρεια που διακρίνει τις εκδόσεις, όπως μια διορθωμένη ημερομηνία ή την τελευταία ερώτηση σε μια αξιολόγηση.</p>
+<table>
+<thead>
+<tr>
+<th>Τι έχετε</th>
+<th>Τι να ανοίξετε</th>
+<th>Τι μπορεί να τεκμηριώσει το PDF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ένας σύνδεσμος δημόσιας κοινής χρήσης</td>
+<td>Η κοινόχρηστη σελίδα όπως την βλέπει ένας αναγνώστης</td>
+<td>Η έκδοση που ήταν διαθέσιμη σε αυτόν τον σύνδεσμο όταν την αποθηκεύσατε</td>
+</tr>
+<tr>
+<td>Μια πρόσκληση σε μια ιδιωτική συνομιλία</td>
+<td>Ο σύνδεσμος ενώ είστε συνδεδεμένοι με τον προσκεκλημένο λογαριασμό</td>
+<td>Το στιγμιότυπο που είναι διαθέσιμο σε αυτόν τον λογαριασμό</td>
+</tr>
+<tr>
+<td>Το δικό σας ιστορικό συνομιλίας</td>
+<td>Η αρχική συνομιλία στον λογαριασμό σας Claude</td>
+<td>Τα μηνύματα στην έκδοση που ανοίγετε, συμπεριλαμβανομένης της μεταγενέστερης εργασίας</td>
+</tr>
+<tr>
+<td>Ένας σύνδεσμος που εμφανίζει ένα αίτημα πρόσβασης</td>
+<td>Η πρόσκληση ή ένας νέος σύνδεσμος από τον κάτοχο</td>
+<td>Περιμένετε μέχρι να μπορέσετε να διαβάσετε την προβλεπόμενη συνομιλία</td>
+</tr>
+</tbody>
+</table>
+<p>Ας υποθέσουμε ότι κοινοποιήσατε ένα προσχέδιο προγράμματος συναυλίας τη Δευτέρα και διορθώσατε την ώρα έναρξης την Τρίτη. Την Τετάρτη, ένας συνάδελφος ρωτά τι είδαν οι κριτικοί. Ανοίξτε τον σύνδεσμο που έλαβαν και ελέγξτε την ώρα που αναγράφεται εκεί. Εάν η κοινή χρήση έχει ήδη ενημερωθεί, ο τρέχων σύνδεσμος από μόνος του ενδέχεται να μην καθορίζει πλέον τι ήταν ορατό τη Δευτέρα.</p>
+<p>Εάν χρειάζεστε το διορθωμένο πρόγραμμα της Τρίτης για τον εκτυπωτή, μεταβείτε στην αρχική συνομιλία και ελέγξτε την ώρα εκεί. Δεν χρειάζεται να δημοσιεύσετε έναν νέο σύνδεσμο απλώς για να δημιουργήσετε ένα PDF της δικής σας συνομιλίας.</p>
+<h2 id="save-the-visible-shared-page-in-chrome">Αποθηκεύστε την ορατή κοινόχρηστη σελίδα στο Chrome</h2>
+<p>Αυτή είναι η απλούστερη διαδρομή όταν κάποιος σας στέλνει έναν δημόσιο σύνδεσμο και θέλετε να διατηρήσετε την ορατή ανταλλαγή. <a href="https://support.claude.com/en/articles/16762437-public-links-for-shared-chats">Η εξήγηση του Anthropic για τους δημόσιους συνδέσμους</a> αναφέρει ότι οποιοσδήποτε διαθέτει έναν λειτουργικό δημόσιο σύνδεσμο μπορεί να δει το στιγμιότυπο χωρίς λογαριασμό Claude.</p>
+<ol>
+<li>Ανοίξτε τον σύνδεσμο στο Chrome. Ελέγξτε ότι η σελίδα εμφανίζει τη συνομιλία, συμπεριλαμβανομένης της τελευταίας απάντησης που περιμένετε να δείτε. Εάν η σελίδα σας ζητήσει να συνδεθείτε ή να ζητήσετε πρόσβαση, επιλύστε πρώτα αυτό.</li>
+<li>Ελέγξτε τις ενότητες που θέλετε στο έγγραφο. Ανοίξτε οποιοδήποτε συμπτυγμένο υλικό που επιτρέπεται να διαβάσετε και ελέγξτε αν γίνεται μέρος της σελίδας ή ανοίγει σε ξεχωριστή προβολή.</li>
+<li>Πατήστε <strong lang="en">Ctrl+P</strong> ή <strong lang="en">Command+P</strong>. Στο παράθυρο εκτύπωσης, επιλέξτε <strong>Αποθήκευση ως PDF</strong> ως προορισμό. <a href="https://support.google.com/chrome/answer/1069693?hl=en">Ο οδηγός εκτύπωσης του Google Chrome</a> καλύπτει τα στοιχεία ελέγχου συντόμευσης και προορισμού.</li>
+<li>Ελέγξτε την πρώτη και την τελευταία σελίδα στην προεπισκόπηση. Για ένα μεγάλο νήμα, ελέγξτε επίσης μια παράγραφο κοντά στη μέση. Εάν χρειάζεστε έναν πίνακα, βεβαιωθείτε ότι εμφανίζονται η τελευταία στήλη και η τελευταία γραμμή.</li>
+<li>Ελέγξτε τις κεφαλίδες και τα υποσέλιδα για την κοινόχρηστη διεύθυνση URL. Εάν σκοπεύετε να διανείμετε ένα απόσπασμα χωρίς τον σύνδεσμο, απενεργοποιήστε τις κεφαλίδες και τα υποσέλιδα του προγράμματος περιήγησης όπου είναι διαθέσιμα και ελέγξτε ξανά.</li>
+<li>Κάντε κλικ στο <strong lang="en">Save</strong>, επιλέξτε ένα όνομα αρχείου που προσδιορίζει την έκδοση και ανοίξτε ξανά το αποθηκευμένο PDF. Συγκρίνετε τη διακριτική λεπτομέρεια με την κοινόχρηστη σελίδα.</li>
+</ol>
+<p>Ένα όνομα όπως <code>concert-program-shared-view-2026-04-15.pdf</code> καταγράφει την ημέρα που αποθηκεύσατε αυτήν την προβολή. Δεν καθορίζει πότε ξεκίνησε η συνομιλία ή πότε ο κάτοχος ενημέρωσε τελευταία φορά τον σύνδεσμο. Συμπεριλάβετε μια σύντομη σημείωση που εξηγεί την ημερομηνία, εάν αυτή η διάκριση έχει σημασία για τον αναγνώστη.</p>
+<h2 id="check-what-claude-left-out-of-the-snapshot">Ελέγξτε τι παρέλειψε ο Claude από το στιγμιότυπο</h2>
+<p>Η πιο χρήσιμη ερώτηση αντιμετώπισης προβλημάτων είναι εάν το υλικό που λείπει εμφανίζεται καθόλου στην κοινόχρηστη σελίδα. Εάν λείπει εκεί, η αλλαγή των ρυθμίσεων εκτύπωσης δεν μπορεί να το επαναφέρει.</p>
+<p><a href="https://support.claude.com/en/articles/10593882-share-and-unshare-chats">Η τεκμηρίωση κοινής χρήσης του Anthropic</a> περιγράφει δύο τρόπους με τους οποίους ο Claude μπορεί να προετοιμάσει μια κοινόχρηστη προβολή. Ένα τυπικό στιγμιότυπο μπορεί να περιλαμβάνει μηνύματα και αντικείμενα μέχρι το σημείο κοινής χρήσης. Ορισμένες νεότερες συνομιλίες δημιουργούν ένα ξεχωριστό αντίγραφο για κοινή χρήση. Αυτό το αντίγραφο μπορεί να παραλείψει εικόνες, περιεχόμενο αντικειμένων, πολλά αποτελέσματα εργαλείων, ακόμη και μεγάλα αποσπάσματα που έχουν επικολληθεί στο πρωτότυπο.</p>
+<p>Δώστε ιδιαίτερη προσοχή σε αυτές τις περιπτώσεις.</p>
+<ul>
+<li><strong>Ένα μεταφορτωμένο έγγραφο.</strong> Ένα δημόσιο στιγμιότυπο μπορεί να εμφανίσει τη συζήτηση του Claude για ένα αρχείο, παραλείποντας παράλληλα τη μεταφόρτωση. Μια παράγραφος που συνοψίζει τη συμφωνία χώρου διαφέρει από την υπογεγραμμένη συμφωνία. Ζητήστε από τον κάτοχο το αρχείο προέλευσης, εάν το χρειάζεστε και έχετε άδεια να το λάβετε.</li>
+<li><strong>Ένα τεχνούργημα.</strong> Μια απάντηση μπορεί να αναφέρεται σε ένα διάγραμμα που το κοινόχρηστο αντίγραφο παραλείπει. Εάν ένα διάγραμμα είναι ορατό σε ξεχωριστό πλαίσιο, ελέγξτε εάν το πρόγραμμα περιήγησης το περιλαμβάνει στην προεπισκόπηση εκτύπωσης. Επαληθεύστε τον τίτλο, το υπόμνημα και τις μονάδες του διαγράμματος.</li>
+<li><strong>Συνδεδεμένα εργαλεία.</strong> Τα αποτελέσματα των ακατέργαστων συνδέσμων μπορούν να κρυφτούν, παρόλο που η απάντηση περιέχει σχήματα ή ονόματα που προέρχονται από αυτά. Ορισμένα κοινόχρηστα αντίγραφα διατηρούν λεπτομέρειες όπως ονόματα αρχείων και εντολές. Ελέγξτε το ορατό κείμενο πριν το μεταβιβάσετε.</li>
+<li><strong>Μεταγενέστερες διορθώσεις.</strong> Οι απαντήσεις που προστίθενται μετά την κοινή χρήση μπορούν να παραμείνουν ιδιωτικές μέχρι ο κάτοχος να ενημερώσει την κοινόχρηστη έκδοση. Ένα νέο PDF ενός αμετάβλητου στιγμιότυπου θα εξακολουθεί να εμφανίζει τις παλαιότερες πληροφορίες.</li>
+</ul>
+<p>Εάν προετοιμάζετε μια εγγραφή για κάποιον άλλο, περιγράψτε με ακρίβεια οποιοδήποτε κενό. Για παράδειγμα, μια σύντομη σημείωση μπορεί να εξηγήσει ότι το PDF περιλαμβάνει τη συζήτηση για το διάγραμμα θέσεων και ότι το ίδιο το διάγραμμα απουσίαζε από την κοινόχρηστη σελίδα.</p>
+<h2 id="when-pik-can-export-a-shared-conversation">Πότε το Pik μπορεί να εξάγει μια κοινόχρηστη συνομιλία</h2>
+<p>Το Pik αναγνωρίζει σελίδες Claude με διεύθυνση <code>/share/</code>. Το πλευρικό του πλαίσιο χρειάζεται ένα αναγνωριστικό οργανισμού Claude και πρόσβαση σε μια αναγνώσιμη λίστα μηνυμάτων για αυτήν τη σελίδα. Ένας δημόσιος σύνδεσμος που εμφανίζεται σε ένα πρόγραμμα περιήγησης μπορεί να μην φορτώσει στην επέκταση.</p>
+<p>Εάν χρησιμοποιείτε ήδη το Pik και θέλετε μια πιο καθαρή διάταξη ή μια μικρότερη επιλογή, ελέγξτε τι μπορεί να φορτώσει στην πραγματικότητα ο πίνακας.</p>
+<ol>
+<li>Διατηρήστε την κοινόχρηστη σελίδα ενεργή στο Chrome. Ανοίξτε το Pik από τη συνομιλία ή τη γραμμή εργαλείων του Chrome και επιλέξτε <strong lang="en">This chat</strong>.</li>
+<li>Αναζητήστε έναν τίτλο και έναν αριθμό μηνυμάτων. Ανοίξτε το <strong lang="en">Select individual messages…</strong> για να συγκρίνετε το πρώτο και το τελευταίο μήνυμα με την κοινόχρηστη σελίδα. Εάν η καταμέτρηση είναι μηδέν ή ο πίνακας δεν μπορεί να φορτώσει τη συνομιλία, χρησιμοποιήστε τη μέθοδο περιήγησης για την ορατή σελίδα.</li>
+<li>Επιλέξτε τα μηνύματα που χρειάζεστε, επιλέξτε <strong>PDF</strong> και κάντε κλικ στο <strong lang="en">Download</strong>. Για ένα έγγραφο με δυνατότητα αναζήτησης, επιλέξτε <strong lang="en">With text (via Print)</strong>.</li>
+<li>Στην ενότητα <strong lang="en">Labels and dates</strong>, ελέγξτε το <strong lang="en">Conversation link</strong>. Απαλείψτε το αν ο παραλήπτης πρέπει να λάβει μόνο το έγγραφο. Ενεργοποιήστε το <strong lang="en">Message text only</strong> αν θέλετε επίσης να αφαιρέσετε τις ετικέτες ομιλητών, τις ημερομηνίες και τα επιπλέον στοιχεία.</li>
+<li>Κάντε κλικ στο <strong lang="en">Open print window</strong>, επιλέξτε <strong>Αποθήκευση ως PDF</strong> και συγκρίνετε το αποθηκευμένο κείμενο με το κοινόχρηστο στιγμιότυπο.</li>
+</ol>
+<p>Στο Pik Free, το άνοιγμα της προεπισκόπησης εκτύπωσης χρησιμοποιεί μία εξαγωγή ακόμα και αν ακυρώσετε στο Chrome. Ελέγξτε τα μηνύματα πριν τα ανοίξετε. Αν χρειάζεστε μόνο μερικές απαντήσεις, ανατρέξτε στο <a href="/el/export-selected-claude-messages/">πώς να εξαγάγετε μια επιλογή μηνυμάτων Claude</a>.</p>
+<p>Για τη δική σας αρχική συνομιλία, ανοίξτε την από το ιστορικό συνομιλίας σας και ακολουθήστε τις <a href="/el/export-claude-chat-to-pdf/">οδηγίες PDF μίας συνομιλίας</a>. Ελέγξτε τυχόν μεταγενέστερα ιδιωτικά μηνύματα πριν στείλετε αυτό το αρχείο σε κάποιον που είχε προηγουμένως πρόσβαση μόνο στο στιγμιότυπο.</p>
+<h2 id="resolve-an-invitation-or-access-problem">Επίλυση προβλήματος πρόσκλησης ή πρόσβασης</h2>
+<p>Μια ιδιωτική πρόσκληση μπορεί να μοιάζει με έναν συνηθισμένο σύνδεσμο σε ένα email. <a href="https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people">Ο οδηγός του Anthropic για κοινή χρήση με συγκεκριμένα άτομα</a> εξηγεί ότι οι προσκλήσεις συνδέονται με τη διεύθυνση email που εισήγαγε ο κάτοχος. Εάν ο Claude λέει ότι χρειάζεστε πρόσβαση, ελέγξτε ποιος λογαριασμός είναι ενεργός. Μια προωθημένη πρόσκληση μπορεί να ανήκει σε διαφορετικό άτομο.</p>
+<p>Για μια συνομιλία οργανισμού, ελέγξτε εάν είστε συνδεδεμένοι στον προβλεπόμενο χώρο εργασίας. Η κοινή χρήση σε ομάδες και επιχειρήσεις μπορεί να εξαρτάται από την ιδιότητα μέλους οργανισμού και από το εάν ένας διαχειριστής επιτρέπει προσκλήσεις σε εξωτερικούς παραλήπτες. Εάν εξακολουθείτε να μην μπορείτε να διαβάσετε τη συνομιλία, ζητήστε από τον κάτοχο να προσκαλέσει τη σωστή διεύθυνση ή να παράσχει ένα PDF που επιτρέπεται να μοιραστεί.</p>
+<p>Εάν το Chrome εμφανίζει τη συνομιλία, αλλά το Pik αναφέρει σφάλμα οργάνωσης ή φόρτωσης, η σελίδα είναι ήδη διαθέσιμη για εκτύπωση από το πρόγραμμα περιήγησης. Μπορείτε να αποθηκεύσετε το ορατό υλικό με αυτόν τον τρόπο χωρίς να αλλάξετε τις ρυθμίσεις κοινής χρήσης του κατόχου. Εάν η προεπισκόπηση του Chrome αφαιρέσει κείμενο από μια μεγάλη συνομιλία, ελέγξτε τα <a href="/el/claude-pdf-export-problems/">βήματα αντιμετώπισης προβλημάτων PDF</a> ή ζητήστε από τον κάτοχο μια εξαγωγή από την αρχική συνομιλία.</p>
+<h2 id="compare-the-shared-version-with-the-original">Συγκρίνετε την κοινόχρηστη έκδοση με την αρχική</h2>
+<p>Όταν είστε κάτοχος της συνομιλίας, μπορείτε συχνά να επιλύσετε μια ασυμφωνία χωρίς να ζητήσετε από έναν κριτικό να στείλει στιγμιότυπα οθόνης. Ανοίξτε την αρχική συνομιλία και τον ακριβή σύνδεσμο που έλαβε ο κριτικός σε ξεχωριστές καρτέλες. Δείτε τη διεύθυνση και την τελευταία ανταλλαγή σε κάθε καρτέλα. Οι τίτλοι από μόνοι τους μπορεί να είναι παραπλανητικοί, επειδή ένα κοινόχρηστο αντίγραφο και η πηγή του μπορεί να έχουν τον ίδιο τίτλο.</p>
+<p>Στο παράδειγμα της συναυλίας, φανταστείτε το πρώτο πρόγραμμα να λέει ότι οι πόρτες ανοίγουν στις έξι. Μια μεταγενέστερη διόρθωση μετακινεί το άνοιγμα στις έξι και μισή. Και οι δύο εκδόσεις εξακολουθούν να εμφανίζουν την παράσταση στις επτά. Η αναζήτηση για την ώρα της παράστασης σας λέει πολύ λίγα. Συγκρίνετε τη λεπτομέρεια που άλλαξε και τη γλώσσα γύρω από αυτήν.</p>
+<table>
+<thead>
+<tr>
+<th>Κοινόχρηστη σελίδα</th>
+<th>Αρχική συνομιλία</th>
+<th>Χρήσιμο επόμενο βήμα</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Οι πόρτες ανοίγουν στις έξι</td>
+<td>Μια μεταγενέστερη απάντηση μετακινεί την ώρα στις έξι και μισή</td>
+<td>Αποθηκεύστε την κοινόχρηστη προβολή για το ιστορικό κριτικών και τη διόρθωση ξεχωριστά</td>
+</tr>
+<tr>
+<td>Εμφανίζονται και οι δύο ώρες</td>
+<td>Εμφανίζονται και οι δύο ώρες</td>
+<td>Προσδιορίστε το μήνυμα που αντικαθιστά το προηγούμενο προσχέδιο</td>
+</tr>
+<tr>
+<td>Η τελική απάντηση αναφέρει έναν αναθεωρημένο χρήστη</td>
+<td>Ο χρήστης εμφανίζει τη νέα ώρα</td>
+<td>Ελέγξτε εάν ο χρήστης είναι ορατός στον χρήστη που αναγράφει</td>
+</tr>
+<tr>
+<td>Η κοινόχρηστη σελίδα εμφανίζει έξι και μισή</td>
+<td>Το πρωτότυπο εμφανίζει επίσης έξι και μισή</td>
+<td>Συγκρίνετε με ένα προηγούμενο αποθηκευμένο αντίγραφο εάν χρειάζεστε τη διατύπωση της Δευτέρας</td>
+</tr>
+</tbody>
+</table>
+<p>Εάν η κοινόχρηστη σελίδα περιέχει και τις δύο εκδόσεις, αποφασίστε εάν ο αναγνώστης χρειάζεται ιστορικό της αλλαγής ή οδηγίες για το συμβάν. Για ιστορικό, κρατήστε την ερώτηση που προκάλεσε τη διόρθωση και τις δύο απαντήσεις. Για το προσωπικό της εκδήλωσης, ετοιμάστε ένα ξεχωριστό απόσπασμα με την τρέχουσα ώρα έναρξης, την ώρα της παράστασης και την ημερομηνία της εκδήλωσης. Ελέγξτε ότι το όνομα αρχείου διευκολύνει τη διάκριση αυτών των δύο εγγράφων.</p>
+<h3>Καταγράψτε τι θα μπορούσατε να επαληθεύσετε</h3>
+<p>Για έναν φάκελο αξιολόγησης, κρατήστε μια σύντομη σημείωση δίπλα στο PDF. Συμπεριλάβετε πότε ανοίξατε τη σελίδα, την πρώτη και την τελευταία ορατή ανταλλαγή και οποιοδήποτε υλικό ελέγξατε ξεχωριστά. Για παράδειγμα, μπορείτε να καταγράψετε ότι η αποθηκευμένη συζήτηση τελειώνει με την αλλαγή στην ώρα εισόδου και ότι η αναθεωρημένη αφίσα έφτασε ως ξεχωριστό αρχείο.</p>
+<p>Αποφύγετε να αντιμετωπίζετε μια ημερομηνία στην κεφαλίδα PDF ως την ημερομηνία που ο κάτοχος κοινοποίησε τον σύνδεσμο. Ένα πρόγραμμα περιήγησης μπορεί να προσθέσει την ημερομηνία εκτύπωσης, ενώ ένα έγγραφο που δημιουργείται μέσω του Pik μπορεί να χρησιμοποιήσει μια ημερομηνία συνομιλίας ή την ημερομηνία εξαγωγής. Εάν έχετε ένα email πρόσκλησης, κρατήστε το μαζί με την αρχική αλληλογραφία για να τεκμηριώσετε πότε λάβατε πρόσβαση. Το email και το PDF απαντούν σε διαφορετικές ερωτήσεις σχετικά με την αξιολόγηση.</p>
+<h2 id="review-a-pdf-before-forwarding-it">Αξιολογήστε ένα PDF πριν το προωθήσετε</h2>
+<p>Ένα αποθηκευμένο αρχείο έχει τη δική του ζωή. Η απενεργοποίηση ενός δημόσιου συνδέσμου Claude αποτρέπει μελλοντικές επισκέψεις μέσω αυτού του συνδέσμου. Αφήνει αντίγραφα που έχουν ήδη αποθηκευτεί στην κατοχή τους, όπως εξηγεί το <a href="https://support.claude.com/en/articles/16762437-public-links-for-shared-chats">Συχνές ερωτήσεις για δημόσιους συνδέσμους του Anthropic</a>.</p>
+<p>Πριν προωθήσετε ένα PDF, ελέγξτε το όνομα αρχείου, τον τίτλο, την πρώτη και την τελευταία σελίδα και οποιονδήποτε ορατό ή κλικάσιμο σύνδεσμο πίσω στη συνομιλία. Ένας δημόσιος σύνδεσμος μέσα σε ένα απόσπασμα δύο σελίδων θα μπορούσε να δώσει στον αναγνώστη πρόσβαση στο υπόλοιπο στιγμιότυπο. Εάν η πηγή ήταν μια ιδιωτική πρόσκληση, επιβεβαιώστε ότι το κοινό-στόχος μπορεί να λάβει ξεχωριστό αντίγραφο.</p>
+<p>Για το πρόγραμμα της συναυλίας, μπορείτε να διατηρήσετε ένα χρονολογημένο PDF της κοινόχρηστης συζήτησης στον φάκελο αξιολόγησης και να στείλετε στον εκτυπωτή μόνο την οριστική σειρά εκτέλεσης. Αυτό διατηρεί την ώρα του προσχεδίου και την ώρα παραγωγής σε ξεχωριστά αρχεία με σαφείς σκοπούς.</p>
+<h2 id="faq">Συχνές ερωτήσεις για την κοινή χρήση της συνομιλίας Claude σε PDF</h2>
+<h3>Μπορώ να μετατρέψω έναν σύνδεσμο συνομιλίας Claude σε PDF χωρίς να συνδεθώ;</h3>
+<p>Ναι, εάν είναι ένας λειτουργικός δημόσιος σύνδεσμος και η συνομιλία ανοίγει για εσάς. Χρησιμοποιήστε το παράθυρο εκτύπωσης του Chrome και επιλέξτε <strong>Αποθήκευση ως PDF</strong>. Μια πρόσκληση που περιορίζεται σε έναν συγκεκριμένο λογαριασμό απαιτεί την αντίστοιχη σύνδεση.</p>
+<h3>Πρέπει να δημιουργήσω έναν δημόσιο σύνδεσμο για τη δική μου συνομιλία;</h3>
+<p>Όχι. Ανοίξτε την αρχική συνομιλία στον λογαριασμό σας Claude και εκτυπώστε ή εξαγάγετε την απευθείας. Η δημιουργία ενός δημόσιου συνδέσμου θα έδινε σε οποιονδήποτε τον λάβει πρόσβαση στην κοινόχρηστη έκδοση.</p>
+<h3>Γιατί ο κοινόχρηστος σύνδεσμος τελειώνει πριν από την τελική απάντηση;</h3>
+<p>Ο κάτοχος μπορεί να συνέχισε τη συνομιλία μετά την κοινοποίησή της. Ελέγξτε το τελικό ορατό μήνυμα με τον κάτοχο και ζητήστε ένα ενημερωμένο στιγμιότυπο ή το σχετικό απόσπασμα.</p>
+<h3>Μπορεί ο Pik να ανοίξει κάθε σύνδεσμο κοινής χρήσης Claude;</h3>
+<p>Όχι. Ο Pik αναγνωρίζει κοινόχρηστες σελίδες, αλλά ο πίνακας χρειάζεται επίσης ένα αναγνωριστικό οργανισμού Claude και προσβάσιμα δεδομένα μηνύματος. Ελέγξτε τον τίτλο, τον αριθμό μηνυμάτων και την πραγματική επιλογή πριν από την εξαγωγή.</p>
+<h3>Μπορώ να κατεβάσω ένα συνημμένο αρχείο από το κοινόχρηστο PDF;</h3>
+<p>Ένα όνομα αρχείου ή μια σύνοψη στο PDF δεν περιέχει την αρχική μεταφόρτωση. Ζητήστε από τον κάτοχο το συνημμένο ξεχωριστά, εάν το χρειάζεστε. Η πρόσβαση στα αρχεία μπορεί να διαφέρει για τα μέλη του ίδιου οργανισμού.</p>
+<h3>Θα ενημερωθεί το PDF μου εάν ο κάτοχος ενημερώσει τον σύνδεσμο;</h3>
+<p>Όχι. Ανοίξτε ξανά τον σύνδεσμο, επαληθεύστε την αναθεώρηση και αποθηκεύστε ένα νέο PDF. Δώστε του ένα ξεχωριστό όνομα αρχείου εάν χρειάζεται να συγκρίνετε και τις δύο εκδόσεις.</p>
+<h3>Τι συμβαίνει στο PDF μου εάν ο κάτοχος καταργήσει την κοινοποίηση της συνομιλίας;</h3>
+<p>Το αποθηκευμένο αρχείο παραμένει στη συσκευή σας. Ένας σύνδεσμος μέσα σε αυτό ενδέχεται να σταματήσει να λειτουργεί. Διατηρήστε το αντίγραφο εντός του κοινού και του σκοπού που συμφωνήθηκε με τον κάτοχο.</p>
+<aside aria-label="Σχετικοί οδηγοί" class="next"><p class="kicker">Σχετικοί οδηγοί</p><ul><li><a href="/el/how-to-print-a-claude-conversation/">Εκτύπωση συνομιλίας Claude ή μόνο των απαντήσεων</a></li><li><a href="/el/export-selected-claude-messages/">Εξαγωγή επιλεγμένων μηνυμάτων ή απαντήσεων του Claude</a></li></ul><a href="/el/guides/">Όλοι οι οδηγοί του Pik →</a></aside>
+</article></main>
+<section aria-label="Εγκατάσταση" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Αποθηκεύστε την επόμενη συνομιλία σας στο Claude με το Pik</h2>
+<p>Επιλέξτε τις απαντήσεις που χρειάζεστε και αποθηκεύστε τις στο Chrome σε μορφή PDF, Markdown, JSON, κειμένου, CSV, XML ή PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=el-claude-shared-chat-to-pdf" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Προσθήκη στο Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/el/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Επέκταση Chrome για λήψη συνομιλιών του Claude.ai σε PDF, Markdown, JSON, απλό κείμενο, CSV, XML ή PNG.</p>
+    </div>
+    <div>
+      <h2>Εγκατάσταση</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=el-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Επέκταση Chrome</a>
+    </div>
+    <div>
+      <h2>Προϊόν</h2>
+      <a href="/el/features/">Λειτουργίες</a>
+      <a href="/el/formats/">Μορφές</a>
+      <a href="/el/bulk/">Μαζική λήψη</a>
+      <a href="/el/how-it-works/">Πώς λειτουργεί</a>
+    </div>
+    <div>
+      <h2>Οδηγοί</h2>
+      <a href="/el/guides/">Όλοι οι οδηγοί του Pik</a>
+      <a href="/el/how-to-download-claude-chat/">Πώς να κατεβάσετε chat του Claude</a>
+      <a href="/el/how-to-export-claude-chat/">Πώς να κάνετε εξαγωγή chat του Claude</a>
+      <a href="/el/export-claude-chat/">Εξαγωγή chat του Claude</a>
+      <a href="/el/claude-conversation-extractor/">Εξαγωγέας συνομιλιών Claude</a>
+      <a href="/el/claude-code-export/">Εξαγωγή Claude Code</a>
+      <a href="/el/download-claude-chat-as-pdf/">Συνομιλία Claude σε PDF</a>
+      <a href="/el/export-claude-chat-to-pdf/">Εξαγωγή chat Claude σε PDF</a>
+      <a href="/el/export-claude-desktop-chat/">Εξαγωγή από το Claude Desktop</a>
+      <a href="/el/claude-export-conversation/">Εξαγωγή συνομιλίας Claude</a>
+      <a href="/el/how-to-save-claude-conversation/">Πώς να αποθηκεύσετε συνομιλία Claude</a>
+      <a href="/el/download-claude-conversation/">Λήψη συνομιλίας Claude</a>
+    </div>
+    <div>
+      <h2>Νομικά</h2>
+      <a href="/el/about/">Σχετικά</a>
+      <a href="/el/about/#contact">Επικοινωνία</a>
+      <a href="/privacy/" hreflang="en">Απόρρητο (στα αγγλικά)</a>
+      <a href="/terms/" hreflang="en">Όροι (στα αγγλικά)</a>
+      <a href="/refund/" hreflang="en">Επιστροφές χρημάτων (στα αγγλικά)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Με την επιφύλαξη παντός δικαιώματος.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Πολιτική απορρήτου (στα αγγλικά)</a>
+      <a href="/terms/" hreflang="en">Όροι χρήσης (στα αγγλικά)</a>
+      <a href="/refund/" hreflang="en">Επιστροφές χρημάτων (στα αγγλικά)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-shared-chat-to-pdf/" hreflang="en" lang="en">English</a> <a href="/de/geteilten-claude-chat-als-pdf/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/lien-partage-claude-pdf/" hreflang="fr" lang="fr">Français</a> <a href="/es/enlace-chat-claude-pdf/" hreflang="es" lang="es">Español</a> <a href="/it/link-chat-claude-pdf/" hreflang="it" lang="it">Italiano</a> <a href="/pt/link-conversa-claude-pdf/" hreflang="pt" lang="pt">Português</a> <a href="/nl/gedeelde-claude-chat-als-pdf/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/delad-claude-chatt-pdf/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/delt-claude-samtale-til-pdf/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/delt-claude-chat-til-pdf/" hreflang="da" lang="da">Dansk</a> <a href="/fi/jaettu-claude-keskustelu-pdf-tiedostoksi/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/rozmowa-claude-z-linku-do-pdf/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/sdilena-konverzace-claude-do-pdf/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/zdielana-konverzacia-claude-do-pdf/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/megosztott-claude-beszelgetes-pdf/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/conversatie-claude-din-link-in-pdf/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-shared-chat-to-pdf/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/paylasilan-claude-sohbetini-pdf-kaydetme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-shared-chat-to-pdf/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-shared-chat-to-pdf/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-shared-chat-to-pdf/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-shared-chat-to-pdf/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-shared-chat-to-pdf/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Η δημιουργία αντιγράφων ασφαλείας στο Google Drive είναι προαιρετική. Το Pik είναι ανεξάρτητη επέκταση για το Chrome. Το Claude είναι εμπορικό σήμα της Anthropic, PBC. Υποστήριξη: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

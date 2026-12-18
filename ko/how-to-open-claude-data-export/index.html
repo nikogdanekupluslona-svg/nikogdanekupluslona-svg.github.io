@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude에서 내보낸 데이터 파일을 열고 대화 찾기</title>
+<meta name="description" content="계정 데이터 내보내기를 요청한 뒤 ZIP 파일을 각각 풀어 대화를 찾고 파일이나 안내 이메일이 보이지 않을 때 확인할 사항을 알아봅니다.">
+<link rel="canonical" href="https://chat-downloader.com/ko/how-to-open-claude-data-export/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-datenexport-oeffnen/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/ouvrir-export-donnees-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/abrir-datos-exportados-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/aprire-dati-esportati-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/abrir-dados-exportados-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-gegevensexport-openen/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/oppna-dataexport-claude/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/apne-dataeksport-fra-claude/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/aabn-dataeksport-fra-claude/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/avaa-claude-vientitiedosto/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/otwieranie-eksportu-danych-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/otevreni-exportu-dat-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/otvorenie-exportu-udajov-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-adatexport-megnyitasa/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/deschidere-export-date-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-veri-arsivini-acma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/how-to-open-claude-data-export/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claude에서 내보낸 데이터 파일을 열고 대화 찾기">
+<meta property="og:description" content="계정 데이터 내보내기를 요청한 뒤 ZIP 파일을 각각 풀어 대화를 찾고 파일이나 안내 이메일이 보이지 않을 때 확인할 사항을 알아봅니다.">
+<meta property="og:url" content="https://chat-downloader.com/ko/how-to-open-claude-data-export/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/ko/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 채팅 및 프로젝트 내보내기 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude에서 내보낸 데이터 파일을 열고 대화 찾기">
+<meta name="twitter:description" content="계정 데이터 내보내기를 요청한 뒤 ZIP 파일을 각각 풀어 대화를 찾고 파일이나 안내 이메일이 보이지 않을 때 확인할 사항을 알아봅니다.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/ko/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 채팅 및 프로젝트 내보내기 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude에서 내보낸 데이터 파일을 열고 대화 찾기","description":"계정 데이터 내보내기를 요청한 뒤 ZIP 파일을 각각 풀어 대화를 찾고 파일이나 안내 이메일이 보이지 않을 때 확인할 사항을 알아봅니다.","inLanguage":"ko","articleSection":"계정 및 개인정보 보호","mainEntityOfPage":"https://chat-downloader.com/ko/how-to-open-claude-data-export/","url":"https://chat-downloader.com/ko/how-to-open-claude-data-export/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/ko/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ko/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ko/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Claude 내보내기 링크는 얼마나 오래 유효합니까?","acceptedAnswer":{"@type":"Answer","text":"Anthropic은 링크 생성 후 24시간 동안 유효하며 한 번만 사용할 수 있다고 안내합니다. 사용 가능한 모든 부분을 즉시 다운로드하세요. 저장된 파일은 나중에 확인할 수 있습니다."}},{"@type":"Question","name":"ZIP 파일이 여러 개 수신된 이유는 무엇입니까?","acceptedAnswer":{"@type":"Answer","text":"최근 대화 또는 대규모 아티팩트 목록의 일부가 별도로 수신될 수 있습니다. 파일 이름이 동일해 보이더라도 모든 부분을 보관하고 각각 별도의 디렉터리에 압축을 해제하세요."}},{"@type":"Question","name":"내보내기 링크가 만료된 경우 어떻게 해야 합니까?","acceptedAnswer":{"@type":"Answer","text":"활성 개인 계정의 경우 내보내기 요청을 다시 시도하세요. 개인 계정 폐쇄로 인해 이메일을 받은 경우 Anthropic은 요청을 다시 시도할 수 없다고 안내합니다. 지원이 가능한 동안 고객 지원팀에 즉시 문의하세요."}},{"@type":"Question","name":"ZIP 파일이 열리지 않는 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"다운로드가 완료되었는지 확인하고 압축 해제된 파일을 저장할 공간이 충분한지 확인하세요. 운영 체제에 내장된 ZIP 유틸리티를 사용하여 압축을 해제해 보세요. 원본 파일을 보관하고 오류 메시지를 기록해 두세요."}},{"@type":"Question","name":"내보낸 파일을 JSON 뷰어에 업로드해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 데스크톱 텍스트 편집기로 JSON 파일을 열 수 있으며, 로컬 폴더 검색을 통해 여러 파일에서 일치하는 텍스트를 찾을 수 있습니다. 압축 파일에는 서로 관련 없는 개인 대화가 포함될 수 있으므로 공개 변환 사이트에 업로드하지 마세요."}},{"@type":"Question","name":"같은 문구가 여러 번 나타나는 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"답글에서 프롬프트를 인용하거나 여러 초안에서 같은 구절을 재사용할 수 있습니다. 일치하는 항목을 별개의 대화로 간주하기 전에 주변 기록과 소스 경로를 확인하세요."}},{"@type":"Question","name":"ZIP 파일을 사용하여 채팅 기록을 다른 계정으로 옮길 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"Claude는 이러한 아카이브에 대한 개인 계정 가져오기 기능을 제공하지 않습니다. 특정 작업을 다른 곳에서 이어서 해야 하는 경우, 계정 이전 가이드에서 어떤 작업을 이전할 수 있는지 설명합니다."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://chat-downloader.com/ko/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://chat-downloader.com/ko/guides/"},{"@type":"ListItem","position":3,"name":"Claude에서 내보낸 데이터 파일을 열고 대화 찾기","item":"https://chat-downloader.com/ko/how-to-open-claude-data-export/"}]}</script>
+</head><body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/ko/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/ko/how-to-download-claude-chat/">다운로드 방법</a><a href="/ko/how-to-export-claude-chat/">내보내기</a><a href="/ko/bulk/">일괄 내보내기</a><a href="/ko/formats/">형식</a><a href="/ko/guides/">가이드</a><a href="/ko/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ko-how-to-open-claude-data-export" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome에 추가</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ko-how-to-open-claude-data-export" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome에 추가</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="언어: 한국어"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">한국어</span><span class="lang-code" aria-hidden="true">ko</span></summary><ul><li><a href="/how-to-open-claude-data-export/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-datenexport-oeffnen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/ouvrir-export-donnees-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/abrir-datos-exportados-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/aprire-dati-esportati-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/abrir-dados-exportados-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-gegevensexport-openen/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/oppna-dataexport-claude/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/apne-dataeksport-fra-claude/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/aabn-dataeksport-fra-claude/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/avaa-claude-vientitiedosto/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/otwieranie-eksportu-danych-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/otevreni-exportu-dat-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/otvorenie-exportu-udajov-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-adatexport-megnyitasa/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/deschidere-export-date-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/how-to-open-claude-data-export/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-veri-arsivini-acma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/how-to-open-claude-data-export/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/how-to-open-claude-data-export/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/zh-hant/how-to-open-claude-data-export/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/how-to-open-claude-data-export/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/how-to-open-claude-data-export/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="탐색 경로" class="crumbs"><a href="/ko/">홈</a> / <a href="/ko/guides/">가이드</a> / Claude에서 내보낸 데이터 파일을 열고 대화 찾기</nav><main id="main"><article class="band prose">
+<p class="article-meta">최종 업데이트 <time datetime="2026-12-18">2026년 12월</time> · 계정 및 개인정보 보호 · 읽는 시간 약 9분</p>
+<h1 class="page-h1">Claude에서 내보낸 데이터 파일을 열고 대화 찾기</h1>
+<p class="lead">Claude의 내보내기 이메일에 있는 모든 ZIP 파일을 다운로드하고 각각 별도의 폴더에 압축을 푸세요. 압축 해제된 텍스트 또는 JSON 파일을 데스크톱 편집기에서 열고 대화에서 특정 구문을 검색하세요. 파일이 섞일 경우를 대비하여 원본 ZIP 파일은 그대로 보관하세요.</p>
+<aside aria-label="데스크톱 Chrome용 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>데스크톱 Chrome용 Pik 1.24.1</strong><span>Download Claude conversations 1.16.2를 사용하시나요? 이 가이드의 일부 기능에는 더 새로운 버전이 필요합니다. Chrome의 확장 프로그램 → 확장 프로그램 관리에서 현재 버전을 확인할 수 있습니다.</span></div></aside>
+<nav aria-label="이 페이지의 내용" class="toc"><p>이 페이지의 내용</p><ol><li><a href="#request-your-official-claude-data-export">공식 Claude 데이터 내보내기를 요청하세요.</a></li><li><a href="#if-the-claude-export-email-hasn-t-arrived">Claude 내보내기 이메일이 도착하지 않은 경우</a></li><li><a href="#find-the-zip-files-on-your-computer">컴퓨터에서 ZIP 파일을 찾으세요.</a></li><li><a href="#extract-each-archive-into-a-separate-folder">각 압축 파일을 별도의 폴더에 압축 해제하세요.</a></li><li><a href="#what-to-do-if-you-already-overwrote-a-file">이미 파일을 덮어쓴 경우</a></li><li><a href="#understand-what-you-re-looking-at">파일 내용 이해하기</a></li><li><a href="#search-a-large-export-locally">대용량 내보내기 파일을 로컬에서 검색하세요.</a></li><li><a href="#a-hypothetical-example-of-finding-one-reply">하나의 답글을 찾는 가상 예시</a></li><li><a href="#check-for-missing-chats-files-and-artifacts">누락된 채팅, 파일 및 아티팩트 확인</a></li><li><a href="#faq">Claude 데이터 내보내기 FAQ</a></li></ol></nav>
+<h2 id="request-your-official-claude-data-export">공식 Claude 데이터 내보내기를 요청하세요.</h2>
+<p>개인 Claude 계정의 경우 웹 앱 또는 Claude Desktop을 사용하여 데이터를 요청하세요. 이미 이메일을 가지고 있다면 바로 파일을 다운로드하세요. 아카이브를 읽기 전에 링크가 만료될 수 있습니다.</p>
+<ol>
+<li>Claude를 열고 사용 중인 계정과 조직을 확인하세요. 필요한 대화가 포함된 계정과 조직을 선택하세요.</li>
+<li><strong>설정</strong> → <strong>개인정보 처리방침</strong>를 열고 <strong>Export data</strong>을 선택하세요.</li>
+<li>해당 계정과 연결된 이메일 주소를 확인하세요. Claude에서 다운로드를 준비하는 데 시간이 걸릴 수 있습니다.</li>
+<li>다운로드에 사용할 브라우저에서 동일한 Claude 계정으로 로그인하세요.</li>
+<li>내보내기 이메일을 열고 다운로드 횟수를 확인하세요. 링크가 유효한 동안 모든 부분을 저장하세요.</li>
+</ol>
+<p><a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Anthropic의 데이터 내보내기 지침</a>에 따르면 다운로드 링크는 생성 후 24시간 후에 만료되며 한 번만 사용할 수 있습니다. 만료 시간은 링크 생성 시점부터 시작됩니다. 나중에 이메일을 열면 시간이 상당히 부족해질 수 있습니다.</p>
+<p>Claude의 iOS 또는 Android 앱에서는 이 내보내기를 시작할 수 없습니다. 팀 및 엔터프라이즈 플랜에서는 조직 소유자가 구성원의 개인 내보내기를 활성화할 수 있습니다. 기본 소유자는 조직 전체 내보내기 프로세스를 별도로 사용합니다. 본인의 채팅만 필요한 경우 조직 데이터를 요청하기 전에 범위를 확인하세요.</p>
+<h2 id="if-the-claude-export-email-hasn-t-arrived">Claude 내보내기 이메일이 도착하지 않은 경우</h2>
+<p>먼저 내보내기를 요청한 계정에 속한 사서함을 확인하세요. 업무용과 개인용 채팅에 각각 다른 주소를 사용하는 경우, 두 번째 주소를 요청하기 전에 Claude에서 계정 정보를 확인하세요.</p>
+<p>요청 당일부터 <strong>Claude</strong>, <strong>Anthropic</strong>, <strong>export</strong>를 포함한 모든 메일을 검색하세요. 각 검색어를 개별적으로 시도해 보세요. 스팸, 정크, 필터링된 폴더, 자동 메시지를 보관하는 받은 편지함 규칙 등을 확인하세요. 관리형 사서함의 경우, 메일 관리자에게 메시지가 검토를 위해 보류되었는지 문의하세요.</p>
+<p>로그인에도 문제가 있는 경우, <a href="https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account">Anthropic 로그인 문제 해결 가이드</a>를 참조하세요. 로그인 이메일과 데이터 내보내기 이메일은 용도가 다르므로, 하나를 찾았다고 해서 다른 하나가 도착했다는 보장은 없습니다.</p>
+<p>이메일을 전혀 찾을 수 없는 경우, <a href="https://support.claude.com/en/articles/9015913-how-to-get-support">Claude 지원</a>을 이용하세요. 요청 시간, 시간대, 계정 유형, 발생한 오류 메시지를 알려주세요. 다운로드 링크와 아카이브 내용은 비공개로 유지하세요.</p>
+<h2 id="find-the-zip-files-on-your-computer">컴퓨터에서 ZIP 파일을 찾으세요.</h2>
+<p>브라우저의 다운로드 목록을 열고 이메일을 사용한 시점의 항목을 찾으세요. Finder 또는 파일 탐색기에서 다운로드한 파일을 표시하는 옵션을 선택하세요. 특히 브라우저가 평소 사용하는 다운로드 폴더가 아닌 다른 곳에 파일을 저장하는 경우에 유용합니다.</p>
+<p>각 다운로드가 완료되었는지 확인하세요. 전송에 실패했거나 파일 크기가 계속 증가하는 파일은 압축 해제에 적합하지 않습니다. 파일 이름이 비슷한 파일이 여러 개 보이면 이메일에 제공된 다운로드 파일과 비교해 보세요. 브라우저에서 파일 이름에 추가하는 숫자는 로컬 파일을 구분하기 위한 것일 뿐, 최신 채팅이 포함된 파일 위치를 알려주는 것은 아닙니다.</p>
+<p>Mac에서 Safari를 사용한 경우 이미 폴더가 생성되어 있을 수 있습니다. <a href="https://support.apple.com/guide/safari/sfri40598/mac">Apple의 Safari 다운로드 가이드</a>에 따르면 Safari는 다운로드 후 ZIP 파일의 압축을 해제할 수 있습니다. 잠재적으로 일회용 링크를 다시 사용하기 전에 다운로드 시점에 생성된 항목을 확인하세요.</p>
+<h2 id="extract-each-archive-into-a-separate-folder">각 압축 파일을 별도의 폴더에 압축 해제하세요.</h2>
+<p>컴퓨터에서 개인적인 위치를 선택하세요. 오프라인에서 검토하려면 클라우드 저장소에 자동으로 동기화되는 디렉터리 외부에 있는 폴더를 사용하세요. 이 특정 내보내기를 위한 폴더를 만든 다음, 각 파트별로 별도의 저장 위치를 설정하세요.</p>
+<p>예를 들어 다음과 같은 이름을 사용할 수 있습니다. 이 폴더들은 직접 생성해야 합니다.</p>
+<table>
+<thead>
+<tr>
+<th>폴더</th>
+<th>저장할 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>원본</td>
+<td>다운로드한 ZIP 파일(변경 없음)</td>
+</tr>
+<tr>
+<td>검토/1부</td>
+<td>첫 번째 압축 파일의 내용</td>
+</tr>
+<tr>
+<td>검토/2부</td>
+<td>두 번째 압축 파일의 내용(있는 경우)</td>
+</tr>
+<tr>
+<td>메모</td>
+<td>짧은 발췌문 및 본인의 연구 결과</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Windows에서</strong> 파일 탐색기에서 첫 번째 ZIP 파일을 마우스 오른쪽 버튼으로 클릭하고 <strong>모두 압축 해제…</strong>를 선택한 다음, 비어 있는 1부 폴더를 저장 위치로 선택합니다. 나머지 압축 파일에 대해서도 각각 다른 저장 위치를 지정하여 이 과정을 반복합니다. <a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/zip-and-unzip-files">Microsoft의 ZIP 사용 설명서</a>에서 압축 해제 옵션을 확인할 수 있습니다.</p>
+<p><strong>Mac에서</strong> 첫 번째 ZIP 파일을 비어 있는 Part 1 폴더에 복사한 다음 Finder에서 해당 복사본을 두 번 클릭합니다. Part 2 안에서 다음 ZIP 파일에 대해서도 동일한 작업을 반복합니다. <a href="https://support.apple.com/guide/mac-help/zip-and-unzip-files-and-folders-on-mac-mchlp2528/mac">Apple의 ZIP 파일 관련 지침</a>에 따르면 압축 해제된 항목은 아카이브 옆에 나타납니다. 원본 파일은 Originals 폴더에 보관하십시오.</p>
+<p>Anthropic은 <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">최신 채팅 및 대규모 아티팩트 목록은 여러 ZIP 파일로 분할될 수 있습니다.</a> 각 파트에는 동일한 이름의 파일이 포함될 수 있습니다. 모든 파일을 하나의 디렉터리에 압축 해제하면 한 세트의 레코드가 다른 세트로 덮어쓰여질 수 있습니다.</p>
+<h2 id="what-to-do-if-you-already-overwrote-a-file">이미 파일을 덮어쓴 경우</h2>
+<p>컴퓨터에서 기존 파일을 덮어쓸지 묻는 메시지가 나타나면 압축 해제를 취소하고 새롭고 비어 있는 대상 폴더를 선택하십시오. <strong>건너뛰기</strong>을 선택하면 들어오는 파일이 누락되어 일부 컬렉션만 남을 수 있습니다.</p>
+<p>이미 교체를 수락했다면, 병합된 폴더를 따로 보관하세요. 원래 ZIP 파일로 돌아가서 각 파일을 새 폴더에 압축 해제하세요. 같은 이름의 파일들을 서로 다른 위치에서 비교해 보세요. 이제 두 폴더를 모두 검색하여 각 폴더에 어떤 대화가 포함되어 있는지 확인할 수 있습니다.</p>
+<p>ZIP 파일 자체가 덮어쓰기된 경우, 브라우저의 다운로드 목록에서 두 번째 저장 위치를 확인하고 백업 파일에서 이전 사본을 찾아보세요. 링크가 만료된 활성 계정의 경우, 새 내보내기를 요청하세요. 새 내보내기에는 새 요청에 사용 가능한 데이터가 반영되므로, 이전 사본이 있다면 보관해 두세요.</p>
+<h2 id="understand-what-you-re-looking-at">파일 내용 이해하기</h2>
+<p>먼저 압축 해제된 폴더를 살펴보세요. 파일 확장자와 크기를 확인하세요. 정확한 이름과 배열은 다를 수 있으므로, 내용을 보고 어떤 파일이 중요한지 판단하세요. 큰 파일에는 여러 대화가 포함될 수 있고, 다른 파일에는 계정 정보나 링크 목록이 포함될 수 있습니다.</p>
+<p><strong>.json</strong> 파일을 찾으면 로컬 텍스트 편집기로 열어 보세요. JSON은 명명된 필드, 값, 객체 및 목록을 사용하여 정보를 표현합니다. 중괄호는 필드를 객체로 그룹화합니다. 대괄호는 목록을 묶습니다. 따옴표로 묶인 텍스트는 필드 이름, 메시지, 제목 또는 다른 값일 수 있습니다.</p>
+<p>한 줄로 길게 열리는 파일도 소프트웨어에서 완벽하게 읽을 수 있습니다. 텍스트를 보기 좋게 표시하려면 줄 바꿈을 켜세요. 파일 크기가 적당하면 작업용 복사본을 만들고 로컬 JSON 포맷터를 사용하세요. Visual Studio Code에서는 파일에서 마우스 오른쪽 버튼을 클릭하고 <a href="https://code.visualstudio.com/docs/languages/json">Microsoft의 JSON 편집 가이드</a>에 설명된 대로 <strong>문서 서식</strong>을 선택하여 들여쓰기를 추가하세요.</p>
+<p><a href="/ko/formats/json/">Claude 대화 하나를 JSON으로 내보낸 파일</a>은 범위가 더 좁습니다. 파일 이름이나 필드 이름이 공식 계정 아카이브와 일치한다고 가정하지 마세요.</p>
+<h2 id="search-a-large-export-locally">대용량 내보내기 파일을 로컬에서 검색하세요.</h2>
+<p>작은 단일 파일의 경우 Windows에서는 Ctrl+F, Mac에서는 Command+F를 눌러 찾기를 여세요. 많은 파일의 경우, 추출된 모든 부분을 포함하도록 상위 폴더를 검색하세요. 파일 간 검색을 지원하는 데스크톱 편집기를 사용하면 이 작업을 수행할 수 있습니다.</p>
+<p>다음은 Visual Studio Code 데스크톱 버전을 사용한 로컬 워크플로입니다.</p>
+<ol>
+<li>추출된 모든 부분이 포함된 <strong>Review</strong> 폴더를 엽니다. 원본 및 메모 파일은 해당 폴더 외부에 두어 본인 소유의 복사본이 계산되지 않도록 합니다.</li>
+<li>편집기에서 폴더를 신뢰할지 묻는 메시지가 나타나면 <a href="https://code.visualstudio.com/docs/editing/workspaces/workspace-trust">제한 모드</a>로 유지합니다. 데이터를 읽는 데 스크립트나 프로젝트 작업이 필요하지 않습니다. 오프라인 검토를 하려면 네트워크 연결을 끊고 파일을 처리하는 클라우드 도구나 확장 프로그램을 사용하지 마세요.</li>
+<li>Windows 또는 Linux에서는 Ctrl+Shift+F, Mac에서는 Command+Shift+F를 누릅니다. 입력한 내용을 기억하는 고유한 단어를 입력합니다. 일반 텍스트 검색부터 시작하고 정규 표현식은 사용하지 마세요.</li>
+<li>각 파일 이름 아래의 일치 항목을 확장합니다. 1부의 파일과 2부의 파일 이름이 같을 수 있으므로 폴더 경로를 확인하세요.</li>
+<li>일치하는 항목을 열고 주변 필드를 읽으세요. 주제, 화자 또는 날짜를 나타내는 주변 텍스트를 찾으세요. 인접한 줄을 하나의 대화로 처리하기 전에 레코드가 어떻게 그룹화되어 있는지 확인하세요.</li>
+</ol>
+<p><a href="https://code.visualstudio.com/docs/editing/codebasics#_search-across-files">Microsoft의 검색 설명서</a>에서 폴더 전체에서 일치하는 항목을 미리 보는 방법을 설명합니다. 편집자가 매우 큰 파일을 처리하는 데 어려움을 겪는 경우 파일을 열거나 전체 문서의 서식을 지정하기 전에 폴더를 검색하세요. 편집자가 파일을 열지 못하는 경우 대용량 텍스트 파일용으로 제작된 로컬 뷰어가 도움이 될 수 있습니다.</p>
+<h2 id="a-hypothetical-example-of-finding-one-reply">하나의 답글을 찾는 가상 예시</h2>
+<p>자원봉사자가 인쇄된 지도에 사용할 등산로 표지판을 확인해야 한다고 가정해 보세요. '소렐 벤드(Sorrel Bend)'라는 이름은 기억나지만 대화 제목은 잊어버렸습니다. 다음 JSON은 가상의 예시입니다. 필드 이름과 구조는 검색 결과를 읽는 방법을 설명하기 위해 임의로 만든 것입니다.</p>
+<pre dir="ltr"><code class="language-json">{
+  "topic": "Spring trail map",
+  "notes": [
+    "Should we meet near Sorrel Bend?",
+    "Use the blue marker at the footbridge.",
+    "Correction — the footbridge marker is green."
+  ]
+}
+</code></pre>
+<p>먼저 '소렐(Sorrel)'을 검색하세요. 띄어쓰기나 구두점을 잘 모르더라도 예시의 올바른 부분을 찾을 수 있습니다. 주변 항목들을 읽어보세요. 표지판이 처음 언급된 곳에서 검색을 멈추면 잘못된 색상이 표시될 수 있습니다.</p>
+<p>다음으로, 모든 부분에서 '보행자 다리(footbridge)'를 검색하세요. 나중에 수정된 내용이나 같은 만남 장소를 사용하는 다른 산책로가 있는지 확인하세요. 직접 내보낼 때는 실제로 존재하는 날짜, 대화 식별자 또는 화자 정보를 사용하여 항목들이 서로 관련되어 있는지 확인하세요.</p>
+<p>확인된 발췌 부분을 원본 폴더와 파일 이름과 함께 메모에 저장하세요. 결정을 다시 검토할 때 모든 결과를 다시 정렬할 필요 없이 해당 파일을 다시 열 수 있습니다.</p>
+<h2 id="check-for-missing-chats-files-and-artifacts">누락된 채팅, 파일 및 아티팩트 확인</h2>
+<p>최근 채팅이 없는 것 같으면 모든 ZIP 파일의 압축을 풀었는지 확인하세요. 제목과 메시지에서 특정 단어를 찾아 별도로 검색하세요. 편집기에서 파일 이름 제한을 해제하세요. 내보내기를 요청한 후에도 대화가 계속되었다면 최신 메시지를 실시간 채팅과 비교하세요.</p>
+<p>Anthropic의 <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">내보내기 범위 참고 사항</a>에서 몇 가지 다른 누락 사항을 설명합니다. 원본 업로드 파일은 제외됩니다. 일부 최신 채팅에는 도구 결과가 축약되어 있을 수 있습니다. 아티팩트 목록은 여전히 액세스 권한이 있는 활성 계정이 필요한 항목을 가리킬 수 있습니다. 아티팩트가 중요한 경우 액세스 권한이 있을 때 열고 가능한 경우 별도의 사본을 저장하세요.</p>
+<p>필요한 것을 찾았으면 저장된 발췌 내용이 자체적으로 타당한지 확인하세요. 계정 전체 아카이브는 비공개로 유지하세요. 진행 중인 기록에 대해서는 <a href="/ko/backup-claude-chats/">Claude 채팅 백업 가이드</a>를 참조하세요.</p>
+<h2 id="faq">Claude 데이터 내보내기 FAQ</h2>
+<h3>Claude 내보내기 링크는 얼마나 오래 유효합니까?</h3>
+<p>Anthropic은 링크 생성 후 24시간 동안 유효하며 한 번만 사용할 수 있다고 안내합니다. 사용 가능한 모든 부분을 즉시 다운로드하세요. 저장된 파일은 나중에 확인할 수 있습니다.</p>
+<h3>ZIP 파일이 여러 개 수신된 이유는 무엇입니까?</h3>
+<p>최근 대화 또는 대규모 아티팩트 목록의 일부가 별도로 수신될 수 있습니다. 파일 이름이 동일해 보이더라도 모든 부분을 보관하고 각각 별도의 디렉터리에 압축을 해제하세요.</p>
+<h3>내보내기 링크가 만료된 경우 어떻게 해야 합니까?</h3>
+<p>활성 개인 계정의 경우 내보내기 요청을 다시 시도하세요. 개인 계정 폐쇄로 인해 이메일을 받은 경우 Anthropic은 요청을 다시 시도할 수 없다고 안내합니다. 지원이 가능한 동안 <a href="https://support.claude.com/en/articles/9015913-how-to-get-support">고객 지원팀에 즉시 문의하세요</a>.</p>
+<h3>ZIP 파일이 열리지 않는 이유는 무엇인가요?</h3>
+<p>다운로드가 완료되었는지 확인하고 압축 해제된 파일을 저장할 공간이 충분한지 확인하세요. 운영 체제에 내장된 ZIP 유틸리티를 사용하여 압축을 해제해 보세요. 원본 파일을 보관하고 오류 메시지를 기록해 두세요.</p>
+<h3>내보낸 파일을 JSON 뷰어에 업로드해야 하나요?</h3>
+<p>아니요. 데스크톱 텍스트 편집기로 JSON 파일을 열 수 있으며, 로컬 폴더 검색을 통해 여러 파일에서 일치하는 텍스트를 찾을 수 있습니다. 압축 파일에는 서로 관련 없는 개인 대화가 포함될 수 있으므로 공개 변환 사이트에 업로드하지 마세요.</p>
+<h3>같은 문구가 여러 번 나타나는 이유는 무엇인가요?</h3>
+<p>답글에서 프롬프트를 인용하거나 여러 초안에서 같은 구절을 재사용할 수 있습니다. 일치하는 항목을 별개의 대화로 간주하기 전에 주변 기록과 소스 경로를 확인하세요.</p>
+<h3>ZIP 파일을 사용하여 채팅 기록을 다른 계정으로 옮길 수 있나요?</h3>
+<p>Claude는 이러한 아카이브에 대한 개인 계정 가져오기 기능을 제공하지 않습니다. 특정 작업을 다른 곳에서 이어서 해야 하는 경우, <a href="/ko/transfer-claude-chats-to-another-account/">계정 이전 가이드</a>에서 어떤 작업을 이전할 수 있는지 설명합니다.</p>
+<aside aria-label="관련 가이드" class="next"><p class="kicker">관련 가이드</p><ul><li><a href="/ko/transfer-claude-chats-to-another-account/">Claude 대화를 다른 계정으로 옮길 수 있나요?</a></li><li><a href="/ko/claude-chat-export-free-vs-pro/">Claude 대화 내보내기 한도와 Pik 무료·Pro 비교</a></li></ul><a href="/ko/guides/">Pik 가이드 전체 보기 →</a></aside>
+</article></main>
+<section aria-label="설치" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>다음 Claude 대화는 Pik으로 저장하세요</h2>
+<p>필요한 답변을 선택하고 Chrome에서 PDF, Markdown, JSON, 텍스트, CSV, XML 또는 PNG 형식으로 저장하세요.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ko-how-to-open-claude-data-export" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Chrome에 추가</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/ko/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Claude.ai 채팅을 PDF, Markdown, JSON, 일반 텍스트, CSV, XML, PNG로 다운로드하는 Chrome 확장 프로그램.</p>
+    </div>
+    <div>
+      <h2>설치</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ko-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 확장 프로그램</a>
+    </div>
+    <div>
+      <h2>제품</h2>
+      <a href="/ko/features/">기능</a>
+      <a href="/ko/formats/">형식</a>
+      <a href="/ko/bulk/">일괄 다운로드</a>
+      <a href="/ko/how-it-works/">작동 방식</a>
+    </div>
+    <div>
+      <h2>가이드</h2>
+      <a href="/ko/guides/">Pik 가이드 전체 보기</a>
+      <a href="/ko/how-to-download-claude-chat/">Claude 채팅 다운로드 방법</a>
+      <a href="/ko/how-to-export-claude-chat/">Claude 채팅 내보내는 방법</a>
+      <a href="/ko/export-claude-chat/">Claude 채팅 내보내기</a>
+      <a href="/ko/claude-conversation-extractor/">Claude 대화 추출기</a>
+      <a href="/ko/claude-code-export/">Claude Code 대화 내보내기</a>
+      <a href="/ko/download-claude-chat-as-pdf/">Claude 채팅 PDF 저장</a>
+      <a href="/ko/export-claude-chat-to-pdf/">Claude 채팅 PDF 내보내기</a>
+      <a href="/ko/export-claude-desktop-chat/">Claude Desktop 채팅 내보내기</a>
+      <a href="/ko/claude-export-conversation/">Claude 대화 기록 내보내기</a>
+      <a href="/ko/how-to-save-claude-conversation/">Claude 대화 저장 방법</a>
+      <a href="/ko/download-claude-conversation/">Claude 대화 다운로드</a>
+    </div>
+    <div>
+      <h2>법적 고지</h2>
+      <a href="/ko/about/">소개</a>
+      <a href="/ko/about/#contact">문의</a>
+      <a href="/privacy/" hreflang="en">개인정보 (영어)</a>
+      <a href="/terms/" hreflang="en">약관 (영어)</a>
+      <a href="/refund/" hreflang="en">환불 (영어)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 모든 권리 보유.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">개인정보처리방침 (영어)</a>
+      <a href="/terms/" hreflang="en">서비스 약관 (영어)</a>
+      <a href="/refund/" hreflang="en">환불 (영어)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/how-to-open-claude-data-export/" hreflang="en" lang="en">English</a> <a href="/de/claude-datenexport-oeffnen/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/ouvrir-export-donnees-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/abrir-datos-exportados-claude/" hreflang="es" lang="es">Español</a> <a href="/it/aprire-dati-esportati-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/abrir-dados-exportados-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-gegevensexport-openen/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/oppna-dataexport-claude/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/apne-dataeksport-fra-claude/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/aabn-dataeksport-fra-claude/" hreflang="da" lang="da">Dansk</a> <a href="/fi/avaa-claude-vientitiedosto/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/otwieranie-eksportu-danych-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/otevreni-exportu-dat-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/otvorenie-exportu-udajov-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-adatexport-megnyitasa/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/deschidere-export-date-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/how-to-open-claude-data-export/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-veri-arsivini-acma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/how-to-open-claude-data-export/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/how-to-open-claude-data-export/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/how-to-open-claude-data-export/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/how-to-open-claude-data-export/" hreflang="he" lang="he">עברית</a> <a href="/ar/how-to-open-claude-data-export/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Google Drive 백업은 선택 사항입니다. Pik은 독립적으로 개발된 Chrome 확장 프로그램입니다. Claude는 Anthropic, PBC의 상표입니다. 고객 지원: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

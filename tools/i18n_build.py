@@ -18,6 +18,7 @@ Usage:
   python3 tools/i18n_build.py --metadata # only refresh icons and social cards
   python3 tools/i18n_build.py --check    # validate, exit 1 on errors
 """
+from collections import Counter
 import datetime
 import hashlib
 import html
@@ -45,8 +46,7 @@ LOCALES = load("i18n/locales.json")
 SHARE = load("i18n/share.json")
 SLUGS = load("i18n/slugs.json")
 PAGES = SLUGS["pages"]
-# These guides have no translations yet. Keep them out of locale switchers.
-ENGLISH_GUIDES = SLUGS["english_guides"]
+GUIDE_IDS = SLUGS["guide_ids"]
 PATH_TO_ID = {v: k for k, v in PAGES.items()}
 LANGS = [l for l in LOCALES if l != "en"]
 CJK = ("ja", "ko", "zh-hant")  # shorter title/description limits
@@ -152,6 +152,8 @@ def header(lang, pid, lb):
     camp = "%s-%s" % (lang, pid)
     nav = [("how-to-download-claude-chat", "nav_how_to_download"), ("how-to-export-claude-chat", "nav_export"),
            ("bulk", "nav_bulk"), ("formats", "nav_formats")]
+    if exists(lang, "guides"):
+        nav.append(("guides", "nav_guides"))
     links = "".join('<a href="%s"%s>%s</a>' % (u(p), ' aria-current="page"' if p == pid else "", esc(lb[k])) for p, k in nav)
     links += '<a href="%s#faq">%s</a>' % (u("home"), esc(lb["nav_faq"]))
     btn = '<a class="btn-install" href="%s" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> %s</a>' % (cws(camp), esc(lb["add_to_chrome"]))
@@ -186,6 +188,8 @@ def footer(lang, pid, lb):
               ("claude-code-export", "page_claude_code"), ("download-claude-chat-as-pdf", "page_pdf"), ("export-claude-chat-to-pdf", "page_pdf_export"),
               ("export-claude-desktop-chat", "page_desktop"), ("claude-export-conversation", "page_claude_export_conversation"),
               ("how-to-save-claude-conversation", "page_how_to_save"), ("download-claude-conversation", "page_download_conversation")]
+    if exists(lang, "guides"):
+        guides.insert(0, ("guides", "all_guides"))
     return """<footer class="site-footer">
   <div class="footer-inner">
     <div>
@@ -230,7 +234,8 @@ def footer(lang, pid, lb):
         guides="\n".join(a(p, k) for p, k in guides), legal_h=esc(lb["footer_legal"]), about=a("about", "page_about"),
         about_url=u("about"), contact=esc(lb["page_contact"]), privacy=esc(lb["privacy"]), terms=esc(lb["terms"]),
         refunds=esc(lb["refunds"]), en=en, copy=esc(lb["copyright"]), pp=esc(lb["privacy_policy"]),
-        tos=esc(lb["terms_of_service"]), langs=footer_langs(lang, pid), disc=esc(lb["disclaimer"]), mail=SUPPORT)
+        tos=esc(lb["terms_of_service"]), langs=footer_langs(lang, pid),
+        disc=esc(lb["guide_disclaimer" if pid in GUIDE_IDS else "disclaimer"]), mail=SUPPORT)
 
 
 # ---------------------------------------------------------------- page passes
@@ -274,7 +279,7 @@ def metadata_pages():
         for pid in PAGES:
             if exists(lang, pid):
                 yield lang, file_for(url_for(lang, pid))
-    for path in LEGAL + ENGLISH_GUIDES:
+    for path in LEGAL:
         yield "en", file_for(path)
     yield "en", os.path.join(ROOT, "404.html")
 
@@ -285,7 +290,7 @@ def localize_links(s, lang):
         if path in PATH_TO_ID:
             return '%s="%s%s"' % (m.group(1), url_for(lang, PATH_TO_ID[path]), rest)
         return m.group(0)
-    s = re.sub(r'\b(href)="(/[^"#?]*)(#[^"]*)?"', href, s)
+    s = re.sub(r'\b(href)="(/[^"#?]*)([?#][^"]*)?"', href, s)
 
     def absolute(m):
         path = m.group(1)
@@ -310,6 +315,11 @@ def set_html_attrs(s, lang):
 
 def put_head(s, lang, pid):
     s = strip_block(s, "head")
+    if pid in GUIDE_IDS:
+        # Standalone English guides had unmarked alternate and locale tags.
+        # Replace these with the generated set without touching other links.
+        s = re.sub(r'\n?[ \t]*<(?:link\b(?=[^>]*\bhreflang=)(?=[^>]*\brel="alternate")'
+                   r'|meta\b(?=[^>]*\bproperty="og:locale(?::alternate)?"))[^>]*>', "", s)
     block = head_block(lang, pid)
     if '<link rel="canonical"' in s:
         return re.sub(r'(<link rel="canonical"[^>]*>)', lambda m: m.group(1) + "\n  " + block, s, count=1)
@@ -323,7 +333,10 @@ def build_localized(lang, pid):
     s = set_html_attrs(s, lang)
     s = localize_links(s, lang)
     s = tag_campaigns(s, lang)
-    s = s.replace('"inLanguage":"en-US"', '"inLanguage":"%s"' % LOCALES[lang]["hreflang"])
+    s = re.sub(r'"inLanguage":\s*"en(?:-US)?"', '"inLanguage":"%s"' % LOCALES[lang]["hreflang"], s)
+    if pid in GUIDE_IDS:
+        # The article's JSON-LD uses the same localized image as the social card.
+        s = s.replace(SITE + "/assets/pik/en/share.png", "%s/assets/pik/%s/share.png" % (SITE, lang))
     s = put_head(s, lang, pid)
     s = re.sub(r'<a class="skip" href="#main">.*?</a>', '<a class="skip" href="#main">%s</a>' % esc(lb["skip"]), s, count=1)
     s = re.sub(r'<header class="site-header">.*?</header>', lambda m: header(lang, pid, lb), s, count=1, flags=re.S)
@@ -404,7 +417,7 @@ def build_sitemap():
                 mtime = os.path.getmtime(file_for(url_for(l, pid)))
                 mod = datetime.date.fromtimestamp(mtime).isoformat()
             rows.append(entry(url_for(l, pid), mod, alts))
-    for path in LEGAL + ENGLISH_GUIDES:
+    for path in LEGAL:
         rows.append(entry(path, lastmod.get(path, datetime.date.today().isoformat()), []))
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
@@ -465,11 +478,19 @@ def check():
                 header[16:24] != width.to_bytes(4, "big") + height.to_bytes(4, "big")):
             errors.append("%s: expected a %dx%d PNG" % (image, width, height))
     sitemap = read(os.path.join(ROOT, "sitemap.xml"))
-    if set(ENGLISH_GUIDES) & set(PAGES.values()) or len(set(ENGLISH_GUIDES)) != len(ENGLISH_GUIDES):
-        errors.append("Duplicate guide route")
-    for route in ENGLISH_GUIDES:
-        if sitemap.count("<loc>%s%s</loc>" % (SITE, route)) != 1:
-            errors.append("Missing or duplicate guide in sitemap: " + route)
+    locations = Counter(re.findall(r"<loc>([^<]+)</loc>", sitemap))
+    if len(set(GUIDE_IDS)) != len(GUIDE_IDS) or not set(GUIDE_IDS).issubset(PAGES):
+        errors.append("Duplicate or unknown guide ID")
+    for lang in LOCALES:
+        if len({url_for(lang, pid) for pid in PAGES}) != len(PAGES):
+            errors.append("%s: duplicate page route" % lang)
+        for pid in GUIDE_IDS:
+            if pid not in PAGES:
+                continue
+            route = url_for(lang, pid)
+            if lang == "en" or exists(lang, pid):
+                if locations[SITE + route] != 1:
+                    errors.append("Missing or duplicate guide in sitemap: " + route)
     for lang, path in metadata_pages():
         s = read(path)
         if put_metadata(s, lang) != s:
@@ -559,9 +580,6 @@ def main():
         changed += build_english(path, pid)
     for path in LEGAL:
         changed += build_english(path, None)
-    for path in ENGLISH_GUIDES:
-        p = file_for(path)
-        changed += write(p, put_metadata(read(p), "en"))
     changed += build_404()
     changed += build_sitemap()
     stamp_sources()

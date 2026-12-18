@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="hu"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Claude-adatexport megnyitása és a beszélgetések keresése</title>
+<meta name="description" content="Kérd le a fiókod adatait, bontsd ki külön a ZIP-fájlokat, és nézd meg, mit tehetsz, ha hiányzik egy fájl vagy az értesítő e-mail.">
+<link rel="canonical" href="https://chat-downloader.com/hu/claude-adatexport-megnyitasa/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-datenexport-oeffnen/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/ouvrir-export-donnees-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/abrir-datos-exportados-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/aprire-dati-esportati-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/abrir-dados-exportados-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-gegevensexport-openen/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/oppna-dataexport-claude/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/apne-dataeksport-fra-claude/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/aabn-dataeksport-fra-claude/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/avaa-claude-vientitiedosto/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/otwieranie-eksportu-danych-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/otevreni-exportu-dat-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/otvorenie-exportu-udajov-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-adatexport-megnyitasa/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/deschidere-export-date-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-veri-arsivini-acma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/how-to-open-claude-data-export/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/how-to-open-claude-data-export/">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="A Claude-adatexport megnyitása és a beszélgetések keresése">
+<meta property="og:description" content="Kérd le a fiókod adatait, bontsd ki külön a ZIP-fájlokat, és nézd meg, mit tehetsz, ha hiányzik egy fájl vagy az értesítő e-mail.">
+<meta property="og:url" content="https://chat-downloader.com/hu/claude-adatexport-megnyitasa/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/hu/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Csevegések és projektek exportálása · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Claude-adatexport megnyitása és a beszélgetések keresése">
+<meta name="twitter:description" content="Kérd le a fiókod adatait, bontsd ki külön a ZIP-fájlokat, és nézd meg, mit tehetsz, ha hiányzik egy fájl vagy az értesítő e-mail.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/hu/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Csevegések és projektek exportálása · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A Claude-adatexport megnyitása és a beszélgetések keresése","description":"Kérd le a fiókod adatait, bontsd ki külön a ZIP-fájlokat, és nézd meg, mit tehetsz, ha hiányzik egy fájl vagy az értesítő e-mail.","inLanguage":"hu","articleSection":"Fiókok és adatvédelem","mainEntityOfPage":"https://chat-downloader.com/hu/claude-adatexport-megnyitasa/","url":"https://chat-downloader.com/hu/claude-adatexport-megnyitasa/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/hu/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/hu/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/hu/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Meddig marad érvényes a Claude export link?","acceptedAnswer":{"@type":"Answer","text":"Az Anthropic a létrehozástól számított 24 órán át adja meg a linket, és azt mondja, hogy csak egyszer működhet. Töltse le azonnal az összes elérhető részt. A mentett fájlokat később is megtekintheti."}},{"@type":"Question","name":"Miért kaptam egynél több ZIP fájlt?","acceptedAnswer":{"@type":"Answer","text":"Néhány újabb beszélgetés vagy egy nagyméretű műterméklista részei külön érkezhetnek. Tartsa meg az összes részt, és csomagolja ki mindegyiket a saját könyvtárába, még akkor is, ha a benne lévő fájlnevek azonosnak tűnnek."}},{"@type":"Question","name":"Mi van, ha az export link lejárt?","acceptedAnswer":{"@type":"Answer","text":"Aktív személyes fiók esetén ismételje meg az exportálási kérést. Ha az e-mail azért érkezett, mert egy személyes fiók bezárt, az Anthropic azt mondja, hogy nem ismételheti meg a kérést. Azonnal vegye fel a kapcsolatot az ügyfélszolgálattal, amíg még lehetséges a segítségnyújtás."}},{"@type":"Question","name":"Miért nem nyílik meg a ZIP fájl?","acceptedAnswer":{"@type":"Answer","text":"Erősítse meg a letöltés befejezését, és ellenőrizze, hogy van-e hely a kicsomagolt fájloknak. Próbáljon meg egy másolatot kicsomagolni az operációs rendszer beépített ZIP segédprogramjával. Őrizze meg az eredetit, és jegyezze fel a hibaüzeneteket."}},{"@type":"Question","name":"Fel kell töltenem az exportált fájlt egy JSON-megjelenítőbe?","acceptedAnswer":{"@type":"Answer","text":"Nem. Egy asztali szövegszerkesztő meg tudja nyitni a JSON-t, és egy helyi mappakereséssel több fájlban is találhat egyező szöveget. Az archívum tartalmazhat egymással nem összefüggő személyes beszélgetéseket, ezért tartsa távol a nyilvános konverziós oldalaktól."}},{"@type":"Question","name":"Miért jelenik meg ugyanaz a kifejezés többször is?","acceptedAnswer":{"@type":"Answer","text":"Egy válasz idézhet egy promptot, vagy több vázlat is újra felhasználhatja ugyanazt a szövegrészt. Ellenőrizze a környező rekordokat és forrásútvonalakat, mielőtt az egyezéseket külön beszélgetésekként számolná."}},{"@type":"Question","name":"Használhatom a ZIP-et a csevegéseim áthelyezéséhez egy másik fiókba?","acceptedAnswer":{"@type":"Answer","text":"Claude nem biztosít személyes fiók importálást ezekhez az archívumokhoz. Ha egy adott munkát máshol kell folytatnod, a fiókátviteli útmutató elmagyarázza, hogy mit vihetsz át."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kezdőlap","item":"https://chat-downloader.com/hu/"},{"@type":"ListItem","position":2,"name":"Útmutatók","item":"https://chat-downloader.com/hu/utmutatok/"},{"@type":"ListItem","position":3,"name":"A Claude-adatexport megnyitása és a beszélgetések keresése","item":"https://chat-downloader.com/hu/claude-adatexport-megnyitasa/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Ugrás a tartalomra</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/hu/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/hu/claude-chat-letoltese/">Letöltés</a><a href="/hu/hogyan-exportaljam-a-claude-chatet/">Exportálás</a><a href="/hu/osszes-claude-chat-exportalasa/">Összes chat</a><a href="/hu/formatumok/">Formátumok</a><a href="/hu/utmutatok/">Útmutatók</a><a href="/hu/#faq">GYIK</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=hu-how-to-open-claude-data-export" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Hozzáadás a Chrome-hoz</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=hu-how-to-open-claude-data-export" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Hozzáadás a Chrome-hoz</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Nyelv: Magyar"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Magyar</span><span class="lang-code" aria-hidden="true">hu</span></summary><ul><li><a href="/how-to-open-claude-data-export/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-datenexport-oeffnen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/ouvrir-export-donnees-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/abrir-datos-exportados-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/aprire-dati-esportati-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/abrir-dados-exportados-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-gegevensexport-openen/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/oppna-dataexport-claude/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/apne-dataeksport-fra-claude/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/aabn-dataeksport-fra-claude/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/avaa-claude-vientitiedosto/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/otwieranie-eksportu-danych-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/otevreni-exportu-dat-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/otvorenie-exportu-udajov-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-adatexport-megnyitasa/" hreflang="hu" lang="hu" aria-current="true">Magyar</a></li><li><a href="/ro/deschidere-export-date-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/how-to-open-claude-data-export/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-veri-arsivini-acma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/how-to-open-claude-data-export/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/how-to-open-claude-data-export/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/how-to-open-claude-data-export/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/how-to-open-claude-data-export/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/how-to-open-claude-data-export/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Navigációs útvonal" class="crumbs"><a href="/hu/">Kezdőlap</a> / <a href="/hu/utmutatok/">Útmutatók</a> / A Claude-adatexport megnyitása és a beszélgetések keresése</nav><main id="main"><article class="band prose">
+<p class="article-meta">Frissítve <time datetime="2026-12-18">2026. december</time> · Fiókok és adatvédelem · 9 perc olvasás</p>
+<h1 class="page-h1">A Claude-adatexport megnyitása és a beszélgetések keresése</h1>
+<p class="lead">Töltsd le Claude export e-mailjéből az összes ZIP fájlt, és csomagold ki mindegyiket a saját mappádba. Nyisd meg a kicsomagolt szöveget vagy JSON fájlokat egy asztali szerkesztőben, és keress rá egy jellegzetes kifejezésre a beszélgetésből. Tartsd meg az eredeti ZIP fájlokat érintetlenül, hogy újrakezdhesd, ha a fájlok összekeverednének.</p>
+<aside aria-label="Pik 1.24.1 az asztali Chrome-hoz" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 az asztali Chrome-hoz</strong><span>A Download Claude conversations 1.16.2-es verzióját használod? Az útmutatóban szereplő egyes funkciókhoz újabb verzió szükséges. A verziószámot a Chrome Bővítmények → Bővítmények kezelése menüpontjában nézheted meg.</span></div></aside>
+<nav aria-label="Ezen az oldalon" class="toc"><p>Ezen az oldalon</p><ol><li><a href="#request-your-official-claude-data-export">Kérd a hivatalos Claude adatexportodat</a></li><li><a href="#if-the-claude-export-email-hasn-t-arrived">Ha a Claude export e-mail nem érkezett meg</a></li><li><a href="#find-the-zip-files-on-your-computer">Keresd meg a ZIP fájlokat a számítógépeden</a></li><li><a href="#extract-each-archive-into-a-separate-folder">Csomagolja ki az egyes archívumokat egy külön mappába.</a></li><li><a href="#what-to-do-if-you-already-overwrote-a-file">Mi a teendő, ha már felülírt egy fájlt?</a></li><li><a href="#understand-what-you-re-looking-at">Értsd meg, mit nézel</a></li><li><a href="#search-a-large-export-locally">Nagy exportálás keresése helyben</a></li><li><a href="#a-hypothetical-example-of-finding-one-reply">Egy hipotetikus példa egyetlen válasz megtalálására</a></li><li><a href="#check-for-missing-chats-files-and-artifacts">Hiányzó csevegések, fájlok és műtermékek ellenőrzése</a></li><li><a href="#faq">Claude adatexport GYIK</a></li></ol></nav>
+<h2 id="request-your-official-claude-data-export">Kérd a hivatalos Claude adatexportodat</h2>
+<p>Egyéni Claude fiókon használd a webes alkalmazást vagy a Claude Desktopot az adataid igényléséhez. Ha már megvan az e-mail, folytasd a fájlok letöltését. A link lejárhat, mielőtt elolvasnád az archívumot.</p>
+<ol>
+<li>Nyisd meg a Claude-ot, és ellenőrizd, hogy melyik fiókot és szervezetet használod. Válaszd ki azt, amelyik a szükséges beszélgetéseket tartalmazza.</li>
+<li>Nyisd meg a <strong lang="en">Settings</strong> → <strong lang="en">Privacy</strong> menüpontot, és válaszd a <strong lang="en">Export data</strong> lehetőséget.</li>
+<li>Ellenőrizd a fiókhoz társított e-mail címet. Hagyj időt Claude-nak a letöltés előkészítésére.</li>
+<li>Jelentkezz be ugyanabba a Claude fiókba a böngészőben, amelyet a letöltéshez fogsz használni.</li>
+<li>Nyisd meg az export e-mailt, és ellenőrizd, hogy hány letöltés érhető el. Ments el mindent, amíg a linkek érvényesek.</li>
+</ol>
+<p>Az <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Anthropic adatexportálási utasításai</a> szerint a letöltési link a létrehozást követő 24 óra elteltével lejár, és csak egyszer működhet. Az óra a link létrehozásával indul. Az e-mail későbbi megnyitása lényegesen kevesebb időt hagyhat.</p>
+<p>Ezt az exportálást nem indíthatod el Claude iOS vagy Android alkalmazásából. Csapat és Vállalati csomagokban a szervezet tulajdonosa engedélyezheti a személyes exportálásokat a tagok számára. Az elsődleges tulajdonosoknak külön szervezeti szintű exportálási folyamatuk van. Ha csak a saját csevegéseidre van szükséged, ellenőrizd a hatókört, mielőtt bármilyen szervezeti adatot kérnél.</p>
+<h2 id="if-the-claude-export-email-hasn-t-arrived">Ha a Claude export e-mail nem érkezett meg</h2>
+<p>Először ellenőrizd, hogy melyik postafiók tartozik az exportálást kérő fiókhoz. Ha az egyik címed munkahelyi, a másikat személyes csevegésekre használsz, akkor a második példány kérése előtt nézd meg a Claude fiókod adatait.</p>
+<p>Keresés az összes levélben a <strong>Claude</strong>, <strong>Anthropic</strong> és <strong>export</strong> kifejezésekre, a kérés napjától kezdve. Próbálja ki külön-külön az egyes kifejezéseket. Ellenőrizze a spam, a levélszemét, a szűrt mappák és az automatizált üzeneteket archiváló beérkezett üzenetek szabályait. Felügyelt postaláda esetén kérdezze meg a levelezési rendszergazdáját, hogy visszatartottak-e egy üzenetet felülvizsgálatra.</p>
+<p>Ha a bejelentkezéssel is problémái vannak, használja az <a href="https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account">Anthropic bejelentkezési hibaelhárítási útmutatóját</a>. A bejelentkezési e-mail és az adatexportálási e-mail különböző célokat szolgál. Az egyik megtalálása nem jelenti azt, hogy a másik megérkezett.</p>
+<p>Ha az e-mail soha nem jelenik meg, használja a <a href="https://support.claude.com/en/articles/9015913-how-to-get-support">Claude támogatást</a>. Adja meg a kérés hozzávetőleges időpontját, az időzónáját, a fiók típusát és az esetlegesen látott hibákat. Tartsa titokban a letöltési linket és az archívum tartalmát.</p>
+<h2 id="find-the-zip-files-on-your-computer">Keresd meg a ZIP fájlokat a számítógépeden</h2>
+<p>Nyisd meg a böngésző letöltési listáját, és keresd meg az e-mail használatának időpontjából származó bejegyzéseket. Válaszd a letöltés megjelenítését a Finderben vagy a Fájlkezelőben. Ez különösen hasznos, ha a böngésző a fájlokat a szokásos Letöltések mappától eltérő helyre menti.</p>
+<p>Ellenőrizd, hogy minden letöltés befejeződött-e. A sikertelen átvitel vagy a méretben folyamatosan növekvő fájl nem alkalmas kibontásra. Ha több hasonló fájlnevet látsz, hasonlítsd össze őket az e-mailben felajánlott letöltésekkel. A böngésző által a fájlnévhez hozzáadott szám csak a helyi fájlok megkülönböztetésére szolgál. Nem mondja meg, hogy melyik rész tartalmazza a legújabb csevegéseket.</p>
+<p>Ha Macen használtad a Safarit, előfordulhat, hogy egy már váró mappa vár rád. <a href="https://support.apple.com/guide/safari/sfri40598/mac">Az Apple Safari letöltési útmutatója</a> elmagyarázza, hogy a Safari a letöltés után ki tudja csomagolni a ZIP fájlokat. Nézd meg a letöltési idő körül létrehozott elemeket, mielőtt újra használnád a potenciálisan egyszer használatos hivatkozást.</p>
+<h2 id="extract-each-archive-into-a-separate-folder">Csomagolja ki az egyes archívumokat egy külön mappába.</h2>
+<p>Válasszon egy privát helyet a számítógépén. Offline áttekintéshez használjon egy olyan mappát, amely kívül esik azokon a könyvtárakon, amelyek automatikusan szinkronizálódnak a felhőalapú tárhellyel. Hozzon létre egy mappát ehhez az exportáláshoz, majd állítson be külön célhelyet minden egyes részhez.</p>
+<p>Használhatja például a következő neveket. Ezeket a mappákat Ön hozza létre.</p>
+<table>
+<thead>
+<tr>
+<th>Mappa</th>
+<th>Mit kell ott tárolni?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eredeti fájlok</td>
+<td>A letöltött ZIP fájlok, változatlanul</td>
+</tr>
+<tr>
+<td>Áttekintés/1. rész</td>
+<td>Az első archívum tartalma</td>
+</tr>
+<tr>
+<td>Áttekintés/2. rész</td>
+<td>A második archívum tartalma, ha van ilyen</td>
+</tr>
+<tr>
+<td>Jegyzetek</td>
+<td>Rövid részletek és saját megállapítások</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Windows</strong> rendszeren kattintson jobb gombbal az első ZIP fájlra a Fájlkezelőben, válassza az <strong>Összes kibontása…</strong> lehetőséget, és jelölje ki az üres 1. rész mappát célhelyként. Ismételje meg ezt minden fennmaradó archívumhoz más célhelyként. <a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/zip-and-unzip-files">A Microsoft ZIP utasításai</a> elmagyarázzák a kicsomagolási lehetőségeket.</p>
+<p><strong>Mac</strong> rendszeren másolja az első ZIP fájlt az üres 1. rész mappába, és kattintson duplán a másolatra a Finderben. Ismételje meg a 2. részben a következő ZIP fájllal. <a href="https://support.apple.com/guide/mac-help/zip-and-unzip-files-and-folders-on-mac-mchlp2528/mac">Az Apple ZIP fájlokra vonatkozó utasításai</a> elmagyarázzák, hogy a kicsomagolt elem az archívum mellett jelenik meg. Az érintetlen másolatokat tartsa az Eredeti fájlokban.</p>
+<p>Az Anthropic figyelmeztet, hogy <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">az újabb csevegések és a nagyméretű műterméklisták feloszthatók ZIP fájlok között</a>. A különböző részek tartalmazhatnak azonos nevű fájlokat. Ha mindent egy könyvtárba csomagol ki, az egyik rekordkészletet egy másikkal helyettesítheti.</p>
+<h2 id="what-to-do-if-you-already-overwrote-a-file">Mi a teendő, ha már felülírt egy fájlt?</h2>
+<p>Ha a számítógép megkérdezi, hogy felülír-e egy meglévő fájlt, szakítsa meg a kicsomagolást, és válasszon egy új üres célhelyet. Az <strong lang="en">Skip</strong> kiválasztása részleges gyűjteményt is eredményezhet, mivel a bejövő fájl kimarad.</p>
+<p>Ha már elfogadtál egy cserefájlt, tedd félre az egyesített mappát. Térj vissza az eredeti ZIP fájlokhoz, és csomagold ki mindegyiket egy új mappába. Hasonlítsd össze az azonos nevű fájlokat a különálló helyükön. Most már mindkettőben kereshetsz, és ellenőrizheted, hogy melyik beszélgetéseket tartalmazza.</p>
+<p>Ha magukat a ZIP fájlokat felülírtad, keress egy második mentési helyet a böngésző letöltési listájában, és keress korábbi másolatokat a saját biztonsági mentéseidben. Lejárt linkkel rendelkező aktív fiók esetén kérj friss exportálást. Ez tükrözi az új kéréshez elérhető adatokat, ezért őrizd meg a még meglévő régebbi másolatokat.</p>
+<h2 id="understand-what-you-re-looking-at">Értsd meg, mit nézel</h2>
+<p>Kezdd a kicsomagolt mappák böngészésével. Nézd meg a fájlkiterjesztéseket és -méreteket. A pontos nevek és elrendezés változhat, ezért a tartalom alapján döntsd el, mely fájlok relevánsak. Egy nagy fájl sok beszélgetést tartalmazhat, míg egy másik fiókadatokat vagy linkek listáját tartalmazhatja.</p>
+<p>Ha találsz egy <strong lang="en">.json</strong> fájlt, nyisd meg egy helyi szövegszerkesztővel. A JSON elnevezett mezők, értékek, objektumok és listák segítségével ábrázolja az információkat. A kapcsos zárójelek csoportosítják a mezőket egy objektummá. A szögletes zárójelek listákat zárnak magukba. Az idézőjelek közé tett szövegrész lehet mezőnév, üzenet, cím vagy más érték.</p>
+<p>Egy hosszú sorként megnyíló fájl továbbra is tökéletesen olvasható lehet szoftverek számára. Kapcsolja be a sortörést a szöveg láthatóvá tételéhez. Ha a fájl mérete kezelhető, készítsen működő másolatot, és használjon helyi JSON formázót. A Visual Studio Code-ban kattintson jobb gombbal a fájlra, és válassza a <strong>Dokumentum formázása</strong> lehetőséget a behúzás hozzáadásához, a <a href="https://code.visualstudio.com/docs/languages/json">Microsoft JSON szerkesztési útmutatójában</a> leírtak szerint.</p>
+<p>Egyetlen Claude-beszélgetés különálló <a href="/hu/formatumok/json/">JSON exportálása</a> szűkebb hatókörű. Ne feltételezze, hogy a fájlnevek vagy mezőnevek megegyeznek a hivatalos fiókarchívummal.</p>
+<h2 id="search-a-large-export-locally">Nagy exportálás keresése helyben</h2>
+<p>Egyetlen kis fájl esetén nyissa meg a Keresés funkciót a Ctrl+F billentyűkombinációval Windows rendszeren vagy a Command+F billentyűkombinációval Mac gépen. Sok fájl esetében a szülőmappában kell keresni, hogy minden kibontott részt lefedjen. Ezt egy olyan asztali szerkesztővel teheti meg, amely támogatja a fájlok közötti keresést.</p>
+<p>Íme egy helyi munkafolyamat a Visual Studio Code asztali verziójával.</p>
+<ol>
+<li>Nyissa meg az összes kibontott részt tartalmazó <strong>Review</strong> mappát. Az Eredeti fájlokat és a Megjegyzéseket hagyja a mappán kívül, hogy elkerülje a saját másolatainak számlálását.</li>
+<li>Ha a szerkesztő megkérdezi, hogy megbízik-e a mappában, tartsa <a href="https://code.visualstudio.com/docs/editing/workspaces/workspace-trust">Korlátozott módban</a>. Az adatok olvasásához nincs szükség szkriptekre vagy projektfeladatokra. Offline áttekintéshez csatlakozzon le a hálózatról, és kerülje a fájlt feldolgozó felhőeszközöket vagy bővítményeket.</li>
+<li>Nyomja meg a Ctrl+Shift+F billentyűkombinációt Windows vagy Linux rendszeren, vagy a Command+Shift+F billentyűkombinációt Mac gépen. Írjon be egy jellegzetes szót, amelyre emlékszik. Kezdje a normál szöveges kereséssel, és hagyja kikapcsolva a reguláris kifejezéseket.</li>
+<li>Bontsa ki az egyes fájlnevek alatti találatokat. Ellenőrizd a mappa elérési útját, mivel az 1. részben található fájl neve megegyezhet a 2. részben található fájl nevével.</li>
+<li>Nyiss meg egy ígéretes találatot, és olvasd el a környező mezőket. Keresd a témát, a beszélőt vagy a dátumot azonosító közeli szöveget. Ellenőrizd, hogyan vannak csoportosítva a rekordok, mielőtt a szomszédos sorokat egyetlen beszélgetésként kezelnéd.</li>
+</ol>
+<p><a href="https://code.visualstudio.com/docs/editing/codebasics#_search-across-files">A Microsoft keresési dokumentációja</a> elmagyarázza, hogyan tekintheted meg a találatokat egy mappában. Ha a szerkesztő nehezen boldogul egy nagyon nagy fájllal, keress a mappában, mielőtt megnyitod a fájlt, vagy megpróbálod formázni a teljes dokumentumot. Egy nagy szövegfájlokhoz készült helyi megjelenítő segíthet, ha a szerkesztő nem hajlandó megnyitni.</p>
+<h2 id="a-hypothetical-example-of-finding-one-reply">Egy hipotetikus példa egyetlen válasz megtalálására</h2>
+<p>Képzeld el, hogy meg kell erősítened, melyik ösvényjelzőt javasolta egy önkéntes egy nyomtatott térképhez. Emlékszel a <em>Sorrel Bend</em> névre, de elfelejtetted a beszélgetés címét. A következő JSON egy kitalált példa. A mezőnevek és a struktúra kizárólag a keresési eredmény olvasásának szemléltetésére lettek kitalálva.</p>
+<pre dir="ltr"><code class="language-json">{
+  "topic": "Spring trail map",
+  "notes": [
+    "Should we meet near Sorrel Bend?",
+    "Use the blue marker at the footbridge.",
+    "Correction — the footbridge marker is green."
+  ]
+}
+</code></pre>
+<p>Először keress rá a <strong>Sorrel</strong> kifejezésre. Ez a példa megfelelő részéhez vezet, még akkor is, ha nem vagy biztos a szóközökben vagy az írásjelekben. Olvasd el a környező bejegyzéseket. Ha megállsz a jelző első említésénél, rossz színt kapnál.</p>
+<p>Ezután keress rá a <strong>footbridge</strong> kifejezésre az összes részen. Keress egy későbbi javítást vagy egy másik sétaútvonalat, amely ugyanazt a találkozási pontot használja. A saját exportodban használd fel a ténylegesen jelenlévő dátumokat, beszélgetésazonosítókat vagy beszélői adatokat annak megerősítésére, hogy a bejegyzések összetartoznak.</p>
+<p>Mentsd el a megerősített részletet a Jegyzetek programba a forrásmappával és fájlnévvel együtt. Amikor újra átgondolod a döntést, újra megnyithatod azt a fájlt anélkül, hogy újra át kellene rendezned az összes találatot.</p>
+<h2 id="check-for-missing-chats-files-and-artifacts">Hiányzó csevegések, fájlok és műtermékek ellenőrzése</h2>
+<p>Ha egy nemrégiben lezajlott csevegés hiányzik, ellenőrizd, hogy minden ZIP fájlt kicsomagoltál-e. Keresd meg a címet és egy megkülönböztető szót az üzenetből külön keresésekben. Töröld a fájlnév-korlátozásokat a szerkesztőben. Ha egy beszélgetés az exportálás kérése után folytatódott, hasonlítsd össze a legújabb üzeneteket az élő csevegéssel.</p>
+<p>Az Anthropic <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">exportálási lefedettségi megjegyzései</a> számos további hiányosságot magyaráznak el. Az eredetileg feltöltött fájlok ki vannak zárva. Néhány újabb csevegés rövidített eszköztalálatokat tartalmazhat. A műterméklista olyan elemekre mutathat, amelyekhez továbbra is aktív, hozzáféréssel rendelkező fiók szükséges. Ha egy műtermék fontos, nyisd meg, amíg hozzáférsz, és ments el egy külön másolatot, ha van rá lehetőség.</p>
+<p>Miután megtaláltad, amit kerestél, ellenőrizd, hogy a mentett részletek önmagukban is értelmesek-e. A fiókszintű archívumokat tartsd titokban. A folyamatban lévő feljegyzésekért lásd a <a href="/hu/claude-beszelgetesek-biztonsagi-mentese/">Claude csevegések biztonsági mentésének útmutatóját</a>.</p>
+<h2 id="faq">Claude adatexport GYIK</h2>
+<h3>Meddig marad érvényes a Claude export link?</h3>
+<p>Az Anthropic a létrehozástól számított 24 órán át adja meg a linket, és azt mondja, hogy csak egyszer működhet. Töltse le azonnal az összes elérhető részt. A mentett fájlokat később is megtekintheti.</p>
+<h3>Miért kaptam egynél több ZIP fájlt?</h3>
+<p>Néhány újabb beszélgetés vagy egy nagyméretű műterméklista részei külön érkezhetnek. Tartsa meg az összes részt, és csomagolja ki mindegyiket a saját könyvtárába, még akkor is, ha a benne lévő fájlnevek azonosnak tűnnek.</p>
+<h3>Mi van, ha az export link lejárt?</h3>
+<p>Aktív személyes fiók esetén ismételje meg az exportálási kérést. Ha az e-mail azért érkezett, mert egy személyes fiók bezárt, az Anthropic azt mondja, hogy nem ismételheti meg a kérést. <a href="https://support.claude.com/en/articles/9015913-how-to-get-support">Azonnal vegye fel a kapcsolatot az ügyfélszolgálattal</a>, amíg még lehetséges a segítségnyújtás.</p>
+<h3>Miért nem nyílik meg a ZIP fájl?</h3>
+<p>Erősítse meg a letöltés befejezését, és ellenőrizze, hogy van-e hely a kicsomagolt fájloknak. Próbáljon meg egy másolatot kicsomagolni az operációs rendszer beépített ZIP segédprogramjával. Őrizze meg az eredetit, és jegyezze fel a hibaüzeneteket.</p>
+<h3>Fel kell töltenem az exportált fájlt egy JSON-megjelenítőbe?</h3>
+<p>Nem. Egy asztali szövegszerkesztő meg tudja nyitni a JSON-t, és egy helyi mappakereséssel több fájlban is találhat egyező szöveget. Az archívum tartalmazhat egymással nem összefüggő személyes beszélgetéseket, ezért tartsa távol a nyilvános konverziós oldalaktól.</p>
+<h3>Miért jelenik meg ugyanaz a kifejezés többször is?</h3>
+<p>Egy válasz idézhet egy promptot, vagy több vázlat is újra felhasználhatja ugyanazt a szövegrészt. Ellenőrizze a környező rekordokat és forrásútvonalakat, mielőtt az egyezéseket külön beszélgetésekként számolná.</p>
+<h3>Használhatom a ZIP-et a csevegéseim áthelyezéséhez egy másik fiókba?</h3>
+<p>Claude nem biztosít személyes fiók importálást ezekhez az archívumokhoz. Ha egy adott munkát máshol kell folytatnod, a <a href="/hu/claude-beszelgetesek-atvitele-masik-fiokba/">fiókátviteli útmutató</a> elmagyarázza, hogy mit vihetsz át.</p>
+<aside aria-label="Kapcsolódó útmutatók" class="next"><p class="kicker">Kapcsolódó útmutatók</p><ul><li><a href="/hu/claude-beszelgetesek-atvitele-masik-fiokba/">Átvihetők a Claude-beszélgetések másik fiókba?</a></li><li><a href="/hu/claude-export-korlatok-pik-free-pro/">A Claude-export korlátai a Pik Free és a Pik Pro csomagban</a></li></ul><a href="/hu/utmutatok/">Az összes Pik-útmutató →</a></aside>
+</article></main>
+<section aria-label="Telepítés" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Mentsd el a következő Claude-beszélgetésedet a Pik segítségével</h2>
+<p>Válaszd ki a szükséges válaszokat, és mentsd őket a Chrome-ban PDF, Markdown, JSON, szöveg, CSV, XML vagy PNG formátumban.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=hu-how-to-open-claude-data-export" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Hozzáadás a Chrome-hoz</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/hu/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Chrome-bővítmény Claude.ai-chatek letöltéséhez PDF, Markdown, JSON, egyszerű szöveg, CSV, XML vagy PNG formátumban.</p>
+    </div>
+    <div>
+      <h2>Telepítés</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=hu-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome-bővítmény</a>
+    </div>
+    <div>
+      <h2>Termék</h2>
+      <a href="/hu/funkciok/">Funkciók</a>
+      <a href="/hu/formatumok/">Formátumok</a>
+      <a href="/hu/osszes-claude-chat-exportalasa/">Összes chat exportálása</a>
+      <a href="/hu/hogyan-mukodik/">Hogyan működik</a>
+    </div>
+    <div>
+      <h2>Útmutatók</h2>
+      <a href="/hu/utmutatok/">Az összes Pik-útmutató</a>
+      <a href="/hu/claude-chat-letoltese/">Claude-chat letöltése</a>
+      <a href="/hu/hogyan-exportaljam-a-claude-chatet/">Hogyan exportáljam a Claude-chatet?</a>
+      <a href="/hu/claude-chat-exportalasa/">Claude-chat exportálása</a>
+      <a href="/hu/claude-beszelgetes-kinyero/">Claude-beszélgetés kinyerő</a>
+      <a href="/hu/claude-code-beszelgetes-exportalasa/">Claude Code-beszélgetés exportálása</a>
+      <a href="/hu/claude-chat-pdf-ben/">Claude-chat PDF-ben</a>
+      <a href="/hu/claude-chat-exportalasa-pdf-be/">Claude-chat exportálása PDF-be</a>
+      <a href="/hu/claude-desktop-chat-exportalasa/">Claude Desktop-chat exportálása</a>
+      <a href="/hu/claude-beszelgetes-exportalasa/">Claude-beszélgetés exportálása</a>
+      <a href="/hu/claude-beszelgetes-mentese/">Claude-beszélgetés mentése</a>
+      <a href="/hu/claude-beszelgetes-letoltese/">Claude-beszélgetés letöltése</a>
+    </div>
+    <div>
+      <h2>Jogi információk</h2>
+      <a href="/hu/rolunk/">Rólunk</a>
+      <a href="/hu/rolunk/#contact">Kapcsolat</a>
+      <a href="/privacy/" hreflang="en">Adatvédelem (angolul)</a>
+      <a href="/terms/" hreflang="en">Felhasználási feltételek (angolul)</a>
+      <a href="/refund/" hreflang="en">Visszatérítés (angolul)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Minden jog fenntartva.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Adatvédelmi irányelvek (angolul)</a>
+      <a href="/terms/" hreflang="en">Felhasználási feltételek (angolul)</a>
+      <a href="/refund/" hreflang="en">Visszatérítés (angolul)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/how-to-open-claude-data-export/" hreflang="en" lang="en">English</a> <a href="/de/claude-datenexport-oeffnen/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/ouvrir-export-donnees-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/abrir-datos-exportados-claude/" hreflang="es" lang="es">Español</a> <a href="/it/aprire-dati-esportati-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/abrir-dados-exportados-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-gegevensexport-openen/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/oppna-dataexport-claude/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/apne-dataeksport-fra-claude/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/aabn-dataeksport-fra-claude/" hreflang="da" lang="da">Dansk</a> <a href="/fi/avaa-claude-vientitiedosto/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/otwieranie-eksportu-danych-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/otevreni-exportu-dat-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/otvorenie-exportu-udajov-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-adatexport-megnyitasa/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/deschidere-export-date-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/how-to-open-claude-data-export/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-veri-arsivini-acma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/how-to-open-claude-data-export/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/how-to-open-claude-data-export/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/how-to-open-claude-data-export/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/how-to-open-claude-data-export/" hreflang="he" lang="he">עברית</a> <a href="/ar/how-to-open-claude-data-export/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">A Google Drive-ra történő biztonsági mentés választható. A Pik független Chrome-bővítmény. A Claude az Anthropic, PBC védjegye. Támogatás: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

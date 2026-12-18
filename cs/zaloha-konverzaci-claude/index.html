@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak zálohovat konverzace v Claude a ověřit obsah archivu</title>
+<meta name="description" content="Vyberte si archiv ZIP, export dat účtu nebo ruční zálohu na Disk Google a zkontrolujte poslední zprávy, nahrané soubory a odkazy.">
+<link rel="canonical" href="https://chat-downloader.com/cs/zaloha-konverzaci-claude/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/backup-claude-chats/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-sichern/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/sauvegarder-chats-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/copia-seguridad-chats-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/backup-chat-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/backup-conversas-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/back-up-claude-chats/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/sakerhetskopiera-claude-chattar/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/sikkerhetskopiere-claude-samtaler/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/backup-af-claude-chats/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-keskustelujen-varmuuskopiointi/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/kopia-zapasowa-rozmow-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/zaloha-konverzaci-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/zaloha-konverzacii-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-beszelgetesek-biztonsagi-mentese/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/copie-de-siguranta-conversatii-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/backup-claude-chats/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbet-yedekleme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/backup-claude-chats/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/backup-claude-chats/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/backup-claude-chats/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/backup-claude-chats/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/backup-claude-chats/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/backup-claude-chats/">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Jak zálohovat konverzace v Claude a ověřit obsah archivu">
+<meta property="og:description" content="Vyberte si archiv ZIP, export dat účtu nebo ruční zálohu na Disk Google a zkontrolujte poslední zprávy, nahrané soubory a odkazy.">
+<meta property="og:url" content="https://chat-downloader.com/cs/zaloha-konverzaci-claude/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/cs/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Exportujte chaty a projekty · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jak zálohovat konverzace v Claude a ověřit obsah archivu">
+<meta name="twitter:description" content="Vyberte si archiv ZIP, export dat účtu nebo ruční zálohu na Disk Google a zkontrolujte poslední zprávy, nahrané soubory a odkazy.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/cs/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Exportujte chaty a projekty · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Jak zálohovat konverzace v Claude a ověřit obsah archivu","description":"Vyberte si archiv ZIP, export dat účtu nebo ruční zálohu na Disk Google a zkontrolujte poslední zprávy, nahrané soubory a odkazy.","inLanguage":"cs","articleSection":"Projekty a zálohy","mainEntityOfPage":"https://chat-downloader.com/cs/zaloha-konverzaci-claude/","url":"https://chat-downloader.com/cs/zaloha-konverzaci-claude/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/cs/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/cs/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/cs/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mohu zálohovat chaty Claude bez rozšíření?","acceptedAnswer":{"@type":"Answer","text":"Ano. Použijte export dat z účtu Claude na webu nebo na počítači. Stáhněte si všechny dostupné části z e-mailu a uložte si důležité originální nahrané soubory a artefakty odděleně."}},{"@type":"Question","name":"Mohu naplánovat denní zálohu všech chatů Claude?","acceptedAnswer":{"@type":"Answer","text":"Pik plánuje instrukce a soubory projektu. Chcete-li obnovit přepisy chatů na Disku, vyberte ručně Full backup with chats. Po každém spuštění zkontrolujte nedávnou konverzaci."}},{"@type":"Question","name":"Proč se možnost Exportovat vše změnila na Exportovat vybrané?","acceptedAnswer":{"@type":"Answer","text":"Je zaškrtnut alespoň jeden řádek. Zrušte výběr včetně všech skrytých řádků a poté odeberte filtry vyhledávání a složek, pokud chcete všechny dostupné konverzace."}},{"@type":"Question","name":"Mohu uložit pouze chaty, které se změnily od mého posledního ZIP archivu?","acceptedAnswer":{"@type":"Answer","text":"V Knihovně vyberte New / Updated a před exportem zkontrolujte seznam. Ponechte si také starší ZIP soubor. Nové stažení zahrnuje konverzace v této dávce a předchozí značky exportu mohou odrážet jiné druhy exportů."}},{"@type":"Question","name":"Odstraní smazání chatu v aplikaci Claude kopii z Disku?","acceptedAnswer":{"@type":"Answer","text":"Pik uchovává dříve zálohované soubory, když chat zmizí ze seznamu konverzací v aplikaci Claude. Než se na ně spolehnete, zkontrolujte jejich skutečný obsah na Disku. Zachovaná kopie může být starší než finální úpravy."}},{"@type":"Question","name":"Proč nemohu najít ZIP soubor po exportu jedné konverzace?","acceptedAnswer":{"@type":"Answer","text":"Jednotlivé konverzace lze stáhnout přímo ve zvoleném formátu. Zkontrolujte, zda se jedná o samostatný soubor. Pokud jste v knihovně povolili export jednotlivých textů Copy instead of download, zkontrolujte schránku nebo použijte This chat → Download k uložení souboru."}},{"@type":"Question","name":"Může záloha obnovit smazanou konverzaci v aplikaci Claude?","acceptedAnswer":{"@type":"Answer","text":"Můžete si přečíst dříve uložený přepis a jeho obsah použít v nové konverzaci. Archiv neobnoví smazané vlákno na postranním panelu v aplikaci Claude. Pokud záloha předchází poslední výměně konverzací, bude i tato výměna chybět."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Domů","item":"https://chat-downloader.com/cs/"},{"@type":"ListItem","position":2,"name":"Návody","item":"https://chat-downloader.com/cs/navody/"},{"@type":"ListItem","position":3,"name":"Jak zálohovat konverzace v Claude a ověřit obsah archivu","item":"https://chat-downloader.com/cs/zaloha-konverzaci-claude/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Přejít na obsah</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/cs/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/cs/jak-stahnout-chat-claude/">Stažení</a><a href="/cs/jak-exportovat-chat-claude/">Export</a><a href="/cs/export-vsech-chatu-claude/">Všechny chaty</a><a href="/cs/formaty/">Formáty</a><a href="/cs/navody/">Návody</a><a href="/cs/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-backup-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Přidat do Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-backup-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Přidat do Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Jazyk: Čeština"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Čeština</span><span class="lang-code" aria-hidden="true">cs</span></summary><ul><li><a href="/backup-claude-chats/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-sichern/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/sauvegarder-chats-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/copia-seguridad-chats-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/backup-chat-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/backup-conversas-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/back-up-claude-chats/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/sakerhetskopiera-claude-chattar/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/sikkerhetskopiere-claude-samtaler/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/backup-af-claude-chats/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-keskustelujen-varmuuskopiointi/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/kopia-zapasowa-rozmow-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/zaloha-konverzaci-claude/" hreflang="cs" lang="cs" aria-current="true">Čeština</a></li><li><a href="/sk/zaloha-konverzacii-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-beszelgetesek-biztonsagi-mentese/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/copie-de-siguranta-conversatii-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/backup-claude-chats/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbet-yedekleme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/backup-claude-chats/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/backup-claude-chats/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/backup-claude-chats/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/backup-claude-chats/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/backup-claude-chats/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Drobečková navigace" class="crumbs"><a href="/cs/">Domů</a> / <a href="/cs/navody/">Návody</a> / Jak zálohovat konverzace v Claude a ověřit obsah archivu</nav><main id="main"><article class="band prose">
+<p class="article-meta">Aktualizováno <time datetime="2026-12-18">prosinec 2026</time> · Projekty a zálohy · Doba čtení 9 min</p>
+<h1 class="page-h1">Jak zálohovat konverzace v Claude a ověřit obsah archivu</h1>
+<p class="lead">Chcete-li zálohovat chaty Claude, vyžádejte si data svého účtu v <strong lang="en">Settings → Privacy → Export data</strong>, stáhněte si konverzace jako lokální ZIP soubor z knihovny Pik nebo spusťte <strong lang="en">Full backup with chats</strong> v panelu Disk Google Pik. Každá metoda vám poskytne jiný archiv. Všechny tři vyžadují ruční krok k zachycení chatů.</p>
+<aside aria-label="Pik 1.24.1 pro Chrome v počítači" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 pro Chrome v počítači</strong><span>Používáte Download Claude conversations 1.16.2? Některé funkce v tomto návodu vyžadují novější verzi. Verzi si v Chromu ověříte v nabídce Rozšíření → Spravovat rozšíření.</span></div></aside>
+<nav aria-label="Na této stránce" class="toc"><p>Na této stránce</p><ol><li><a href="#which-claude-chat-backup-should-you-use">Kterou zálohu chatu Claude byste měli použít?</a></li><li><a href="#request-your-claude-account-archive">Vyžádejte si archiv svého účtu Claude</a></li><li><a href="#save-original-files-and-artifacts-separately">Uložte původní soubory a artefakty odděleně</a></li><li><a href="#download-a-local-zip-of-claude-conversations">Stáhněte si lokální ZIP soubor konverzací Claude</a></li><li><a href="#back-up-regular-chats-to-google-drive">Zálohování běžných chatů na Disk Google</a></li><li><a href="#test-whether-you-can-recover-useful-work">Otestujte, zda můžete obnovit užitečnou práci</a></li><li><a href="#example-backup-before-changing-computers">Příklad zálohy před výměnou počítače</a></li><li><a href="#what-you-can-restore-from-a-chat-backup">Co můžete obnovit ze zálohy chatu</a></li><li><a href="#faq">Často kladené otázky k zálohování chatu Claude</a></li></ol></nav>
+<h2 id="which-claude-chat-backup-should-you-use">Kterou zálohu chatu Claude byste měli použít?</h2>
+<p>Začněte s úkolem, který chcete dokončit po uložení souborů. Vyhledání jednoho rozhodnutí, uchování dat účtu a uchování aktuální kopie na Disku vyžadují různé pracovní postupy.</p>
+<table>
+<thead>
+<tr>
+<th>Váš cíl</th>
+<th>Nejlepší výchozí bod</th>
+<th>Co očekávat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zachovat export účtu, který Claude poskytuje</td>
+<td>Claudeův <strong lang="en">Export data</strong></td>
+<td>E-mailový odkaz pro stažení vašich dat, případně ve více částech</td>
+</tr>
+<tr>
+<td>Čtení nebo vyhledávání konverzací v počítači</td>
+<td>Pik <strong lang="en">Library → Export All</strong></td>
+<td>Lokální ZIP soubor s jednotlivými přepisy při exportu více chatů</td>
+</tr>
+<tr>
+<td>Kopírování skupiny vybraných chatů</td>
+<td>Pik <strong lang="en">Library → Export Selected</strong></td>
+<td>Stahování omezené na váš výběr</td>
+</tr>
+<tr>
+<td>Aktualizace běžných chatů na Disku Google</td>
+<td>Pik <strong lang="en">Full backup with chats</strong></td>
+<td>Složka Dokumentů Google, souborů Markdown nebo obojího</td>
+</tr>
+<tr>
+<td>Zachovat jeden projekt s jeho referenčním materiálem</td>
+<td>Pik <strong lang="en">Download project</strong></td>
+<td>Jeden ZIP soubor s dostupnými pokyny, soubory projektu a chaty</td>
+</tr>
+</tbody>
+</table>
+<p>Pro účet, ke kterému se chystáte ztratit přístup, požádejte o Exportujte si účet, dokud se stále můžete přihlásit. Využijte čekací dobu k uložení kopií všech důležitých dokumentů a konverzací, které očekáváte, že si je budete znovu číst.</p>
+<h2 id="request-your-claude-account-archive">Vyžádejte si archiv svého účtu Claude</h2>
+<p>Claude nabízí vestavěný export dat pro jednotlivé uživatele. Můžete si o něj vyžádat prostřednictvím Claude na webu nebo desktopové aplikace. Mobilní aplikace export nenabízejí. Anthropic popisuje proces a omezení účtu ve svém <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">průvodci exportem dat Claude</a>.</p>
+<ol>
+<li>Otevřete účet, který chcete zálohovat. Zkontrolujte, zda na adresu, která je k němu připojena, stále můžete přijímat e-maily.</li>
+<li>Otevřete <strong lang="en">Settings</strong>, vyberte <strong lang="en">Privacy</strong> a klikněte na <strong lang="en">Export data</strong>.</li>
+<li>Sledujte doručenou poštu, zda vám nepřijde e-mail se stažením. Ponechte si přístup k účtu Claude, dokud nedokončíte stahování.</li>
+<li>Přihlaste se ke stejnému účtu a ihned použijte odkaz. Platnost souboru vyprší 24 hodin po jeho vytvoření a může fungovat pouze jednou.</li>
+<li>Uložte si každý nabízený ZIP soubor. Před extrakcí každé části přidělte vlastní prázdnou složku. Dvě části mohou obsahovat soubory se stejnými názvy a jejich společné extrahování může přepsat data.</li>
+</ol>
+<p>V tarifu Team nebo Enterprise může být nutné, aby vlastník povolil osobní exporty. Primární vlastník má samostatný <a href="https://support.claude.com/en/articles/13346720-export-your-organization-s-data">proces exportu organizace</a>.</p>
+<p>Vyhledejte v extrahovaných souborech charakteristickou frázi z nedávného chatu. Některé novější konverzace mohou dorazit v samostatném ZIP souboru a některé dlouhé výsledky nástrojů mohou být zkráceny. Pokud se zdá, že konverzace chybí, zkontrolujte všechny části před vyžádáním dalšího exportu.</p>
+<h2 id="save-original-files-and-artifacts-separately">Uložte původní soubory a artefakty odděleně</h2>
+<p>Archiv účtu může zachovat diskusi o souboru, aniž byste soubor samotný měli k dispozici. <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">dokumentace exportu</a> od Anthropic vysvětluje, že původní nahrané soubory jsou vyloučeny a že seznam artefaktů obsahuje odkazy. Přístup k odkazu může skončit, když účet nebo artefakt zmizí.</p>
+<p>Vytvořte krátký seznam výstupů, jejichž absence by vám zabránila v použití práce. V případě projektu analýzy dat by to mohla být zdrojová tabulka, skript a finální graf. V případě redakčního úkolu by to mohl být označený koncept a schválená kopie.</p>
+<p>Zkontrolujte každou položku jednotlivě. Uložte si původní nahrané soubory z vlastních záznamů. Otevřete důležité artefakty a stáhněte si je nebo exportujte, pokud jsou k dispozici. Pokud Pik dokáže extrahovat obsah z konverzace, můžete také <a href="/cs/stazeni-artefaktu-claude/">uložit artefakty Claude jako samostatné soubory</a>. Otevřete výsledné soubory a zkontrolujte, zda máte verzi, kterou potřebujete.</p>
+<p>Zde pomůže jednoduchý test. Dokážete najít skutečnou tabulku ve složce se zálohami a otevřít ji v tabulkovém procesoru? Přepis obsahující název souboru a souhrn čísel odpovídá na jinou otázku.</p>
+<h2 id="download-a-local-zip-of-claude-conversations">Stáhněte si lokální ZIP soubor konverzací Claude</h2>
+<p>Lokální archiv je užitečný, když chcete prohledávat kolekci přepisů, číst staré konverzace offline nebo si uchovat datovanou kopii před větší změnou. Pik vám dává kontrolu nad výběrem i formátem.</p>
+<ol>
+<li>Otevřete claude.ai v Chromu a přihlaste se do pracovního prostoru, který chcete zálohovat. Otevřete Pik, vyberte <strong lang="en">Library</strong> a vyberte <strong lang="en">Chats</strong>.</li>
+<li>Pro celý dostupný seznam vymažte zaškrtnutí vyhledávacího pole a všech filtrů projektu. Vyberte <strong lang="en">All conversations</strong> a <strong lang="en">All folders</strong>, kde je to zobrazeno. Vymažte veškerý existující výběr řádků.</li>
+<li>Přečtěte si tlačítko exportu. <strong lang="en">Export All</strong> použije celý seznam. <strong lang="en">Export shown</strong> používá aktuálně filtrované výsledky. <strong lang="en">Export Selected</strong> používá zaškrtnuté řádky, včetně těch, které byly skryty pozdějším vyhledáváním.</li>
+<li>Zvolte <strong>Markdown</strong> pro čitelné soubory, které můžete prohledávat pomocí textového editoru. Pokud zálohu zpracováváte softwarově, vyzkoušejte JSON nejprve na jedné konverzaci a prohlédněte si výslednou strukturu.</li>
+<li>Otevřete <strong lang="en">Advanced Options</strong> a nechte zaškrtnuté <strong lang="en">Chats</strong>. Zapněte <strong lang="en">Metadata</strong>, pokud chcete kontext, jako jsou data, v podporovaných formátech. Zvolte <strong lang="en">Tools</strong> a <strong lang="en">Sources</strong>, pokud potřebujete dostupné kroky nástrojů nebo webové odkazy.</li>
+<li>Pokud potřebujete také samostatné soubory artefaktů, vyberte <strong lang="en">Nested</strong> nebo <strong lang="en">Flat</strong>. Vnořený formát uchovává každou konverzaci s jejími výstupy. Plochý formát odděluje přepisy a artefakty do dvou složek.</li>
+<li>Klikněte na tlačítko exportovat. Nechte panel otevřený, dokud se nedokončí vytváření archivu ZIP, a poté si přečtěte výsledek. Pokud Pik uvede opomenutí, zaznamenejte si dotčené názvy před změnou zobrazení.</li>
+<li>Rozbalte stažený ZIP soubor do datované složky. Otevřete několik přepisů a porovnejte je s konverzacemi, které jste viděli v Claude.</li>
+</ol>
+<p>Pro PDF archiv ověřte před zahájením <strong lang="en">PDFs in ZIP → Entire conversation</strong>. Kolekce pouze odpovědí může být pro čtení pohodlná, ale vynechává otázky, které dávají každé odpovědi kontext.</p>
+<p>Pik vytváří tyto PDF soubory z obrázků stránek. Pokud někdo potřebuje prohledat přepis nebo vybrat text, otevře daný chat samostatně, zvolte <strong lang="en">With text (via Print)</strong> a <a href="/cs/tisk-konverzace-claude/">uložte jej jako PDF</a>.</p>
+<p>Bezplatný limit zahrnuje tři chaty za místní kalendářní den v rámci PDF a hromadného exportu ZIP. ZIP se třemi chaty používá všechny tři, pokud jste začali s plným limitem. Stahování Markdownu pro jeden chat je k dispozici samostatně. Pro práci s většími výběry se podívejte do <a href="/cs/export-vsech-chatu-claude/">průvodce hromadným exportem</a>.</p>
+<h2 id="back-up-regular-chats-to-google-drive">Zálohování běžných chatů na Disk Google</h2>
+<p>Pik Pro dokáže uchovávat kopie běžných konverzací na Disku Google prostřednictvím Chromu. Kdykoli chcete, aby se konverzace aktualizovaly, spusťte <strong lang="en">Full backup with chats</strong>. Denní, týdenní a měsíční plány platí pouze pro instrukce a soubory projektu.</p>
+<ol>
+<li>V <strong lang="en">Library</strong> otevřete <strong lang="en">Backup to Google Drive</strong> a připojte požadovaný účet.</li>
+<li>Rozbalte <strong lang="en">Project backups</strong> a zkontrolujte cílovou složku a formáty. Vyberte <strong>Google Docs</strong> pro čtení na Disku a <strong>Markdown</strong> pro přenositelný text. Pokud chcete samostatné soubory pro extrahovatelné artefakty, ponechte Markdown zapnutý.</li>
+<li>Uložte všechny změny. Vyberte <strong lang="en">Full backup with chats</strong> a před výběrem <strong lang="en">Create backup</strong> si přečtěte celé potvrzení.</li>
+<li>Zkontrolujte čas poslední synchronizace a počet chatů, které zbývá zkopírovat. Pokud spuštění skončilo s opomenutími, vyřešte nahlášený problém a spusťte znovu úplnou zálohu.</li>
+<li>Vyberte <strong lang="en">Open</strong> pro kontrolu aktivní složky <code>Claude Backup</code>. Najděte nedávno upravenou konverzaci a zkontrolujte její poslední zprávu.</li>
+</ol>
+<p>Úplné spuštění zahrnuje běžné chaty v připojeném pracovním prostoru Claude. Výběr v Knihovně a uložený seznam jednotlivých projektů jej neomezují. Relace Cowork a Claude Code jsou vyloučeny. Pokud potřebujete na Disku pouze několik konverzací, exportujte malý lokální ZIP soubor a umístěte tyto soubory do vybrané složky sami.</p>
+<p>Podívejte se pod <code>Chats/</code> pro samostatné Dokumenty Google a pod <code>Projects/&lt;project name&gt;/Chats/</code> pro konverzace přiřazené k uvedenému projektu. Kopie Markdown se řídí stejným vzorem uvnitř <code>Markdown/</code>. Konverzaci, kterou nelze převést do Dokumentů Google, lze uložit pouze jako Markdown. Předtím, než budete chybějící Dokument považovat za ztracený chat, zkontrolujte stavovou zprávu.</p>
+<p>Následné úplné zálohy mohou aktualizovat změněné konverzace na místě. Pokud chcete také trvalý záznam dřívějšího znění, uchovávejte samostatný datovaný lokální archiv. Můžete ho spárovat s <a href="/cs/zalohovani-projektu-claude-disk-google/">plánovanými zálohami projektu Claude</a> pro změny referenčního materiálu.</p>
+<h2 id="test-whether-you-can-recover-useful-work">Otestujte, zda můžete obnovit užitečnou práci</h2>
+<p>Nejlepší kontrolou je malý úkol, který byste mohli muset provést po ztrátě přístupu. Zkuste odpovědět na otázku pouze pomocí záložní složky. Například zjistěte důvod posunutí termínu, zjistěte, kdo navrhl nové datum, a otevřete revidovaný plán.</p>
+<table>
+<thead>
+<tr>
+<th>Kontrola</th>
+<th>Jak to otestovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pokrytí</td>
+<td>Nalezení jednoho starého chatu, jednoho nedávného chatu a jednoho v rámci projektu</td>
+</tr>
+<tr>
+<td>Úplnost</td>
+<td>Porovnání otázky, její odpovědi a konečné komunikace s Claudem</td>
+</tr>
+<tr>
+<td>Čitelnost</td>
+<td>Otevření přepisu v aplikaci, kterou chcete později použít</td>
+</tr>
+<tr>
+<td>Podpůrné soubory</td>
+<td>Otevření zdrojového souboru a vygenerovaného výstupu přímo z archivu</td>
+</tr>
+<tr>
+<td>Nezávislost</td>
+<td>Čtení lokálního přepisu bez nutnosti klikat na odkazy zpět na Clauda</td>
+</tr>
+<tr>
+<td>Výjimky</td>
+<td>Porovnání případných opomenutí v exportované zprávě s uloženými soubory</td>
+</tr>
+</tbody>
+</table>
+<p>Historie exportu v Piku vám pomůže najít nové nebo revidované konverzace. Nedokáže vám říct, zda je soubor stále ve složce Stažení. Chat může také nést značku exportu poté, co jste uložili pouze jeho artefakty. Veďte si vlastní záznamy o datu, pracovním prostoru, formátu a všech chybějících položkách.</p>
+<h2 id="example-backup-before-changing-computers">Příklad zálohy před výměnou počítače</h2>
+<p>Představte si, že po dlouhém psacím projektu vyměňujete notebook. Vaší hlavní starostí je série rozhovorů probíraných v několika chatech. Máte také složku na Disku Google s pokyny k projektu z týdenního harmonogramu.</p>
+<p>Nejprve zkontrolujte nejnovější rozhovor na Disku. Pokud diskuse chybí, samotná úspěšná záloha projektu tuto mezeru nedokáže zaplnit. Pokud chcete, aby se v daném cílovém umístění nacházely všechny běžné chaty, spusťte úplnou ruční zálohu. Pouze pro rozhovory vyberte tyto konverzace v Knihovně a exportujte je jako Markdown.</p>
+<p>Vytvořte datovanou složku s exportem účtu, čitelnými přepisy a původními soubory rozhovorů v samostatných podsložkách. Zkopírujte ji do nového počítače. Vyhledejte v přepisech neobvyklou frázi z posledního rozhovoru a poté otevřete zdrojový záznam z vlastních souborů.</p>
+<p>Teprve po tomto testu můžete zjistit, zda nový počítač obsahuje vše, co potřebujete. Úspěšný export na starém notebooku toho moc neříká o tom, co se skutečně našlo na novém.</p>
+<h2 id="what-you-can-restore-from-a-chat-backup">Co můžete obnovit ze zálohy chatu</h2>
+<p>Můžete si přečíst konverzaci, zkopírovat pasáž, znovu použít kód nebo přenést krátké shrnutí do nového chatu. U dlouhodobě běžícího projektu je užitečná poznámka k restartu, která obsahuje cíl, poslední schválené rozhodnutí, zdrojové soubory a jednu nevyřešenou otázku.</p>
+<p>Anthropic uvádí, že export dat <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">nelze importovat do jiného osobního účtu Claude</a>. Pik také nemá žádný příkaz pro znovuvytvoření původních vláken Claude z lokálního ZIP souboru nebo složky na Disku.</p>
+<p>Pikův <strong lang="en">Settings → Backup &amp; Restore</strong> slouží k jinému účelu. Jeho ovládací prvky <strong lang="en">Export Backup</strong> a <strong lang="en">Import Backup</strong> zpracovávají rozšiřující data, jako jsou předvolby, snímky modelu a historie exportu. Uložte si své skutečné konverzace prostřednictvím knihovny nebo úplné zálohy Disku.</p>
+<h2 id="faq">Často kladené otázky k zálohování chatu Claude</h2>
+<h3>Mohu zálohovat chaty Claude bez rozšíření?</h3>
+<p>Ano. Použijte export dat z účtu Claude na webu nebo na počítači. Stáhněte si všechny dostupné části z e-mailu a uložte si důležité originální nahrané soubory a artefakty odděleně.</p>
+<h3>Mohu naplánovat denní zálohu všech chatů Claude?</h3>
+<p>Pik plánuje instrukce a soubory projektu. Chcete-li obnovit přepisy chatů na Disku, vyberte ručně <strong lang="en">Full backup with chats</strong>. Po každém spuštění zkontrolujte nedávnou konverzaci.</p>
+<h3>Proč se možnost Exportovat vše změnila na Exportovat vybrané?</h3>
+<p>Je zaškrtnut alespoň jeden řádek. Zrušte výběr včetně všech skrytých řádků a poté odeberte filtry vyhledávání a složek, pokud chcete všechny dostupné konverzace.</p>
+<h3>Mohu uložit pouze chaty, které se změnily od mého posledního ZIP archivu?</h3>
+<p>V Knihovně vyberte <strong lang="en">New / Updated</strong> a před exportem zkontrolujte seznam. Ponechte si také starší ZIP soubor. Nové stažení zahrnuje konverzace v této dávce a předchozí značky exportu mohou odrážet jiné druhy exportů.</p>
+<h3>Odstraní smazání chatu v aplikaci Claude kopii z Disku?</h3>
+<p>Pik uchovává dříve zálohované soubory, když chat zmizí ze seznamu konverzací v aplikaci Claude. Než se na ně spolehnete, zkontrolujte jejich skutečný obsah na Disku. Zachovaná kopie může být starší než finální úpravy.</p>
+<h3>Proč nemohu najít ZIP soubor po exportu jedné konverzace?</h3>
+<p>Jednotlivé konverzace lze stáhnout přímo ve zvoleném formátu. Zkontrolujte, zda se jedná o samostatný soubor. Pokud jste v knihovně povolili export jednotlivých textů <strong lang="en">Copy instead of download</strong>, zkontrolujte schránku nebo použijte <strong lang="en">This chat → Download</strong> k uložení souboru.</p>
+<h3>Může záloha obnovit smazanou konverzaci v aplikaci Claude?</h3>
+<p>Můžete si přečíst dříve uložený přepis a jeho obsah použít v nové konverzaci. Archiv neobnoví smazané vlákno na postranním panelu v aplikaci Claude. Pokud záloha předchází poslední výměně konverzací, bude i tato výměna chybět.</p>
+<aside aria-label="Související návody" class="next"><p class="kicker">Související návody</p><ul><li><a href="/cs/stazeni-projektu-claude/">Stáhněte si projekt z Claude včetně chatů a souborů</a></li><li><a href="/cs/zalohovani-projektu-claude-disk-google/">Naplánujte zálohování projektů z Claude na Disk Google</a></li></ul><a href="/cs/navody/">Všechny návody k rozšíření Pik →</a></aside>
+</article></main>
+<section aria-label="Instalace" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Uložte si další konverzaci s Claude pomocí rozšíření Pik</h2>
+<p>Vyberte odpovědi, které potřebujete, a uložte je v Chromu jako PDF, Markdown, JSON, text, CSV, XML nebo PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-backup-claude-chats" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Přidat do Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/cs/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Rozšíření pro Chrome ke stažení chatů z Claude.ai jako PDF, Markdown, JSON, prostý text, CSV, XML nebo PNG.</p>
+    </div>
+    <div>
+      <h2>Instalace</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Rozšíření pro Chrome</a>
+    </div>
+    <div>
+      <h2>Produkt</h2>
+      <a href="/cs/funkce/">Funkce</a>
+      <a href="/cs/formaty/">Formáty</a>
+      <a href="/cs/export-vsech-chatu-claude/">Export všech chatů</a>
+      <a href="/cs/jak-to-funguje/">Jak to funguje</a>
+    </div>
+    <div>
+      <h2>Návody</h2>
+      <a href="/cs/navody/">Všechny návody k rozšíření Pik</a>
+      <a href="/cs/jak-stahnout-chat-claude/">Jak stáhnout chat Claude</a>
+      <a href="/cs/jak-exportovat-chat-claude/">Jak exportovat chat Claude</a>
+      <a href="/cs/export-chatu-claude/">Export chatu Claude</a>
+      <a href="/cs/extraktor-konverzaci-claude/">Extraktor konverzací Claude</a>
+      <a href="/cs/export-konverzace-claude-code/">Export z Claude Code</a>
+      <a href="/cs/chat-claude-do-pdf/">Chat Claude do PDF</a>
+      <a href="/cs/export-chatu-claude-do-pdf/">Export chatu Claude do PDF</a>
+      <a href="/cs/export-chatu-claude-desktop/">Export chatu z Claude Desktop</a>
+      <a href="/cs/export-konverzace-claude/">Export konverzace Claude</a>
+      <a href="/cs/jak-ulozit-konverzaci-claude/">Jak uložit konverzaci Claude</a>
+      <a href="/cs/stahnout-konverzaci-claude/">Stáhnout konverzaci Claude</a>
+    </div>
+    <div>
+      <h2>Právní informace</h2>
+      <a href="/cs/o-nas/">O nás</a>
+      <a href="/cs/o-nas/#contact">Kontakt</a>
+      <a href="/privacy/" hreflang="en">Soukromí (anglicky)</a>
+      <a href="/terms/" hreflang="en">Podmínky (anglicky)</a>
+      <a href="/refund/" hreflang="en">Vrácení peněz (anglicky)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Všechna práva vyhrazena.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Zásady ochrany soukromí (anglicky)</a>
+      <a href="/terms/" hreflang="en">Podmínky služby (anglicky)</a>
+      <a href="/refund/" hreflang="en">Vrácení peněz (anglicky)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/backup-claude-chats/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-sichern/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/sauvegarder-chats-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/copia-seguridad-chats-claude/" hreflang="es" lang="es">Español</a> <a href="/it/backup-chat-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/backup-conversas-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/back-up-claude-chats/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/sakerhetskopiera-claude-chattar/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/sikkerhetskopiere-claude-samtaler/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/backup-af-claude-chats/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-keskustelujen-varmuuskopiointi/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/kopia-zapasowa-rozmow-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/zaloha-konverzaci-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/zaloha-konverzacii-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-beszelgetesek-biztonsagi-mentese/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/copie-de-siguranta-conversatii-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/backup-claude-chats/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbet-yedekleme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/backup-claude-chats/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/backup-claude-chats/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/backup-claude-chats/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/backup-claude-chats/" hreflang="he" lang="he">עברית</a> <a href="/ar/backup-claude-chats/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Zálohování na Disk Google je volitelné. Pik je nezávislé rozšíření pro Chrome. Claude je ochranná známka společnosti Anthropic, PBC. Podpora: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

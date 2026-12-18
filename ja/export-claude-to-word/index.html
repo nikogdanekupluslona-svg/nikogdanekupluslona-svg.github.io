@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudeの会話をWordやGoogle ドキュメントに移す</title>
+<meta name="description" content="Claudeの回答を編集可能な文書に移し、見出しや表を整えて、Wordファイルとして保存したりGoogle ドキュメントで共有したりする方法を紹介します。">
+<link rel="canonical" href="https://chat-downloader.com/ja/export-claude-to-word/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/export-claude-to-word/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-nach-word-exportieren/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/claude-vers-word/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/exportar-claude-a-word/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/esportare-claude-in-word/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/exportar-claude-word/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-naar-word/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-till-word/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-til-word-google-dokumenter/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/claude-til-word-google-docs/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-wordiin-tai-google-docsiin/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/claude-do-worda-i-dokumentow-google/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/claude-do-wordu-a-dokumentu-google/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/claude-do-wordu-a-dokumentov-google/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-export-word-google-dokumentumok/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/claude-in-word-si-documente-google/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/export-claude-to-word/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbetini-worde-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/export-claude-to-word/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/export-claude-to-word/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/export-claude-to-word/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/export-claude-to-word/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/export-claude-to-word/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/export-claude-to-word/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claudeの会話をWordやGoogle ドキュメントに移す">
+<meta property="og:description" content="Claudeの回答を編集可能な文書に移し、見出しや表を整えて、Wordファイルとして保存したりGoogle ドキュメントで共有したりする方法を紹介します。">
+<meta property="og:url" content="https://chat-downloader.com/ja/export-claude-to-word/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/ja/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · チャットとプロジェクトをエクスポート · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claudeの会話をWordやGoogle ドキュメントに移す">
+<meta name="twitter:description" content="Claudeの回答を編集可能な文書に移し、見出しや表を整えて、Wordファイルとして保存したりGoogle ドキュメントで共有したりする方法を紹介します。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/ja/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · チャットとプロジェクトをエクスポート · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claudeの会話をWordやGoogle ドキュメントに移す","description":"Claudeの回答を編集可能な文書に移し、見出しや表を整えて、Wordファイルとして保存したりGoogle ドキュメントで共有したりする方法を紹介します。","inLanguage":"ja","articleSection":"ファイル形式と外部連携","mainEntityOfPage":"https://chat-downloader.com/ja/export-claude-to-word/","url":"https://chat-downloader.com/ja/export-claude-to-word/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/ja/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ja/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ja/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Pikは.docxファイルを直接ダウンロードできますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。Wordにそのまま貼り付けるにはプレーンテキストを、GoogleドキュメントにインポートするにはMarkdownを選択してください。編集したドキュメントはWord形式で保存またはダウンロードできます。"}},{"@type":"Question","name":"ClaudeはWordドキュメントを独自に作成できますか？","acceptedAnswer":{"@type":"Answer","text":"はい、ファイル作成機能を有効にすれば可能です。ダウンロード可能な.docxファイルをリクエストし、含める内容を指定してください。生成されたファイルを文字起こしとして使用する前に、元のチャットと比較してください。"}},{"@type":"Question","name":"話者ラベルなしで回答を1つだけエクスポートできますか？","acceptedAnswer":{"@type":"Answer","text":"回答から直接該当箇所を選択してコピーしてください。Pikのプレーンテキスト出力には話者ラベルが含まれているため、セレクターを使用する場合はWordでラベルを削除してください。"}},{"@type":"Question","name":"Wordでアスタリスクとハッシュマークが表示されるのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"クリップボードにMarkdownソースが含まれている可能性があります。 Googleドキュメントで「Markdownから貼り付け」機能を使用し、Word形式でコピーをダウンロードしてください。短い文章の場合は、Markdown記号を削除してWordスタイルを直接適用してください。"}},{"@type":"Question","name":"Markdownファイルを.docxに名前変更できますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。名前を変更するとファイル名は変わりますが、内容はMarkdownのままです。.mdファイルをGoogleドキュメントにインポートし、Word文書をダウンロードして変換してください。"}},{"@type":"Question","name":"プロンプトを返信の横に表示するにはどうすればよいですか？","acceptedAnswer":{"@type":"Answer","text":"Pikですべてを選択するか、関連するやり取りの両方を選択してください。話者の見出しを保持し、各レベルで一貫したスタイルを使用することで、読者が会話の流れを追うことができます。"}},{"@type":"Question","name":"表は編集可能なままですか？","acceptedAnswer":{"@type":"Answer","text":"インポート後、いくつかのセルを確認してください。行が長いテキスト1行の場合は、エディタで表を再構築し、元の表と比較してください。ファイルを送信する前に、列見出し、単位、最終行を確認してください。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://chat-downloader.com/ja/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://chat-downloader.com/ja/guides/"},{"@type":"ListItem","position":3,"name":"Claudeの会話をWordやGoogle ドキュメントに移す","item":"https://chat-downloader.com/ja/export-claude-to-word/"}]}</script>
+</head><body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/ja/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/ja/how-to-download-claude-chat/">ダウンロード方法</a><a href="/ja/how-to-export-claude-chat/">エクスポート</a><a href="/ja/bulk/">一括保存</a><a href="/ja/formats/">形式</a><a href="/ja/guides/">ガイド</a><a href="/ja/#faq">よくある質問</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-export-claude-to-word" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chromeに追加</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-export-claude-to-word" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chromeに追加</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="言語: 日本語"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">日本語</span><span class="lang-code" aria-hidden="true">ja</span></summary><ul><li><a href="/export-claude-to-word/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-nach-word-exportieren/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/claude-vers-word/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/exportar-claude-a-word/" hreflang="es" lang="es">Español</a></li><li><a href="/it/esportare-claude-in-word/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/exportar-claude-word/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-naar-word/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-till-word/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/claude-til-word-google-dokumenter/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/claude-til-word-google-docs/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-wordiin-tai-google-docsiin/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/claude-do-worda-i-dokumentow-google/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/claude-do-wordu-a-dokumentu-google/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/claude-do-wordu-a-dokumentov-google/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-export-word-google-dokumentumok/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/claude-in-word-si-documente-google/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/export-claude-to-word/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbetini-worde-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/export-claude-to-word/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="/ko/export-claude-to-word/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/export-claude-to-word/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/export-claude-to-word/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/export-claude-to-word/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="パンくずリスト" class="crumbs"><a href="/ja/">ホーム</a> / <a href="/ja/guides/">ガイド</a> / Claudeの会話をWordやGoogle ドキュメントに移す</nav><main id="main"><article class="band prose">
+<p class="article-meta">最終更新 <time datetime="2026-12-18">2026年12月</time> · ファイル形式と外部連携 · 読了目安 約9分</p>
+<h1 class="page-h1">Claudeの会話をWordやGoogle ドキュメントに移す</h1>
+<p class="lead">Claudeの会話をWordにエクスポートするには、必要なメッセージをコピーし、空白のドキュメントに貼り付けて、.docxファイルとして保存します。見出しとリンクを含む下書きを作成するには、PikからMarkdownをエクスポートしてGoogleドキュメントで開きます。Claudeに新しいWordドキュメントを生成するように指示することもできます。</p>
+<aside aria-label="パソコン版Chrome向けPik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>パソコン版Chrome向けPik 1.24.1</strong><span>Download Claude conversations 1.16.2をお使いの場合、このガイドで紹介する一部の機能には新しいバージョンが必要です。バージョンはChromeの「拡張機能」→「拡張機能を管理」で確認できます。</span></div></aside>
+<nav aria-label="このページの内容" class="toc"><p>このページの内容</p><ol><li><a href="#choose-a-method-for-your-document">ドキュメントの作成方法を選択してください</a></li><li><a href="#copy-a-passage-directly-into-microsoft-word">文章をMicrosoft Wordに直接コピーする</a></li><li><a href="#move-several-claude-messages-into-word">複数のClaudeメッセージをWordにコピーします。</a></li><li><a href="#import-claude-markdown-into-google-docs">ClaudeのMarkdownをGoogleドキュメントにインポートする</a></li><li><a href="#ask-claude-to-create-a-new-word-document">Claudeに新しいWord文書を作成するよう依頼します</a></li><li><a href="#example-of-turning-a-chat-into-a-manuscript">チャットを原稿に変換する例</a></li><li><a href="#check-the-outline-of-a-long-word-document">長いWord文書のアウトラインを確認してください。</a></li><li><a href="#convert-a-claude-pdf-you-already-have">既にお持ちのClaude PDFを変換する</a></li><li><a href="#faq">ClaudeからWordへのエクスポートに関するよくある質問</a></li></ol></nav>
+<h2 id="choose-a-method-for-your-document">ドキュメントの作成方法を選択してください</h2>
+<p>最適な方法は、完成したファイルが元の会話にどの程度忠実である必要があるかによって異なります。書籍の編集者は、承認された章のみを必要とするかもしれません。研究者は、質問、回答、およびすべての修正の正確な表現を必要とするかもしれません。</p>
+<table>
+<thead>
+<tr>
+<th>必要なもの</th>
+<th>最適な開始点</th>
+<th>確認すべき事項</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>既存のWordファイル内の数段落</td>
+<td>チャットから直接文章をコピー</td>
+<td>段落間隔と貼り付けられたスタイル</td>
+</tr>
+<tr>
+<td>複数の正確なメッセージ</td>
+<td>Pikの個別セレクタとプレーンテキスト</td>
+<td>話者ラベルと繰り返しのドラフト</td>
+</tr>
+<tr>
+<td>見出し、強調、リンクを含むドキュメント</td>
+<td>Pik MarkdownとGoogleドキュメント</td>
+<td>見出しレベル、表、リンク</td>
+</tr>
+<tr>
+<td>新しく作成されたレポート</td>
+<td>ClaudeにWordファイルの作成を依頼</td>
+<td>文言、省略、構造</td>
+</tr>
+<tr>
+<td>既存のPDFの編集可能なコピー</td>
+<td>デスクトップ版Wordでファイルを開く</td>
+<td>表、改ページ、編集可能なテキスト</td>
+</tr>
+</tbody>
+</table>
+<p>PikはMarkdown、プレーンテキスト、JSON、XML、CSVに対応PDFとPNGは個別のチャット用です。フォーマットメニューにDOCXオプションはありません。Wordファイルはエディターで作成するか、Claudeのファイル作成機能を使用してください。</p>
+<h2 id="copy-a-passage-directly-into-microsoft-word">文章をMicrosoft Wordに直接コピーする</h2>
+<p>回答を1つ作成する場合は、ブラウザで目的のテキストを選択します。文書に含める最初の文から始め、後続の候補が表示される前に停止します。コピーしてWordにカーソルを置き、貼り付けます。</p>
+<p>既存のスタイルが適用されたレポートに文章を追加する場合は、Wordの貼り付けオプションを確認してください。<a href="https://support.microsoft.com/en-us/word/control-the-formatting-when-you-paste-text">MicrosoftのWordへの貼り付けガイド</a>では、各オプションで保持される内容について説明しています。</p>
+<ul>
+<li><strong>元の書式を保持</strong>は、ブラウザから書式付きコンテンツを直接選択し、その外観を維持したい場合に試してみる価値があります。</li>
+<li><strong>書式を結合</strong>は、貼り付けた文章を周囲の文書に合わせつつ、強調部分を保持するのに役立ちます。</li>
+<li>「テキストのみ保持」を選択すると、テキストのみが残るので、文書独自のスタイルを適用できます。不要な背景やフォントが適用されてしまった段落にこのオプションを選択してください。</li>
+</ul>
+<p>貼り付け後、最初の段落を確認してください。見出しのように見える行が、単に太字の大きなテキストである場合があります。見出しを選択し、<strong>ホーム</strong>を押してから「スタイル」を選択して、「見出し1」または「見出し2」を適用してください。詳細は、<a href="https://support.microsoft.com/en-us/word/add-a-heading">Microsoftの見出しに関する説明</a>を参照してください。</p>
+<p>「ファイル」→「名前を付けて保存」を選択し、「Word文書（.docx）」を選択して、分かりやすい名前を付けてください。テンプレートや既存の下書きを使用している場合は、文章を置き換える前に別のコピーを保存してください。ファイルの種類と新しいコピーの保存方法については、<a href="https://support.microsoft.com/en-us/office/collab-files/save-back-up-and-recover-a-file-in-microsoft-office">Microsoftのファイル保存ガイド</a>を参照してください。</p>
+<h2 id="move-several-claude-messages-into-word">複数のClaudeメッセージをWordにコピーします。</h2>
+<p>有用な情報がスレッド全体に散らばっている場合は、貼り付ける前にメッセージをまとめてください。こうすることで、段落ごとに2つのウィンドウを切り替える必要がなくなります。</p>
+<ol>
+<li>Chromeでclaude.aiのチャットを開き、<strong>チャットをエクスポート</strong>またはPik鳥のアイコンをクリックします。</li>
+<li><strong>このチャット</strong>で、<strong>メッセージ</strong>の下にある<strong>すべて</strong>を選択すると、両方の発言を含む文字起こしが表示されます。Claudeの返信を表示するには<strong>アシスタント</strong>を、プロンプトを表示するには<strong>ユーザー</strong>を選択します。</li>
+<li>下書きをスキップしたり、特定のやり取りを選択するには、<strong>メッセージを個別に選択…</strong>をクリックします。<strong>なし</strong>を選択し、必要なメッセージにチェックを入れます。コピーする前に件数を確認してください。</li>
+<li><strong>プレーンテキスト</strong>を選択し、<strong>コピー</strong>をクリックします。別のソースファイルとして保存する場合は、<strong>ダウンロード</strong>を使用して.txtファイルを保存します。</li>
+<li>空白のWord文書に貼り付けます。文字起こしとして発言者ラベルを保持してください。記事や原稿の場合は、ラベルと、執筆者であるあなた宛ての文章をすべて削除してください。</li>
+<li>段落スタイルと見出しスタイルを適用し、ドキュメントを.docxファイルとして保存してください。</li>
+</ol>
+<p>プレーンテキストには、アスタリスクや見出し記号など、Claudeがメッセージの一部として入力した文字が残っている場合があります。プレーンテキストを貼り付けると、リッチフォーマットは削除されますが、入力された文字はそのまま残ります。結果にハッシュ記号で始まる行が多数含まれる場合は、以下のMarkdownメソッドを使用してください。</p>
+<p>1つの質問と複数の非連続的な回答を保持する詳細な例については、<a href="/ja/export-selected-claude-messages/">選択したClaudeのメッセージをエクスポートする方法</a>を参照してください。</p>
+<h2 id="import-claude-markdown-into-google-docs">ClaudeのMarkdownをGoogleドキュメントにインポートする</h2>
+<p>Markdownは、セクション見出し、イタリック体の用語、リンクが既に含まれた下書きに便利です。Pikは会話にタイトルを付け、発言者見出しも追加します。これらの見出しは、文字起こしの場合は残し、原稿の場合は削除するようにしてください。</p>
+<h3>短いMarkdownの抜粋を貼り付けます</h3>
+<ol>
+<li>Pikで<strong>Markdown</strong>を選択し、メッセージを選択して<strong>コピー</strong>をクリックします。</li>
+<li>パソコンで空白のGoogleドキュメントを開きます。<strong>ツール</strong>の下にある<strong>設定</strong>を開き、<strong>Markdownを有効にする</strong>にチェックを入れます。</li>
+<li>該当箇所を右クリックし、<strong>Markdownから貼り付け</strong>を選択します。</li>
+<li>見出し記号が見出しになっているか、強調が正しく表示されているか、リンクが目的のページを指しているかを確認します。</li>
+</ol>
+<p>通常の貼り付けでは、Markdownの文字が表示されたままになることがあります。その場合は、貼り付けを取り消してMarkdownコマンドを使用してください。<a href="https://support.google.com/docs/answer/12014036?hl=en">GoogleのMarkdownガイド</a>では、サポートされている書式設定と2つのインポート方法について説明しています。</p>
+<h3>ダウンロードしたMarkdownファイルを開きます</h3>
+<p>より長い下書きの場合は、Pikで<strong>ダウンロード</strong>を選択して.mdファイルを保存します。 Googleドキュメントで、<strong>ファイル</strong>、<strong>開く</strong>、<strong>アップロード</strong>を選択し、該当ファイルを選択します。既にGoogleドライブに保存されている場合は、ファイルを右クリックし、<strong>プログラムから開く</strong>を選択し、<strong>Google Docs</strong>を選択します。</p>
+<p>編集中は、元の<a href="/ja/formats/markdown/">Markdownエクスポート</a>を保存しておいてください。番号付きリストが予期せず再開したり、表がテキスト行に変わってしまった場合の参照として役立ちます。コード、複雑な表、脚注、数式は個別に確認してください。ドキュメントをインポートすると、これらの要素の一部が文字としてそのまま残ってしまうことがあります。</p>
+<p>会話にプライベートな内容が含まれている場合は、アップロードする前にローカルで.mdファイルを確認してください。会話のタイトル、添付ファイル名、抽出されたテキスト、選択した回答に続くセクションなどを確認してください。</p>
+<h3>GoogleドキュメントをWordファイルとしてダウンロードします</h3>
+<p>[ファイル]を選択し、[<strong>ダウンロード</strong>]をクリックして、[Microsoft Word (.docx)]を選択します。<a href="https://support.google.com/docs/answer/49114?hl=en">Googleのダウンロード手順</a>でファイル形式の選択方法が説明されています。ダウンロードしたファイルをWordで開き、レイアウトが重要な箇所、特に最初の表とセクション間の遷移部分を確認します。</p>
+<p>次の編集を行うコピーを決定します。エディターがダウンロードしたWordファイルで作業する場合、元のGoogleドキュメントに変更を加えると、同じ章の異なるバージョンが2つできてしまう可能性があります。</p>
+<h2 id="ask-claude-to-create-a-new-word-document">Claudeに新しいWord文書を作成するよう依頼します</h2>
+<p>ファイル作成が有効になっている場合、Claudeは.docxファイルを生成できます。<a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">Anthropicのファイル作成と編集ガイド</a>では、この機能、設定、チャットから生成されたファイルのダウンロード方法について説明しています。</p>
+<p>これは、Claudeに資料を新しい構造にまとめさせたい場合に便利です。各セクションに明確な名前を付け、使用するバージョンを指定し、省略する内容を具体的に示してください。例えば、以下の指示を使用できます。</p>
+<p>改訂版の序文と最終セクション「フィールドノート」から、ダウンロード可能なWord文書を作成してください。改訂版の序文は原文のまま使用してください。「フィールドノート」は新しいページに配置してください。両方のセクションタイトルに「見出し1」を適用してください。私の指示、以前の序文、および編集上のコメントは削除してください。</p>
+<p>Claudeが作成したファイルをダウンロードし、元のメッセージと比較してください。名前、番号、段落の末尾を確認してください。正確な表現が重要な書き起こしの場合は、選択したメッセージのコピーを別途保存しておき、生成された文書と元の文書を照合できるようにしてください。</p>
+<h2 id="example-of-turning-a-chat-into-a-manuscript">チャットを原稿に変換する例</h2>
+<p>「最後のフェリー」という章を想像してみてください。最初のやり取りで冒頭部分を書き、中間部分についてフィードバックを求め、3つの結末を試しました。最終的に選んだ結末は、スレッドの中盤に登場します。最新の返信には、その結末に関するメモが含まれています。</p>
+<p>まず、実際に公開する予定の作品のリストを作成してください。</p>
+<table>
+<thead>
+<tr>
+<th>原稿の一部</th>
+<th>チャット内の情報源</th>
+<th>編集上の決定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冒頭シーン</td>
+<td>天候修正後の冒頭シーンの改訂版</td>
+<td>出発時刻の修正版を維持する</td>
+</tr>
+<tr>
+<td>横断</td>
+<td>元のシーンと編集者のフィードバック</td>
+<td>シーンを維持し、批評を削除する</td>
+</tr>
+<tr>
+<td>到着</td>
+<td>提案された3つのエンディングのうち2番目</td>
+<td>空の桟橋に関する最後の段落を維持する</td>
+</tr>
+</tbody>
+</table>
+<p>Pikで、これら3つの返信を個別に選択します。冒頭シーンがエンディングの後に修正された場合、エクスポートされたテキストでは冒頭シーンが最後に配置されます。Wordで先頭に移動してください。次に、チャットのタイトルと発言者の見出しを削除し、章のタイトルを1つ追加し、シーンには原稿の段落スタイルを使用してください。</p>
+<p>次に、接続部分を読んでください。渡航の最後の段落で既に空の桟橋について記述されている場合、選択した結末で同じ内容が繰り返される可能性があります。冒頭の出発時刻が到着シーンと一致しているか確認してください。これらの編集上の判断は、各返信を個別にチェックしていると見落としがちです。</p>
+<p>組み立てた章を<code>last-ferry-chapter-review.docx</code>として保存し、元のメッセージのエクスポートは別の名前で保存してください。編集者は読みやすい章を入手でき、あなたは使用した箇所を記録として残すことができます。</p>
+<h2 id="check-the-outline-of-a-long-word-document">長いWord文書のアウトラインを確認してください。</h2>
+<p>下書きはページ上では洗練されているように見えても、ナビゲーションが難しい場合があります。PikのMarkdownでは、チャットのタイトルを最上位の見出し、発言者名を第2レベルの見出しとして使用します。これらの見出しがインポート後も残る場合、複数の返信から組み立てられたレポートのアウトラインには、「Claude」という名前のエントリが多数含まれている可能性があります。読者にとって重要なセクション名は、それらの1つまたは2つ下の階層に埋もれてしまうことがあります。</p>
+<p>Windows版Wordでは、[表示]を開き、[ナビゲーションウィンドウ]を選択して、[見出し]を選択します。<a href="https://support.microsoft.com/en-us/word/use-the-navigation-pane-in-word">Microsoftのナビゲーションウィンドウガイド</a>では、Wordが文書本文で見出しスタイルをどのように使用するかについて説明しています。Mac版およびWeb版Wordでは操作方法が異なります。</p>
+<p>長文の原稿を編集者に送る前に、ファイルのコピーでアウトラインチェックを試してみてください。</p>
+<ol>
+<li>見出しだけを上から下まで読んでみてください。3つのシーンに名前が付いている章であれば、章と3つのシーンが意図した順序で見つかるはずです。</li>
+<li>予期しない見出しがあれば選択し、その見出しが指す段落を確認してください。話者の情報が重要な場合は、重複している話者行を削除するか、スタイルを本文段落に変更してください。</li>
+<li>アウトラインに含まれていない重要なセクションを探してください。本文中でタイトルが通常の太字で表示されている場合は、適切な見出しスタイルを適用してください。</li>
+<li>各見出しの下にある最初と最後の段落を確認してください。シーンを移動すると、移行部分や短い締めくくりの段落が前のセクションに残ってしまうことがあります。</li>
+</ol>
+<p>文字起こしを作成する際は、発言者の名前を残し、関連するやり取りのグループごとに説明的な見出しを追加してください。そうすることで、結末に関する議論を探している読者は、Claudeとラベル付けされたすべてのエントリを開くことなく、そのトピックに直接ジャンプできます。追加した見出しの下には、編集された構成と文字起こしの開始位置が読者にわかるように、メッセージの正確な文言を保持してください。</p>
+<h2 id="convert-a-claude-pdf-you-already-have">既にお持ちのClaude PDFを変換する</h2>
+<p>PDFが唯一のコピーである場合は、デスクトップ版Wordで開いてみてください。Wordは変換されたコピーを作成し、段落、リスト、表を再構築しようとします。<a href="https://support.microsoft.com/en-us/word/opening-pdfs-in-word">MicrosoftのPDF変換ガイド</a>では、テキストが多いファイルの方がより正確に変換される傾向がある理由と、グラフィックが大部分を占めるページが画像のままになる場合がある理由について説明しています。</p>
+<p>文の中央をクリックして、1つの単語を編集してみてください。ページ全体が画像として選択された場合は、チャットにアクセスできる場合はチャットに戻ってください。メッセージのテキストをコピーするか、固定レイアウトのコピーも必要な場合は、<a href="/ja/export-claude-chat-to-pdf/">選択可能なテキストを含むPDFを作成</a>してください。</p>
+<h2 id="faq">ClaudeからWordへのエクスポートに関するよくある質問</h2>
+<h3>Pikは.docxファイルを直接ダウンロードできますか？</h3>
+<p>いいえ。Wordにそのまま貼り付けるにはプレーンテキストを、GoogleドキュメントにインポートするにはMarkdownを選択してください。編集したドキュメントはWord形式で保存またはダウンロードできます。</p>
+<h3>ClaudeはWordドキュメントを独自に作成できますか？</h3>
+<p>はい、ファイル作成機能を有効にすれば可能です。ダウンロード可能な.docxファイルをリクエストし、含める内容を指定してください。生成されたファイルを文字起こしとして使用する前に、元のチャットと比較してください。</p>
+<h3>話者ラベルなしで回答を1つだけエクスポートできますか？</h3>
+<p>回答から直接該当箇所を選択してコピーしてください。Pikのプレーンテキスト出力には話者ラベルが含まれているため、セレクターを使用する場合はWordでラベルを削除してください。</p>
+<h3>Wordでアスタリスクとハッシュマークが表示されるのはなぜですか？</h3>
+<p>クリップボードにMarkdownソースが含まれている可能性があります。 Googleドキュメントで「Markdownから貼り付け」機能を使用し、Word形式でコピーをダウンロードしてください。短い文章の場合は、Markdown記号を削除してWordスタイルを直接適用してください。</p>
+<h3>Markdownファイルを.docxに名前変更できますか？</h3>
+<p>いいえ。名前を変更するとファイル名は変わりますが、内容はMarkdownのままです。.mdファイルをGoogleドキュメントにインポートし、Word文書をダウンロードして変換してください。</p>
+<h3>プロンプトを返信の横に表示するにはどうすればよいですか？</h3>
+<p>Pikで<strong>すべて</strong>を選択するか、関連するやり取りの両方を選択してください。話者の見出しを保持し、各レベルで一貫したスタイルを使用することで、読者が会話の流れを追うことができます。</p>
+<h3>表は編集可能なままですか？</h3>
+<p>インポート後、いくつかのセルを確認してください。行が長いテキスト1行の場合は、エディタで表を再構築し、元の表と比較してください。ファイルを送信する前に、列見出し、単位、最終行を確認してください。</p>
+<aside aria-label="関連ガイド" class="next"><p class="kicker">関連ガイド</p><ul><li><a href="/ja/claude-to-obsidian/">Claudeの会話をObsidianにMarkdownで保存する</a></li><li><a href="/ja/claude-to-notion/">Claudeの会話をNotionのページやデータベースに取り込む</a></li></ul><a href="/ja/guides/">Pikのガイド一覧 →</a></aside>
+</article></main>
+<section aria-label="インストール" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>次のClaudeの会話もPikで保存しましょう</h2>
+<p>必要な回答を選び、ChromeでPDF、Markdown、JSON、テキスト、CSV、XML、PNGのいずれかの形式で保存できます。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-export-claude-to-word" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Chromeに追加</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/ja/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Claude.aiのチャットをPDF、Markdown、JSON、プレーンテキスト、CSV、XML、PNGでダウンロードできるChrome拡張機能。</p>
+    </div>
+    <div>
+      <h2>インストール</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome拡張機能</a>
+    </div>
+    <div>
+      <h2>製品</h2>
+      <a href="/ja/features/">機能</a>
+      <a href="/ja/formats/">形式</a>
+      <a href="/ja/bulk/">一括ダウンロード</a>
+      <a href="/ja/how-it-works/">仕組み</a>
+    </div>
+    <div>
+      <h2>ガイド</h2>
+      <a href="/ja/guides/">Pikのガイド一覧</a>
+      <a href="/ja/how-to-download-claude-chat/">Claudeのチャットをダウンロードする方法</a>
+      <a href="/ja/how-to-export-claude-chat/">Claudeのチャットをエクスポートする方法</a>
+      <a href="/ja/export-claude-chat/">Claudeのチャットをエクスポート</a>
+      <a href="/ja/claude-conversation-extractor/">Claudeの会話抽出ツール</a>
+      <a href="/ja/claude-code-export/">Claude Codeのエクスポート</a>
+      <a href="/ja/download-claude-chat-as-pdf/">ClaudeのチャットをPDFで保存</a>
+      <a href="/ja/export-claude-chat-to-pdf/">ClaudeのチャットをPDFにエクスポート</a>
+      <a href="/ja/export-claude-desktop-chat/">Claude Desktopのエクスポート</a>
+      <a href="/ja/claude-export-conversation/">Claudeの会話エクスポート</a>
+      <a href="/ja/how-to-save-claude-conversation/">Claudeの会話を保存する方法</a>
+      <a href="/ja/download-claude-conversation/">Claudeの会話をダウンロード</a>
+    </div>
+    <div>
+      <h2>法的情報</h2>
+      <a href="/ja/about/">運営者情報</a>
+      <a href="/ja/about/#contact">お問い合わせ</a>
+      <a href="/privacy/" hreflang="en">プライバシー （英語）</a>
+      <a href="/terms/" hreflang="en">利用規約 （英語）</a>
+      <a href="/refund/" hreflang="en">返金 （英語）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. All rights reserved.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">プライバシーポリシー （英語）</a>
+      <a href="/terms/" hreflang="en">利用規約 （英語）</a>
+      <a href="/refund/" hreflang="en">返金 （英語）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/export-claude-to-word/" hreflang="en" lang="en">English</a> <a href="/de/claude-nach-word-exportieren/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/claude-vers-word/" hreflang="fr" lang="fr">Français</a> <a href="/es/exportar-claude-a-word/" hreflang="es" lang="es">Español</a> <a href="/it/esportare-claude-in-word/" hreflang="it" lang="it">Italiano</a> <a href="/pt/exportar-claude-word/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-naar-word/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-till-word/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-til-word-google-dokumenter/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/claude-til-word-google-docs/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-wordiin-tai-google-docsiin/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/claude-do-worda-i-dokumentow-google/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/claude-do-wordu-a-dokumentu-google/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/claude-do-wordu-a-dokumentov-google/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-export-word-google-dokumentumok/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/claude-in-word-si-documente-google/" hreflang="ro" lang="ro">Română</a> <a href="/el/export-claude-to-word/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbetini-worde-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/export-claude-to-word/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/export-claude-to-word/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/export-claude-to-word/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/export-claude-to-word/" hreflang="he" lang="he">עברית</a> <a href="/ar/export-claude-to-word/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Google ドライブへのバックアップは任意です。Pikは独立して開発されたChrome拡張機能です。ClaudeはAnthropic, PBCの商標です。サポート： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

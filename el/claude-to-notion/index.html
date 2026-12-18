@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="el"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εισαγωγή συνομιλιών Claude σε σελίδες και βάσεις του Notion</title>
+<meta name="description" content="Μεταφέρετε τη συνομιλία σε σελίδα με Markdown ή τα ερωτήματά σας σε γραμμές βάσης δεδομένων με CSV και αποφύγετε τις διπλές εγγραφές.">
+<link rel="canonical" href="https://chat-downloader.com/el/claude-to-notion/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-to-notion/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-in-notion/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/claude-vers-notion/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/claude-a-notion/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/claude-in-notion/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/claude-para-notion/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-naar-notion/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-till-notion/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-til-notion/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/claude-til-notion/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-notioniin/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/claude-do-notion/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/claude-do-notion/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/claude-do-notion/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-export-notion/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/claude-in-notion/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-to-notion/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbetlerini-notiona-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-to-notion/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-to-notion/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-to-notion/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-to-notion/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-to-notion/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-to-notion/">
+  <meta property="og:locale" content="el_GR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Εισαγωγή συνομιλιών Claude σε σελίδες και βάσεις του Notion">
+<meta property="og:description" content="Μεταφέρετε τη συνομιλία σε σελίδα με Markdown ή τα ερωτήματά σας σε γραμμές βάσης δεδομένων με CSV και αποφύγετε τις διπλές εγγραφές.">
+<meta property="og:url" content="https://chat-downloader.com/el/claude-to-notion/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/el/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Εξαγωγή συνομιλιών και έργων · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Εισαγωγή συνομιλιών Claude σε σελίδες και βάσεις του Notion">
+<meta name="twitter:description" content="Μεταφέρετε τη συνομιλία σε σελίδα με Markdown ή τα ερωτήματά σας σε γραμμές βάσης δεδομένων με CSV και αποφύγετε τις διπλές εγγραφές.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/el/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Εξαγωγή συνομιλιών και έργων · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Εισαγωγή συνομιλιών Claude σε σελίδες και βάσεις του Notion","description":"Μεταφέρετε τη συνομιλία σε σελίδα με Markdown ή τα ερωτήματά σας σε γραμμές βάσης δεδομένων με CSV και αποφύγετε τις διπλές εγγραφές.","inLanguage":"el","articleSection":"Μορφές αρχείων και ενσωματώσεις","mainEntityOfPage":"https://chat-downloader.com/el/claude-to-notion/","url":"https://chat-downloader.com/el/claude-to-notion/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/el/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/el/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/el/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Πρέπει να συνδέσω τον λογαριασμό μου στο Notion με το Pik;","acceptedAnswer":{"@type":"Answer","text":"Όχι. Σε αυτήν τη ροή εργασίας, το Pik δημιουργεί ένα τοπικό αρχείο. Επιλέγετε τον χώρο εργασίας του Notion και εισάγετε το αρχείο εκεί μόνοι σας."}},{"@type":"Question","name":"Μπορώ να εισαγάγω μόνο μία απάντηση;","acceptedAnswer":{"@type":"Answer","text":"Ναι. Επιλέξτε αυτήν την απάντηση στον πίνακα Pik και εξαγάγετε το Markdown. Ελέγξτε τον τίτλο και τυχόν αναφορές σε μια προηγούμενη ερώτηση πριν κοινοποιήσετε τη σελίδα που προκύπτει."}},{"@type":"Question","name":"Μπορώ να μετατρέψω πολλές συνομιλίες σε ξεχωριστές σελίδες;","acceptedAnswer":{"@type":"Answer","text":"Κατεβάστε μια ομάδα συνομιλιών στο Markdown, εξαγάγετε το αρχείο και επιλέξτε τα αρχεία που θέλετε να εισαγάγετε. Ξεκινήστε με δύο αρχεία για να επιβεβαιώσετε ότι τα ονόματα και η τοποθέτηση των σελίδων λειτουργούν για τον χώρο εργασίας σας."}},{"@type":"Question","name":"Θα φαίνεται κάθε πίνακας Claude ίδιος;","acceptedAnswer":{"@type":"Answer","text":"Οι σύνθετοι πίνακες μπορούν να αποδοθούν διαφορετικά. Συγκρίνετε την κεφαλίδα και την πρώτη γραμμή με το πρωτότυπο. Για έναν πίνακα που χρειάζεται φιλτράρισμα, προετοιμάστε τον ίδιο τον πίνακα ως ξεχωριστό CSV."}},{"@type":"Question","name":"Τι συμβαίνει με τις εικόνες;","acceptedAnswer":{"@type":"Answer","text":"Ελέγξτε εάν το εξαγόμενο Markdown περιλαμβάνει την εικόνα, έναν εξωτερικό σύνδεσμο ή μια αναφορά σε ένα αρχείο. Εάν η εικόνα έχει σημασία, αποθηκεύστε ένα προσβάσιμο αντίγραφο και επαληθεύστε ότι εμφανίζεται για τον προοριζόμενο αναγνώστη στο Notion."}},{"@type":"Question","name":"Πώς μπορώ να διατηρήσω ένα ζωντανό αντίγραφο συγχρονισμένο;","acceptedAnswer":{"@type":"Answer","text":"Μια εισαγωγή αρχείου καταγράφει μια χρονική στιγμή. Οι μεταγενέστερες αλλαγές στο Claude απαιτούν μια μη αυτόματη ενημέρωση στο Notion. Για επαναλαμβανόμενες αξιολογήσεις, δώστε σε κάθε εισαγωγή έναν κάτοχο και μια ημερομηνία αξιολόγησης."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Αρχική","item":"https://chat-downloader.com/el/"},{"@type":"ListItem","position":2,"name":"Οδηγοί","item":"https://chat-downloader.com/el/guides/"},{"@type":"ListItem","position":3,"name":"Εισαγωγή συνομιλιών Claude σε σελίδες και βάσεις του Notion","item":"https://chat-downloader.com/el/claude-to-notion/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/el/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/el/how-to-download-claude-chat/">Λήψη</a><a href="/el/how-to-export-claude-chat/">Εξαγωγή</a><a href="/el/bulk/">Ιστορικό</a><a href="/el/formats/">Μορφές</a><a href="/el/guides/">Οδηγοί</a><a href="/el/#faq">Ερωτήσεις</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=el-claude-to-notion" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Προσθήκη στο Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=el-claude-to-notion" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Προσθήκη στο Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Γλώσσα: Ελληνικά"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Ελληνικά</span><span class="lang-code" aria-hidden="true">el</span></summary><ul><li><a href="/claude-to-notion/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-in-notion/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/claude-vers-notion/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/claude-a-notion/" hreflang="es" lang="es">Español</a></li><li><a href="/it/claude-in-notion/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/claude-para-notion/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-naar-notion/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-till-notion/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/claude-til-notion/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/claude-til-notion/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-notioniin/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/claude-do-notion/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/claude-do-notion/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/claude-do-notion/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-export-notion/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/claude-in-notion/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-to-notion/" hreflang="el" lang="el" aria-current="true">Ελληνικά</a></li><li><a href="/tr/claude-sohbetlerini-notiona-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-to-notion/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-to-notion/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-to-notion/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-to-notion/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-to-notion/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Μενού">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Διαδρομή πλοήγησης" class="crumbs"><a href="/el/">Αρχική</a> / <a href="/el/guides/">Οδηγοί</a> / Εισαγωγή συνομιλιών Claude σε σελίδες και βάσεις του Notion</nav><main id="main"><article class="band prose">
+<p class="article-meta">Τελευταία ενημέρωση <time datetime="2026-12-18">Δεκέμβριος 2026</time> · Μορφές αρχείων και ενσωματώσεις · Χρόνος ανάγνωσης 10 λεπτά</p>
+<h1 class="page-h1">Εισαγωγή συνομιλιών Claude σε σελίδες και βάσεις του Notion</h1>
+<p class="lead">Επιλέξτε Markdown στο Pik για να μετατρέψετε μια συνομιλία Claude σε μια αναγνώσιμη σελίδα Notion. Επιλέξτε CSV εάν θέλετε να φιλτράρετε ή να ταξινομήσετε μεμονωμένα μηνύματα σε μια βάση δεδομένων. Κατεβάστε το αρχείο από την ανοιχτή συνομιλία και, στη συνέχεια, χρησιμοποιήστε το μενού εισαγωγής του Notion στον χώρο εργασίας όπου θέλετε να βρίσκεται το υλικό.</p>
+<aside aria-label="Pik 1.24.1 για το Chrome σε υπολογιστή" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 για το Chrome σε υπολογιστή</strong><span>Χρησιμοποιείτε το Download Claude conversations 1.16.2; Ορισμένες λειτουργίες σε αυτόν τον οδηγό απαιτούν νεότερη έκδοση. Ελέγξτε την έκδοσή σας στο Chrome από τις Επεκτάσεις → Διαχείριση επεκτάσεων.</span></div></aside>
+<nav aria-label="Σε αυτή τη σελίδα" class="toc"><p>Σε αυτή τη σελίδα</p><ol><li><a href="#do-you-want-a-notion-page-or-a-database">Θέλετε μια σελίδα Notion ή μια βάση δεδομένων;</a></li><li><a href="#how-to-turn-one-claude-conversation-into-a-page">Πώς να μετατρέψετε μια συνομιλία Claude σε σελίδα</a></li><li><a href="#how-to-turn-prompts-into-a-notion-database">Πώς να μετατρέψετε τις προτροπές σε μια βάση δεδομένων Notion</a></li><li><a href="#try-a-three-question-import-before-moving-your-archive">Δοκιμάστε μια εισαγωγή τριών ερωτήσεων πριν μετακινήσετε το αρχείο σας</a></li><li><a href="#how-do-i-avoid-duplicate-notion-entries">Πώς μπορώ να αποφύγω τις διπλότυπες καταχωρήσεις Notion;</a></li><li><a href="#recover-from-a-failed-or-incomplete-import">Ανάκτηση από μια αποτυχημένη ή ελλιπή εισαγωγή</a></li><li><a href="#what-should-i-check-before-sharing-the-notion-page">Τι πρέπει να ελέγξω πριν από την κοινή χρήση της σελίδας Notion;</a></li><li><a href="#faq">Συχνές ερωτήσεις για τον Claude to Notion</a></li></ol></nav>
+<h2 id="do-you-want-a-notion-page-or-a-database">Θέλετε μια σελίδα Notion ή μια βάση δεδομένων;</h2>
+<p>Σκεφτείτε πώς κάποιος θα χρησιμοποιήσει τη συζήτηση. Ένας συγγραφέας μπορεί να θέλει να δει τι ρώτησε ο πελάτης και αμέσως μετά την απάντηση. Ένας διευθυντής υποστήριξης μπορεί να θέλει να συγκεντρώσει όλα τα προσχέδια απαντήσεων σε ένα είδος ερώτησης. Αυτές οι εργασίες χρειάζονται διαφορετικά αρχεία.</p>
+<table>
+<thead>
+<tr>
+<th>Στόχος στο Notion</th>
+<th>Επιλογή στο Pik</th>
+<th>Τι να περιμένετε</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ανάγνωση ολόκληρης συνομιλίας</td>
+<td>Markdown, Όλα</td>
+<td>Μία σελίδα με την ανταλλαγή σε σειρά</td>
+</tr>
+<tr>
+<td>Διατήρηση της τελευταίας έκδοσης ενός προσχεδίου</td>
+<td>Markdown, μεμονωμένη επιλογή</td>
+<td>Μια σύντομη σελίδα που μπορείτε να επεξεργαστείτε</td>
+</tr>
+<tr>
+<td>Συλλογή επαναχρησιμοποιήσιμων ερωτήσεων</td>
+<td>CSV, Ανθρώπινο</td>
+<td>Μία εγγραφή ανά επιλεγμένη ερώτηση</td>
+</tr>
+<tr>
+<td>Αναθεώρηση απαντήσεων βοηθού</td>
+<td>CSV, Βοηθός</td>
+<td>Γραμμές που μπορείτε να ταξινομήσετε ή να σχολιάσετε</td>
+</tr>
+<tr>
+<td>Διατήρηση της εμφάνισης ενός εγκεκριμένου εγγράφου</td>
+<td>PDF</td>
+<td>Ένα σταθερό αρχείο αναφοράς για επισύναψη σε μια σελίδα</td>
+</tr>
+</tbody>
+</table>
+<p>Η εξαγωγή CSV του Pik δίνει σε κάθε μήνυμα τη δική του γραμμή. Εάν μία απάντηση περιέχει έναν πίνακα 40 εταιρειών, το CSV μπορεί να περιέχει ολόκληρη την απάντηση σε ένα κελί. Για να δημιουργήσετε μια βάση δεδομένων 40 εταιρειών, προετοιμάστε πρώτα έναν ξεχωριστό πίνακα με μία εταιρεία ανά γραμμή.</p>
+<h2 id="how-to-turn-one-claude-conversation-into-a-page">Πώς να μετατρέψετε μια συνομιλία Claude σε σελίδα</h2>
+<ol>
+<li>Ανοίξτε τη σχετική συνομιλία στο claude.ai στο Chrome. Ελέγξτε την πιο πρόσφατη απάντηση και τον τίτλο.</li>
+<li>Ανοίξτε το <strong lang="en">This chat</strong> στο Pik. Επιλέξτε <strong>Markdown</strong> κάτω από το <strong lang="en">Format</strong>.</li>
+<li>Επιλέξτε <strong lang="en">All</strong> εάν οι ερωτήσεις έχουν σημασία. Για να διατηρήσετε μόνο δύο ή τρεις ανταλλαγές, επιλέξτε <strong lang="en">Select individual messages…</strong> και ελέγξτε την επιλογή.</li>
+<li>Κάντε κλικ στο <strong lang="en">Download</strong> και ανοίξτε το αρχείο Markdown σε ένα πρόγραμμα επεξεργασίας κειμένου. Ελέγξτε τον τίτλο, τυχόν αναφορές ιστού και την τελευταία παράγραφο.</li>
+<li>Στο Notion, επιβεβαιώστε ποιος χώρος εργασίας είναι ενεργός. Ανοίξτε το <strong lang="en">Settings → Import</strong> και επιλέξτε <strong>Κείμενο &amp; Markdown</strong>. Επιλέξτε το αρχείο <code>.md</code>.</li>
+<li>Ελέγξτε τη σελίδα που προκύπτει πριν τη μετακινήσετε σε μια κοινόχρηστη ενότητα. Ελέγξτε μια λίστα, ένα απόσπασμα και ένα δείγμα κώδικα, εάν η συνομιλία τα περιέχει.</li>
+</ol>
+<p>Το Notion καταγράφει τους <a href="https://www.notion.com/help/import-data-into-notion">υποστηριζόμενους τύπους εισαγωγής και τις θέσεις μενού</a>. Εάν ξεκινάτε από μια υπάρχουσα σελίδα, μπορεί επίσης να βρείτε το <strong>Εισαγωγή</strong> στο μενού αυτής της σελίδας. Μια μικρή δοκιμή είναι πιο γρήγορη στην αξιολόγηση από έναν φάκελο με άσχετες εξαγωγές.</p>
+<h2 id="how-to-turn-prompts-into-a-notion-database">Πώς να μετατρέψετε τις προτροπές σε μια βάση δεδομένων Notion</h2>
+<p>Ας υποθέσουμε ότι διαχειρίζεστε ένα γραφείο σύνταξης και θέλετε μια λίστα ερωτήσεων με δυνατότητα αναζήτησης για συνεντεύξεις συγγραφέων. Δοκιμάσατε αρκετές εκδόσεις στο Claude. Μερικές είναι χρήσιμες, μερικές ζητούν μόνο μια μικρή αλλαγή στη διατύπωση. Ξεκινήστε με τα μηνύματα από την πλευρά σας στη συνομιλία.</p>
+<p>Επιλέξτε <strong lang="en">Human</strong> και <strong>CSV</strong> στο Pik. Για να εξαιρέσετε τυχόν επακόλουθες ερωτήσεις όπως "Κάντε το πιο σύντομο", επιλέξτε τις ερωτήσεις συνέντευξης ξεχωριστά. Κατεβάστε το αρχείο και ελέγξτε το σε ένα υπολογιστικό φύλλο. Κρατήστε ένα πρωτότυπο αντίγραφο πριν από την προετοιμασία της εισαγωγής.</p>
+<p>Προσθέστε μια περιγραφική πρώτη στήλη με τίτλο <strong>Όνομα ερώτησης</strong>. Σκοπός της είναι να κάνει τη βάση δεδομένων εύκολη στη σάρωση. Μια χρονική σήμανση είναι ένας κακός τίτλος σελίδας για κάποιον που προσπαθεί να βρει μια ερώτηση ανά θέμα. Οι ακόλουθες τρεις σειρές είναι ένα παράδειγμα ενός προετοιμασμένου φύλλου εργασίας.</p>
+<table>
+<thead>
+<tr>
+<th>Όνομα ερώτησης</th>
+<th>Αρχική προτροπή</th>
+<th>Θέμα</th>
+<th>Κατάσταση αναθεώρησης</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Η πρώτη σελίδα</td>
+<td>Τι σας έκανε να αλλάξετε την αρχική σκηνή;</td>
+<td>Χειροτεχνία</td>
+<td>Εγκρίθηκε</td>
+</tr>
+<tr>
+<td>Έκπληξη αναγνώστη</td>
+<td>Ποια αντίδραση αναγνώστη περιμένατε λιγότερο;</td>
+<td>Κοινό</td>
+<td>Δοκιμή</td>
+</tr>
+<tr>
+<td>Αποκοπή κεφαλαίου</td>
+<td>Πώς ξέρατε ότι το κεφάλαιο θα μπορούσε να γραφτεί;</td>
+<td>Επεξεργασία</td>
+<td>Εγκρίθηκε</td>
+</tr>
+</tbody>
+</table>
+<p>Τα <strong>Θέμα</strong> και <strong>Κατάσταση αξιολόγησης</strong> είναι προσθήκες σύνταξης. Το Pik παρέχει το κείμενο του μηνύματος, τον αποστολέα, τη χρονική σήμανση και προαιρετικά υποστηρικτικά πεδία. Δείτε τον <a href="/el/formats/csv/">πλήρη οδηγό στηλών CSV</a> για το αρχικό σχήμα.</p>
+<p>Αποθηκεύστε το φύλλο εργασίας ως CSV. Στο Notion, επιλέξτε <strong lang="en">Import → CSV</strong>. Επιβεβαιώστε ότι τα ονόματα ερωτήσεων γίνονται οι τίτλοι σελίδων και ότι το πλήρες κείμενο προτροπής είναι διαθέσιμο ως ιδιότητα. Ανοίξτε μία εγγραφή για να βεβαιωθείτε ότι οι μακροσκελείς ερωτήσεις επιβιώνουν. Αντιστοιχίστε στο θέμα και την κατάσταση αξιολόγησης τους κατάλληλους τύπους ιδιοτήτων για την ομάδα σας.</p>
+<h2 id="try-a-three-question-import-before-moving-your-archive">Δοκιμάστε μια εισαγωγή τριών ερωτήσεων πριν μετακινήσετε το αρχείο σας</h2>
+<p>Ακολουθεί ένα μικρό αρχείο που μπορείτε να αντιγράψετε για να δοκιμάσετε τη βάση δεδομένων συνεντεύξεων. Χρησιμοποιεί φανταστικό συντακτικό υλικό, ώστε να μπορείτε να ελέγξετε το αποτέλεσμα χωρίς να στείλετε συνομιλίες πελατών στον χώρο εργασίας σας. Αντιγράψτε τις τέσσερις γραμμές παρακάτω σε ένα πρόγραμμα επεξεργασίας απλού κειμένου και αποθηκεύστε το αρχείο ως <code>interview-questions-april.csv</code> χρησιμοποιώντας κωδικοποίηση UTF-8. Αφήστε εκτός τους περιμετρικούς κωδικούς.</p>
+<pre dir="ltr"><code class="language-csv">Question name,Original prompt,Topic,Review status,Question ID,Source batch
+The first page,"Thinking back to the first draft, what made you change the opening scene?",Craft,Approved,INT-001,author-interviews-april
+Reader surprise,"Which reader reaction did you least expect?",Audience,Test,INT-002,author-interviews-april
+Cutting a chapter,"How did you know the chapter could go?",Editing,Approved,INT-003,author-interviews-april
+</code></pre>
+<p>Το παράδειγμα επεκτείνει την πρώτη ερώτηση ώστε να συμπεριλάβει ένα κόμμα. Τα εισαγωγικά γύρω από αυτήν την ερώτηση διατηρούν ολόκληρη την ερώτηση ενωμένη. Οι δύο τελευταίες στήλες δίνουν στον επεξεργαστή έναν τρόπο να αναγνωρίζει μια ερώτηση μετά την αλλαγή του τίτλου της και να προσδιορίζει την ομάδα με την οποία έφτασε. Προσθέτετε αυτές τις τιμές κατά την προετοιμασία του δικού σας φύλλου.</p>
+<ol>
+<li>Σε έναν χώρο εργασίας όπου μπορείτε να δοκιμάσετε το αποτέλεσμα ιδιωτικά, επιλέξτε <strong lang="en">Settings → Import → CSV</strong> και ανεβάστε το δείγμα αρχείου.</li>
+<li>Χρησιμοποιήστε <strong>Όνομα ερώτησης</strong> για την ιδιότητα τίτλου βάσης δεδομένων. Αντιστοιχίστε τις ιδιότητες <strong>Αρχική ερώτηση</strong>, <strong>Κωδικός ερώτησης</strong> και <strong>Πηγή παρτίδας</strong> σε ιδιότητες κειμένου. Για τις ιδιότητες <strong>Θέμα</strong> και <strong>Κατάσταση αξιολόγησης</strong>, δοκιμάστε μια ιδιότητα <strong>Επιλογή</strong> για καθεμία, ώστε κάθε ερώτηση να έχει ένα τρέχον θέμα και μία απόφαση αξιολόγησης.</li>
+<li>Αναζητήστε τρεις εγγραφές. Ανοίξτε την <em>πρώτη σελίδα</em> και επιβεβαιώστε ότι η ερώτηση συνεχίζεται μετά το κόμμα. Το θέμα της πρέπει να είναι Χειροτεχνία και το αναγνωριστικό ερώτησης πρέπει να είναι <code>INT-001</code>.</li>
+<li>Ελέγξτε τις αποφάσεις αξιολόγησης. Η πρώτη και η τρίτη ερώτηση έχουν εγκριθεί. Μόνο η <em>Έκπληξη αναγνώστη</em> θα πρέπει να έχει την τιμή Test. Εάν αυτές οι τιμές εμφανίζονται σε λάθος στήλες, ελέγξτε το CSV σε ένα πρόγραμμα επεξεργασίας κειμένου πριν εισαγάγετε τις δικές σας ερωτήσεις.</li>
+</ol>
+<p>Για μια πραγματική εξαγωγή, αντιγράψτε τα περιεχόμενα της στήλης <strong>κείμενο</strong> του Pik στην <strong>Αρχική ερώτηση</strong> στο φύλλο εργασίας σας. Γράψτε έναν σύντομο τίτλο για κάθε ερώτηση. Ορίστε ένα μοναδικό αναγνωριστικό και μια ετικέτα παρτίδας και, στη συνέχεια, προσθέστε τα θέματα και τις αποφάσεις αναθεώρησης. Κρατήστε τις αρχικές χρονικές σημάνσεις σε ξεχωριστή στήλη κειμένου εάν χρειάζεται να εντοπίσετε μια ερώτηση πίσω σε μια συγκεκριμένη ανταλλαγή.</p>
+<h3>Διατηρήστε το πλαίσιο που καθιστά μια ερώτηση επαναχρησιμοποιήσιμη</h3>
+<p>Μια ερώτηση συνέντευξης μπορεί να είναι έτοιμη για να την διαβάσει δυνατά ο παρουσιαστής. Μια προτροπή που ζητά από τον Claude να παράγει ερωτήσεις συνέντευξης συνήθως χρειάζεται λίγο περισσότερο πλαίσιο. Σκεφτείτε ένα μήνυμα που ζητά τρεις εναλλακτικές λύσεις για τη δεύτερη ερώτηση. Ένας συνάδελφος που ανοίγει αυτήν τη σειρά έξι μήνες αργότερα θα πρέπει να βρει την προηγούμενη απάντηση για να την καταλάβει.</p>
+<p>Διατηρήστε την ακριβή διατύπωση στο <strong>Αρχική προτροπή</strong>. Προσθέστε ένα ξεχωριστό πεδίο <strong>Επαναχρησιμοποιήσιμη προτροπή</strong> για την έκδοση που μπορεί να προσαρμόσει ένας συνάδελφος. Ακολουθεί ένας τρόπος για να ξαναγράψετε την παρακολούθηση.</p>
+<pre dir="ltr"><code class="language-text">Write three alternatives to the following interview question.
+Which reader reaction did you least expect?
+The guest is an author discussing a first novel.
+The listeners have yet to read the book.
+Keep each question short enough to read aloud in one breath.
+Avoid revealing the ending.
+</code></pre>
+<p>Για την επόμενη συνέντευξη, αλλάξτε τον καλεσμένο και το κοινό και, στη συνέχεια, αναθεωρήστε την τελική οδηγία. Μια συζήτηση με μια λέσχη βιβλίου που έχει ήδη ολοκληρώσει το μυθιστόρημα μπορεί να ωφεληθεί από μια ερώτηση σχετικά με το τέλος. Η διατήρηση και των δύο εκδόσεων προτροπής επιτρέπει στον επεξεργαστή να δει γιατί το αρχικό αρχείο λειτούργησε και ποια μέρη πρέπει να αλλάξουν.</p>
+<h2 id="how-do-i-avoid-duplicate-notion-entries">Πώς μπορώ να αποφύγω τις διπλότυπες καταχωρήσεις Notion;</h2>
+<p>Αντιμετωπίστε ένα εισαγόμενο αρχείο ως στιγμιότυπο. Μια μεταγενέστερη εισαγωγή CSV μπορεί να προσθέσει ένα δεύτερο αντίγραφο των ίδιων εγγραφών. Η <a href="https://www.notion.com/help/import-data-into-notion">τεκμηρίωση CSV Notion</a> εξηγεί πώς οι γραμμές γίνονται στοιχεία και γιατί η συγχώνευση δεν αναθεωρεί τις υπάρχουσες καταχωρήσεις.</p>
+<p>Για το έργο συνέντευξης, αποφασίστε εάν θέλετε ένα μόνιμο αρχείο καταγραφής κάθε αναθεώρησης ή μία μόνο εγκεκριμένη ερώτηση. Εάν θέλετε μία εγκεκριμένη ερώτηση, επεξεργαστείτε την υπάρχουσα εγγραφή μετά την αναθεώρηση. Εάν χρειάζεστε ένα αρχείο καταγραφής αναθεωρήσεων, διατηρήστε την παλιά ερώτηση και συμπεριλάβετε έναν αριθμό έκδοσης ή ημερομηνία αναθεώρησης στη νέα.</p>
+<p>Για μια νέα παρτίδα, προσθέστε μια στήλη προέλευσης όπως <code>author-interviews-april</code> πριν από την εισαγωγή. Εάν η τελευταία παρτίδα είχε ήδη αναθεωρηθεί, μπορείτε να φιλτράρετε τις γραμμές από αυτήν την πηγή πριν δημιουργήσετε μια άλλη εισαγωγή. Μια σύντομη ετικέτα παρτίδας σάς δίνει επίσης έναν τρόπο να βρείτε ξανά την ομάδα εάν μια αντιστοίχιση στηλών χρειάζεται διόρθωση.</p>
+<h3>Προσθέστε μια δεύτερη παρτίδα χωρίς να χάσετε τις σημειώσεις αξιολόγησης</h3>
+<p>Ας υποθέσουμε ότι η εξαγωγή Μαΐου περιλαμβάνει δύο ερωτήσεις. Αναθεωρήσατε τη διατύπωση του <em>Reader surprise</em> και προσθέσατε μια νέα ερώτηση σχετικά με το εξώφυλλο του βιβλίου. Εν τω μεταξύ, ένας συντάκτης έχει προσθέσει σχόλια στην αρχική εγγραφή <em>Reader surprise</em> στο Notion.</p>
+<p>Εάν η βάση δεδομένων σας διατηρεί μία τρέχουσα έκδοση κάθε ερώτησης, αναζητήστε <code>INT-002</code> και ελέγξτε τη νέα διατύπωση μαζί με τα σχόλια του συντάκτη. Ενημερώστε τη διατύπωση σε αυτήν την εγγραφή μετά την έγκριση. Διατηρήστε το υπάρχον αναγνωριστικό ακόμα κι αν ο συντάκτης αλλάξει τον τίτλο σε <em>Unexpected reactions</em>. Προετοιμάστε ένα CSV που περιέχει μόνο τη νέα ερώτηση εξωφύλλου και τα ίδια ονόματα στηλών με το αρχείο Απριλίου.</p>
+<pre dir="ltr"><code class="language-csv">Question name,Original prompt,Topic,Review status,Question ID,Source batch
+Judging the cover,"What did the designer notice in your story that you had missed?",Design,Test,INT-004,author-interviews-may
+</code></pre>
+<p>Ανοίξτε την υπάρχουσα βάση δεδομένων πλήρους σελίδας, επιλέξτε <strong lang="en">••• → Merge with CSV</strong> και αντιστοιχίστε τις στήλες με τις υπάρχουσες ιδιότητες. Βεβαιωθείτε ότι οι κεφαλίδες CSV ταιριάζουν ακριβώς με τα ονόματα ιδιοτήτων της βάσης δεδομένων. Εάν αλλάξατε ένα όνομα ιδιότητας μετά την εισαγωγή Απριλίου, ενημερώστε πρώτα αυτήν την κεφαλίδα στήλης στο αρχείο Μαΐου.</p>
+<p>Μετά τη συγχώνευση, η βάση δεδομένων δειγμάτων θα πρέπει να έχει τέσσερις ερωτήσεις. Αναζητήστε <code>INT-002</code> για να επιβεβαιώσετε ότι η αναθεωρημένη ερώτηση εξακολουθεί να έχει τις σημειώσεις του συντάκτη της. Στη συνέχεια, αναζητήστε <code>INT-004</code> και ελέγξτε την δέσμη πηγών της. Εάν δείτε πέντε εγγραφές, συγκρίνετε τα αναγνωριστικά πριν κάνετε περαιτέρω αλλαγές. Ενδέχεται να έχετε εισαγάγει μια δεύτερη έκδοση μιας ερώτησης που έχετε ήδη εξετάσει.</p>
+<h2 id="recover-from-a-failed-or-incomplete-import">Ανάκτηση από μια αποτυχημένη ή ελλιπή εισαγωγή</h2>
+<p>Ξεκινήστε ελέγχοντας τι έφτασε στον προβλεπόμενο χώρο εργασίας. Καταγράψτε ποιες σελίδες ή αναγνωριστικά ερωτήσεων μπορείτε να βρείτε. Είναι πιο εύκολο να προγραμματίσετε μια επανάληψη όταν γνωρίζετε εάν το πρόβλημα επηρέασε ένα ολόκληρο αρχείο, μία γραμμή ή μία μόνο ιδιότητα.</p>
+<h3>Εάν το CSV ανοίγει με μπερδεμένες στήλες</h3>
+<p>Ανοίξτε το προετοιμασμένο αρχείο σε ένα υπολογιστικό φύλλο και μετρήστε τις στήλες στην κεφαλίδα. Ελέγξτε μια γραμμή που περιέχει σημεία στίξης. Ένα κόμμα μέσα σε μια προτροπή πρέπει να παραμείνει μέσα στο πεδίο με εισαγωγικά. Εάν τα κελιά έχουν ήδη μετακινηθεί στο υπολογιστικό φύλλο, επιδιορθώστε το φύλλο εργασίας σας και εξαγάγετε το ξανά ως CSV. Αφήστε το υπολογιστικό φύλλο να χειριστεί τα εισαγωγικά.</p>
+<p>Εάν το φύλλο φαίνεται σωστό αλλά μια εισαγόμενη τιμή εξαφανίζεται, ελέγξτε τον τύπο ιδιότητας. Ένα θέμα όπως <em>Φαγητό, ταξίδια και απομνημονεύματα</em> περιέχει ένα κόμμα που μπορεί να προκαλέσει προβλήματα όταν αντιστοιχιστεί στο <strong>Επιλογή</strong>. Εισαγάγετε αυτό το πεδίο ως <strong lang="en">Text</strong> και οργανώστε τις κατηγορίες αφού επαληθεύσετε την αρχική διατύπωση. Εάν τα ονόματα με τόνους φαίνονται παραμορφωμένα, εξαγάγετε ξανά το λειτουργικό CSV ως UTF-8. Και οι δύο διορθώσεις καλύπτονται στις <a href="https://www.notion.com/help/import-data-into-notion">Οδηγίες αντιμετώπισης προβλημάτων CSV του Notion</a>.</p>
+<h3>Εάν εμφανίζεται μόνο ένα μέρος ενός αρχείου Markdown</h3>
+<p>Συγκρίνετε τα ονόματα αρχείων στον αρχικό φάκελο με τις σελίδες που μπορείτε να βρείτε. Εάν λείπουν τρεις από τις δώδεκα συνομιλίες, δοκιμάστε μία από αυτές τις τρεις μόνο του χρησιμοποιώντας το <strong>Κείμενο &amp; Markdown</strong>. Ελέγξτε την πρώτη επικεφαλίδα και την τελευταία απάντησή της. Εάν η εισαγωγή γίνεται σωστά, δοκιμάστε ξανά τα υπόλοιπα αρχεία που λείπουν σε μικρότερη παρτίδα.</p>
+<p>Για ένα μεγάλο αρχείο που συνεχώς αποτυγχάνει, ελέγξτε το μέγεθός του. <a href="https://www.notion.com/help/import-data-into-notion">Το Notion παραθέτει όρια ανά αρχείο για Markdown και CSV</a> 5 MB στο Δωρεάν πρόγραμμα και 50 MB στα προγράμματα επί πληρωμή. Διαχωρίστε μια μεγάλη μεταγραφή μεταξύ πλήρων ανταλλαγών. Κρατήστε τις γραμμές έναρξης και λήξης ενός μπλοκ κώδικα μαζί. Για CSV, διαχωρίστε μεταξύ των εγγραφών μηνυμάτων και συμπεριλάβετε τη γραμμή κεφαλίδας σε κάθε αρχείο.</p>
+<h3>Εάν ανοίξει μια σελίδα αλλά δεν μπορείτε να την επεξεργαστείτε</h3>
+<p>Το άνοιγμα ενός τοπικού αρχείου Markdown με το Notion Desktop δημιουργεί ένα αντίγραφο μόνο για ανάγνωση. Για να δημιουργήσετε μια επεξεργάσιμη σελίδα χώρου εργασίας, χρησιμοποιήστε <strong lang="en">Settings → Import → Text &amp; Markdown</strong>. <a href="https://www.notion.com/help/import-data-into-notion">Ο οδηγός του Notion για το άνοιγμα αρχείων Markdown</a> εξηγεί τη διάκριση. Εάν έχετε ήδη εισαγάγει τη σελίδα και ένας συνάδελφος μπορεί να την επεξεργαστεί, ελέγξτε την πρόσβασή σας σε αυτήν τη σελίδα πριν δημιουργήσετε ένα άλλο αντίγραφο.</p>
+<h2 id="what-should-i-check-before-sharing-the-notion-page">Τι πρέπει να ελέγξω πριν από την κοινή χρήση της σελίδας Notion;</h2>
+<p>Διαβάστε πρώτα τον τίτλο. Ένα απόσπασμα μπορεί να έχει μια ακίνδυνη απάντηση κάτω από έναν τίτλο που κατονομάζει έναν πελάτη. Σαρώστε για συνδέσμους λογαριασμών, προσωπικά ονόματα, επικολλημένες σημειώσεις, περιεχόμενο τεχνουργημάτων και παλαιότερες οδηγίες που έχουν αντικατασταθεί έκτοτε. Ελέγξτε το πραγματικό κοινό της σελίδας στο Notion.</p>
+<p>Επαληθεύστε το αποτέλεσμα σύμφωνα με τον σκοπό του. Εάν η σελίδα προορίζεται για επεξεργασία, συγκρίνετε τις επικεφαλίδες ενοτήτων και τα μπλοκ κώδικα με το <a href="/el/formats/markdown/">πρωτότυπο Markdown</a>. Εάν η σελίδα προορίζεται για έγκριση, επισυνάψτε το αναθεωρημένο PDF και πείτε ποια έκδοση είναι η τελική. Εάν οι χρήστες επαναχρησιμοποιήσουν προτροπές, ανοίξτε μια εγγραφή και επιβεβαιώστε ότι το απαραίτητο πλαίσιο ταξιδεύει μαζί της.</p>
+<h2 id="faq">Συχνές ερωτήσεις για τον Claude to Notion</h2>
+<h3>Πρέπει να συνδέσω τον λογαριασμό μου στο Notion με το Pik;</h3>
+<p>Όχι. Σε αυτήν τη ροή εργασίας, το Pik δημιουργεί ένα τοπικό αρχείο. Επιλέγετε τον χώρο εργασίας του Notion και εισάγετε το αρχείο εκεί μόνοι σας.</p>
+<h3>Μπορώ να εισαγάγω μόνο μία απάντηση;</h3>
+<p>Ναι. Επιλέξτε αυτήν την απάντηση στον πίνακα Pik και εξαγάγετε το Markdown. Ελέγξτε τον τίτλο και τυχόν αναφορές σε μια προηγούμενη ερώτηση πριν κοινοποιήσετε τη σελίδα που προκύπτει.</p>
+<h3>Μπορώ να μετατρέψω πολλές συνομιλίες σε ξεχωριστές σελίδες;</h3>
+<p>Κατεβάστε μια ομάδα συνομιλιών στο Markdown, εξαγάγετε το αρχείο και επιλέξτε τα αρχεία που θέλετε να εισαγάγετε. Ξεκινήστε με δύο αρχεία για να επιβεβαιώσετε ότι τα ονόματα και η τοποθέτηση των σελίδων λειτουργούν για τον χώρο εργασίας σας.</p>
+<h3>Θα φαίνεται κάθε πίνακας Claude ίδιος;</h3>
+<p>Οι σύνθετοι πίνακες μπορούν να αποδοθούν διαφορετικά. Συγκρίνετε την κεφαλίδα και την πρώτη γραμμή με το πρωτότυπο. Για έναν πίνακα που χρειάζεται φιλτράρισμα, προετοιμάστε τον ίδιο τον πίνακα ως ξεχωριστό CSV.</p>
+<h3>Τι συμβαίνει με τις εικόνες;</h3>
+<p>Ελέγξτε εάν το εξαγόμενο Markdown περιλαμβάνει την εικόνα, έναν εξωτερικό σύνδεσμο ή μια αναφορά σε ένα αρχείο. Εάν η εικόνα έχει σημασία, αποθηκεύστε ένα προσβάσιμο αντίγραφο και επαληθεύστε ότι εμφανίζεται για τον προοριζόμενο αναγνώστη στο Notion.</p>
+<h3>Πώς μπορώ να διατηρήσω ένα ζωντανό αντίγραφο συγχρονισμένο;</h3>
+<p>Μια εισαγωγή αρχείου καταγράφει μια χρονική στιγμή. Οι μεταγενέστερες αλλαγές στο Claude απαιτούν μια μη αυτόματη ενημέρωση στο Notion. Για επαναλαμβανόμενες αξιολογήσεις, δώστε σε κάθε εισαγωγή έναν κάτοχο και μια ημερομηνία αξιολόγησης.</p>
+<aside aria-label="Σχετικοί οδηγοί" class="next"><p class="kicker">Σχετικοί οδηγοί</p><ul><li><a href="/el/formats/csv/">Εξαγωγή συνομιλιών Claude σε CSV για Excel ή Φύλλα Google</a></li><li><a href="/el/formats/text/">Αποθήκευση συνομιλίας Claude ως απλού κειμένου</a></li></ul><a href="/el/guides/">Όλοι οι οδηγοί του Pik →</a></aside>
+</article></main>
+<section aria-label="Εγκατάσταση" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Αποθηκεύστε την επόμενη συνομιλία σας στο Claude με το Pik</h2>
+<p>Επιλέξτε τις απαντήσεις που χρειάζεστε και αποθηκεύστε τις στο Chrome σε μορφή PDF, Markdown, JSON, κειμένου, CSV, XML ή PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=el-claude-to-notion" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Προσθήκη στο Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/el/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Επέκταση Chrome για λήψη συνομιλιών του Claude.ai σε PDF, Markdown, JSON, απλό κείμενο, CSV, XML ή PNG.</p>
+    </div>
+    <div>
+      <h2>Εγκατάσταση</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=el-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Επέκταση Chrome</a>
+    </div>
+    <div>
+      <h2>Προϊόν</h2>
+      <a href="/el/features/">Λειτουργίες</a>
+      <a href="/el/formats/">Μορφές</a>
+      <a href="/el/bulk/">Μαζική λήψη</a>
+      <a href="/el/how-it-works/">Πώς λειτουργεί</a>
+    </div>
+    <div>
+      <h2>Οδηγοί</h2>
+      <a href="/el/guides/">Όλοι οι οδηγοί του Pik</a>
+      <a href="/el/how-to-download-claude-chat/">Πώς να κατεβάσετε chat του Claude</a>
+      <a href="/el/how-to-export-claude-chat/">Πώς να κάνετε εξαγωγή chat του Claude</a>
+      <a href="/el/export-claude-chat/">Εξαγωγή chat του Claude</a>
+      <a href="/el/claude-conversation-extractor/">Εξαγωγέας συνομιλιών Claude</a>
+      <a href="/el/claude-code-export/">Εξαγωγή Claude Code</a>
+      <a href="/el/download-claude-chat-as-pdf/">Συνομιλία Claude σε PDF</a>
+      <a href="/el/export-claude-chat-to-pdf/">Εξαγωγή chat Claude σε PDF</a>
+      <a href="/el/export-claude-desktop-chat/">Εξαγωγή από το Claude Desktop</a>
+      <a href="/el/claude-export-conversation/">Εξαγωγή συνομιλίας Claude</a>
+      <a href="/el/how-to-save-claude-conversation/">Πώς να αποθηκεύσετε συνομιλία Claude</a>
+      <a href="/el/download-claude-conversation/">Λήψη συνομιλίας Claude</a>
+    </div>
+    <div>
+      <h2>Νομικά</h2>
+      <a href="/el/about/">Σχετικά</a>
+      <a href="/el/about/#contact">Επικοινωνία</a>
+      <a href="/privacy/" hreflang="en">Απόρρητο (στα αγγλικά)</a>
+      <a href="/terms/" hreflang="en">Όροι (στα αγγλικά)</a>
+      <a href="/refund/" hreflang="en">Επιστροφές χρημάτων (στα αγγλικά)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Με την επιφύλαξη παντός δικαιώματος.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Πολιτική απορρήτου (στα αγγλικά)</a>
+      <a href="/terms/" hreflang="en">Όροι χρήσης (στα αγγλικά)</a>
+      <a href="/refund/" hreflang="en">Επιστροφές χρημάτων (στα αγγλικά)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-to-notion/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-in-notion/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/claude-vers-notion/" hreflang="fr" lang="fr">Français</a> <a href="/es/claude-a-notion/" hreflang="es" lang="es">Español</a> <a href="/it/claude-in-notion/" hreflang="it" lang="it">Italiano</a> <a href="/pt/claude-para-notion/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-naar-notion/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-till-notion/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-til-notion/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/claude-til-notion/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-notioniin/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/claude-do-notion/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/claude-do-notion/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/claude-do-notion/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-export-notion/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/claude-in-notion/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-to-notion/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbetlerini-notiona-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-to-notion/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-to-notion/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-to-notion/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-to-notion/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-to-notion/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Η δημιουργία αντιγράφων ασφαλείας στο Google Drive είναι προαιρετική. Το Pik είναι ανεξάρτητη επέκταση για το Chrome. Το Claude είναι εμπορικό σήμα της Anthropic, PBC. Υποστήριξη: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

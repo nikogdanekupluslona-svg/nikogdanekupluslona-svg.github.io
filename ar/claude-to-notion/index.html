@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نقل محادثات Claude إلى صفحات Notion وقواعد بياناته</title>
+<meta name="description" content="استخدم Markdown لاستيراد محادثة إلى صفحة في Notion أو CSV لإضافة مطالباتك كصفوف في قاعدة بيانات، وتجنّب التكرار عند إعادة الاستيراد.">
+<link rel="canonical" href="https://chat-downloader.com/ar/claude-to-notion/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-to-notion/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-in-notion/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/claude-vers-notion/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/claude-a-notion/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/claude-in-notion/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/claude-para-notion/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-naar-notion/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-till-notion/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-til-notion/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/claude-til-notion/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-notioniin/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/claude-do-notion/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/claude-do-notion/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/claude-do-notion/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-export-notion/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/claude-in-notion/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-to-notion/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbetlerini-notiona-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-to-notion/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-to-notion/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-to-notion/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-to-notion/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-to-notion/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-to-notion/">
+  <meta property="og:locale" content="ar_AE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="نقل محادثات Claude إلى صفحات Notion وقواعد بياناته">
+<meta property="og:description" content="استخدم Markdown لاستيراد محادثة إلى صفحة في Notion أو CSV لإضافة مطالباتك كصفوف في قاعدة بيانات، وتجنّب التكرار عند إعادة الاستيراد.">
+<meta property="og:url" content="https://chat-downloader.com/ar/claude-to-notion/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/ar/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · تصدير المحادثات والمشاريع · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="نقل محادثات Claude إلى صفحات Notion وقواعد بياناته">
+<meta name="twitter:description" content="استخدم Markdown لاستيراد محادثة إلى صفحة في Notion أو CSV لإضافة مطالباتك كصفوف في قاعدة بيانات، وتجنّب التكرار عند إعادة الاستيراد.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/ar/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · تصدير المحادثات والمشاريع · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"نقل محادثات Claude إلى صفحات Notion وقواعد بياناته","description":"استخدم Markdown لاستيراد محادثة إلى صفحة في Notion أو CSV لإضافة مطالباتك كصفوف في قاعدة بيانات، وتجنّب التكرار عند إعادة الاستيراد.","inLanguage":"ar","articleSection":"التنسيقات والتكامل مع التطبيقات","mainEntityOfPage":"https://chat-downloader.com/ar/claude-to-notion/","url":"https://chat-downloader.com/ar/claude-to-notion/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/ar/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ar/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ar/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل يجب عليّ ربط حساب Notion الخاص بي بـ Pik؟","acceptedAnswer":{"@type":"Answer","text":"لا. في هذه العملية، يقوم Pik بإنشاء ملف محلي. اختر مساحة عمل Notion واستورد الملف إليها بنفسك."}},{"@type":"Question","name":"هل يمكنني استيراد إجابة واحدة فقط؟","acceptedAnswer":{"@type":"Answer","text":"نعم. حدد الإجابة في لوحة Pik وقم بتصدير ملف Markdown. تحقق من العنوان وأي إشارة إلى سؤال سابق قبل مشاركة الصفحة الناتجة."}},{"@type":"Question","name":"هل يمكنني تحويل عدة محادثات إلى صفحات منفصلة؟","acceptedAnswer":{"@type":"Answer","text":"نزّل مجموعة من المحادثات بصيغة Markdown، واستخرج الملف المضغوط، واختر الملفات التي تريد استيرادها. ابدأ بملفين للتأكد من أن أسماء الصفحات وموضعها مناسبان لمساحة عملك."}},{"@type":"Question","name":"هل ستظهر جميع جداول Claude بنفس الشكل؟","acceptedAnswer":{"@type":"Answer","text":"قد تختلف طريقة عرض الجداول المعقدة. قارن العنوان والصف الأول مع الملف الأصلي. بالنسبة للجدول الذي يحتاج إلى تصفية، جهّز الجدول نفسه كملف CSV منفصل."}},{"@type":"Question","name":"ماذا يحدث للصور؟","acceptedAnswer":{"@type":"Answer","text":"تحقق مما إذا كان ملف Markdown المُصدّر يتضمن الصورة أو رابطًا خارجيًا أو إشارة إلى ملف. إذا كانت الصورة مهمة، فاحفظ نسخة يسهل الوصول إليها وتأكد من ظهورها للقارئ المقصود في Notion."}},{"@type":"Question","name":"كيف أحافظ على مزامنة النسخة الحالية؟","acceptedAnswer":{"@type":"Answer","text":"يُسجّل استيراد الملف نقطة زمنية. تتطلب التغييرات اللاحقة في Claude تحديثًا يدويًا في Notion. للمراجعات الدورية، عيّن لكل عملية استيراد مالكًا وتاريخ مراجعة."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://chat-downloader.com/ar/"},{"@type":"ListItem","position":2,"name":"الأدلة","item":"https://chat-downloader.com/ar/guides/"},{"@type":"ListItem","position":3,"name":"نقل محادثات Claude إلى صفحات Notion وقواعد بياناته","item":"https://chat-downloader.com/ar/claude-to-notion/"}]}</script>
+</head><body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/ar/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/ar/how-to-download-claude-chat/">طريقة التنزيل</a><a href="/ar/how-to-export-claude-chat/">التصدير</a><a href="/ar/bulk/">كل المحادثات</a><a href="/ar/formats/">الصيغ</a><a href="/ar/guides/">الأدلة</a><a href="/ar/#faq">الأسئلة الشائعة</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ar-claude-to-notion" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> إضافة إلى Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ar-claude-to-notion" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> إضافة إلى Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="اللغة: العربية"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">العربية</span><span class="lang-code" aria-hidden="true">ar</span></summary><ul><li><a href="/claude-to-notion/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-in-notion/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/claude-vers-notion/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/claude-a-notion/" hreflang="es" lang="es">Español</a></li><li><a href="/it/claude-in-notion/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/claude-para-notion/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-naar-notion/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-till-notion/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/claude-til-notion/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/claude-til-notion/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-notioniin/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/claude-do-notion/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/claude-do-notion/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/claude-do-notion/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-export-notion/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/claude-in-notion/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-to-notion/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbetlerini-notiona-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-to-notion/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-to-notion/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-to-notion/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-to-notion/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-to-notion/" hreflang="ar" lang="ar" aria-current="true">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="مسار التنقل" class="crumbs"><a href="/ar/">الرئيسية</a> / <a href="/ar/guides/">الأدلة</a> / نقل محادثات Claude إلى صفحات Notion وقواعد بياناته</nav><main id="main"><article class="band prose">
+<p class="article-meta">آخر تحديث <time datetime="2026-12-18">ديسمبر 2026</time> · التنسيقات والتكامل مع التطبيقات · مدة القراءة 10 دقائق</p>
+<h1 class="page-h1">نقل محادثات Claude إلى صفحات Notion وقواعد بياناته</h1>
+<p class="lead">اختر Markdown في Pik لتحويل محادثة Claude إلى صفحة Notion قابلة للقراءة. اختر CSV إذا كنت ترغب في تصفية أو تصنيف الرسائل الفردية في قاعدة بيانات. نزّل الملف من المحادثة المفتوحة، ثم استخدم قائمة الاستيراد في Notion في مساحة العمل التي تريد حفظ المحتوى فيها.</p>
+<aside aria-label="Pik 1.24.1 لمتصفح Chrome على الكمبيوتر" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 لمتصفح Chrome على الكمبيوتر</strong><span>هل تستخدم Download Claude conversations 1.16.2؟ تتطلب بعض الميزات الواردة في هذا الدليل إصدارًا أحدث. للتحقق من إصدار الإضافة، افتح قائمة Chrome واختر «الإضافات» ثم «إدارة الإضافات».</span></div></aside>
+<nav aria-label="في هذه الصفحة" class="toc"><p>في هذه الصفحة</p><ol><li><a href="#do-you-want-a-notion-page-or-a-database">هل تريد صفحة Notion أم قاعدة بيانات؟</a></li><li><a href="#how-to-turn-one-claude-conversation-into-a-page">كيفية تحويل محادثة واحدة مع Claude إلى صفحة</a></li><li><a href="#how-to-turn-prompts-into-a-notion-database">كيفية تحويل المطالبات إلى قاعدة بيانات Notion</a></li><li><a href="#try-a-three-question-import-before-moving-your-archive">جرّب استيراد ثلاثة أسئلة قبل نقل أرشيفك.</a></li><li><a href="#how-do-i-avoid-duplicate-notion-entries">كيف أتجنب إدخالات Notion المكررة؟</a></li><li><a href="#recover-from-a-failed-or-incomplete-import">استعادة البيانات بعد فشل أو عدم اكتمال الاستيراد</a></li><li><a href="#what-should-i-check-before-sharing-the-notion-page">ما الذي يجب عليّ التحقق منه قبل مشاركة صفحة Notion؟</a></li><li><a href="#faq">الأسئلة الشائعة حول Claude to Notion</a></li></ol></nav>
+<h2 id="do-you-want-a-notion-page-or-a-database">هل تريد صفحة Notion أم قاعدة بيانات؟</h2>
+<p>فكّر في كيفية استخدام شخص ما للمحادثة. قد يرغب الكاتب في الاطلاع على سؤال العميل ثم الرد عليه مباشرةً. وقد يرغب مدير الدعم في جمع جميع مسودات الإجابات لنوع واحد من الأسئلة. تتطلب هاتان المهمتان ملفات مختلفة.</p>
+<table>
+<thead>
+<tr>
+<th>الهدف في Notion</th>
+<th>الاختيار في Pik</th>
+<th>ما يمكن توقعه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>قراءة محادثة كاملة</td>
+<td>Markdown، الكل</td>
+<td>صفحة واحدة تتضمن المحادثة مرتبةً</td>
+</tr>
+<tr>
+<td>الاحتفاظ بأحدث نسخة من المسودة</td>
+<td>Markdown، اختيار فردي</td>
+<td>صفحة قصيرة قابلة للتعديل</td>
+</tr>
+<tr>
+<td>جمع الأسئلة القابلة لإعادة الاستخدام</td>
+<td>CSV، بشري</td>
+<td>سجل واحد لكل سؤال مُختار</td>
+</tr>
+<tr>
+<td>مراجعة إجابات المساعد</td>
+<td>CSV، مساعد</td>
+<td>صفوف قابلة للتصنيف أو التعليق</td>
+</tr>
+<tr>
+<td>الحفاظ على مظهر المستند المُعتمد</td>
+<td>PDF</td>
+<td>ملف مرجعي ثابت لإرفاقه بصفحة</td>
+</tr>
+</tbody>
+</table>
+<p>يُتيح تصدير Pik لملف CSV لكل رسالة صفًا خاصًا بها. إذا احتوت إحدى الإجابات على جدول يضم 40 شركة، فيمكن لملف CSV أن يحتوي على تلك الإجابة كاملةً في خلية واحدة. لإنشاء قاعدة بيانات تضم 40 شركة، جهّز أولًا جدولًا منفصلًا، بحيث تحتوي كل صف على شركة واحدة.</p>
+<h2 id="how-to-turn-one-claude-conversation-into-a-page">كيفية تحويل محادثة واحدة مع Claude إلى صفحة</h2>
+<ol>
+<li>افتح المحادثة المطلوبة على claude.ai في متصفح Chrome. تحقق من آخر رد وعنوانه.</li>
+<li>افتح <strong dir="auto" lang="en">This chat</strong> في Pik. اختر <strong dir="auto">Markdown</strong> من <strong dir="auto" lang="en">Format</strong>.</li>
+<li>اختر <strong dir="auto" lang="en">All</strong> إذا كانت الأسئلة مهمة. للاحتفاظ بمحادثتين أو ثلاث فقط، اختر <strong dir="auto" lang="en">Select individual messages…</strong> وراجع الاختيار.</li>
+<li>انقر على <strong dir="auto" lang="en">Download</strong> وافتح ملف Markdown في محرر نصوص. تحقق من العنوان، وأي مراجع ويب، والفقرة الأخيرة.</li>
+<li>في Notion، تأكد من مساحة العمل النشطة. افتح <strong dir="auto" lang="en">Settings → Import</strong> واختر "نص و Markdown". حدد الملف <code dir="ltr">.md</code>.</li>
+<li>افحص الصفحة الناتجة قبل نقلها إلى قسم مشترك. راجع القائمة والاقتباس ونموذج الكود إذا كانت المحادثة تحتوي عليها.</li>
+</ol>
+<p>يوثق Notion <a href="https://www.notion.com/help/import-data-into-notion">أنواع الاستيراد المدعومة ومواقع القوائم</a>. إذا كنت تبدأ من صفحة موجودة، فقد تجد "استيراد" في قائمة تلك الصفحة. يُعد الاختبار البسيط أسرع في التقييم من مجلد يحتوي على ملفات تصدير غير ذات صلة.</p>
+<h2 id="how-to-turn-prompts-into-a-notion-database">كيفية تحويل المطالبات إلى قاعدة بيانات Notion</h2>
+<p>لنفترض أنك تدير مكتب تحرير وتريد قائمة أسئلة قابلة للبحث لإجراء مقابلات مع المؤلفين. لقد جربت عدة إصدارات في Claude. بعضها مفيد، وبعضها الآخر يتطلب تغييرًا طفيفًا في الصياغة. ابدأ بالرسائل من جانبك في المحادثة.</p>
+<p>اختر <strong dir="auto" lang="en">Human</strong> و<strong dir="auto">CSV</strong> في Pik. لاستبعاد أسئلة المتابعة مثل "اجعلها أقصر"، حدد أسئلة المقابلة بشكل فردي. نزّل الملف وافحصه في جدول بيانات. احتفظ بنسخة أصلية قبل تجهيز الاستيراد.</p>
+<p>أضف عمودًا وصفيًا أولًا بعنوان "اسم السؤال". الغرض منه هو تسهيل تصفح قاعدة البيانات. يُعدّ الطابع الزمني عنوانًا غير مناسب للصفحة لمن يحاول العثور على سؤال حسب الموضوع. الصفوف الثلاثة التالية مثال على ورقة عمل مُجهزة.</p>
+<table>
+<thead>
+<tr>
+<th>اسم السؤال</th>
+<th>النص الأصلي</th>
+<th>الموضوع</th>
+<th>حالة المراجعة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الصفحة الأولى</td>
+<td>ما الذي دفعك لتغيير المشهد الافتتاحي؟</td>
+<td>الصياغة</td>
+<td>مُعتمد</td>
+</tr>
+<tr>
+<td>مفاجأة القارئ</td>
+<td>ما رد فعل القارئ الذي لم تتوقعه؟</td>
+<td>الجمهور</td>
+<td>الاختبار</td>
+</tr>
+<tr>
+<td>حذف فصل</td>
+<td>كيف عرفتَ أن الفصل مناسب؟</td>
+<td>التحرير</td>
+<td>مُعتمد</td>
+</tr>
+</tbody>
+</table>
+<p><strong>الموضوع</strong> و<strong>حالة المراجعة</strong> إضافات تحريرية. يوفر Pik نص الرسالة، والمرسل، والطابع الزمني، وحقولًا داعمة اختيارية. راجع <a href="/ar/formats/csv/">دليل أعمدة CSV الكامل</a> للاطلاع على المخطط الأصلي.</p>
+<p>احفظ ورقة العمل كملف CSV. في Notion، اختر <strong dir="auto" lang="en">Import → CSV</strong>. تأكد من أن أسماء الأسئلة أصبحت عناوين الصفحات، وأن نص التوجيه الكامل متاح كخاصية. افتح سجلًا واحدًا للتأكد من بقاء الأسئلة الطويلة. عيّن نوعي الخاصية المناسبين للموضوع وحالة المراجعة لفريقك.</p>
+<h2 id="try-a-three-question-import-before-moving-your-archive">جرّب استيراد ثلاثة أسئلة قبل نقل أرشيفك.</h2>
+<p>إليك ملف صغير يمكنك نسخه لاختبار قاعدة بيانات المقابلات. يستخدم هذا الملف مواد تحريرية وهمية، لذا يمكنك التحقق من النتيجة دون إرسال أي محادثات مع العملاء إلى مساحة عملك. انسخ الأسطر الأربعة أدناه إلى محرر نصوص عادي واحفظ الملف باسم <code dir="ltr">interview-questions-april.csv</code> باستخدام ترميز UTF-8. احذف علامات الترميز المحيطة.</p>
+<pre dir="ltr"><code class="language-csv">Question name,Original prompt,Topic,Review status,Question ID,Source batch
+The first page,"Thinking back to the first draft, what made you change the opening scene?",Craft,Approved,INT-001,author-interviews-april
+Reader surprise,"Which reader reaction did you least expect?",Audience,Test,INT-002,author-interviews-april
+Cutting a chapter,"How did you know the chapter could go?",Editing,Approved,INT-003,author-interviews-april
+</code></pre>
+<p>يُوسّع المثال السؤال الأول ليشمل فاصلة. تحافظ علامات الاقتباس حول هذا السؤال على ترابط السؤال. يُمكّن العمودان الأخيران المحرر من التعرّف على السؤال بعد تغيير عنوانه وتحديد المجموعة التي جاء معها. أضف هذه القيم عند إعداد جدولك الخاص.</p>
+<ol>
+<li>في مساحة عمل يمكنك فيها اختبار النتيجة بشكل خاص، اختر <strong dir="auto" lang="en">Settings → Import → CSV</strong> وقم بتحميل الملف التجريبي.</li>
+<li>استخدم <strong>اسم السؤال</strong> لخاصية عنوان قاعدة البيانات. قم بربط كل من <strong>النص الأصلي</strong>، و<strong>معرف السؤال</strong>، و<strong>مجموعة المصدر</strong> بخصائص نصية. بالنسبة إلى <strong>الموضوع</strong> و<strong>حالة المراجعة</strong>، جرّب خاصية <strong>تحديد</strong> لكل منهما بحيث يكون لكل سؤال موضوع حالي واحد وقرار مراجعة واحد.</li>
+<li>ابحث عن ثلاثة سجلات. افتح <em>الصفحة الأولى</em> وتأكد من استمرار النص بعد الفاصلة. يجب أن يكون موضوعه "حرفة" ومعرف سؤاله <code dir="ltr">INT-001</code>.</li>
+<li>تحقق من قرارات المراجعة. تمت الموافقة على السؤالين الأول والثالث. يجب أن تكون قيمة <em>مفاجأة القارئ</em> هي "اختبار". إذا ظهرت هذه القيم في أعمدة خاطئة، فافحص ملف CSV في محرر نصوص قبل استيراد أسئلتك.</li>
+</ol>
+<p>لتصدير البيانات فعليًا، انسخ محتويات عمود "النص" الخاص بـ Pik إلى حقل "الموجه الأصلي" في ورقة العمل. اكتب عنوانًا مختصرًا لكل سؤال. خصص مُعرّفًا فريدًا وعلامة للدفعة، ثم أضف مواضيعك وقرارات المراجعة. احتفظ بالطوابع الزمنية الأصلية في عمود نص منفصل إذا كنت بحاجة إلى تتبع سؤال إلى محادثة محددة.</p>
+<h3>احتفظ بالسياق الذي يجعل الموجه قابلاً لإعادة الاستخدام.</h3>
+<p>قد يكون سؤال المقابلة جاهزًا ليقرأه المضيف بصوت عالٍ. عادةً ما يحتاج الموجه الذي يطلب من Claude إعداد أسئلة مقابلة إلى مزيد من السياق. على سبيل المثال، لنفترض رسالة تطلب ثلاثة بدائل للسؤال الثاني. سيحتاج زميل يفتح هذا السطر بعد ستة أشهر إلى البحث عن الرد السابق لفهمه.</p>
+<p>احتفظ بالصياغة الدقيقة في حقل "الموجه الأصلي". أضف حقل "الموجه القابل لإعادة الاستخدام" منفصلاً للنسخة التي يمكن للزميل تعديلها. إليك إحدى طرق إعادة كتابة السؤال التالي.</p>
+<pre dir="ltr"><code class="language-text">Write three alternatives to the following interview question.
+Which reader reaction did you least expect?
+The guest is an author discussing a first novel.
+The listeners have yet to read the book.
+Keep each question short enough to read aloud in one breath.
+Avoid revealing the ending.
+</code></pre>
+<p>في المقابلة التالية، غيّر الضيف والجمهور، ثم راجع التعليمات النهائية. قد تستفيد مناقشة مع نادي كتاب أنهى الرواية من سؤال حول النهاية. يتيح الاحتفاظ بنسختي السؤال للمحرر معرفة سبب نجاح النسخة الأصلية والأجزاء التي تحتاج إلى تغيير.</p>
+<h2 id="how-do-i-avoid-duplicate-notion-entries">كيف أتجنب إدخالات Notion المكررة؟</h2>
+<p>تعامل مع الملف المستورد كلقطة. قد يؤدي استيراد ملف CSV لاحقًا إلى إضافة نسخة ثانية من السجلات نفسها. يشرح قسم "<a href="https://www.notion.com/help/import-data-into-notion">وثائق Notion CSV</a>" كيفية تحويل الصفوف إلى عناصر، ولماذا لا يؤدي الدمج إلى تعديل الإدخالات الموجودة.</p>
+<p>بالنسبة لمشروع المقابلة، حدد ما إذا كنت تريد سجلًا دائمًا لكل مراجعة أو سؤالًا واحدًا معتمدًا. إذا كنت تريد سؤالًا واحدًا معتمدًا، فعدّل السجل الحالي بعد المراجعة. إذا كنت بحاجة إلى سجل مراجعة، فاحتفظ بالسؤال القديم وأضف رقم الإصدار أو تاريخ المراجعة إلى السؤال الجديد.</p>
+<p>لإضافة دفعة جديدة، أضف عمود مصدر مثل <code dir="ltr">author-interviews-april</code> قبل الاستيراد. إذا تمت مراجعة الدفعة السابقة، يمكنك تصفية الصفوف من ذلك المصدر قبل إنشاء عملية استيراد أخرى. كما يتيح لك اسم الدفعة المختصر إمكانية العثور على المجموعة مرة أخرى في حال الحاجة إلى تصحيح تعيين الأعمدة.</p>
+<h3>أضف دفعة ثانية دون فقدان ملاحظات المراجعة.</h3>
+<p>لنفترض أن ملف التصدير لشهر مايو يتضمن سؤالين. قمتَ بتعديل صياغة سؤال "مفاجأة القارئ" وأضفتَ سؤالًا جديدًا حول غلاف الكتاب. في الوقت نفسه، أضاف أحد المحررين تعليقات على سجل "مفاجأة القارئ" الأصلي في Notion.</p>
+<p>إذا كانت قاعدة بياناتك تحتفظ بنسخة واحدة محدّثة من كل سؤال، فابحث عن <code dir="ltr">INT-002</code> وراجع الصياغة الجديدة جنبًا إلى جنب مع تعليقات المحرر. حدّث الصياغة في ذلك السجل بعد الموافقة. احتفظ بالمعرّف الحالي حتى لو غيّر المحرر العنوان إلى "ردود فعل غير متوقعة". جهّز ملف CSV يحتوي فقط على سؤال الغلاف الجديد وأسماء الأعمدة نفسها الموجودة في ملف أبريل.</p>
+<pre dir="ltr"><code class="language-csv">Question name,Original prompt,Topic,Review status,Question ID,Source batch
+Judging the cover,"What did the designer notice in your story that you had missed?",Design,Test,INT-004,author-interviews-may
+</code></pre>
+<p>افتح قاعدة البيانات الحالية للصفحة الكاملة، واختر <strong dir="auto" lang="en">••• → Merge with CSV</strong>، وقم بمطابقة الأعمدة مع الخصائص الموجودة. تأكد من أن عناوين ملف CSV تطابق أسماء خصائص قاعدة البيانات تمامًا. إذا غيّرتَ اسم خاصية بعد استيراد ملف أبريل، فحدّث عنوان ذلك العمود في ملف مايو أولًا.</p>
+<p>بعد الدمج، يجب أن تحتوي قاعدة البيانات النموذجية على أربعة أسئلة. ابحث عن <code dir="ltr">INT-002</code> للتأكد من أن السؤال المُعدَّل لا يزال يحتوي على ملاحظات المحرر. ثم ابحث عن <code dir="ltr">INT-004</code> وتحقق من دفعة المصدر الخاصة به. إذا وجدت خمسة سجلات، قارن المعرّفات قبل إجراء أي تغييرات أخرى. ربما تكون قد استوردت نسخة ثانية من سؤال سبق لك مراجعته.</p>
+<h2 id="recover-from-a-failed-or-incomplete-import">استعادة البيانات بعد فشل أو عدم اكتمال الاستيراد</h2>
+<p>ابدأ بالتحقق مما وصل إلى مساحة العمل المقصودة. دوِّن الصفحات أو معرّفات الأسئلة التي يمكنك العثور عليها. يسهل التخطيط لإعادة المحاولة عندما تعرف ما إذا كانت المشكلة قد أثرت على ملف كامل، أو صف واحد، أو خاصية واحدة.</p>
+<h3>إذا فُتح ملف CSV بأعمدة مشوشة</h3>
+<p>افتح الملف المُجهَّز في برنامج جداول بيانات، واحسب عدد الأعمدة في رأس الملف. تحقق من صف يحتوي على علامات ترقيم. يجب أن تبقى الفاصلة داخل حقل النص المُشار إليه. إذا كانت الخلايا قد تحركت بالفعل في جدول البيانات، فأصلح ورقة العمل وأعد تصديرها كملف CSV. دع جدول البيانات يتعامل مع علامات الاقتباس.</p>
+<p>إذا بدت الورقة صحيحة ولكن اختفت قيمة مستوردة، فتحقق من نوع الخاصية. يحتوي موضوع مثل "الطعام والسفر والمذكرات" على فاصلة قد تسبب مشكلة عند ربطه بـ "تحديد". استورد هذا الحقل كـ "<strong dir="auto" lang="en">Text</strong>" ورتب الفئات بعد التحقق من الصياغة الأصلية. إذا بدت الأسماء التي تحتوي على علامات تشكيل مشوهة، فأعد تصدير ملف CSV كملف UTF-8. كلا الحلين مُغطى في "<a href="https://www.notion.com/help/import-data-into-notion">دليل استكشاف أخطاء CSV في Notion</a>".</p>
+<h3>إذا ظهر جزء فقط من أرشيف Markdown</h3>
+<p>قارن أسماء الملفات في المجلد الأصلي مع الصفحات التي يمكنك العثور عليها. إذا كانت ثلاث من أصل اثنتي عشرة محادثة مفقودة، فجرّب استيراد إحداها فقط باستخدام "نص و Markdown". تحقق من عنوانها الأول وآخر ردّ فيها. إذا تم استيرادها بنجاح، فأعد محاولة استيراد الملفات المتبقية المفقودة دفعةً واحدة.</p>
+<p>بالنسبة للملفات الكبيرة التي لا يتم استيرادها باستمرار، تحقق من حجمها. <a href="https://www.notion.com/help/import-data-into-notion">يُحدد Notion حدًا أقصى لحجم الملفات لكل ملف Markdown و CSV</a> وهو 5 ميجابايت في الخطة المجانية و50 ميجابايت في الخطط المدفوعة. قسّم نص المحادثة الطويل إلى محادثات كاملة. احتفظ بسطري البداية والنهاية لكل كتلة برمجية معًا. بالنسبة لملفات CSV، قسّمها بين سجلات الرسائل وأضف سطر العنوان في كل ملف.</p>
+<h3>إذا فُتحت صفحة ولكن لا يمكنك تعديلها</h3>
+<p>يؤدي فتح ملف Markdown محلي باستخدام Notion Desktop إلى إنشاء نسخة للقراءة فقط. لإنشاء صفحة قابلة للتعديل في مساحة العمل، استخدم <strong dir="auto" lang="en">Settings → Import → Text &amp; Markdown</strong>. <a href="https://www.notion.com/help/import-data-into-notion">يشرح دليل Notion لفتح ملفات Markdown</a> الفرق بينهما. إذا كنت قد استوردت الصفحة بالفعل، وكان بإمكان زميل لك تعديلها، فتأكد من صلاحيات الوصول إليها قبل إنشاء نسخة أخرى.</p>
+<h2 id="what-should-i-check-before-sharing-the-notion-page">ما الذي يجب عليّ التحقق منه قبل مشاركة صفحة Notion؟</h2>
+<p>اقرأ العنوان أولاً. قد يحتوي المقتطف على إجابة غير ضارة تحت عنوان يذكر اسم العميل. ابحث عن روابط الحسابات، والأسماء الشخصية، والملاحظات الملصقة، ومحتوى الملفات القديمة، والتعليمات السابقة التي تم استبدالها. تحقق من الجمهور المستهدف للصفحة في Notion.</p>
+<p>تحقق من النتيجة وفقًا لغرضها. إذا كانت الصفحة مخصصة للتعديل، قارن عناوين الأقسام وكتل التعليمات البرمجية مع <a href="/ar/formats/markdown/">النسخة الأصلية بصيغة Markdown</a>. إذا كانت الصفحة مخصصة للموافقة، أرفق ملف PDF الذي تمت مراجعته وحدد النسخة النهائية. إذا كان المستخدمون سيعيدون استخدام المطالبات، فافتح سجلًا واحدًا وتأكد من أن السياق اللازم ينتقل معه.</p>
+<h2 id="faq">الأسئلة الشائعة حول Claude to Notion</h2>
+<h3>هل يجب عليّ ربط حساب Notion الخاص بي بـ Pik؟</h3>
+<p>لا. في هذه العملية، يقوم Pik بإنشاء ملف محلي. اختر مساحة عمل Notion واستورد الملف إليها بنفسك.</p>
+<h3>هل يمكنني استيراد إجابة واحدة فقط؟</h3>
+<p>نعم. حدد الإجابة في لوحة Pik وقم بتصدير ملف Markdown. تحقق من العنوان وأي إشارة إلى سؤال سابق قبل مشاركة الصفحة الناتجة.</p>
+<h3>هل يمكنني تحويل عدة محادثات إلى صفحات منفصلة؟</h3>
+<p>نزّل مجموعة من المحادثات بصيغة Markdown، واستخرج الملف المضغوط، واختر الملفات التي تريد استيرادها. ابدأ بملفين للتأكد من أن أسماء الصفحات وموضعها مناسبان لمساحة عملك.</p>
+<h3>هل ستظهر جميع جداول Claude بنفس الشكل؟</h3>
+<p>قد تختلف طريقة عرض الجداول المعقدة. قارن العنوان والصف الأول مع الملف الأصلي. بالنسبة للجدول الذي يحتاج إلى تصفية، جهّز الجدول نفسه كملف CSV منفصل.</p>
+<h3>ماذا يحدث للصور؟</h3>
+<p>تحقق مما إذا كان ملف Markdown المُصدّر يتضمن الصورة أو رابطًا خارجيًا أو إشارة إلى ملف. إذا كانت الصورة مهمة، فاحفظ نسخة يسهل الوصول إليها وتأكد من ظهورها للقارئ المقصود في Notion.</p>
+<h3>كيف أحافظ على مزامنة النسخة الحالية؟</h3>
+<p>يُسجّل استيراد الملف نقطة زمنية. تتطلب التغييرات اللاحقة في Claude تحديثًا يدويًا في Notion. للمراجعات الدورية، عيّن لكل عملية استيراد مالكًا وتاريخ مراجعة.</p>
+<aside aria-label="أدلة ذات صلة" class="next"><p class="kicker">أدلة ذات صلة</p><ul><li><a href="/ar/formats/csv/">تصدير محادثات Claude إلى CSV لبرنامجي Excel وجداول Google</a></li><li><a href="/ar/formats/text/">حفظ محادثة Claude في ملف نصي عادي</a></li></ul><a href="/ar/guides/">جميع أدلة Pik ←</a></aside>
+</article></main>
+<section aria-label="التثبيت" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>احفظ محادثتك التالية مع Claude باستخدام Pik</h2>
+<p>اختر الردود التي تحتاج إليها واحفظها في Chrome بصيغة PDF أو Markdown أو JSON أو نص عادي أو CSV أو XML أو PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ar-claude-to-notion" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> إضافة إلى Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/ar/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">إضافة Chrome لتنزيل محادثات Claude.ai بصيغ PDF وMarkdown وJSON والنص العادي وCSV وXML وPNG.</p>
+    </div>
+    <div>
+      <h2>التثبيت</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ar-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> إضافة Chrome</a>
+    </div>
+    <div>
+      <h2>المنتج</h2>
+      <a href="/ar/features/">الميزات</a>
+      <a href="/ar/formats/">الصيغ</a>
+      <a href="/ar/bulk/">تصدير كل المحادثات</a>
+      <a href="/ar/how-it-works/">طريقة العمل</a>
+    </div>
+    <div>
+      <h2>الأدلة</h2>
+      <a href="/ar/guides/">جميع أدلة Pik</a>
+      <a href="/ar/how-to-download-claude-chat/">كيفية تنزيل محادثة Claude</a>
+      <a href="/ar/how-to-export-claude-chat/">كيفية تصدير محادثة Claude</a>
+      <a href="/ar/export-claude-chat/">تصدير محادثة Claude</a>
+      <a href="/ar/claude-conversation-extractor/">أداة استخراج محادثات Claude</a>
+      <a href="/ar/claude-code-export/">تصدير محادثات Claude Code</a>
+      <a href="/ar/download-claude-chat-as-pdf/">محادثة Claude بصيغة PDF</a>
+      <a href="/ar/export-claude-chat-to-pdf/">تصدير محادثة Claude إلى PDF</a>
+      <a href="/ar/export-claude-desktop-chat/">تصدير محادثات Claude Desktop</a>
+      <a href="/ar/claude-export-conversation/">تصدير محادثات Claude</a>
+      <a href="/ar/how-to-save-claude-conversation/">كيفية حفظ محادثة Claude</a>
+      <a href="/ar/download-claude-conversation/">تنزيل محادثة Claude</a>
+    </div>
+    <div>
+      <h2>قانوني</h2>
+      <a href="/ar/about/">من نحن</a>
+      <a href="/ar/about/#contact">اتصل بنا</a>
+      <a href="/privacy/" hreflang="en">الخصوصية (بالإنجليزية)</a>
+      <a href="/terms/" hreflang="en">الشروط (بالإنجليزية)</a>
+      <a href="/refund/" hreflang="en">الاسترداد (بالإنجليزية)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. جميع الحقوق محفوظة.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">سياسة الخصوصية (بالإنجليزية)</a>
+      <a href="/terms/" hreflang="en">شروط الخدمة (بالإنجليزية)</a>
+      <a href="/refund/" hreflang="en">الاسترداد (بالإنجليزية)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-to-notion/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-in-notion/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/claude-vers-notion/" hreflang="fr" lang="fr">Français</a> <a href="/es/claude-a-notion/" hreflang="es" lang="es">Español</a> <a href="/it/claude-in-notion/" hreflang="it" lang="it">Italiano</a> <a href="/pt/claude-para-notion/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-naar-notion/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-till-notion/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-til-notion/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/claude-til-notion/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-notioniin/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/claude-do-notion/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/claude-do-notion/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/claude-do-notion/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-export-notion/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/claude-in-notion/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-to-notion/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbetlerini-notiona-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-to-notion/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-to-notion/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-to-notion/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-to-notion/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-to-notion/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">النسخ الاحتياطي على Google Drive اختياري. Pik إضافة مستقلة لمتصفح Chrome. Claude علامة تجارية لشركة Anthropic, PBC. الدعم: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

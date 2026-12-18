@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak exportovat vybrané zprávy, odpovědi a zadání z Claude</title>
+<meta name="description" content="Uložte jednu odpověď, několik zpráv nebo jen svá zadání a před sdílením ověřte, co přesně Pik stáhne nebo zkopíruje do schránky.">
+<link rel="canonical" href="https://chat-downloader.com/cs/export-vybranych-zprav-claude/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-nachrichten-auswaehlen/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/exporter-messages-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/exportar-mensajes-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/esportare-messaggi-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/exportar-mensagens-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-berichten-exporteren/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/exportera-valda-claude-meddelanden/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/eksportere-valgte-claude-meldinger/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/eksporter-valgte-claude-beskeder/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/valittujen-claude-viestien-vienti/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/eksport-wybranych-wiadomosci-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/export-vybranych-zprav-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/export-vybranych-sprav-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/kijelolt-claude-uzenetek-exportalasa/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/export-mesaje-selectate-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/secilen-claude-mesajlarini-disa-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/export-selected-claude-messages/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/export-selected-claude-messages/">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Jak exportovat vybrané zprávy, odpovědi a zadání z Claude">
+<meta property="og:description" content="Uložte jednu odpověď, několik zpráv nebo jen svá zadání a před sdílením ověřte, co přesně Pik stáhne nebo zkopíruje do schránky.">
+<meta property="og:url" content="https://chat-downloader.com/cs/export-vybranych-zprav-claude/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/cs/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Exportujte chaty a projekty · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jak exportovat vybrané zprávy, odpovědi a zadání z Claude">
+<meta name="twitter:description" content="Uložte jednu odpověď, několik zpráv nebo jen svá zadání a před sdílením ověřte, co přesně Pik stáhne nebo zkopíruje do schránky.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/cs/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Exportujte chaty a projekty · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Jak exportovat vybrané zprávy, odpovědi a zadání z Claude","description":"Uložte jednu odpověď, několik zpráv nebo jen svá zadání a před sdílením ověřte, co přesně Pik stáhne nebo zkopíruje do schránky.","inLanguage":"cs","articleSection":"PDF a tisk","mainEntityOfPage":"https://chat-downloader.com/cs/export-vybranych-zprav-claude/","url":"https://chat-downloader.com/cs/export-vybranych-zprav-claude/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/cs/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/cs/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/cs/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mohu exportovat dvě zprávy, které jsou od sebe vzdálené?","acceptedAnswer":{"@type":"Answer","text":"Ano. Klikněte na None a poté zkontrolujte každou zprávu samostatně. Pik zachová vybrané tahy v pořadí konverzace a přeskakuje nezaškrtnuté řádky mezi nimi."}},{"@type":"Question","name":"Mohu zkopírovat pouze část jedné odpovědi?","acceptedAnswer":{"@type":"Answer","text":"Vyberte slova přímo v chatu nebo zkopírujte celou odpověď pomocí Piku a ořízněte ji v editoru. Jednotlivý selektor obsahuje celou zaškrtnutou zprávu."}},{"@type":"Question","name":"Proč byly všechny odpovědi znovu vybrány?","acceptedAnswer":{"@type":"Answer","text":"Tlačítko Assistant resetuje výběr na danou skupinu. Použijte ho před zrušením zaškrtnutí jednotlivých konceptů. Pro několik odpovědí může být rychlejší začít s None."}},{"@type":"Question","name":"Zahrnuje stahování mých výzev Claudeovy odpovědi?","acceptedAnswer":{"@type":"Answer","text":"Filtr Human vylučuje jednotlivé odpovědi Claude. Jakýkoli text, který jste citovali z odpovědi ve vaší vlastní výzvě, zůstává součástí této výzvy, proto si prohlédněte i citované pasáže."}},{"@type":"Question","name":"Proč je v selektoru zakázáno stahování?","acceptedAnswer":{"@type":"Answer","text":"Zkontrolujte počet vybraných zpráv. Pik potřebuje alespoň jednu zaškrtnutou zprávu. Ovládací prvky lze také dočasně zakázat, když probíhá kopie nebo export."}},{"@type":"Question","name":"Co když Pik oznámí, že vybrané zprávy nejsou k dispozici?","acceptedAnswer":{"@type":"Answer","text":"Znovu načtěte chat, potvrďte požadovanou verzi a znovu vyberte zprávy. Pik při exportu porovná váš výběr s konverzací. Jiná větev může nechat dřívější volby nedostupné."}},{"@type":"Question","name":"Mohu sdílet pouze svůj výběr s veřejným odkazem Claude?","acceptedAnswer":{"@type":"Answer","text":"Zaškrtávací políčka Piku se vztahují na exportovanou kopii. Claude spravuje svůj vlastní sdílený snímek. Chcete-li omezit materiál na váš výňatek, sdílejte zkontrolovaný soubor nebo vložte upravený text do samostatného dokumentu."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Domů","item":"https://chat-downloader.com/cs/"},{"@type":"ListItem","position":2,"name":"Návody","item":"https://chat-downloader.com/cs/navody/"},{"@type":"ListItem","position":3,"name":"Jak exportovat vybrané zprávy, odpovědi a zadání z Claude","item":"https://chat-downloader.com/cs/export-vybranych-zprav-claude/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Přejít na obsah</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/cs/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/cs/jak-stahnout-chat-claude/">Stažení</a><a href="/cs/jak-exportovat-chat-claude/">Export</a><a href="/cs/export-vsech-chatu-claude/">Všechny chaty</a><a href="/cs/formaty/">Formáty</a><a href="/cs/navody/">Návody</a><a href="/cs/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-export-selected-claude-messages" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Přidat do Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-export-selected-claude-messages" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Přidat do Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Jazyk: Čeština"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Čeština</span><span class="lang-code" aria-hidden="true">cs</span></summary><ul><li><a href="/export-selected-claude-messages/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-nachrichten-auswaehlen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/exporter-messages-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/exportar-mensajes-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/esportare-messaggi-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/exportar-mensagens-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-berichten-exporteren/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/exportera-valda-claude-meddelanden/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/eksportere-valgte-claude-meldinger/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/eksporter-valgte-claude-beskeder/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/valittujen-claude-viestien-vienti/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/eksport-wybranych-wiadomosci-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/export-vybranych-zprav-claude/" hreflang="cs" lang="cs" aria-current="true">Čeština</a></li><li><a href="/sk/export-vybranych-sprav-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/kijelolt-claude-uzenetek-exportalasa/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/export-mesaje-selectate-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/export-selected-claude-messages/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/secilen-claude-mesajlarini-disa-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/export-selected-claude-messages/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/export-selected-claude-messages/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/export-selected-claude-messages/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/export-selected-claude-messages/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/export-selected-claude-messages/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Drobečková navigace" class="crumbs"><a href="/cs/">Domů</a> / <a href="/cs/navody/">Návody</a> / Jak exportovat vybrané zprávy, odpovědi a zadání z Claude</nav><main id="main"><article class="band prose">
+<p class="article-meta">Aktualizováno <time datetime="2026-12-18">prosinec 2026</time> · PDF a tisk · Doba čtení 10 min</p>
+<h1 class="page-h1">Jak exportovat vybrané zprávy, odpovědi a zadání z Claude</h1>
+<p class="lead">Chcete-li exportovat vybrané zprávy Claude, otevřete Pik v konverzaci, klikněte na <strong lang="en">Select individual messages…</strong>, vyberte <strong lang="en">None</strong> a zaškrtněte požadované odpovědi. Vyberte formát a klikněte na <strong lang="en">Copy</strong> nebo <strong lang="en">Download</strong>. Pro každou výzvu nebo každou odpověď v aktuálním vlákně použijte filtr <strong lang="en">Human</strong> nebo <strong lang="en">Assistant</strong>.</p>
+<aside aria-label="Pik 1.24.1 pro Chrome v počítači" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 pro Chrome v počítači</strong><span>Používáte Download Claude conversations 1.16.2? Některé funkce v tomto návodu vyžadují novější verzi. Verzi si v Chromu ověříte v nabídce Rozšíření → Spravovat rozšíření.</span></div></aside>
+<nav aria-label="Na této stránce" class="toc"><p>Na této stránce</p><ol><li><a href="#pick-the-messages-your-reader-needs">Vyberte zprávy, které váš čtenář potřebuje</a></li><li><a href="#export-part-of-a-claude-conversation">Export části konverzace Claude</a></li><li><a href="#select-a-range-or-exclude-a-few-messages">Vyberte rozsah nebo vyloučte několik zpráv</a></li><li><a href="#save-prompts-only-or-claude-replies-only">Uložit pouze výzvy nebo pouze Claudovy odpovědi</a></li><li><a href="#choose-between-copy-and-download">Výběr mezi Kopírovat a Stáhnout</a></li><li><a href="#know-what-stays-in-a-partial-json-export">Zjistěte, co zůstane v částečném exportu JSON</a></li><li><a href="#check-a-selection-in-a-spreadsheet">Kontrola výběru v tabulce</a></li><li><a href="#review-a-selection-before-sharing-it">Zkontrolujte výběr před jeho sdílením</a></li><li><a href="#faq">Často kladené otázky k vybraným Claudeovým zprávám</a></li></ol></nav>
+<h2 id="pick-the-messages-your-reader-needs">Vyberte zprávy, které váš čtenář potřebuje</h2>
+<p>Předpokládejme, že jste použili chat Claude k plánování výstavy. Chcete kurátorovi poslat štítek na zeď a seznam děl, ponechat si otázky, které jste použili ke zlepšení textu, a ušetřit si jednu výměnu názorů na sporné datum. Každý úkol vyžaduje jiný výběr.</p>
+<table>
+<thead>
+<tr>
+<th>Co potřebujete</th>
+<th>Kde začít</th>
+<th>Co si ponechat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Poslední dva texty</td>
+<td>Žádné</td>
+<td>Dvě konkrétní odpovědi</td>
+</tr>
+<tr>
+<td>Seznam opakovaně použitelných výzev</td>
+<td>Člověk</td>
+<td>Vaše pokyny, bez rychlých následných kroků</td>
+</tr>
+<tr>
+<td>Porovnání konceptů</td>
+<td>Asistent</td>
+<td>Odpovědi, které obsahují konkurenční verze</td>
+</tr>
+<tr>
+<td>Záznam opravy</td>
+<td>Žádné</td>
+<td>Otázka, oprava a revidovaná odpověď</td>
+</tr>
+<tr>
+<td>Většina konverzace</td>
+<td>Vše</td>
+<td>Zrušte zaškrtnutí u několika odpovědí, které chcete vynechat</td>
+</tr>
+</tbody>
+</table>
+<p>Pro jednu větu v odpovědi vyberte větu v chatu a přímo ji zkopírujte. Zaškrtávací políčka Pik fungují na úrovni zprávy. Jedna odpověď může obsahovat koncept, který potřebujete, vysvětlení úprav a druhý koncept určený pro jiné publikum.</p>
+<h2 id="export-part-of-a-claude-conversation">Export části konverzace Claude</h2>
+<ol>
+<li>Otevřete konverzaci na claude.ai v Chromu. Zkontrolujte, zda verze na obrazovce obsahuje požadované zprávy, zejména pokud jste upravili výzvu nebo požádali o jinou odpověď.</li>
+<li>Klikněte na <strong lang="en">Export chat</strong> nebo na ptáka Pik. V části <strong lang="en">This chat</strong> zkontrolujte název konverzace. Nastavte <strong lang="en">Thinking</strong> podle toho, co patří do vaší kopie.</li>
+<li>Klikněte na <strong lang="en">Select individual messages…</strong>. Selektor se otevře s aktuálním použitým filtrem <strong lang="en">Messages</strong>. Vyberte <strong lang="en">None</strong>, chcete-li začít s čistým štítem.</li>
+<li>Zaškrtněte políčka vedle požadovaných zpráv. Kliknutím na text náhledu rozbalíte řádek beze změny jeho zaškrtávacího políčka. Pomocí <strong lang="en">Expand</strong> otevřete náhledy společně.</li>
+<li>Zkontrolujte počet. Pokud jste vybrali jednu otázku a dvě odpovědi, měli byste vidět tři vybrané zprávy. Přečtěte si začátek a konec každé odpovědi oproti originálu, zejména pokud několik revizí začíná stejnou větou.</li>
+<li>Vyberte <strong lang="en">Plain Text</strong>, <strong>Markdown</strong> nebo jiný formát. Pomocí ikony kopírování vložte text do schránky nebo klikněte na <strong lang="en">Download</strong> vedle vybraného počtu a uložte soubor.</li>
+<li>Vložte do soukromého konceptu nebo otevřete stažený soubor. Před sdílením zkontrolujte pořadí řečníků, název a veškerý další materiál.</li>
+</ol>
+<p>Export se řídí pořadím konverzace. Nejprve si můžete zkontrolovat konečnou odpověď a poté se vrátit k otázce. Otázka je ve výstupu stále první. Pokud chcete shrnutí nahoře, přesuňte ho po exportu v editoru.</p>
+<figure class="in-guide-shot"><div style="width:min(100%,440px)"><img alt="V Piku jsou ze šesti zpráv vybrané tři odpovědi od Clauda." decoding="async" height="1496" loading="lazy" src="/assets/pik/cs/chat.png" style="position:static;width:100%;height:auto" width="880"/></div><figcaption>Filtr Asistent v tomto příkladu ponechá tři odpovědi. Zrušte zaškrtnutí odpovědi, abyste ji vynechali.</figcaption></figure><h2 id="select-a-range-or-exclude-a-few-messages">Vyberte rozsah nebo vyloučte několik zpráv</h2>
+<p>Pro nepřetržitou výměnu zvolte <strong lang="en">None</strong>, klikněte na zaškrtávací políčko u první zprávy, poté podržte <strong lang="en">Shift</strong> a klikněte na poslední zaškrtávací políčko. Tím se vyberou i mezilehlé zprávy. Pro toto gesto použijte zaškrtávací políčka. Kliknutím na text náhledu se náhled otevře nebo zavře.</p>
+<p>Rozsah následuje po stavu, který zadáte poslednímu zaškrtávacímu políčku. Chcete-li vynechat dlouhé odbočení, začněte s <strong lang="en">All</strong>, zrušte zaškrtnutí první zprávy odbočení a poté se stisknutou klávesou Shift klikněte na stále zaškrtnuté políčko na konci. Potvrďte, že počet klesal.</p>
+<p><strong lang="en">Invert</strong> prohodí všechny zaškrtnuté a nezaškrtnuté řádky. Pokud jste například již vybrali tři zprávy, které chcete zachovat soukromé, klikněte na <strong lang="en">Invert</strong> a vyberte vše ostatní. Zaškrtněte oba konce výsledného výběru. Krátká odpověď těsně mimo vyloučenou sekci může opakovat řádek z ní.</p>
+<p>Tlačítka <strong lang="en">Human</strong> a <strong lang="en">Assistant</strong> nahrazují aktuální výběr. Použijte je nejprve a poté proveďte individuální úpravy. Pokud strávíte čas výběrem tří odpovědí a skončíte stisknutím <strong lang="en">Assistant</strong>, vyberete i ostatní odpovědi.</p>
+<h2 id="save-prompts-only-or-claude-replies-only">Uložit pouze výzvy nebo pouze Claudovy odpovědi</h2>
+<h3>Vytvořte si seznam vlastních výzev</h3>
+<p>V <strong lang="en">This chat</strong> nastavte <strong lang="en">Messages</strong> na <strong lang="en">Human</strong>. Vyberte <strong lang="en">Plain Text</strong> a klikněte na <strong lang="en">Copy</strong> pro rychlý pracovní dokument. Chcete-li porovnat výzvy v tabulce, vyberte <strong>CSV</strong> a <strong lang="en">Download</strong>. Soubor CSV má jeden řádek na vybranou zprávu se sloupci pro časové razítko, odesílatele, text, myšlení, artefakty, nástroje a zdroje.</p>
+<p>Pro knihovnu opakovaně použitelných výzev otevřete individuální selektor po nastavení <strong lang="en">Human</strong>. Zahoďte zprávy, které pouze potvrzují volbu nebo odkazují na něco nad nimi. Zkontrolujte výzvy, které závisí na nahrání. Žádost o přepsání připojeného katalogového záznamu bude vyžadovat vstupní příklad nebo zástupný symbol, než jej někdo bude moci znovu použít.</p>
+<p>V příkladu výstavy ponechte instrukci k napsání 70slovného muzejního popisku pro širokou veřejnost. Nahraďte pracovní poznámky umělce jasně označeným zástupným symbolem v kopii, kterou chcete rozeslat.</p>
+<h3>Ponechte hotové odpovědi</h3>
+<p>Nastavte <strong lang="en">Messages</strong> na <strong lang="en">Assistant</strong>. Pokud vlákno obsahuje více konceptů, otevřete selektor a odstraňte nahrazené. Přečtěte si první větu každé zbývající odpovědi. Odkaz na předchozí verzi může čtenáře nechat hádat, který koncept Claude revidoval.</p>
+<p>Pro PDF klikněte na <strong lang="en">Download</strong> a zkontrolujte pole <strong lang="en">Messages</strong> v dialogovém okně PDF. Pokud váš výběr obsahuje oba řečníky, <strong lang="en">Claude replies only</strong> výběr dále zúží. Pokud obsahuje pouze odpovědi, Pik nabízí pouze jednu možnost řečníka. Zapněte <strong lang="en">Message text only</strong> pro kopii bez nadpisů řečníků nebo dalších doplňků dokumentu. Podrobnosti o rozvržení naleznete v části <a href="/cs/tisk-konverzace-claude/">jak vytisknout pouze Claudovy odpovědi</a>.</p>
+<h2 id="choose-between-copy-and-download">Výběr mezi Kopírovat a Stáhnout</h2>
+<p><strong lang="en">Copy</strong> je užitečné pro pasáž v záhlaví zprávy, poznámky nebo konceptu e-mailu. <strong lang="en">Download</strong> vám poskytne soubor, který můžete znovu otevřít a zkontrolovat. V případě textového formátu obě akce používají stejné vybrané zprávy.</p>
+<table>
+<thead>
+<tr>
+<th>Formát</th>
+<th>Co očekávat od výběru</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prostý text</td>
+<td>Popisky mluvčích a text zprávy, vhodné pro úpravy</td>
+</tr>
+<tr>
+<td>Markdown</td>
+<td>Název konverzace, nadpisy mluvčích a Markdown ze zpráv</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>Řádek pro každou vybranou zprávu, užitečný pro třídění nebo kontrolu</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>Strukturované zprávy a omezená sada polí konverzace pro částečný export</td>
+</tr>
+<tr>
+<td>XML</td>
+<td>Strukturovaný dokument s metadaty a prvky zprávy</td>
+</tr>
+<tr>
+<td>PDF nebo PNG</td>
+<td>Pro skutečný dokument nebo obrázek použijte Stažení</td>
+</tr>
+</tbody>
+</table>
+<p>Pokud je vybrána možnost <strong>PDF</strong> nebo <strong>PNG</strong>, akce kopírování použije klávesy <strong>Markdown</strong>. Najeďte myší na ikonu kopírování pro kontrolu formátu. To vysvětluje, proč vložení může vytvořit nadpis a jména mluvčích, i když jste se dívali na PDF v nabídce formátu.</p>
+<p>Pokud plánujete <a href="/cs/claude-do-wordu-a-dokumentu-google/">upravit výňatek ve Wordu nebo Dokumentech Google</a>, vložte jej nejprve do prázdného dokumentu. Je snazší tam najít zbloudilý název přílohy nebo starý nadpis než uprostřed existujícího rukopisu.</p>
+<h2 id="know-what-stays-in-a-partial-json-export">Zjistěte, co zůstane v částečném exportu JSON</h2>
+<p>U běžného webového chatu Claude Pik použije na aktuální větev filtr odesílatele nebo seznam zkontrolovaných zpráv. V částečném exportu JSON se vybrané odbočky zobrazí v <code>chat_messages</code>. Nejvyšší úroveň může stále obsahovat identifikační údaje.</p>
+<table>
+<thead>
+<tr>
+<th>Pole nebo skupina</th>
+<th>Chování v částečném exportu chatu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>, <code>uuid</code>, <code>session_id</code>, <code>kind</code></td>
+<td>Uchovává se, pokud je k dispozici jako řetězce nebo čísla</td>
+</tr>
+<tr>
+<td><code>name</code>, <code>title</code>, <code>model</code>, <code>created_at</code>, <code>updated_at</code></td>
+<td>Také je způsobilé zůstat v souboru</td>
+</tr>
+<tr>
+<td><code>summary</code>, <code>preview</code>, <code>settings</code></td>
+<td>Vynecháno z nejvyšší úrovně</td>
+</tr>
+<tr>
+<td><code>current_leaf_message_uuid</code></td>
+<td>Vynecháno, aby bylo možné číst samostatné výběry postupně</td>
+</tr>
+<tr>
+<td><code>parent_message_uuid</code></td>
+<td>Nastaveno na <code>null</code>, pokud odkazuje na vyloučeného nadřazeného prvku</td>
+</tr>
+</tbody>
+</table>
+<p>Uvažujme například výzvu, počáteční odpověď, opravu a konečnou odpověď. Pokud vyberete obě odpovědi, každá z nich může ztratit odkaz na mezilehlou nebo předchozí výzvu. Program čtenářský soubor by měl procházet exportovaný seznam v pořadí. Nemůže rekonstruovat chybějící otázky z těchto nadřazených odkazů.</p>
+<p>Vypnutím <strong lang="en">Thinking</strong> odstraníte myšlenkové bloky. Vybraná zpráva může stále obsahovat vstupy a výsledky nástrojů, citace nebo data příloh. Samotný název konverzace může identifikovat klienta. Zkontrolujte samotné záznamy, pokud plánujete dát JSON někomu jinému.</p>
+<p>Nefiltrované stažení JSON s <strong lang="en">All</strong> v hlavním panelu a povoleným <strong lang="en">Thinking</strong> může zachovat původní data konverzace, včetně polí mimo aktuální větev. Explicitní kontrola každého řádku v selektoru stále používá cestu výběru. Pokud je toto rozlišení důležité pro váš import, podívejte se do <a href="/cs/formaty/json/">Průvodce exportem Claude JSON</a>.</p>
+<h2 id="check-a-selection-in-a-spreadsheet">Kontrola výběru v tabulce</h2>
+<p>U projektu s několika recenzenty vám malý soubor CSV může pomoci sledovat, které výzvy vedly k jednotlivým rozhodnutím. Otevřete stažený soubor CSV v tabulce a podívejte se na sloupce <strong>sender</strong> a <strong>text</strong> společně. Pik v tomto formátu používá <code>user</code> pro vaše výzvy a <code>assistant</code> pro Claudovy odpovědi. Dlouhá odpověď s několika odstavci může zabírat jednu buňku. Při porovnávání souboru s počtem výběrů počítejte řádky zpráv pod záhlavím.</p>
+<p>Vezměte si příklad s výstavou. Kurátor chce zjistit, proč nástěnný štítek uvádí pro dílo řadu dat. Vyberete čtyři zprávy a vynecháte dlouhou výměnu názorů o katalogu výstavy. Váš recenzní list by mohl po přidání vlastních pracovních poznámek vypadat takto.</p>
+<table>
+<thead>
+<tr>
+<th>Řádek za záhlavím</th>
+<th>Odesílatel</th>
+<th>Předmět vybrané zprávy</th>
+<th>Recenzní poznámka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Uživatel</td>
+<td>Žádost o štítek k obrazu</td>
+<td>Stanovuje dílo a publikum</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Asistent</td>
+<td>První štítek s jedním rokem</td>
+<td>Dřívější koncept</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Uživatel</td>
+<td>Oprava na základě záznamu půjčitele</td>
+<td>Vysvětluje, proč se datum změnilo</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Asistent</td>
+<td>Revidovaný štítek s řadou let</td>
+<td>Kandidát ke schválení</td>
+</tr>
+</tbody>
+</table>
+<p>Recenzní poznámky uchovávejte v samostatném sloupci. Jsou vaší interpretací výměny názorů. Pokud list posíláte kurátorovi, zajistěte, aby byl tento sloupec snadno odlišitelný od exportovaného textu.</p>
+<p>Před tříděním přiřaďte každému řádku pořadové číslo v pracovní kopii. Časové razítko vám může pomoci najít odbočku ve zdroji, ale samotné časové mezery vám jen málo řeknou o tom, kolik zpráv jste vyloučili. Dva sousední řádky v tabulce mohly být odděleny několika výměnami v Claude.</p>
+<p>Pokud potřebujete uvést úplné zdůvodnění změny data, zkontrolujte, zda byl záznam věřitele citován v opravě nebo připojen samostatně. Sloupec <strong>artefakty</strong> v souboru CSV umožňuje identifikovat artefakt podle názvu nebo názvu souboru. Pro skutečné znění zdrojového dokumentu se vraťte k tomuto dokumentu a před citací ověřte příslušnou pasáž.</p>
+<p>Pokud plánujete výzvy později znovu použít, uschovejte si druhý pracovní list pouze s uživatelskými řádky a pořadovým číslem, které jste přiřadili. Přidejte krátkou poznámku popisující, co každá výzva vyžaduje jako vstup. Výzva požadující kratší verzi vyžaduje koncept ke zkrácení. Výzva požadující opravu data vyžaduje spolehlivý rozsah dat. Zaznamenání těchto vstupů vám nyní ušetří nutnost rekonstruovat chybějící kontext při zahájení další výstavy.</p>
+<h2 id="review-a-selection-before-sharing-it">Zkontrolujte výběr před jeho sdílením</h2>
+<p>Soubor vybraných zpráv a odkaz pro sdílení Claude mají různé cílové skupiny a obsah. <a href="https://support.claude.com/en/articles/10593882-share-and-unshare-chats">Průvodce sdílením chatů od Anthropic</a> vysvětluje, že sdílený snímek může vidět kdokoli s veřejným odkazem. Může obsahovat starší zprávy a artefakty, ačkoli některé novější sdílené kopie obsah artefaktů vynechávají. Výběr v Piku nezmění, co odkaz zobrazuje.</p>
+<p>Pro předání výstavy odešlete zkontrolovaný štítek na zeď a seznam děl jako samostatný dokument. Před připojením soubor třikrát projděte.</p>
+<ol>
+<li><strong>Zkontrolujte zveřejnění.</strong> Vyhledejte pracovní název, jméno soukromého věřitele a frázi z vyloučené otázky. Claude je mohl zopakovat v odpovědi, kterou jste si ponechali.</li>
+<li><strong>Zkontrolujte okraje.</strong> Přečtěte si název souboru, titulek, nadpisy řečníků a části za posledním odstavcem. Export Markdownu může obsahovat názvy příloh a extrahovaný text z vybraných zpráv.</li>
+<li><strong>Zkontrolujte význam.</strong> Porovnejte data, jednotky a kvalifikace s původní výměnou. Pokud bylo datum stále sporné, zachovejte nejistotu viditelnou, i když debatu vynecháte.</li>
+</ol>
+<h2 id="faq">Často kladené otázky k vybraným Claudeovým zprávám</h2>
+<h3>Mohu exportovat dvě zprávy, které jsou od sebe vzdálené?</h3>
+<p>Ano. Klikněte na <strong lang="en">None</strong> a poté zkontrolujte každou zprávu samostatně. Pik zachová vybrané tahy v pořadí konverzace a přeskakuje nezaškrtnuté řádky mezi nimi.</p>
+<h3>Mohu zkopírovat pouze část jedné odpovědi?</h3>
+<p>Vyberte slova přímo v chatu nebo zkopírujte celou odpověď pomocí Piku a ořízněte ji v editoru. Jednotlivý selektor obsahuje celou zaškrtnutou zprávu.</p>
+<h3>Proč byly všechny odpovědi znovu vybrány?</h3>
+<p>Tlačítko <strong lang="en">Assistant</strong> resetuje výběr na danou skupinu. Použijte ho před zrušením zaškrtnutí jednotlivých konceptů. Pro několik odpovědí může být rychlejší začít s <strong lang="en">None</strong>.</p>
+<h3>Zahrnuje stahování mých výzev Claudeovy odpovědi?</h3>
+<p>Filtr <strong lang="en">Human</strong> vylučuje jednotlivé odpovědi Claude. Jakýkoli text, který jste citovali z odpovědi ve vaší vlastní výzvě, zůstává součástí této výzvy, proto si prohlédněte i citované pasáže.</p>
+<h3>Proč je v selektoru zakázáno stahování?</h3>
+<p>Zkontrolujte počet vybraných zpráv. Pik potřebuje alespoň jednu zaškrtnutou zprávu. Ovládací prvky lze také dočasně zakázat, když probíhá kopie nebo export.</p>
+<h3>Co když Pik oznámí, že vybrané zprávy nejsou k dispozici?</h3>
+<p>Znovu načtěte chat, potvrďte požadovanou verzi a znovu vyberte zprávy. Pik při exportu porovná váš výběr s konverzací. Jiná větev může nechat dřívější volby nedostupné.</p>
+<h3>Mohu sdílet pouze svůj výběr s veřejným odkazem Claude?</h3>
+<p>Zaškrtávací políčka Piku se vztahují na exportovanou kopii. Claude spravuje svůj vlastní sdílený snímek. Chcete-li omezit materiál na váš výňatek, sdílejte zkontrolovaný soubor nebo vložte upravený text do samostatného dokumentu.</p>
+<aside aria-label="Související návody" class="next"><p class="kicker">Související návody</p><ul><li><a href="/cs/problemy-s-exportem-claude-do-pdf/">Jak vyřešit potíže s exportem z Claude do PDF</a></li><li><a href="/cs/sdilena-konverzace-claude-do-pdf/">Jak uložit sdílenou konverzaci z Claude jako PDF</a></li></ul><a href="/cs/navody/">Všechny návody k rozšíření Pik →</a></aside>
+</article></main>
+<section aria-label="Instalace" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Uložte si další konverzaci s Claude pomocí rozšíření Pik</h2>
+<p>Vyberte odpovědi, které potřebujete, a uložte je v Chromu jako PDF, Markdown, JSON, text, CSV, XML nebo PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-export-selected-claude-messages" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Přidat do Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/cs/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Rozšíření pro Chrome ke stažení chatů z Claude.ai jako PDF, Markdown, JSON, prostý text, CSV, XML nebo PNG.</p>
+    </div>
+    <div>
+      <h2>Instalace</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=cs-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Rozšíření pro Chrome</a>
+    </div>
+    <div>
+      <h2>Produkt</h2>
+      <a href="/cs/funkce/">Funkce</a>
+      <a href="/cs/formaty/">Formáty</a>
+      <a href="/cs/export-vsech-chatu-claude/">Export všech chatů</a>
+      <a href="/cs/jak-to-funguje/">Jak to funguje</a>
+    </div>
+    <div>
+      <h2>Návody</h2>
+      <a href="/cs/navody/">Všechny návody k rozšíření Pik</a>
+      <a href="/cs/jak-stahnout-chat-claude/">Jak stáhnout chat Claude</a>
+      <a href="/cs/jak-exportovat-chat-claude/">Jak exportovat chat Claude</a>
+      <a href="/cs/export-chatu-claude/">Export chatu Claude</a>
+      <a href="/cs/extraktor-konverzaci-claude/">Extraktor konverzací Claude</a>
+      <a href="/cs/export-konverzace-claude-code/">Export z Claude Code</a>
+      <a href="/cs/chat-claude-do-pdf/">Chat Claude do PDF</a>
+      <a href="/cs/export-chatu-claude-do-pdf/">Export chatu Claude do PDF</a>
+      <a href="/cs/export-chatu-claude-desktop/">Export chatu z Claude Desktop</a>
+      <a href="/cs/export-konverzace-claude/">Export konverzace Claude</a>
+      <a href="/cs/jak-ulozit-konverzaci-claude/">Jak uložit konverzaci Claude</a>
+      <a href="/cs/stahnout-konverzaci-claude/">Stáhnout konverzaci Claude</a>
+    </div>
+    <div>
+      <h2>Právní informace</h2>
+      <a href="/cs/o-nas/">O nás</a>
+      <a href="/cs/o-nas/#contact">Kontakt</a>
+      <a href="/privacy/" hreflang="en">Soukromí (anglicky)</a>
+      <a href="/terms/" hreflang="en">Podmínky (anglicky)</a>
+      <a href="/refund/" hreflang="en">Vrácení peněz (anglicky)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Všechna práva vyhrazena.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Zásady ochrany soukromí (anglicky)</a>
+      <a href="/terms/" hreflang="en">Podmínky služby (anglicky)</a>
+      <a href="/refund/" hreflang="en">Vrácení peněz (anglicky)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/export-selected-claude-messages/" hreflang="en" lang="en">English</a> <a href="/de/claude-nachrichten-auswaehlen/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/exporter-messages-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/exportar-mensajes-claude/" hreflang="es" lang="es">Español</a> <a href="/it/esportare-messaggi-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/exportar-mensagens-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-berichten-exporteren/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/exportera-valda-claude-meddelanden/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/eksportere-valgte-claude-meldinger/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/eksporter-valgte-claude-beskeder/" hreflang="da" lang="da">Dansk</a> <a href="/fi/valittujen-claude-viestien-vienti/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/eksport-wybranych-wiadomosci-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/export-vybranych-zprav-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/export-vybranych-sprav-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/kijelolt-claude-uzenetek-exportalasa/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/export-mesaje-selectate-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/export-selected-claude-messages/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/secilen-claude-mesajlarini-disa-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/export-selected-claude-messages/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/export-selected-claude-messages/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/export-selected-claude-messages/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/export-selected-claude-messages/" hreflang="he" lang="he">עברית</a> <a href="/ar/export-selected-claude-messages/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Zálohování na Disk Google je volitelné. Pik je nezávislé rozšíření pro Chrome. Claude je ochranná známka společnosti Anthropic, PBC. Podpora: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

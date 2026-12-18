@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudeのチャットをフォルダで整理する方法</title>
+<meta name="description" content="Pikのライブラリでフォルダを作り、選択した会話を移動する手順と、フォルダ順に並べ替えても表示が変わらない理由を解説します。">
+<link rel="canonical" href="https://chat-downloader.com/ja/organize-claude-chats-in-folders/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-in-ordnern/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/classer-conversations-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/organizar-chats-claude-carpetas/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/organizzare-chat-claude-cartelle/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/organizar-conversas-claude-pastas/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-chats-in-mappen/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/ordna-claude-chattar-mappar/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/organisere-claude-samtaler-i-mapper/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/organiser-claude-chats-i-mapper/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-keskustelut-kansioihin/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/organizacja-rozmow-claude-w-folderach/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/usporadani-chatu-claude-do-slozek/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/usporiadanie-chatov-claude-do-priecinkov/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-beszelgetesek-mappakban/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/organizare-conversatii-claude-in-dosare/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbetlerini-klasorlerde-duzenleme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/organize-claude-chats-in-folders/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/organize-claude-chats-in-folders/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claudeのチャットをフォルダで整理する方法">
+<meta property="og:description" content="Pikのライブラリでフォルダを作り、選択した会話を移動する手順と、フォルダ順に並べ替えても表示が変わらない理由を解説します。">
+<meta property="og:url" content="https://chat-downloader.com/ja/organize-claude-chats-in-folders/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/ja/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · チャットとプロジェクトをエクスポート · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claudeのチャットをフォルダで整理する方法">
+<meta name="twitter:description" content="Pikのライブラリでフォルダを作り、選択した会話を移動する手順と、フォルダ順に並べ替えても表示が変わらない理由を解説します。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/ja/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · チャットとプロジェクトをエクスポート · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claudeのチャットをフォルダで整理する方法","description":"Pikのライブラリでフォルダを作り、選択した会話を移動する手順と、フォルダ順に並べ替えても表示が変わらない理由を解説します。","inLanguage":"ja","articleSection":"ライブラリとトラブル対処","mainEntityOfPage":"https://chat-downloader.com/ja/organize-claude-chats-in-folders/","url":"https://chat-downloader.com/ja/organize-claude-chats-in-folders/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/ja/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ja/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ja/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Pikで新しいフォルダを作成するボタンはどこにありますか？","acceptedAnswer":{"@type":"Answer","text":"ライブラリ → メッセージを開き、クエリとすべてのフィルタをクリアしてください。+ 新しいフォルダがフォルダリストの上に表示されます。開いているチャットのフォルダフィールドからフォルダを作成することもできます。"}},{"@type":"Question","name":"Claudeチャットは2つのPikフォルダに属することができますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。2つ目のフォルダを選択すると、チャットは最初のフォルダから移動します。Claudeプロジェクト名、またはタイトルに検索可能な単語を使用して、別の方法でチャットを探してください。"}},{"@type":"Question","name":"サブフォルダを作成できますか？","acceptedAnswer":{"@type":"Answer","text":"Pikは1階層のフォルダをサポートしています。Research – AudioとResearch – Photosのような関連する名前のフォルダは一緒にソートされます。それぞれが個別のフォルダとしてカウントされます。"}},{"@type":"Question","name":"チャットを移動した直後に消えてしまったのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"フォルダなしまたは前のフォルダを表示していた場合、そのチャットはフィルター条件を満たさなくなっています。移動先のフォルダまたはすべてのフォルダを選択し、他のフィルターをすべて解除してください。"}},{"@type":"Question","name":"メッセージ検索をオフにした状態でフォルダを保持できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。メッセージ検索をオフにすると、ローカルのテキストインデックスが削除されます。フォルダと割り当ては引き続き利用可能で、閲覧したり、チャットのタイトルを検索したりできます。"}},{"@type":"Question","name":"無料検索の制限でフォルダ内のチャットが非表示になりますか？","acceptedAnswer":{"@type":"Answer","text":"20件の検索結果制限は、インデックス付きテキストクエリに適用されます。検索テキストをクリアしてフォルダを開くと、制限なしで内容を閲覧できます。"}},{"@type":"Question","name":"共有プロジェクトで同僚は私のPikフォルダを見ることができますか？","acceptedAnswer":{"@type":"Answer","text":"Pikはフォルダの割り当てをローカルの拡張データに保存します。フォルダを作成しても、プロジェクトに公開されたり、Claudeとのチャットへのアクセス権が変更されたりすることはありません。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://chat-downloader.com/ja/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://chat-downloader.com/ja/guides/"},{"@type":"ListItem","position":3,"name":"Claudeのチャットをフォルダで整理する方法","item":"https://chat-downloader.com/ja/organize-claude-chats-in-folders/"}]}</script>
+</head><body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/ja/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/ja/how-to-download-claude-chat/">ダウンロード方法</a><a href="/ja/how-to-export-claude-chat/">エクスポート</a><a href="/ja/bulk/">一括保存</a><a href="/ja/formats/">形式</a><a href="/ja/guides/">ガイド</a><a href="/ja/#faq">よくある質問</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-organize-claude-chats-in-folders" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chromeに追加</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-organize-claude-chats-in-folders" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chromeに追加</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="言語: 日本語"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">日本語</span><span class="lang-code" aria-hidden="true">ja</span></summary><ul><li><a href="/organize-claude-chats-in-folders/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-in-ordnern/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/classer-conversations-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/organizar-chats-claude-carpetas/" hreflang="es" lang="es">Español</a></li><li><a href="/it/organizzare-chat-claude-cartelle/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/organizar-conversas-claude-pastas/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-chats-in-mappen/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/ordna-claude-chattar-mappar/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/organisere-claude-samtaler-i-mapper/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/organiser-claude-chats-i-mapper/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-keskustelut-kansioihin/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/organizacja-rozmow-claude-w-folderach/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/usporadani-chatu-claude-do-slozek/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/usporiadanie-chatov-claude-do-priecinkov/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-beszelgetesek-mappakban/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/organizare-conversatii-claude-in-dosare/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/organize-claude-chats-in-folders/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbetlerini-klasorlerde-duzenleme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/organize-claude-chats-in-folders/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="/ko/organize-claude-chats-in-folders/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/organize-claude-chats-in-folders/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/organize-claude-chats-in-folders/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/organize-claude-chats-in-folders/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="パンくずリスト" class="crumbs"><a href="/ja/">ホーム</a> / <a href="/ja/guides/">ガイド</a> / Claudeのチャットをフォルダで整理する方法</nav><main id="main"><article class="band prose">
+<p class="article-meta">最終更新 <time datetime="2026-12-18">2026年12月</time> · ライブラリとトラブル対処 · 読了目安 約9分</p>
+<h1 class="page-h1">Claudeのチャットをフォルダで整理する方法</h1>
+<p class="lead">ChromeでClaudeの会話を開き、Pikを開いて、<strong>このチャット</strong> → <strong>フォルダ</strong> → <strong>新しいフォルダ…</strong>を選択します。フォルダに名前を付けて保存します。複数の会話を同時に表示するには、<strong>ライブラリ</strong> → <strong>チャット</strong>を使用し、表示したい行を選択して、<strong>フォルダへ移動…</strong>を選択します。Claudeのプロジェクト割り当てはそのまま保持されます。</p>
+<aside aria-label="パソコン版Chrome向けPik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>パソコン版Chrome向けPik 1.24.1</strong><span>Download Claude conversations 1.16.2をお使いの場合、このガイドで紹介する一部の機能には新しいバージョンが必要です。バージョンはChromeの「拡張機能」→「拡張機能を管理」で確認できます。</span></div></aside>
+<nav aria-label="このページの内容" class="toc"><p>このページの内容</p><ol><li><a href="#choose-between-folders-projects-and-tags">フォルダ、プロジェクト、タグから選択します。</a></li><li><a href="#create-a-folder-from-an-open-chat">開いているチャットからフォルダを作成する</a></li><li><a href="#make-empty-folders-before-sorting-your-history">履歴を整理する前に、空のフォルダを作成してください。</a></li><li><a href="#move-several-claude-chats-at-once">複数のClaudeチャットを一度に移動する</a></li><li><a href="#sort-chats-by-folder-project-or-date">チャットをフォルダー、プロジェクト、または日付で並べ替えます。</a></li><li><a href="#a-weekly-workflow-for-a-podcast-producer">ポッドキャストプロデューサーのための週次ワークフロー</a></li><li><a href="#rename-remove-or-consolidate-folders">フォルダの名前変更、削除、または統合</a></li><li><a href="#keep-your-folders-when-changing-computers">コンピュータを変更する際は、フォルダを保持してください。</a></li><li><a href="#faq">Claudeチャットフォルダに関するFAQ</a></li></ol></nav>
+<h2 id="choose-between-folders-projects-and-tags">フォルダ、プロジェクト、タグから選択します。</h2>
+<p>チャットについて1つの質問に答えられる場合に、フォルダは最も効果的です。どのクライアントに属しているか？次に何をすべきか？どのクラスで教えるか？履歴を開いたときに最もよく尋ねる質問を選択してください。</p>
+<p>Claudeのサイドバーに見出しだけが必要な場合は、セクションが有効になっているか確認してください。 <a href="https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude">Claudeの新しいレイアウト</a>では、チャットをセクションにドラッグするか、3点メニューから「セクションに移動」を選択できます。このオプションは順次展開されています。セクションには、プロジェクト、チャット、成果物をグループ化できます。</p>
+<p>Claudeプロジェクトは、従来とは異なる目的で使用されます。プロジェクトには、Claudeが関連作業に必要な指示や参考資料を格納できます。従来のプロジェクトでは、ラジオ局のスタイルガイドと、今後のエピソードに関する複数の会話を一緒に保管することができます。Anthropicの<a href="https://support.claude.com/en/articles/9517075-what-are-projects">Claudeプロジェクトの概要</a>では、一部のアカウントに展開されている新しいプロジェクト機能についても説明しています。</p>
+<p>Pikフォルダを使用すると、ローカルライブラリ内の通常の会話を別の方法でグループ化できます。ラジオプロジェクトのチャットや、関連性のないプロジェクトのチャットなど、事実確認待ちのすべてのチャットをまとめて保存できます。チャットをPikフォルダ間で移動しても、Claudeプロジェクト、指示、共有設定は変更されません。</p>
+<table>
+<thead>
+<tr>
+<th>もしあなたが…したいなら…</th>
+<th>使用方法</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claudeに繰り返し使用されるコンテキストを与える</td>
+<td>Claudeのプロジェクト</td>
+<td>社内スタイルと承認された用語</td>
+</tr>
+<tr>
+<td>次のステップによるグループワーク</td>
+<td>Pikフォルダ</td>
+<td>レビューが必要</td>
+</tr>
+<tr>
+<td>複数のフォルダから1つの主題を検索する</td>
+<td>チャットのタイトルまたはメッセージ内のキーワード</td>
+<td>シンジケーション</td>
+</tr>
+<tr>
+<td>1つのレコードに複数の独立したラベルを保持する</td>
+<td>独自のメモシステムにタグを付ける</td>
+<td>ラジオ、音楽、著作権</td>
+</tr>
+</tbody>
+</table>
+<p>通常のチャットごとにPikフォルダを1つ作成できます。フォルダは1階層です。タグがお好みであれば、メインカテゴリ用のフォルダと、繰り返し登場するトピック用の検索可能なキーワードを1つずつ用意しましょう。「パイロット版の音楽クレジット」というチャットは、「レビューが必要」フォルダに保存でき、「音楽クレジット」で検索すれば表示されます。</p>
+<h2 id="create-a-folder-from-an-open-chat">開いているチャットからフォルダを作成する</h2>
+<p>今後必要になりそうな会話から始めましょう。実際の例を1つ保存しておくと、フォルダ名が1か月後にも適切かどうかを判断しやすくなります。</p>
+<ol>
+<li>Pikを使用しているChromeプロファイルで、claude.aiのチャットを開きます。</li>
+<li>ブラウザのツールバーまたはチャット内のランチャーからPikを開きます。</li>
+<li><strong>このチャット</strong>を選択し、チャットアクションの下にある<strong>フォルダ</strong>フィールドを探してください。</li>
+<li><strong>新しいフォルダ…</strong>を選択し、「レビューが必要」などの名前を入力してください。</li>
+<li><strong>保存</strong>をクリックします。Pikがフォルダを作成し、開いているチャットをそのフォルダに割り当てます。</li>
+<li><strong>ライブラリ</strong> → <strong>チャット</strong>を開き、フォルダメニューからそのフォルダを選択して結果を確認してください。</li>
+</ol>
+<p>次のチャットでは、<strong>フォルダ</strong>フィールドに既存の名前を入力してください。会話をフォルダから取り出すには、<strong>フォルダなし</strong>を選択します。これは、ダウンロードを開始せずに、チャットを読んでいる最中に行うことができます。</p>
+<p>フィールドが表示されない場合は、Pikがチャットとそのワークスペースを識別するまでしばらくお待ちください。通常のチャットではピッカーが表示されます。プロジェクトページ、Coworkセッション、またはClaude Codeセッションでは、同じピッカーは表示されません。</p>
+<h2 id="make-empty-folders-before-sorting-your-history">履歴を整理する前に、空のフォルダを作成してください。</h2>
+<p>ファイルを移動する前に、複数の移動先を設定できます。フォルダマネージャはライブラリの<strong>メッセージ</strong>ビューにあり、空の検索ボックスがそれを見つけるための鍵となります。</p>
+<ol>
+<li><strong>ライブラリ</strong>を開き、<strong>メッセージ</strong>に切り替えます。</li>
+<li>検索テキストをクリアします。有効な<strong>日付</strong>、<strong>モデル</strong>、<strong>プロジェクト</strong>、または<strong>フォルダ</strong>フィルタをすべて解除します。フォルダを開いた場合は、<strong>戻る</strong>を使用して閉じます。</li>
+<li><strong>+ 新しいフォルダ</strong>を選択し、名前を入力して<strong>保存</strong>をクリックします。</li>
+<li>既に必要だとわかっている他のカテゴリについても、同じ手順を繰り返します。</li>
+</ol>
+<p>名前は最大60文字までです。Pikは周囲のスペースを削除し、大文字と小文字を区別せずに重複をチェックします。 <strong>Research</strong>が既に存在する場合、2つ目のフォルダを作成する際に<strong>research</strong>に変更しても、別のカテゴリは作成されません。</p>
+<p>Pikではフォルダはアルファベット順に表示されます。順序が重要な場合は、先頭に短い番号を付けてください。<strong>01 Drafting</strong>、<strong>02 Review</strong>、<strong>03 Ready</strong>は、作業を進めた順に表示されます。まだ整理していないものはすべて<strong>フォルダなし</strong>に表示してください。このビューは標準搭載されています。</p>
+<h2 id="move-several-claude-chats-at-once">複数のClaudeチャットを一度に移動する</h2>
+<p>バックログを整理するには、<strong>チャット</strong>ビューを使用してください。まず1つのプロジェクト、または分かりやすいタイトルのセットから始めると、各選択肢を素早く確認できます。</p>
+<ol>
+<li><strong>ライブラリ</strong> → <strong>チャット</strong>を開きます。<strong>すべてのフォルダ</strong>を選択すると、既にファイルしたチャットも表示されます。<strong>フォルダなし</strong>を選択すると、未ファイルチャットのみが表示されます。</li>
+<li>タイトルまたは概要の一部を入力します。プロジェクト名しかわからない場合は、<strong>チャットを絞り込む</strong>を開き、<strong>プロジェクトを検索</strong>を選択して、その名前の一部を入力します。</li>
+<li>移動したいチャットをそれぞれチェックします。連続した範囲の場合は、最初の行をチェックし、Shiftキーを押しながら最後のチェックボックスをクリックします。表示されているすべての会話が関連している場合は、<strong>表示中をすべて選択</strong>を使用します。</li>
+<li>検索またはフィルタによって非表示になっている選択された会話に関する警告がないか確認します。選択が間違っている場合は、<strong>選択を解除</strong>を選択して、目的のチャットを再度選択します。</li>
+<li><strong>フォルダへ移動…</strong>を選択し、移動先を選択します。<strong>新しいフォルダ…</strong>を選択して、選択したチャットに移動先を作成することもできます。</li>
+<li>移動されたチャットの数を報告するメッセージを確認します。2回目のバッチ処理を開始する前に、不要になった選択を解除します。</li>
+</ol>
+<p>便利なショートカットが、かえってミスの原因になることもあります。Pik はフィルターを変更しても、チェック済みの行を選択したままにします。音楽の権利に関するチャットを 1 つ選択し、<em>permissions</em> を検索し、同じ操作に別のチャットを追加できます。<strong>表示中をすべて選択</strong> は表示されている行のみに影響します。新しい検索によって非表示になった、以前にチェック済みのチャットは、操作の一部として残ります。</p>
+<p>混合選択に Cowork または Claude Code セッションが含まれている場合、Pik はそれらのセッションをスキップして、セッション数を報告します。通常のチャットのみを操作するには、行のチェックを開始する前に、<strong>チャットを絞り込む</strong> の下の <strong>チャット</strong> を選択してください。</p>
+<h2 id="sort-chats-by-folder-project-or-date">チャットをフォルダー、プロジェクト、または日付で並べ替えます。</h2>
+<p>フォルダー メニューはリストを 1 つのグループに絞り込みます。<strong>フォルダ</strong> で並べ替えると、他のグループは表示されたままになり、同じフォルダー内の隣接するチャットがまとめられます。未分類の会話は、どちらの方向でも最後に表示されます。</p>
+<p>コンパクトなチャット ビューでは、リスト ヘッダー付近の <strong>並べ替え</strong> を使用してください。上下の矢印で方向を選択してください。幅の広い表では、列見出しを使用してください。<strong>名前</strong>、<strong>プロジェクト</strong>、<strong>フォルダ</strong>、<strong>更新日</strong>、<strong>作成日</strong>、または<strong>モデル</strong>で並べ替えることができます。</p>
+<p>混雑した図書館でこれらの組み合わせを試してみてください。</p>
+<ul>
+<li><strong>フォルダなし</strong>と<strong>更新日</strong>を降順で組み合わせると、最近アクティブで未分類のチャットが一番上に表示されます。</li>
+<li><strong>すべてのフォルダ</strong>と<strong>フォルダ</strong>を昇順で組み合わせると、ファイルシステムの概要が表示されます。似た名前や、普段使わないグループを探してみてください。</li>
+<li><strong>要確認</strong>と<strong>作成日</strong>を昇順で組み合わせると、最も前に開始した会話が表示されます。<strong>更新日</strong>で並べ替えると、最近の返信によって古い課題が新しいものに見えることがあります。</li>
+<li><strong>準備完了</strong>と<strong>プロジェクト</strong>を昇順で組み合わせると、完了した会話がプロジェクトごとにグループ化され、引き継ぎの準備が整います。</li>
+</ul>
+<p>タイトルから手がかりがほとんど得られない場合は、<strong>メッセージ</strong>に切り替えて、<strong>フォルダ</strong>とキーワードまたは<strong>プロジェクト</strong>を組み合わせて検索してください。<a href="/ja/search-claude-chat-history/">Claudeチャット履歴検索ガイド</a>では、プロンプト、返信、アーティファクト内の単語の一致について説明しています。結果を直接保存するには、<strong>操作</strong>メニューを開いて<strong>フォルダへ移動…</strong>を選択してください。</p>
+<h2 id="a-weekly-workflow-for-a-podcast-producer">ポッドキャストプロデューサーのための週次ワークフロー</h2>
+<p>2つの週刊ポッドキャストを制作しているとします。「City Stories」プロジェクトでは地元住民へのインタビューを、「Live Music」プロジェクトではセッションノートとアーティストの略歴を掲載しています。毎週金曜日、どのスクリプトがゲストによる事実確認待ちなのか、どのスクリプトを編集できるのか、どのスクリプトがホストによる録音可能なのかを把握する必要があります。</p>
+<p>「<strong>ゲスト待ち</strong>」「<strong>編集中</strong>」「<strong>録音準備完了</strong>」という名前の3つのPikフォルダを作成します。気軽な質問はフォルダ分けせずに残しておきます。これで、各フォルダは、金曜日にあなたが両番組で尋ねる質問に答える形になります。</p>
+<p>月曜日に、<strong>チャット</strong>を開き、<strong>フォルダなし</strong>を選択し、<strong>更新日</strong>で降順に並べ替えます。日付または作詞クレジットがまだ必要なスクリプトを確認し、それらをまとめて<strong>ゲスト待ち</strong>に移動します。残りのドラフトを<strong>編集</strong>に移動する前に、選択内容を確認してください。</p>
+<p>水曜日に、ミュージシャンから曲のクレジットが不足していた情報が送られてきました。ゲストの姓はリベラだと覚えているのですが、会話のタイトルは<em>2番目の詩</em>としか書かれていません。<strong>メッセージ</strong>で<strong>ゲスト待ち</strong>を選択し、ライブミュージックプロジェクトを選択して<strong>リベラ</strong>を検索します。該当するチャットを開き、修正された文言を確認し、フォルダを<strong>編集</strong>に変更します。</p>
+<p>金曜日に、<strong>チャット</strong>を<strong>録音準備完了</strong>でフィルタリングし、<strong>プロジェクト</strong>で並べ替えます。行を録音スケジュールと照らし合わせて確認してください。ホストが関連する会話のコピーを必要とする場合は、<a href="/ja/bulk/">選択したチャットをエクスポートする</a>前に、内容に内部メモがないか確認してください。フォルダ名だけでは、ホストは会話にアクセスできません。</p>
+<p>翌週、修正が入りました。関連するチャットを<strong>編集</strong>に戻してください。プロジェクトにはどのポッドキャストに属しているかが示され、フォルダには修正が必要な項目が示されています。</p>
+<h2 id="rename-remove-or-consolidate-folders">フォルダの名前変更、削除、または統合</h2>
+<p><strong>ライブラリ</strong> → <strong>メッセージ</strong> に進み、クエリとアクティブなフィルタをクリアします。フォルダ名の横にある<strong>操作</strong>を開きます。<strong>名前を変更</strong>でラベルを更新し、割り当てられたチャットを保持します。<strong>削除</strong>で確認を求め、フォルダ内のチャットを<strong>フォルダなし</strong>に戻します。元の会話はClaudeに残ります。</p>
+<p>2つのフォルダを結合するには、まず<strong>チャット</strong>で古いフォルダにフィルタを設定します。フォルダの一部を隠している可能性のあるタイトル検索やプロジェクト制限をクリアします。以前の選択を確認し、<strong>表示中をすべて選択</strong>を選択して、それらのチャットを目的のフォルダに移動します。フォルダマネージャに戻り、古いフォルダを削除する前に内容を確認します。</p>
+<p>Pik Freeでは、Claudeワークスペースごとに最大10個のフォルダを作成できます。Pik Proではこの作成制限がなくなります。10個を超えるフォルダを作成した状態でFreeに戻った場合でも、既存のフォルダは引き続き使用できます。Freeで新しいフォルダを作成する前に必要なフォルダ数は10個未満になるため、フォルダを削除する前に内容を確認してください。</p>
+<h2 id="keep-your-folders-when-changing-computers">コンピュータを変更する際は、フォルダを保持してください。</h2>
+<p>Pikは、フォルダ名とチャットの割り当てを拡張機能のローカルデータに、Claudeワークスペースごとに個別に保存します。別のコンピュータでClaudeにサインインすると、ローカルライブラリが変わります。Pikのバックアップを使用してフォルダ情報を移行してください。</p>
+<ol>
+<li>元のコンピュータで、Pikを開き、<strong>設定</strong> → <strong>バックアップと復元</strong>を選択し、<strong>バックアップをエクスポート</strong>を選択します。</li>
+<li>バックアップファイルは人目につかない場所に保管してください。このファイルには、設定やエクスポート履歴などの拡張機能データも含まれています。</li>
+<li>移行先のコンピュータで、<strong>バックアップをインポート</strong>を使用します。同じチャットに既にフォルダがある場合は、<strong>現在のデータと統合</strong>を選択して既存の選択を保持します。次に、バックアップファイルを選択します。</li>
+<li>同じClaudeワークスペースでライブラリを再度開き、見慣れたフォルダと会話を確認してください。</li>
+</ol>
+<p><strong>現在のデータをすべて置き換え</strong>は、ファイルに存在しないローカルフォルダを削除できます。このオプションが必要な場合は、まず移行先のバックアップを別途保存してください。会話テキスト自体は、チャットのエクスポートを別々に保存してください。フォルダのバックアップには、どのチャットがどのフォルダに属しているかが記録されます。</p>
+<h2 id="faq">Claudeチャットフォルダに関するFAQ</h2>
+<h3>Pikで新しいフォルダを作成するボタンはどこにありますか？</h3>
+<p><strong>ライブラリ</strong> → <strong>メッセージ</strong>を開き、クエリとすべてのフィルタをクリアしてください。<strong>+ 新しいフォルダ</strong>がフォルダリストの上に表示されます。開いているチャットの<strong>フォルダ</strong>フィールドからフォルダを作成することもできます。</p>
+<h3>Claudeチャットは2つのPikフォルダに属することができますか？</h3>
+<p>いいえ。2つ目のフォルダを選択すると、チャットは最初のフォルダから移動します。Claudeプロジェクト名、またはタイトルに検索可能な単語を使用して、別の方法でチャットを探してください。</p>
+<h3>サブフォルダを作成できますか？</h3>
+<p>Pikは1階層のフォルダをサポートしています。<strong>Research – Audio</strong>と<strong>Research – Photos</strong>のような関連する名前のフォルダは一緒にソートされます。それぞれが個別のフォルダとしてカウントされます。</p>
+<h3>チャットを移動した直後に消えてしまったのはなぜですか？</h3>
+<p><strong>フォルダなし</strong>または前のフォルダを表示していた場合、そのチャットはフィルター条件を満たさなくなっています。移動先のフォルダまたは<strong>すべてのフォルダ</strong>を選択し、他のフィルターをすべて解除してください。</p>
+<h3>メッセージ検索をオフにした状態でフォルダを保持できますか？</h3>
+<p>はい。メッセージ検索をオフにすると、ローカルのテキストインデックスが削除されます。フォルダと割り当ては引き続き利用可能で、閲覧したり、チャットのタイトルを検索したりできます。</p>
+<h3>無料検索の制限でフォルダ内のチャットが非表示になりますか？</h3>
+<p>20件の検索結果制限は、インデックス付きテキストクエリに適用されます。検索テキストをクリアしてフォルダを開くと、制限なしで内容を閲覧できます。</p>
+<h3>共有プロジェクトで同僚は私のPikフォルダを見ることができますか？</h3>
+<p>Pikはフォルダの割り当てをローカルの拡張データに保存します。フォルダを作成しても、プロジェクトに公開されたり、Claudeとのチャットへのアクセス権が変更されたりすることはありません。</p>
+<aside aria-label="関連ガイド" class="next"><p class="kicker">関連ガイド</p><ul><li><a href="/ja/export-new-claude-chats/">Claudeで新規・更新済みのチャットだけをエクスポートする</a></li><li><a href="/ja/claude-chat-too-long/">Claudeの会話が長すぎるときに新しいチャットに引き継ぐ方法</a></li></ul><a href="/ja/guides/">Pikのガイド一覧 →</a></aside>
+</article></main>
+<section aria-label="インストール" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>次のClaudeの会話もPikで保存しましょう</h2>
+<p>必要な回答を選び、ChromeでPDF、Markdown、JSON、テキスト、CSV、XML、PNGのいずれかの形式で保存できます。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-organize-claude-chats-in-folders" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Chromeに追加</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/ja/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Claude.aiのチャットをPDF、Markdown、JSON、プレーンテキスト、CSV、XML、PNGでダウンロードできるChrome拡張機能。</p>
+    </div>
+    <div>
+      <h2>インストール</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome拡張機能</a>
+    </div>
+    <div>
+      <h2>製品</h2>
+      <a href="/ja/features/">機能</a>
+      <a href="/ja/formats/">形式</a>
+      <a href="/ja/bulk/">一括ダウンロード</a>
+      <a href="/ja/how-it-works/">仕組み</a>
+    </div>
+    <div>
+      <h2>ガイド</h2>
+      <a href="/ja/guides/">Pikのガイド一覧</a>
+      <a href="/ja/how-to-download-claude-chat/">Claudeのチャットをダウンロードする方法</a>
+      <a href="/ja/how-to-export-claude-chat/">Claudeのチャットをエクスポートする方法</a>
+      <a href="/ja/export-claude-chat/">Claudeのチャットをエクスポート</a>
+      <a href="/ja/claude-conversation-extractor/">Claudeの会話抽出ツール</a>
+      <a href="/ja/claude-code-export/">Claude Codeのエクスポート</a>
+      <a href="/ja/download-claude-chat-as-pdf/">ClaudeのチャットをPDFで保存</a>
+      <a href="/ja/export-claude-chat-to-pdf/">ClaudeのチャットをPDFにエクスポート</a>
+      <a href="/ja/export-claude-desktop-chat/">Claude Desktopのエクスポート</a>
+      <a href="/ja/claude-export-conversation/">Claudeの会話エクスポート</a>
+      <a href="/ja/how-to-save-claude-conversation/">Claudeの会話を保存する方法</a>
+      <a href="/ja/download-claude-conversation/">Claudeの会話をダウンロード</a>
+    </div>
+    <div>
+      <h2>法的情報</h2>
+      <a href="/ja/about/">運営者情報</a>
+      <a href="/ja/about/#contact">お問い合わせ</a>
+      <a href="/privacy/" hreflang="en">プライバシー （英語）</a>
+      <a href="/terms/" hreflang="en">利用規約 （英語）</a>
+      <a href="/refund/" hreflang="en">返金 （英語）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. All rights reserved.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">プライバシーポリシー （英語）</a>
+      <a href="/terms/" hreflang="en">利用規約 （英語）</a>
+      <a href="/refund/" hreflang="en">返金 （英語）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/organize-claude-chats-in-folders/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-in-ordnern/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/classer-conversations-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/organizar-chats-claude-carpetas/" hreflang="es" lang="es">Español</a> <a href="/it/organizzare-chat-claude-cartelle/" hreflang="it" lang="it">Italiano</a> <a href="/pt/organizar-conversas-claude-pastas/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-chats-in-mappen/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/ordna-claude-chattar-mappar/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/organisere-claude-samtaler-i-mapper/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/organiser-claude-chats-i-mapper/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-keskustelut-kansioihin/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/organizacja-rozmow-claude-w-folderach/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/usporadani-chatu-claude-do-slozek/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/usporiadanie-chatov-claude-do-priecinkov/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-beszelgetesek-mappakban/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/organizare-conversatii-claude-in-dosare/" hreflang="ro" lang="ro">Română</a> <a href="/el/organize-claude-chats-in-folders/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbetlerini-klasorlerde-duzenleme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/organize-claude-chats-in-folders/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/organize-claude-chats-in-folders/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/organize-claude-chats-in-folders/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/organize-claude-chats-in-folders/" hreflang="he" lang="he">עברית</a> <a href="/ar/organize-claude-chats-in-folders/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Google ドライブへのバックアップは任意です。Pikは独立して開発されたChrome拡張機能です。ClaudeはAnthropic, PBCの商標です。サポート： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

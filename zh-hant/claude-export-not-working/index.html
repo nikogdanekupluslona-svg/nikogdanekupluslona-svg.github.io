@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude 對話無法匯出？在 Chrome 找出原因</title>
+<meta name="description" content="透過檢查清單找回 Pik 按鈕、確認目前的對話，並查明下載未開始的原因或 Chrome 儲存檔案的位置。">
+<link rel="canonical" href="https://chat-downloader.com/zh-hant/claude-export-not-working/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-export-not-working/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-export-fehler/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/probleme-export-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/error-exportacion-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/problemi-esportazione-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/erro-exportacao-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-export-werkt-niet/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-export-fungerar-inte/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/feil-ved-eksport-fra-claude/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/fejl-ved-eksport-fra-claude/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-vientiongelmat-chromessa/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/eksport-z-claude-nie-dziala/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/nefunguje-export-z-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/nefunguje-export-z-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-export-hibak-chrome/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/export-claude-nu-functioneaza/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-export-not-working/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbet-disa-aktarma-sorunlari/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-export-not-working/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-export-not-working/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-export-not-working/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-export-not-working/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-export-not-working/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-export-not-working/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claude 對話無法匯出？在 Chrome 找出原因">
+<meta property="og:description" content="透過檢查清單找回 Pik 按鈕、確認目前的對話，並查明下載未開始的原因或 Chrome 儲存檔案的位置。">
+<meta property="og:url" content="https://chat-downloader.com/zh-hant/claude-export-not-working/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude 對話無法匯出？在 Chrome 找出原因">
+<meta name="twitter:description" content="透過檢查清單找回 Pik 按鈕、確認目前的對話，並查明下載未開始的原因或 Chrome 儲存檔案的位置。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude 對話無法匯出？在 Chrome 找出原因","description":"透過檢查清單找回 Pik 按鈕、確認目前的對話，並查明下載未開始的原因或 Chrome 儲存檔案的位置。","inLanguage":"zh-Hant","articleSection":"資料庫與疑難排解","mainEntityOfPage":"https://chat-downloader.com/zh-hant/claude-export-not-working/","url":"https://chat-downloader.com/zh-hant/claude-export-not-working/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/zh-hant/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"為什麼 Pik 已固定但未顯示在 Claude 中？","acceptedAnswer":{"@type":"Answer","text":"固定控制項會鎖定工具列圖示。請檢查 claude.ai 的存取權限，開啟已儲存的對話，然後重新載入該標籤頁。如果按鈕折疊，請尋找小鳥圖示。"}},{"@type":"Question","name":"下載單一聊天記錄需要登入 Google 帳戶嗎？","acceptedAnswer":{"@type":"Answer","text":"常規的單一聊天記錄純文字或 Markdown 下載無需登入 Google 帳戶。您仍然需要訪問 Claude 對話。 Pik Pro 復原和雲端硬碟備份需要關聯 Google 帳戶。"}},{"@type":"Question","name":"為什麼 Pik 顯示的對話集不同？","acceptedAnswer":{"@type":"Answer","text":"檢查目前啟動的 Claude 工作區、任何手動儲存的組織 ID，以及庫的資料夾、搜尋和狀態篩選器。直接開啟一個已知的對話，以確認哪個帳戶可以讀取它。"}},{"@type":"Question","name":"為什麼「複製」功能有效而「下載」功能無效？","acceptedAnswer":{"@type":"Answer","text":"「複製」功能會將文字寫入剪貼簿。 「下載」功能也需要儲存位置和瀏覽器下載完成。檢查「下載」清單和任何已開啟的儲存對話框，找到該檔案。"}},{"@type":"Question","name":"我可以在不進行其他匯出的情況下重試 PDF 嗎？","acceptedAnswer":{"@type":"Answer","text":"在同一個即時預覽標籤頁中使用 Print again。在免費版中，啟動新的文字 PDF 預覽會被視為一次匯出。"}},{"@type":"Question","name":"為什麼我的排程備份跳過了所有聊天記錄？","acceptedAnswer":{"@type":"Answer","text":"計畫備份涵蓋專案文件和說明。手動操作 Full backup with chats 包含常規對話。在開始備份之前，請檢查其範圍。"}},{"@type":"Question","name":"如果匯出失敗，我應該重新安裝 Pik 嗎？","acceptedAnswer":{"@type":"Answer","text":"首先檢查 Chrome 設定檔、擴充功能狀態、網站存取權限和工作區。如果問題仍然存在，請在變更安裝之前產生診斷訊息，以便取得最新的錯誤詳情。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chat-downloader.com/zh-hant/"},{"@type":"ListItem","position":2,"name":"教學","item":"https://chat-downloader.com/zh-hant/guides/"},{"@type":"ListItem","position":3,"name":"Claude 對話無法匯出？在 Chrome 找出原因","item":"https://chat-downloader.com/zh-hant/claude-export-not-working/"}]}</script>
+</head><body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/zh-hant/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/zh-hant/how-to-download-claude-chat/">下載教學</a><a href="/zh-hant/how-to-export-claude-chat/">匯出</a><a href="/zh-hant/bulk/">批次</a><a href="/zh-hant/formats/">格式</a><a href="/zh-hant/guides/">教學</a><a href="/zh-hant/#faq">常見問題</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-export-not-working" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-export-not-working" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="語言: 繁體中文"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span><span class="lang-code" aria-hidden="true">zh</span></summary><ul><li><a href="/claude-export-not-working/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-export-fehler/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/probleme-export-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/error-exportacion-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/problemi-esportazione-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/erro-exportacao-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-export-werkt-niet/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-export-fungerar-inte/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/feil-ved-eksport-fra-claude/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/fejl-ved-eksport-fra-claude/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-vientiongelmat-chromessa/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/eksport-z-claude-nie-dziala/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/nefunguje-export-z-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/nefunguje-export-z-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-export-hibak-chrome/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/export-claude-nu-functioneaza/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-export-not-working/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbet-disa-aktarma-sorunlari/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-export-not-working/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-export-not-working/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-export-not-working/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="/he/claude-export-not-working/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-export-not-working/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="導覽路徑" class="crumbs"><a href="/zh-hant/">首頁</a> / <a href="/zh-hant/guides/">教學</a> / Claude 對話無法匯出？在 Chrome 找出原因</nav><main id="main"><article class="band prose">
+<p class="article-meta">上次更新 <time datetime="2026-12-18">2026 年 12 月</time> · 資料庫與疑難排解 · 閱讀時間約 10 分鐘</p>
+<h1 class="page-h1">Claude 對話無法匯出？在 Chrome 找出原因</h1>
+<p class="lead">如果 Claude 匯出失敗，請先檢查匯出起始位置。 Claude 的 <strong lang="en">Export data</strong> 會傳送一個電子郵件連結。 Pik 可以複製聊天記錄、下載檔案或開啟列印視窗。若要快速測試 Pik，請在 claude.ai 上開啟已儲存的對話，並將其下載為純文字格式。</p>
+<aside aria-label="電腦版 Chrome 適用的 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>電腦版 Chrome 適用的 Pik 1.24.1</strong><span>你正在使用 Download Claude conversations 1.16.2 嗎？這篇教學中的部分功能需要較新的版本。你可以在 Chrome 的「擴充功能」→「管理擴充功能」查看版本。</span></div></aside>
+<nav aria-label="本頁內容" class="toc"><p>本頁內容</p><ol><li><a href="#start-with-the-symptom">從症狀開始</a></li><li><a href="#test-one-small-conversation-first">請先測試一個簡短的對話</a></li><li><a href="#find-a-missing-pik-icon-or-export-button">尋找缺少的 Pik 圖示或匯出按鈕</a></li><li><a href="#fix-zero-results-or-unavailable-messages">修正零結果或訊息不可用的問題</a></li><li><a href="#find-a-download-that-seems-to-have-disappeared">尋找似乎已消失的下載</a></li><li><a href="#finish-a-pending-print-job">完成待處理的列印作業</a></li><li><a href="#check-which-account-needs-verification">檢查哪個帳戶需要驗證</a></li><li><a href="#find-a-missing-drive-backup">尋找遺失的雲端硬碟備份</a></li><li><a href="#recover-a-missing-claude-export-email">找回遺失的 Claude 匯出郵件</a></li><li><a href="#isolate-a-failure-in-a-group-of-chats">隔離聊天群組中的故障</a></li><li><a href="#report-a-problem-without-sending-private-chats">無需發送私聊即可回報問題</a></li><li><a href="#faq">Claude 匯出故障排除常見問題解答</a></li></ol></nav>
+<h2 id="start-with-the-symptom">從症狀開始</h2>
+<table>
+<thead>
+<tr>
+<th>您看到的內容</th>
+<th>首先要檢視的內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>沒有收到 Claude 的匯出郵件</td>
+<td>要求匯出的 Claude 帳戶郵件地址</td>
+</tr>
+<tr>
+<td>Chrome 瀏覽器中沒有 Pik 圖標</td>
+<td>目前 Chrome 瀏覽器設定檔和擴充功能選單</td>
+</tr>
+<tr>
+<td>Pik 已安裝，但在 claude.ai 上找不到</td>
+<td>您開啟的頁面以及 Pik 對該網站的存取權限</td>
+</tr>
+<tr>
+<td>庫中顯示零結果</td>
+<td>搜尋字詞、篩選條件以及目前 Claude 工作區</td>
+</tr>
+<tr>
+<td>下載功能已停用</td>
+<td>訊息計數和已選取行數</td>
+</tr>
+<tr>
+<td>Pik 顯示已複製或匯出，但沒有文件</td>
+<td>您所點選的操作以及 Chrome 瀏覽器的下載紀錄</td>
+</tr>
+<tr>
+<td>PDF 檔似乎卡住了</td>
+<td>是否有開啟的預覽標籤頁或列印窗口</td>
+</tr>
+<tr>
+<td>Pik Pro 功能已停用缺失</td>
+<td>Pik 中的 Google 帳戶和訂閱狀態</td>
+</tr>
+<tr>
+<td>Google 雲端硬碟備份中沒有聊天記錄</td>
+<td>您執行的是專案備份還是完整備份</td>
+</tr>
+</tbody>
+</table>
+<h2 id="test-one-small-conversation-first">請先測試一個簡短的對話</h2>
+<p>使用一個現有的、普通的 Claude 聊天記錄，其中包含一個簡短的問答，您可以將其保存到本地。測試過程中請保持使用同一個 Chrome 視窗和帳戶。</p>
+<ol>
+<li>在 claude.ai 上開啟已儲存的對話。確認您可以讀取兩條訊息。</li>
+<li>點擊 Chrome 擴充功能選單中的 <strong lang="en">Export chat</strong>、Pik 小鳥圖示或 Pik。</li>
+<li>選擇 <strong lang="en">This chat</strong>。尋找正確的標題和大於零的訊息數。</li>
+<li>將 <strong lang="en">Messages</strong> 設定為 <strong lang="en">All</strong>，將 <strong lang="en">Format</strong> 設定為 <strong lang="en">Plain Text</strong>。點選 <strong lang="en">Download</strong>。</li>
+<li>找到 .txt 檔案並開啟它。檢查問題和答案是否存在。</li>
+</ol>
+<p>測試成功表明 Pik 可以讀取此聊天記錄並開始本地下載。如果其他項目仍然失敗，請專注於檢查專案的存取權限和內容。如果只有 PDF 檔案列印失敗，請保留工作文字副本並檢查列印視窗。如果面板無法載入測試對話，請先執行下列瀏覽器和工作區檢查。</p>
+<h2 id="find-a-missing-pik-icon-or-export-button">尋找缺少的 Pik 圖示或匯出按鈕</h2>
+<p><strong>檢查 Chrome 設定檔。 </strong> 開啟 Chrome 的設定檔選單，確認您目前使用的是安裝了 Pik 的設定檔。個人視窗和工作視窗的外觀可能幾乎相同。 <a href="https://support.google.com/chrome/answer/2364824?hl=en">Google Chrome 設定檔指南</a> 說明如何在兩者之間切換。</p>
+<p>查看擴充功能。  點選網址列旁的拼圖圖示。如果出現 Pik，請點擊它以開啟擴充程序，或使用圖釘將其固定在工具列上。如果未出現 Pik，請開啟“擴充功能”和“管理擴充功能”，檢查 Pik 是否已安裝並啟用在此設定檔中。</p>
+<p><strong>檢查網站存取權限。 </strong> 開啟 claude.ai 標籤頁，查看 Pik 的網站存取權限選項。如果存取權限僅限於您選擇擴充功能時，請在聊天啟動時點擊 Pik。要讓 Pik 自動顯示在該網站上，請在 claude.ai 上允許存取。 <a href="https://support.google.com/chrome_webstore/answer/2664769?hl=en">Chrome 擴充功能設定指南</a> 解釋了這些選項以及如何管理它們。</p>
+<p><strong>檢查頁。 </strong> 開啟已儲存的對話，然後重新載入 Claude 頁面（如果您在安裝或啟用 Pik 時 Claude 頁面已開啟）。起始頁和帳戶設定中不包含可匯出的對話。項目頁麵包含 <strong lang="en">Export project</strong>。折疊的 Pik 按鈕可能顯示為一隻小鳥。</p>
+<p>如果您使用的是 Claude 桌面應用程序，請在 Chrome 中開啟相同的已儲存對話以使用該擴充功能。 Chrome 工具列屬於瀏覽器視窗。您可以從那裡<a href="/zh-hant/download-claude-conversation/">下載單一 Claude 對話</a>。</p>
+<h2 id="fix-zero-results-or-unavailable-messages">修正零結果或訊息不可用的問題</h2>
+<p>首先，找出零結果。庫中沒有符合的對話、聊天中顯示零條訊息以及選擇器中選取的行數為零，都需要不同的修復方法。</p>
+<h3>庫為空</h3>
+<p>清除搜尋框和所有項目篩選器。將對話篩選器恢復為 <strong lang="en">All conversations</strong> 並檢查資料夾選擇。諸如 <strong lang="en">New / Updated</strong> 之類的篩選器可能會隱藏您昨天匯出的聊天。</p>
+<p>如果短語搜尋遺漏了已知的聊天，請嘗試搜尋其標題。當 <strong lang="en">Settings</strong> 中的 <strong lang="en">Library</strong> 啟用 <strong lang="en">Search the text of messages</strong> 時，Pik可以搜尋訊息文字。如果搜尋仍在更新或報告某些聊天無法讀取，請直接在Claude中開啟對話並從 <strong lang="en">This chat</strong> 匯出。</p>
+<h3>打開的聊天沒有訊息</h3>
+<p>確認在同一個人資料的claude.ai中可以讀取該聊天。檢查 Claude 帳戶和工作區，尤其是在您可以開啟個人聊天但團隊專案返回存取錯誤的情況下。返回 Pik，並在出現 <strong lang="en">Refresh</strong> 時點擊它。</p>
+<p>如果您之前在 Pik 中輸入過組織 ID，請開啟 <strong lang="en">Settings</strong> 並展開 <strong lang="en">Workspace settings (optional)</strong>。手動儲存的 ID 可能仍指向其他工作區。若要恢復自動偵測，請清除該欄位並點選 <strong lang="en">Save Settings</strong>。如果您有意使用特定的已儲存 ID，請將其與目標工作區進行比對，然後使用 <strong lang="en">Test Connection</strong>。</p>
+<h3>選擇器中沒有選取的行。</h3>
+<p>選取至少一則訊息或在選擇器中選擇 <strong lang="en">All</strong>。如果 Pik 提示所選訊息不再可用，請重新載入對話，找到所需版本，然後再次選擇這些回合。編輯提示可能會更改目前分支的回應。</p>
+<h2 id="find-a-download-that-seems-to-have-disappeared">尋找似乎已消失的下載</h2>
+<p>狀態訊息會告訴您在哪裡找。</p>
+<ul>
+<li>「已複製」表示內容已複製到剪貼簿。將其貼到私密文件中。如果需要儲存文件，請使用單獨的 <strong lang="en">Download</strong> 按鈕。</li>
+<li>“<strong lang="en">Exported</strong>”表示 Pik 已完成匯出步驟。打開 Chrome 的“下載”列表，找到最近的條目，並在可用時使用“在資料夾中顯示”選項。如果您預期下載的是 PDF 文件但實際下載的是 Markdown 文件，請檢查文件名稱和文件類型。</li>
+<li>「列印視窗已開啟」表示文件正在等待儲存。在列印對話方塊中選擇「另存為 PDF」並完成儲存。查看您選擇的資料夾。</li>
+</ul>
+<p><a href="https://support.google.com/chrome/answer/95759?hl=en">Google 下載說明</a> 解釋如何尋找最近的下載並檢查預設位置。如果 Chrome 報告下載失敗或被阻止，請在重試之前閱讀該訊息。檢查本機儲存空間，以及您是否可以在所選資料夾中儲存小檔案。</p>
+<p>例如，如果您複製的答案選取了 <strong>PDF</strong>，並且貼上後產生的是 Markdown，則複製作業按預期工作。 Pik 會將 PDF 和 PNG 選區複製為 Markdown。選擇 <strong lang="en">Download</strong> 產生文件或影像。</p>
+<h2 id="finish-a-pending-print-job">完成待處理的列印作業</h2>
+<p>如果 Pik 要求您完成開啟的 PDF 列印對話框，請尋找預覽標籤頁和 Chrome 列印視窗（包括在另一個瀏覽器視窗中）。在開始列印另一個 PDF 之前，請完成或取消該對話方塊。如果預覽視窗仍在開啟時列印視窗關閉，請使用預覽中的 <strong lang="en">Print again</strong>。</p>
+<p>避免重新載入正在執行的預覽。 Pik 會為每個標籤頁準備列印作業，重新載入可能會導致作業過期。在免費版中，即使您取消列印，開啟預覽也會佔用一次匯出。有關剪輯的內容或超出列印限制的聊天記錄，請參閱<a href="/zh-hant/claude-pdf-export-problems/">如何修復 Claude PDF 問題</a>。</p>
+<h2 id="check-which-account-needs-verification">檢查哪個帳戶需要驗證</h2>
+<p>可能涉及三個帳戶。 Chrome 設定檔決定了您安裝擴充功能的位置。 Claude 帳戶和工作區決定了您可以開啟哪些聊天記錄。與 Pik 關聯的 Google 帳戶用於恢復 Pik Pro 存取權限。</p>
+<p>如果 Pik 顯示的是<strong>Free</strong>而不是您預期的<strong>Pro</strong>，請開啟 <strong lang="en">Settings</strong> 並查看 <strong lang="en">Subscription</strong> 下方。檢查關聯的 Google 帳戶，然後點擊 <strong lang="en">Refresh status</strong>。如果 Pik 報表無法檢查訂閱，則可能仍顯示的是上次已知的套餐。請檢查您的網路連線並再次嘗試刷新狀態。</p>
+<p>在免費版中，無需登入 Google 帳戶即可下載單一聊天記錄的純文字檔案。請先測試此功能，以區分套餐驗證問題和對話存取問題。如果您需要變更與 Pik 關聯的 Google 帳戶，請注意，切換帳戶會中斷 Google 雲端硬碟的連線。</p>
+<p>每日限額提示另有原因。在免費版中，PDF 匯出和大量 ZIP 下載中包含的聊天記錄共用每日三個本地日曆日的限額。批量 ZIP 中保存的每個聊天記錄單獨計入限額。其他格式的單一對話仍然可用。</p>
+<h2 id="find-a-missing-drive-backup">尋找遺失的雲端硬碟備份</h2>
+<p>在 Pik 的 <strong lang="en">Library</strong> 中，開啟 <strong>Google Drive</strong> 或頂部的雲端硬碟狀態。如果雲端硬碟已斷開連接，主面板中的小狀態列可能會消失。 Google 雲端硬碟備份是 Pik Pro 的功能，適用於 Google Chrome 瀏覽器。</p>
+<p>檢查目標帳號和上次同步詳情。僅連接雲端硬碟不會上傳任何內容。成功的計劃備份也可能導致您預期的聊天記錄不在資料夾中。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>涵蓋範圍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong lang="en">Save a sample</strong></td>
+<td>不包含您的個人聊天記錄或專案的範例文件</td>
+</tr>
+<tr>
+<td><strong lang="en">Back up projects now</strong> 或計畫運行</td>
+<td>已設定項目的檔案和說明</td>
+</tr>
+<tr>
+<td><strong lang="en">Full backup with chats</strong></td>
+<td>常規聊天記錄、工件、專案文件和說明，不包括Cowork 和 Claude Code 工作階段</td>
+</tr>
+</tbody>
+</table>
+<p>完整備份可能包含您目前庫篩選條件以外的聊天記錄。請在確認上傳前檢查範圍和目標位置。如果上次執行報告某個聊天記錄過長，無法儲存到 Google 文檔，請尋找其 Markdown 副本。</p>
+<p>對於已過期的雲端硬碟存取權限，請使用 <strong lang="en">Reconnect</strong> 並指定目標帳戶。如果 Pik 顯示其他 Claude 帳號處於活動狀態，請返回預期的工作區。如果另一台電腦正在同步，請等待同步完成後再重試。</p>
+<h2 id="recover-a-missing-claude-export-email">找回遺失的 Claude 匯出郵件</h2>
+<p>如果您在 Claude 的 <strong lang="en">Settings</strong> 和 <strong lang="en">Privacy</strong> 中使用了 <strong lang="en">Export data</strong>，請檢查與您的 Claude 帳戶關聯的郵箱，包括垃圾郵件匣。請耐心等待處理時間。登入請求匯出的帳戶後，打開下載連結。</p>
+<p><a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Anthropic 的資料匯出說明</a>指出，連結會在建立後 24 小時過期，且可能只能使用一次。對於活躍帳戶，如果連結已過期，請重新要求匯出。如果您收到多個 ZIP 文件，請將每個文件解壓縮到單獨的資料夾中，以避免文件名稱相同而相互覆蓋。</p>
+<p>對於團隊或企業帳戶，擁有者可能需要啟用單獨的匯出功能。如果您找不到 <strong lang="en">Export data</strong> 按鈕，請與組織擁有者確認此設定。變更 Pik 的 Chrome 權限不會變更 Claude 中的控制項。</p>
+<h2 id="isolate-a-failure-in-a-group-of-chats">隔離聊天群組中的故障</h2>
+<p>如果您的測試聊天下載成功，但群組匯出時遺漏了某個對話，請在重複整個操作之前檢查選擇。清除搜尋並檢查任何關於被過濾器隱藏的已選對話的警告。將選定的標題與 ZIP 檔案中的檔案進行比較。兩個聊天的名稱可能非常相似，因此如有疑問，請打開文件並比較它們的首個訊息。</p>
+<p>嘗試將缺少的對話單獨以純文字格式匯出。如果可以，請檢查您最初選擇的格式，以及群組匯出是否報告了限製或跳過了某個項目。如果單獨測試也失敗，請在 Claude 中開啟該聊天，並確認您仍然可以在目前工作區中閱讀它。</p>
+<p>保留成功的存檔，直到您檢查替換檔案為止。如果您要解壓縮兩個下載文件，請使用不同的資料夾，以便您可以比較它們的內容，而不會覆蓋已成功的文件。</p>
+<h2 id="report-a-problem-without-sending-private-chats">無需發送私聊即可回報問題</h2>
+<p>開啟 Pik <strong lang="en">Settings</strong>，展開 <strong lang="en">Contact &amp; Diagnostics</strong>，然後選擇「產生診斷檔」。報告包含擴充功能和瀏覽器詳細資訊、計數、首選項和最近錯誤。 Pik 會屏蔽擷取錯誤中的 UUID。請在附加報告之前自行查看下載的報告。</p>
+<p>使用 <a href="/zh-hant/contact/">Pik 支援</a>，並提供重現問題的步驟、格式、狀態訊息、純文字小測試是否成功。您可以將匯出失敗的情況描述為包含兩個已選訊息的普通聊天記錄。請勿包含聊天 URL、對話文字、組織 ID、私有檔案名稱和帳戶詳細資訊。請將螢幕截圖裁切到相關控制區域。</p>
+<h2 id="faq">Claude 匯出故障排除常見問題解答</h2>
+<h3>為什麼 Pik 已固定但未顯示在 Claude 中？</h3>
+<p>固定控制項會鎖定工具列圖示。請檢查 claude.ai 的存取權限，開啟已儲存的對話，然後重新載入該標籤頁。如果按鈕折疊，請尋找小鳥圖示。</p>
+<h3>下載單一聊天記錄需要登入 Google 帳戶嗎？</h3>
+<p>常規的單一聊天記錄純文字或 Markdown 下載無需登入 Google 帳戶。您仍然需要訪問 Claude 對話。 Pik Pro 復原和雲端硬碟備份需要關聯 Google 帳戶。</p>
+<h3>為什麼 Pik 顯示的對話集不同？</h3>
+<p>檢查目前啟動的 Claude 工作區、任何手動儲存的組織 ID，以及庫的資料夾、搜尋和狀態篩選器。直接開啟一個已知的對話，以確認哪個帳戶可以讀取它。</p>
+<h3>為什麼「複製」功能有效而「下載」功能無效？</h3>
+<p>「複製」功能會將文字寫入剪貼簿。 「下載」功能也需要儲存位置和瀏覽器下載完成。檢查「下載」清單和任何已開啟的儲存對話框，找到該檔案。</p>
+<h3>我可以在不進行其他匯出的情況下重試 PDF 嗎？</h3>
+<p>在同一個即時預覽標籤頁中使用 <strong lang="en">Print again</strong>。在免費版中，啟動新的文字 PDF 預覽會被視為一次匯出。</p>
+<h3>為什麼我的排程備份跳過了所有聊天記錄？</h3>
+<p>計畫備份涵蓋專案文件和說明。手動操作 <strong lang="en">Full backup with chats</strong> 包含常規對話。在開始備份之前，請檢查其範圍。</p>
+<h3>如果匯出失敗，我應該重新安裝 Pik 嗎？</h3>
+<p>首先檢查 Chrome 設定檔、擴充功能狀態、網站存取權限和工作區。如果問題仍然存在，請在變更安裝之前產生診斷訊息，以便取得最新的錯誤詳情。</p>
+<aside aria-label="相關教學" class="next"><p class="kicker">相關教學</p><ul><li><a href="/zh-hant/claude-chat-history-missing/">Claude 對話紀錄不見了？先檢查這幾個地方</a></li><li><a href="/zh-hant/search-claude-chat-history/">依標題或訊息內容搜尋 Claude 對話紀錄</a></li></ul><a href="/zh-hant/guides/">所有 Pik 教學 →</a></aside>
+</article></main>
+<section aria-label="安裝" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>用 Pik 儲存你與 Claude 的下一段對話</h2>
+<p>選取需要的回覆，在 Chrome 中以 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 格式儲存。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-claude-export-not-working" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> 加到 Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/zh-hant/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">把 Claude.ai 聊天下載成 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 的 Chrome 擴充功能。</p>
+    </div>
+    <div>
+      <h2>安裝</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 擴充功能</a>
+    </div>
+    <div>
+      <h2>產品</h2>
+      <a href="/zh-hant/features/">功能</a>
+      <a href="/zh-hant/formats/">格式</a>
+      <a href="/zh-hant/bulk/">批次下載</a>
+      <a href="/zh-hant/how-it-works/">運作方式</a>
+    </div>
+    <div>
+      <h2>教學</h2>
+      <a href="/zh-hant/guides/">所有 Pik 教學</a>
+      <a href="/zh-hant/how-to-download-claude-chat/">如何下載 Claude 聊天</a>
+      <a href="/zh-hant/how-to-export-claude-chat/">如何匯出 Claude 聊天</a>
+      <a href="/zh-hant/export-claude-chat/">匯出 Claude 聊天</a>
+      <a href="/zh-hant/claude-conversation-extractor/">Claude 對話擷取工具</a>
+      <a href="/zh-hant/claude-code-export/">Claude Code 匯出</a>
+      <a href="/zh-hant/download-claude-chat-as-pdf/">Claude 聊天存成 PDF</a>
+      <a href="/zh-hant/export-claude-chat-to-pdf/">Claude 聊天匯出 PDF</a>
+      <a href="/zh-hant/export-claude-desktop-chat/">Claude Desktop 匯出</a>
+      <a href="/zh-hant/claude-export-conversation/">Claude 對話匯出</a>
+      <a href="/zh-hant/how-to-save-claude-conversation/">如何儲存 Claude 對話</a>
+      <a href="/zh-hant/download-claude-conversation/">下載 Claude 對話</a>
+    </div>
+    <div>
+      <h2>法律資訊</h2>
+      <a href="/zh-hant/about/">關於我們</a>
+      <a href="/zh-hant/about/#contact">聯絡我們</a>
+      <a href="/privacy/" hreflang="en">隱私權 （英文）</a>
+      <a href="/terms/" hreflang="en">條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 保留所有權利。</div>
+    <div>
+      <a href="/privacy/" hreflang="en">隱私權政策 （英文）</a>
+      <a href="/terms/" hreflang="en">服務條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-export-not-working/" hreflang="en" lang="en">English</a> <a href="/de/claude-export-fehler/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/probleme-export-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/error-exportacion-claude/" hreflang="es" lang="es">Español</a> <a href="/it/problemi-esportazione-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/erro-exportacao-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-export-werkt-niet/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-export-fungerar-inte/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/feil-ved-eksport-fra-claude/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/fejl-ved-eksport-fra-claude/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-vientiongelmat-chromessa/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/eksport-z-claude-nie-dziala/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/nefunguje-export-z-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/nefunguje-export-z-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-export-hibak-chrome/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/export-claude-nu-functioneaza/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-export-not-working/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbet-disa-aktarma-sorunlari/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-export-not-working/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-export-not-working/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-export-not-working/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-export-not-working/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-export-not-working/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">你可以自行選擇是否備份到 Google 雲端硬碟。Pik 是獨立開發的 Chrome 擴充功能。Claude 是 Anthropic, PBC 的商標。客服： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

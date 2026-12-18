@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PikでClaudeの会話を保存するときのプライバシー</title>
+<meta name="description" content="会話の本文、ダウンロードしたファイル、検索用の索引の保存場所を確認し、Google ドライブの設定や共有前の抜粋を見直します。">
+<link rel="canonical" href="https://chat-downloader.com/ja/claude-export-privacy/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-export-privacy/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chat-datenschutz/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/confidentialite-export-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/privacidad-exportar-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/privacy-esportazione-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/privacidade-exportacao-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/privacy-claude-chats-exporteren/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/integritet-claude-export/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-eksport-personvern/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/privatliv-ved-claude-eksport/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-keskustelujen-vienti-tietosuoja/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/prywatnosc-eksport-rozmow-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/soukromi-pri-exportu-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/sukromie-pri-exporte-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-export-adatvedelem/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/confidentialitate-export-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-export-privacy/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbet-disa-aktarma-gizlilik/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-export-privacy/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-export-privacy/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-export-privacy/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-export-privacy/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-export-privacy/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-export-privacy/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="PikでClaudeの会話を保存するときのプライバシー">
+<meta property="og:description" content="会話の本文、ダウンロードしたファイル、検索用の索引の保存場所を確認し、Google ドライブの設定や共有前の抜粋を見直します。">
+<meta property="og:url" content="https://chat-downloader.com/ja/claude-export-privacy/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/ja/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · チャットとプロジェクトをエクスポート · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PikでClaudeの会話を保存するときのプライバシー">
+<meta name="twitter:description" content="会話の本文、ダウンロードしたファイル、検索用の索引の保存場所を確認し、Google ドライブの設定や共有前の抜粋を見直します。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/ja/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · チャットとプロジェクトをエクスポート · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"PikでClaudeの会話を保存するときのプライバシー","description":"会話の本文、ダウンロードしたファイル、検索用の索引の保存場所を確認し、Google ドライブの設定や共有前の抜粋を見直します。","inLanguage":"ja","articleSection":"アカウントとプライバシー","mainEntityOfPage":"https://chat-downloader.com/ja/claude-export-privacy/","url":"https://chat-downloader.com/ja/claude-export-privacy/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/ja/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ja/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ja/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"PDFをダウンロードする際に、Pikはチャットをアップロードしますか？","acceptedAnswer":{"@type":"Answer","text":"Pikはブラウザでダウンロードを作成します。ライセンスチェックの対象外となるのはチャットとプロジェクトコンテンツです。PDFの保存場所や印刷場所を確認してください。特に、選択したフォルダが別のサービス経由で同期されている場合は注意が必要です。"}},{"@type":"Question","name":"Pikはライブラリを開く前にチャットをインデックス化できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。メッセージ検索はデフォルトで有効になっており、バックグラウンドで実行できます。インデックス化を停止し、保存された検索テキストを削除するには、Pikのライブラリ設定でメッセージの本文を検索をオフにしてください。"}},{"@type":"Question","name":"検索をオフにすると、Claudeのチャットは削除されますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。このChromeプロファイルの検索データベースが削除されます。元の会話、ライブラリフォルダ、保存されたダウンロード、以前のDriveコピーは別々に残ります。"}},{"@type":"Question","name":"会話をエクスポートするにはGoogleドライブが必要ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。Driveに接続しなくてもローカルファイルを保存できます。Googleアカウントでのサブスクリプション登録、またはプロジェクトのフルダウンロードは、Driveバックアップの有効化とは別個のものです。"}},{"@type":"Question","name":"選択した会話だけをDriveに送信できますか？","acceptedAnswer":{"@type":"Answer","text":"ドライブのフルバックアップでは、ライブラリの選択は無視されます。一部のチャットのみをバックアップ対象とするには、選択したファイルをローカルにエクスポートし、内容を確認してから、目的のドライブフォルダにそれらのファイルのみを配置してください。"}},{"@type":"Question","name":"Pikをアンインストールすると、すべてのコピーが削除されますか？","acceptedAnswer":{"@type":"Answer","text":"アンインストールすると、ローカルの拡張機能データが削除されます。ダウンロードしたファイル、既存のドライブバックアップ、ライセンス記録は残る場合があります。これらの場所と同期されたChromeデータは別途確認してください。"}},{"@type":"Question","name":"メタデータを無効にすると、エクスポートは匿名になりますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。タイトル、ファイル名、メッセージ本文、添付ファイルの詳細、またはコードによって、個人またはプロジェクトが特定される可能性があります。共有する前に、実際のファイルを読み、ZIPファイルに含まれるすべての追加ファイルを確認してください。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://chat-downloader.com/ja/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://chat-downloader.com/ja/guides/"},{"@type":"ListItem","position":3,"name":"PikでClaudeの会話を保存するときのプライバシー","item":"https://chat-downloader.com/ja/claude-export-privacy/"}]}</script>
+</head><body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/ja/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/ja/how-to-download-claude-chat/">ダウンロード方法</a><a href="/ja/how-to-export-claude-chat/">エクスポート</a><a href="/ja/bulk/">一括保存</a><a href="/ja/formats/">形式</a><a href="/ja/guides/">ガイド</a><a href="/ja/#faq">よくある質問</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-claude-export-privacy" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chromeに追加</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-claude-export-privacy" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chromeに追加</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="言語: 日本語"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">日本語</span><span class="lang-code" aria-hidden="true">ja</span></summary><ul><li><a href="/claude-export-privacy/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chat-datenschutz/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/confidentialite-export-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/privacidad-exportar-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/privacy-esportazione-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/privacidade-exportacao-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/privacy-claude-chats-exporteren/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/integritet-claude-export/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/claude-eksport-personvern/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/privatliv-ved-claude-eksport/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-keskustelujen-vienti-tietosuoja/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/prywatnosc-eksport-rozmow-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/soukromi-pri-exportu-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/sukromie-pri-exporte-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-export-adatvedelem/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/confidentialitate-export-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-export-privacy/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbet-disa-aktarma-gizlilik/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-export-privacy/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="/ko/claude-export-privacy/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-export-privacy/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-export-privacy/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-export-privacy/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="パンくずリスト" class="crumbs"><a href="/ja/">ホーム</a> / <a href="/ja/guides/">ガイド</a> / PikでClaudeの会話を保存するときのプライバシー</nav><main id="main"><article class="band prose">
+<p class="article-meta">最終更新 <time datetime="2026-12-18">2026年12月</time> · アカウントとプライバシー · 読了目安 約9分</p>
+<h1 class="page-h1">PikでClaudeの会話を保存するときのプライバシー</h1>
+<p class="lead">PikはブラウザにClaudeチャットのダウンロードを作成します。また、デフォルトでは、利用可能なチャットテキストの検索可能なコピーをデバイスに保存します。バックグラウンドでのインデックス作成を停止し、保存されている検索テキストを削除するには、<strong>設定 → ライブラリ → メッセージの本文を検索</strong>をオフにしてください。Googleドライブのバックアップには、別途設定があります。</p>
+<aside aria-label="パソコン版Chrome向けPik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>パソコン版Chrome向けPik 1.24.1</strong><span>Download Claude conversations 1.16.2をお使いの場合、このガイドで紹介する一部の機能には新しいバージョンが必要です。バージョンはChromeの「拡張機能」→「拡張機能を管理」で確認できます。</span></div></aside>
+<nav aria-label="このページの内容" class="toc"><p>このページの内容</p><ol><li><a href="#where-a-copy-of-your-conversation-can-exist">会話のコピーが保存される場所</a></li><li><a href="#what-pik-reads-when-you-open-claude">Claudeを開いたときにPikが読み込む内容</a></li><li><a href="#turn-off-message-search-and-delete-its-local-text">メッセージ検索をオフにして、ローカルテキストを削除します。</a></li><li><a href="#what-chrome-can-store-and-sync">Chromeが保存および同期できるもの</a></li><li><a href="#what-pik-sends-for-plan-and-quota-checks">Pikがプランとクォータの確認のために送信する情報</a></li><li><a href="#check-what-goes-to-google-drive">Googleドライブに保存される内容を確認する</a></li><li><a href="#choose-what-goes-into-a-file-you-plan-to-share">共有するファイルに含める内容を選択してください。</a></li><li><a href="#example-review-before-sharing-one-answer">回答を共有する前の確認例</a></li><li><a href="#faq">Claudeチャットのプライバシーに関するFAQ</a></li></ol></nav>
+<h2 id="where-a-copy-of-your-conversation-can-exist">会話のコピーが保存される場所</h2>
+<p>1つの回答を共有するために会話をダウンロードした最後の時のことを思い出してください。元の会話はClaudeに保存されています。ダウンロードしたファイルは、保存した場所に保存されます。Pikのメッセージ検索では、テキストをChromeプロファイルに保存できます。また、別途開始したバックアップでは、Googleドライブに別のコピーを作成できます。</p>
+<p>この表を使用して、管理したいコピーを特定してください。 <a href="/privacy/">Pikのプライバシーポリシー</a>は、拡張機能が使用するデータおよび拡張機能が接続するサービスについて説明しています。</p>
+<table>
+<thead>
+<tr>
+<th>場所</th>
+<th>そこに何があるか</th>
+<th>操作できる場所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude</td>
+<td>元のチャット、プロジェクト、および利用可能なセッション資料</td>
+<td>あなたのClaudeアカウントまたはワークスペース</td>
+</tr>
+<tr>
+<td>Pikのメッセージ検索</td>
+<td>チャットテキスト、検索可能なアーティファクトテキスト、名前、および検索インデックス</td>
+<td>Pikの<strong>設定 → ライブラリ</strong></td>
+</tr>
+<tr>
+<td>ブラウザ拡張機能の保存場所</td>
+<td>設定、フォルダ割り当て、エクスポート履歴、使用回数、およびその他の設定</td>
+<td>PikとあなたのChromeプロファイル</td>
+</tr>
+<tr>
+<td>ダウンロードしたファイル</td>
+<td>トランスクリプト、選択したメッセージ、プロジェクト資料、または抽出されたファイル</td>
+<td>あなたが選択したフォルダまたはブラウザのダウンロード場所</td>
+</tr>
+<tr>
+<td>クリップボードまたは印刷先</td>
+<td>コピーまたは印刷に送ったコンテンツ</td>
+<td>あなたのデバイスと、使用したアプリケーションまたはプリンタ使用済み</td>
+</tr>
+<tr>
+<td>Google Drive</td>
+<td>確認済みのバックアップからのコピーと、ファイルおよび識別子のインデックス</td>
+<td>Pikのドライブコントロールとドライブ内の保存先フォルダ</td>
+</tr>
+</tbody>
+</table>
+<p>これらの場所のいずれかを変更しても、他の場所はすべて変更されません。プロジェクト終了後に整理する場合は、実際に使用した場所をメモすることから始めましょう。</p>
+<h2 id="what-pik-reads-when-you-open-claude">Claudeを開いたときにPikが読み込む内容</h2>
+<p>Pikは、サインインしているclaude.aiセッションを使用して、利用可能な会話とプロジェクト資料を読み取ります。アクティブなClaudeページを確認し、<strong>このチャット</strong>または<strong>このプロジェクト</strong>を表示するかどうかを決定します。会話のエクスポートでは、タイトル、日付、メッセージ、利用可能な成果物、添付ファイル情報を使用できます。プロジェクトのエクスポートでは、プロジェクトの手順とナレッジファイルも読み取ることができます。</p>
+<p>1回のダウンロードの範囲とバックグラウンド検索の範囲は異なります。3つのメッセージを選択すると、そのトランスクリプトが制限されます。メッセージ検索が有効になっている場合でも、Pikは他の利用可能なチャットを読み取り、テキストを検索可能にすることができます。</p>
+<p>複数のワークスペースで使用しているコンピューターでは、この区別が重要になります。パネルを特定の会話のみに開いたとしても、インデックス作成の対象となるのはその会話だけとは限りません。Pikを使用している各Chromeプロファイルの検索設定を確認してください。</p>
+<h2 id="turn-off-message-search-and-delete-its-local-text">メッセージ検索をオフにして、ローカルテキストを削除します。</h2>
+<p>Pik 1.24.1では、メッセージ検索はデフォルトで有効になっています。ライブラリを一度も開いたことがなくても、インストール後またはアップデート後に拡張機能がインデックスの作成を開始できます。Chromeの起動時と、Chromeの実行中に定期的にインデックスを更新できます。</p>
+<p>検索データベースには、このデバイスにテキストが保存されます。プロンプト、返信、検索可能なアーティファクトコンテンツ、添付ファイルのファイル名、Claudeが添付ファイルから提供したテキストなどが含まれます。そのため、検索結果には会話のタイトルに含まれていない用語が表示される場合があります。</p>
+<p>保存されている検索テキストを削除し、このプロファイルでの今後のインデックス作成を停止するには、次の手順に従ってください。</p>
+<ol>
+<li>Pikを開き、パネルヘッダーの<strong>設定</strong>を選択します。</li>
+<li><strong>ライブラリ</strong>セクションを探してください。</li>
+<li><strong>メッセージの本文を検索</strong>をクリアしてください。</li>
+<li>保存したメッセージテキストをこのコンピューターから削除する場合は、確認メッセージを読んで同意してください。</li>
+<li>設定を再度開き、オプションがオフになっていることを確認してください。</li>
+</ol>
+<p>Pikはインデックスの作成を停止し、そのプロファイルのローカル検索データベースを削除します。ライブラリフォルダは残ります。チャットを開いてダウンロードすることは可能ですが、そのためにはPikがエクスポートする会話を読み込む必要があります。検索を再度オンにすると、Pikはインデックスを再度作成します。</p>
+<p>以前にエクスポートしたコピーも削除したい場合は、ダウンロード先とバックアップ先を個別に確認してください。検索スイッチをオンにしても、これらのファイルと元のClaudeの会話は残ります。</p>
+<h2 id="what-chrome-can-store-and-sync">Chromeが保存および同期できるもの</h2>
+<p>Pikは、ライブラリとエクスポートツールが訪問間で機能するために必要な情報を保持します。例としては、モデル情報、会話識別子、エクスポートタイムスタンプ、フォルダ割り当て、設定、バックアップステータス、最近のエラー情報などが挙げられます。</p>
+<p>一部の拡張機能設定は、Chromeの同期ストレージを使用します。Chromeの同期を有効にすると、インストール識別子、Claudeワークスペース識別子、リンクされたGoogleメールアドレス、購読の詳細、エクスポートカウンターなどの情報が、ブラウザをまたいで同じChromeアカウントに紐付けられます。Googleは、ローカルストレージと同期ストレージの違いについて、<a href="https://developer.chrome.com/docs/extensions/reference/api/storage">Chromeストレージに関するドキュメント</a>で説明しています。</p>
+<p>メッセージ検索データベースはデバイス上に保存されます。Chromeの拡張機能設定の同期とGoogleドライブのバックアップは別々の機能です。別のコンピュータでプランや設定を確認しても、会話のトランスクリプトがドライブにコピーされているかどうかはほとんどわかりません。</p>
+<p>Pikは<strong>設定 → バックアップと復元 → バックアップをエクスポート</strong>も提供しています。これは、設定、モデルのスナップショット、エクスポート履歴などの拡張機能データを移動するためのJSONファイルを作成します。フォルダ名と、それらのフォルダに割り当てられた会話識別子を含めることができます。クライアント名が付けられたフォルダは、ファイルにメッセージが1つも含まれていなくても情報を明らかにする可能性があります。</p>
+<p>設定ファイルは、共有予定の会話アーカイブとは別に保管してください。チャットの読み取り可能なコピーについては、<a href="/ja/backup-claude-chats/">Claudeチャットバックアップガイド</a>をご参照ください。</p>
+<h2 id="what-pik-sends-for-plan-and-quota-checks">Pikがプランとクォータの確認のために送信する情報</h2>
+<p>Pikでは、Googleにログインしなくても、Markdown形式の会話を1件ダウンロードできます。ただし、Claudeでその会話にアクセスできる必要があります。Pikからログアウトしている場合でも、Pikはバックグラウンドでライセンスサービスに問い合わせを行うことができます。</p>
+<p>サービスは、アクセスを確認するためにランダムに生成されたインストール識別子を受け取ります。Chrome 経由で Google にサインインすると、Pik は一時的な Google アクセス トークンをライセンス サービスに送信して検証を行います。検証済みのメールアドレスは、資格の確認、サブスクリプションのリンクまたは復元に役立ちます。Pik は、これらのライセンス リクエストにチャットとプロジェクトのコンテンツを含めません。</p>
+<p>区別すべき制限が 2 つあります。</p>
+<ul>
+<li><strong>PDF と一括エクスポート</strong>は、1 日あたり 3 つの会話まで無料利用枠を共有します。Pik は、ローカル カレンダーの日付に基づいて使用状況を記録します。無料利用枠内であれば、Google にサインインしなくてもこれらのエクスポートを使用できます。</li>
+<li><strong>プロジェクトの 1 回限りのフル ダウンロード</strong>は、Google アカウントのチェックを使用します。ライセンス サービスは、予約または使用状況とタイミングを含むメールアドレスのハッシュ化された形式を保持します。この記録には、プロジェクト名とコンテンツは含まれません。</li>
+</ul>
+<p>プロジェクト利用枠またはサブスクリプションのための Google サインインと Google ドライブ接続は、それぞれ異なる目的で使用されます。 Googleドライブのバックアップが設定されているかどうかを確認するには、ドライブパネルを直接確認してください。</p>
+<h2 id="check-what-goes-to-google-drive">Googleドライブに保存される内容を確認する</h2>
+<p><strong>ライブラリ → Google Drive へのバックアップ</strong>を開く。Pik Proのドライブ接続では、Googleアカウントのメールアドレスと、Pikで使用されているドライブのファイルとフォルダへのアクセスが要求されます。接続は手動モードで開始されます。各操作にはそれぞれ異なる範囲があります。</p>
+<table>
+<thead>
+<tr>
+<th>アクション</th>
+<th>許可する内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>サンプルを保存</strong></td>
+<td>架空の例をマイドライブに保存または再利用する</td>
+</tr>
+<tr>
+<td><strong>今すぐプロジェクトをバックアップ</strong></td>
+<td>保存した選択範囲内のプロジェクトの手順とファイルをコピーする</td>
+</tr>
+<tr>
+<td><strong>スケジュールを有効にする</strong></td>
+<td>プロジェクトのバックアップを毎日、毎週、または毎月繰り返す</td>
+</tr>
+<tr>
+<td><strong>チャットを含む完全バックアップ</strong></td>
+<td>接続されたワークスペース内のすべての通常のチャット、利用可能な成果物、およびプロジェクトの手順とファイルをコピーする</td>
+</tr>
+</tbody>
+</table>
+<p>完全バックアップでは、CoworkセッションとClaude Codeセッションは除外されます。ライブラリでチェックされた行、検索、およびフィルタは無視されます。画面にチャットが1つしか表示されていなくても、完全バックアップを確定すると、他の通常の会話がドライブに送信される場合があります。</p>
+<p>確認する前に、ドライブのアドレスと宛先の親フォルダを確認してください。フォルダへのアクセス権限が、そのフォルダ内のファイルにも及ぶ仕組みについては、Googleの<a href="https://support.google.com/drive/answer/7166529?hl=en">ドライブの共有と継承に関するガイド</a>で説明されています。特定のハンドオフの場合は、実際の宛先の受信者リストを確認してください。</p>
+<p>Pikで、<strong>スケジュールを一時停止</strong>を使用して今後のスケジュールされた実行を停止するか、<strong>接続を解除</strong>を使用して接続を終了してください。また、<a href="https://support.google.com/accounts/answer/13533235?hl=en">Googleのリンクされたアプリのアクセス権限を確認または削除することもできます</a>。既存のバックアップは、ドライブでファイルを管理するまでドライブに残ります。以前に宛先を変更したことがある場合は、以前のフォルダも確認してください。</p>
+<h2 id="choose-what-goes-into-a-file-you-plan-to-share">共有するファイルに含める内容を選択してください。</h2>
+<p>トランスクリプトには、あなたが読んだ行以外にも詳細が含まれる場合があります。転送する前に、フォーマットと生成されたファイルを確認してください。</p>
+<ol>
+<li><strong>まずは、最も必要な最小限の選択から始めましょう。</strong> <strong>このチャット</strong>で<strong>メッセージを個別に選択…</strong>を選択し、回答を理解するために必要なやり取りのみにチェックを入れてください。ダウンロードする前に、選択した件数を確認してください。</li>
+<li><strong>Claudeの返信の文脈を確認してください。</strong> <strong>アシスタント</strong>を選択すると、元の質問を引用したり、添付ファイルの詳細を繰り返したりする返信を残すことができます。</li>
+<li><strong>オプションコンテンツを確認してください。</strong> ライブラリでは、<strong>詳細オプション</strong>には<strong>メタデータ</strong>、<strong>思考</strong>、<strong>ツール</strong>、<strong>ソース</strong>が含まれます。受信者が不要な資料は除外してください。アーティファクトコンテンツまたは個別のファイルについては、<strong>インライン</strong>、<strong>入れ子</strong>、<strong>フラット</strong>を確認してください。</li>
+<li><strong>タイトルとファイル名を確認してください。</strong> メタデータが無効になっている場合でも、Markdownファイルは会話のタイトルで始まります。デフォルトのファイル名にもそのタイトルが使用される場合があります。</li>
+<li><strong>添付ファイルとリンクを確認してください。</strong> Markdownには、添付ファイル名と抽出されたテキストを含めることができます。メタデータが有効になっている場合は、日付、モデルの詳細、会話へのリンクも含めることができます。</li>
+<li><strong>保存したコピーを開きます。</strong>除外したい名前、内部用語、ファイル名を検索します。ZIPファイルをダウンロードした場合は、送信するファイルを選択する前に、ファイルリスト全体を確認してください。</li>
+</ol>
+<p>JSONには、閲覧用コピーでは省略される構造化された会話フィールドが含まれている場合があります。受信者が段落だけを必要とする場合は、まず編集可能な抜粋を確認してください。ファイル名を変更したり、メタデータを無効にしたりしても、回答自体に既に書き込まれている情報は削除されません。</p>
+<h2 id="example-review-before-sharing-one-answer">回答を共有する前の確認例</h2>
+<p>研究者が、承認済みのアンケート文をデザイナーに渡したいと考えています。Claudeチャットには、参加者のメモ、初期ドラフト、スプレッドシートの添付ファイルも含まれています。会話のタイトルには、調査の内部名が含まれています。</p>
+<p>研究者は、最終的な文言を含むメッセージを選択し、Markdown形式で保存します。ダウンロードしたファイルでは、タイトルに調査名がまだ表示されています。また、回答の冒頭には、ある参加者が以前のバージョンを気に入らなかった理由を説明する一文があります。</p>
+<p>研究者はデザイナー用に別のコピーを作成し、タイトルを差し替え、冒頭の文を削除し、承認済みのバージョンと最終的な文言を照合します。中立的なファイル名で引き渡しが完了します。元のトランスクリプトは研究用フォルダに残ります。</p>
+<p>同じ人がコンピュータから検索可能なメッセージテキストを削除したい場合は、別の作業が必要です。メッセージ検索をオフにすると、ローカルインデックスが対象となります。研究用トランスクリプトと編集済みの引き渡し用コピーは、保存された場所に残ります。</p>
+<p>最終確認として、共有予定のフォルダから送信ファイルを開いてみるのが有効です。<code>survey-original.md</code>と<code>survey-approved.md</code>の両方が同じディレクトリにある場合、フォルダを共有するとデザイナーは両方のバージョンを入手できてしまいます。レビュー済みのファイルのみを共有し、誰がファイルを開けるかを確認してください。</p>
+<h2 id="faq">Claudeチャットのプライバシーに関するFAQ</h2>
+<h3>PDFをダウンロードする際に、Pikはチャットをアップロードしますか？</h3>
+<p>Pikはブラウザでダウンロードを作成します。ライセンスチェックの対象外となるのはチャットとプロジェクトコンテンツです。PDFの保存場所や印刷場所を確認してください。特に、選択したフォルダが別のサービス経由で同期されている場合は注意が必要です。</p>
+<h3>Pikはライブラリを開く前にチャットをインデックス化できますか？</h3>
+<p>はい。メッセージ検索はデフォルトで有効になっており、バックグラウンドで実行できます。インデックス化を停止し、保存された検索テキストを削除するには、Pikのライブラリ設定で<strong>メッセージの本文を検索</strong>をオフにしてください。</p>
+<h3>検索をオフにすると、Claudeのチャットは削除されますか？</h3>
+<p>いいえ。このChromeプロファイルの検索データベースが削除されます。元の会話、ライブラリフォルダ、保存されたダウンロード、以前のDriveコピーは別々に残ります。</p>
+<h3>会話をエクスポートするにはGoogleドライブが必要ですか？</h3>
+<p>いいえ。Driveに接続しなくてもローカルファイルを保存できます。Googleアカウントでのサブスクリプション登録、またはプロジェクトのフルダウンロードは、Driveバックアップの有効化とは別個のものです。</p>
+<h3>選択した会話だけをDriveに送信できますか？</h3>
+<p>ドライブのフルバックアップでは、ライブラリの選択は無視されます。一部のチャットのみをバックアップ対象とするには、選択したファイルをローカルにエクスポートし、内容を確認してから、目的のドライブフォルダにそれらのファイルのみを配置してください。</p>
+<h3>Pikをアンインストールすると、すべてのコピーが削除されますか？</h3>
+<p>アンインストールすると、ローカルの拡張機能データが削除されます。ダウンロードしたファイル、既存のドライブバックアップ、ライセンス記録は残る場合があります。これらの場所と同期されたChromeデータは別途確認してください。</p>
+<h3>メタデータを無効にすると、エクスポートは匿名になりますか？</h3>
+<p>いいえ。タイトル、ファイル名、メッセージ本文、添付ファイルの詳細、またはコードによって、個人またはプロジェクトが特定される可能性があります。共有する前に、実際のファイルを読み、ZIPファイルに含まれるすべての追加ファイルを確認してください。</p>
+<aside aria-label="関連ガイド" class="next"><p class="kicker">関連ガイド</p><ul><li><a href="/ja/how-to-open-claude-data-export/">Claudeからエクスポートしたデータを開いて会話を探す方法</a></li><li><a href="/ja/transfer-claude-chats-to-another-account/">Claudeのチャットを別のアカウントに移行できますか？</a></li></ul><a href="/ja/guides/">Pikのガイド一覧 →</a></aside>
+</article></main>
+<section aria-label="インストール" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>次のClaudeの会話もPikで保存しましょう</h2>
+<p>必要な回答を選び、ChromeでPDF、Markdown、JSON、テキスト、CSV、XML、PNGのいずれかの形式で保存できます。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-claude-export-privacy" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Chromeに追加</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/ja/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Claude.aiのチャットをPDF、Markdown、JSON、プレーンテキスト、CSV、XML、PNGでダウンロードできるChrome拡張機能。</p>
+    </div>
+    <div>
+      <h2>インストール</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome拡張機能</a>
+    </div>
+    <div>
+      <h2>製品</h2>
+      <a href="/ja/features/">機能</a>
+      <a href="/ja/formats/">形式</a>
+      <a href="/ja/bulk/">一括ダウンロード</a>
+      <a href="/ja/how-it-works/">仕組み</a>
+    </div>
+    <div>
+      <h2>ガイド</h2>
+      <a href="/ja/guides/">Pikのガイド一覧</a>
+      <a href="/ja/how-to-download-claude-chat/">Claudeのチャットをダウンロードする方法</a>
+      <a href="/ja/how-to-export-claude-chat/">Claudeのチャットをエクスポートする方法</a>
+      <a href="/ja/export-claude-chat/">Claudeのチャットをエクスポート</a>
+      <a href="/ja/claude-conversation-extractor/">Claudeの会話抽出ツール</a>
+      <a href="/ja/claude-code-export/">Claude Codeのエクスポート</a>
+      <a href="/ja/download-claude-chat-as-pdf/">ClaudeのチャットをPDFで保存</a>
+      <a href="/ja/export-claude-chat-to-pdf/">ClaudeのチャットをPDFにエクスポート</a>
+      <a href="/ja/export-claude-desktop-chat/">Claude Desktopのエクスポート</a>
+      <a href="/ja/claude-export-conversation/">Claudeの会話エクスポート</a>
+      <a href="/ja/how-to-save-claude-conversation/">Claudeの会話を保存する方法</a>
+      <a href="/ja/download-claude-conversation/">Claudeの会話をダウンロード</a>
+    </div>
+    <div>
+      <h2>法的情報</h2>
+      <a href="/ja/about/">運営者情報</a>
+      <a href="/ja/about/#contact">お問い合わせ</a>
+      <a href="/privacy/" hreflang="en">プライバシー （英語）</a>
+      <a href="/terms/" hreflang="en">利用規約 （英語）</a>
+      <a href="/refund/" hreflang="en">返金 （英語）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. All rights reserved.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">プライバシーポリシー （英語）</a>
+      <a href="/terms/" hreflang="en">利用規約 （英語）</a>
+      <a href="/refund/" hreflang="en">返金 （英語）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-export-privacy/" hreflang="en" lang="en">English</a> <a href="/de/claude-chat-datenschutz/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/confidentialite-export-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/privacidad-exportar-claude/" hreflang="es" lang="es">Español</a> <a href="/it/privacy-esportazione-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/privacidade-exportacao-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/privacy-claude-chats-exporteren/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/integritet-claude-export/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-eksport-personvern/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/privatliv-ved-claude-eksport/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-keskustelujen-vienti-tietosuoja/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/prywatnosc-eksport-rozmow-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/soukromi-pri-exportu-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/sukromie-pri-exporte-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-export-adatvedelem/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/confidentialitate-export-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-export-privacy/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbet-disa-aktarma-gizlilik/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-export-privacy/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-export-privacy/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-export-privacy/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-export-privacy/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-export-privacy/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Google ドライブへのバックアップは任意です。Pikは独立して開発されたChrome拡張機能です。ClaudeはAnthropic, PBCの商標です。サポート： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>儲存 Cowork 與 Claude Code 的工作階段檔案</title>
+<meta name="description" content="找出 Cowork 與網頁版 Claude Code 產生的檔案，區分工作階段紀錄和實際成品，並檢查下載結果。">
+<link rel="canonical" href="https://chat-downloader.com/zh-hant/download-claude-session-files/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/download-claude-session-files/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-sitzungsdateien-sichern/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/fichiers-session-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/guardar-archivos-sesion-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/salvare-file-sessioni-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/salvar-arquivos-sessoes-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-sessiebestanden-opslaan/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/spara-claude-sessionsfiler/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/laste-ned-filer-fra-claude-okter/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/download-filer-fra-claude-sessioner/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/lataa-claude-istunnon-tiedostot/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/pobieranie-plikow-z-sesji-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/stazeni-souboru-z-relace-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/stiahnutie-suborov-z-relacie-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-munkamenet-fajljainak-letoltese/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/descarcare-fisiere-sesiuni-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/download-claude-session-files/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-oturum-dosyalarini-indirme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/download-claude-session-files/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/download-claude-session-files/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/download-claude-session-files/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/download-claude-session-files/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/download-claude-session-files/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/download-claude-session-files/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="儲存 Cowork 與 Claude Code 的工作階段檔案">
+<meta property="og:description" content="找出 Cowork 與網頁版 Claude Code 產生的檔案，區分工作階段紀錄和實際成品，並檢查下載結果。">
+<meta property="og:url" content="https://chat-downloader.com/zh-hant/download-claude-session-files/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="儲存 Cowork 與 Claude Code 的工作階段檔案">
+<meta name="twitter:description" content="找出 Cowork 與網頁版 Claude Code 產生的檔案，區分工作階段紀錄和實際成品，並檢查下載結果。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"儲存 Cowork 與 Claude Code 的工作階段檔案","description":"找出 Cowork 與網頁版 Claude Code 產生的檔案，區分工作階段紀錄和實際成品，並檢查下載結果。","inLanguage":"zh-Hant","articleSection":"檔案與開發","mainEntityOfPage":"https://chat-downloader.com/zh-hant/download-claude-session-files/","url":"https://chat-downloader.com/zh-hant/download-claude-session-files/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/zh-hant/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"為什麼我的 Claude Code 會話在 Cowork 過濾器下？","acceptedAnswer":{"@type":"Answer","text":"Pik 將兩種類型的網路會話都歸類在「庫」篩選器中的「Cowork」類別下。請尋找「Code」徽章以區分編碼會話和Cowork 任務。"}},{"@type":"Question","name":"如果我可以打開會話，但在 Pik 中找不到它怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"在 Chrome 標籤頁中開啟單一網路會話，然後重新開啟「庫」。 Pik 可以從開啟的標籤頁中找到支援的會話。清除所有搜尋、項目或資料夾篩選器，並驗證 Claude 的工作區。嘗試在會話頁面上點選 This chat。"}},{"@type":"Question","name":"會話匯出是否會包含 Claude 操作過的所有檔案？","acceptedAnswer":{"@type":"Answer","text":"Pik 可以擷取訊息中存在的受支援文件內容。 Claude 讀取、透過命令更改或透過路徑引用的檔案可能沒有可提取的副本。若要取得完整文件集，請使用實際的工作資料夾或儲存庫。"}},{"@type":"Question","name":"我可以只下載會話檔案而不下載記錄嗎？","acceptedAnswer":{"@type":"Answer","text":"對於已完成的輸出，請使用其自身的下載控制。對於可提取的來源文本，請在「庫」中清除 Chats，然後選擇 Nested 或 Flat。沒有可識別檔案記錄的會話可能不會產生 ZIP 檔案。"}},{"@type":"Question","name":"Pik 的 Google 雲端硬碟備份是否包含這些會話？","acceptedAnswer":{"@type":"Answer","text":"Cowork 和 Claude Code 會話均不包含在 Pik 的完整雲端硬碟備份中。請從「庫」匯出所需的 Web 會話，並將下載的檔案與其他記錄一起儲存。"}},{"@type":"Question","name":"「僅檔案（ZIP）」按鈕是否適用於 Cowork 任務？","acceptedAnswer":{"@type":"Answer","text":"此按鈕適用於專案知識文件。任務可以使用專案材料並產生自己的新輸出。請查看任務的最終響應以了解這些輸出。"}},{"@type":"Question","name":"我可以從 Pik 的 JSON 恢復 Claude Code 會話嗎？","acceptedAnswer":{"@type":"Answer","text":"Pik 的 JSON 可用於查看可用的對話記錄。它不會重新建立運行環境、程式碼庫或終端會話。如果您想繼續工作，請使用原始會話或適用的 Claude 任務轉移選項。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chat-downloader.com/zh-hant/"},{"@type":"ListItem","position":2,"name":"教學","item":"https://chat-downloader.com/zh-hant/guides/"},{"@type":"ListItem","position":3,"name":"儲存 Cowork 與 Claude Code 的工作階段檔案","item":"https://chat-downloader.com/zh-hant/download-claude-session-files/"}]}</script>
+</head><body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/zh-hant/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/zh-hant/how-to-download-claude-chat/">下載教學</a><a href="/zh-hant/how-to-export-claude-chat/">匯出</a><a href="/zh-hant/bulk/">批次</a><a href="/zh-hant/formats/">格式</a><a href="/zh-hant/guides/">教學</a><a href="/zh-hant/#faq">常見問題</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-download-claude-session-files" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-download-claude-session-files" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="語言: 繁體中文"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span><span class="lang-code" aria-hidden="true">zh</span></summary><ul><li><a href="/download-claude-session-files/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-sitzungsdateien-sichern/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/fichiers-session-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/guardar-archivos-sesion-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/salvare-file-sessioni-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/salvar-arquivos-sessoes-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-sessiebestanden-opslaan/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/spara-claude-sessionsfiler/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/laste-ned-filer-fra-claude-okter/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/download-filer-fra-claude-sessioner/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/lataa-claude-istunnon-tiedostot/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/pobieranie-plikow-z-sesji-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/stazeni-souboru-z-relace-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/stiahnutie-suborov-z-relacie-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-munkamenet-fajljainak-letoltese/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/descarcare-fisiere-sesiuni-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/download-claude-session-files/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-oturum-dosyalarini-indirme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/download-claude-session-files/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/download-claude-session-files/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/download-claude-session-files/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="/he/download-claude-session-files/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/download-claude-session-files/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="導覽路徑" class="crumbs"><a href="/zh-hant/">首頁</a> / <a href="/zh-hant/guides/">教學</a> / 儲存 Cowork 與 Claude Code 的工作階段檔案</nav><main id="main"><article class="band prose">
+<p class="article-meta">上次更新 <time datetime="2026-12-18">2026 年 12 月</time> · 檔案與開發 · 閱讀時間約 9 分鐘</p>
+<h1 class="page-h1">儲存 Cowork 與 Claude Code 的工作階段檔案</h1>
+<p class="lead">對於 Claude Cowork，請從任務中下載已完成的檔案。對於 Claude Code on the web，請從包含變更的儲存庫分支取得原始程式碼。使用 Pik 儲存 Web 會話記錄，並從訊息中提取支援的文件內容。每次下載都會保留工作的不同部分。</p>
+<aside aria-label="電腦版 Chrome 適用的 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>電腦版 Chrome 適用的 Pik 1.24.1</strong><span>你正在使用 Download Claude conversations 1.16.2 嗎？這篇教學中的部分功能需要較新的版本。你可以在 Chrome 的「擴充功能」→「管理擴充功能」查看版本。</span></div></aside>
+<nav aria-label="本頁內容" class="toc"><p>本頁內容</p><ol><li><a href="#find-the-right-copy-of-a-session-file">找到正確的會話文件副本</a></li><li><a href="#download-finished-files-from-claude-cowork">從 Claude Cowork 下載已完成的文件</a></li><li><a href="#get-the-files-from-claude-code-on-the-web">從 Claude Code 網頁版取得文件</a></li><li><a href="#save-a-web-session-transcript-with-pik">使用 Pik 儲存 Web 會話記錄</a></li><li><a href="#extract-source-text-recorded-in-the-session">擷取會話中記錄的來源文本</a></li><li><a href="#if-the-session-is-only-on-desktop-or-in-a-terminal">如果會話僅在桌面或終端機中運行</a></li><li><a href="#a-handoff-for-a-recurring-data-cleanup">定期資料清理的交接</a></li><li><a href="#check-your-session-download">檢查您的會話下載</a></li><li><a href="#faq">Claude 會話文件常見問題解答</a></li></ol></nav>
+<h2 id="find-the-right-copy-of-a-session-file">找到正確的會話文件副本</h2>
+<p>假設你請 Claude 清理資料集並產生一份報告。你可能擁有原始電子表格、腳本、更正的電子表格、報告，以及關於要排除哪些行的冗長對話記錄。光是下載對話記錄就會遺漏很多資訊。</p>
+<table>
+<thead>
+<tr>
+<th>你需要什麼</th>
+<th>首先要看哪裡</th>
+<th>需要驗證什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已完成的工作簿、PDF 或簡報</td>
+<td>Cowork 任務的輸出</td>
+<td>檔案在預期的應用程式中打開</td>
+</tr>
+<tr>
+<td>Web 編碼任務的完整原始碼樹</td>
+<td>會話使用的儲存庫分支或提交</td>
+<td>最終更改已存在</td>
+</tr>
+<tr>
+<td>可讀的交流記錄</td>
+<td>支援的會話頁面上的 Pik 的 <strong lang="en">This chat</strong> 面板</td>
+<td>請求和最終回應都已存在</td>
+</tr>
+<tr>
+<td>會話期間所寫的文字或程式碼</td>
+<td>Pik 的 <strong lang="en">Library → Advanced Options</strong></td>
+<td>每個提取的文件都包含預期內容</td>
+</tr>
+<tr>
+<td>直接儲存到您電腦上的文件</td>
+<td>該計算機上的工作資料夾</td>
+<td>您目前查看的資料夾和版本正確</td>
+</tr>
+<tr>
+<td>在本地繼續 Cowork 任務所需的上下文</td>
+<td>Claude 的「下載任務資料」（如有）</td>
+<td>您可以在目標環境中開啟已擷取的任務</td>
+</tr>
+</tbody>
+</table>
+<p>一個實用的第一步是記下最終答案中提到的所有檔案名稱。開啟下載的檔案時，請使用該清單作為檢查清單。請包含您稍後重現結果所需的任何輸入。</p>
+<h2 id="download-finished-files-from-claude-cowork">從 Claude Cowork 下載已完成的文件</h2>
+<p>從產生輸出的任務開始。 Anthropic 的「<a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">Cowork 入門指南</a>」說明如何將已完成的檔案交付到會話中以供預覽和下載。</p>
+<ol>
+<li>在 Claude 中，使用您要求任務的相同帳戶和工作區開啟該任務。</li>
+<li>前往最終回复，找到您需要的輸出。如果 Claude 產生了多個草稿，請尋找您最後一次修改後的回覆。</li>
+<li>預覽檔案並檢查一個識別細節，例如修改後的圖表標題或最後一行的日期。</li>
+<li>使用該輸出的下載控制項。對您需要的支援文件（包括資料表或隨附註釋）重複此操作。</li>
+<li>在 Claude 之外開啟每個本機檔案。檢查工作簿中的公式、報表中的圖形或包含圖表的投影片。</li>
+</ol>
+<p>如果最終回應僅包含路徑，請檢查該路徑指向的內容。您從電腦連線的資料夾中的檔案可能已存在。如果該檔案僅存在於任務環境中，請讓 Claude 將指定名稱的檔案作為可下載的輸出提供。指定版本和格式，以便您可以將其與先前的結果進行比較。</p>
+<p>例如，您可以要求 Claude 提供包含完整公式的現有最終工作簿，以及一個單獨的、已清理行的 CSV 檔案。這兩個文件用途不同，但都很有用。 CSV 檔案可以保留您分析所需的值，同時保留工作簿佈局。</p>
+<h2 id="get-the-files-from-claude-code-on-the-web">從 Claude Code 網頁版取得文件</h2>
+<p>對於在已連接程式碼庫上進行的網頁編碼會話，請從實際分支開始。會話可能包含對檔案的十幾次編輯，最終版本可能依賴程式碼樹中其他位置檔案的變更。</p>
+<ol>
+<li>在 Claude Code 網頁版中開啟相關會話。尋找“更改”卡片。如果側邊欄已隱藏，請在標題列中尋找「活動面板」或「顯示會話列」。</li>
+<li>按一下變更計數以查看差異。確定程式碼庫、工作分支以及對您重要的最後一次變更。</li>
+<li>確認目標工作已同步到該分支。上次推送之後所做的更改可能仍未出現在倉庫中。 Anthropic 在其 <a href="https://code.claude.com/docs/en/claude-code-on-the-web">雲會話變更審查指南</a> 中對此時間節點進行了說明。</li>
+<li>在 GitHub 上，打開倉庫並切換到包含該工作的分支。直接檢查一個已更改的文件。如果您仍在查看預設分支，結果可能看起來沒有變化。</li>
+<li>選擇 <strong lang="en">Code → Download ZIP</strong>。解壓縮歸檔文件並在本機檢查相同文件。 <a href="https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives">GitHub 原始碼歸檔指南</a> 也涵蓋了標籤和特定提交的快照。</li>
+</ol>
+<p>原始碼 ZIP 檔案捕獲了特定版本中的檔案。如果您以後需要參考該確切狀態，請將提交識別碼與歸檔文件一起儲存。分支的移動可能會導致明天下載的文件內容不同。如果您需要倉庫的歷史記錄，也請保留一份克隆。</p>
+<p>某些輸出可能從未提交過。產生的報告、本機設定檔或臨時資料集可能存在於倉庫文件之外。如果需要，請從其實際工作位置檢索這些文件。如果任務在未連接儲存庫的情況下執行，請檢查是否有可用的會話下載。</p>
+<h2 id="save-a-web-session-transcript-with-pik">使用 Pik 儲存 Web 會話記錄</h2>
+<p>記錄有助於解答僅憑文件無法解決的問題。例如，團隊為何排除某些記錄？是哪個測試用例導致了變更？ Claude 認為哪些內容仍需審核？</p>
+<ol>
+<li>在 Chrome 瀏覽器中開啟 claude.ai 上的 Cowork 或 Claude Code Web 工作階段。任務清單或項目概覽可能會顯示多個會話。開啟您需要的特定會話。</li>
+<li>點選 Pik，並在 <strong lang="en">This chat</strong> 中尋找會話標題。對話控制項也支援 Web 會話。</li>
+<li>選擇 <strong lang="en">Messages → All</strong> 可保留您的提示和Claude的回覆。如果您只想保留一方的回复，請使用 <strong lang="en">Human</strong> 或 <strong lang="en">Assistant</strong>。</li>
+<li>選擇 <strong>Markdown</strong> 可產生可搜尋的記錄，或選擇PDF格式的閱讀副本。如果您處理的是結構化數據，JSON格式可以保留可用的會話事件。</li>
+<li>要產生工具活動的Markdown記錄，請查看 <strong lang="en">Settings → Export defaults → Include tool / MCP steps</strong>。如果您需要保留所有步驟，請在匯出前啟用此選項。</li>
+<li>點選 <strong lang="en">Download</strong> 並開啟已儲存的記錄。尋找第一個請求、一個中間變更和最終檔案名稱。</li>
+</ol>
+<p>對於簡短的交接，<strong lang="en">Select individual messages…</strong> 可讓您縮小記錄範圍。將引發更正的請求與答案一起包含在內。在經過篩選的會話JSON匯出中，僅保留符合的訊息事件。如果您需要更完整的序列，請保留一份單獨的未篩選副本。</p>
+<p>附件名稱和擷取的文字可以顯示在記錄中。即使 <code>results.xlsx</code> 下方有文字行，也不會產生包含公式和多個工作表的文件。請從輸出資料夾或工作資料夾下載該文件。</p>
+<h2 id="extract-source-text-recorded-in-the-session">擷取會話中記錄的來源文本</h2>
+<p>Pik 的庫可以收集受支援的會話訊息中出現的文件內容。這對於恢復草稿、查看中間編輯或在對話旁邊保留簡短腳本非常有用。</p>
+<ol>
+<li>開啟 <strong lang="en">Library → Chats</strong>。使用 <strong>Cowork</strong> 篩選器顯示 Pik 可以列出的 Cowork 和 Claude Code 工作階段。尋找標題旁的 <strong>Cowork</strong> 或 <strong>Code</strong> 徽章。</li>
+<li>選擇相關會話，並將轉錄文字的格式選擇為 Markdown。</li>
+<li>在 <strong lang="en">Advanced Options</strong> 下，選擇 <strong lang="en">Original</strong> 作為工件格式。選取 <strong lang="en">Nested</strong> 可將萃取的材料保存在轉錄文字附近。</li>
+<li>勾選 <strong lang="en">Chats</strong> 以查看討論內容，或取消勾選以僅擷取檔案。點選 <strong lang="en">Export Selected</strong>。</li>
+<li>解壓縮 ZIP 文件，並在文字編輯器中開啟文件。如果多個檔案名稱相似，請在選擇版本前逐一檢查。</li>
+</ol>
+<p>Pik 可以辨識出包含路徑和文字的某些 <strong>Write</strong>、<strong>Edit</strong> 和 <strong>NotebookEdit</strong> 記錄。寫入操作可以包含文件的全部內容。編輯操作可能只包含替換行，而筆記本編輯操作可能只包含單一儲存格。提取的文件反映了這些記錄。</p>
+<p>例如，一個會話可能寫入一個完整的 <code>report.py</code>，之後又更改了一個函數。 ZIP 檔案可能包含 <code>report.py</code> 和 <code>report_1.py</code>，其中後者僅包含替換代碼。 Pik 不會應用這些變更來重建最終的原始碼樹。當您需要最終程式時，請使用工作文件或儲存庫版本。</p>
+<p>有關其他版面配置選項，請參閱如何<a href="/zh-hant/download-claude-artifacts/">將 Claude 工件下載為單獨的檔案</a>。</p>
+<h2 id="if-the-session-is-only-on-desktop-or-in-a-terminal">如果會話僅在桌面或終端機中運行</h2>
+<p>如果 Claude Desktop 工作階段在雲端運行，則也可能在 Web 上可用。嘗試使用相同 Claude 帳戶開啟相同任務。較早的任務可能與其運行的計算機相關聯。如果任務顯示僅在該電腦上執行，請返回該裝置並檢查 Claude 儲存檔案的資料夾。</p>
+<p>如果可用，<strong>下載任務資料</strong> 為您提供了一種在 Claude Code 中繼續 Cowork 工作的不同途徑。 Anthropic 在其<a href="https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile">在 Cowork 介面之間移動指南</a>中描述如何擷取下載內容、在 Claude Code 中開啟資料夾以及使用 <code>/port-task-data</code>。使用此途徑取得任務上下文，並單獨檢查已完成的文件。</p>
+<p>對於僅在終端機上執行的 Claude Code 會話，請從工作目錄複製實際檔案。若要將對話保留為純文字，請使用內建的 <code>/export</code> 指令，已在<a href="https://code.claude.com/docs/en/commands">Claude Code指令參考</a>中記錄。 <a href="/zh-hant/claude-code-export/">Claude Code終端導出指南</a>更詳細地介紹了此工作流程。</p>
+<p>Pik 僅支援透過支援的網頁存取會話。安裝瀏覽器擴充功能並不會使其存取本機終端的歷史記錄或僅限桌面資料夾的內容。</p>
+<h2 id="a-handoff-for-a-recurring-data-cleanup">定期資料清理的交接</h2>
+<p>以每月考勤報告為例。 Cowork 任務產生了一個清理後的工作簿和一個 PDF 摘要。另一個 Claude Code 網路會話修改了用於準備資料的腳本。最後一次更正排除了已取消的註冊。</p>
+<p>分析師直接從 Cowork 下載工作簿和 PDF。她檢查 PDF 中的總數是否與摘要表一致。然後，她打開編碼會話，找到包含取消規則的分支，並從儲存庫下載版本。</p>
+<p>最後，她從庫中保存了兩個記錄。在編碼記錄中，她找到了排除的原因。在 Cowork 記錄中，她找到了報告週期。她將這些註釋與來源電子表格、最終工作簿、PDF 和代碼存檔一起保存。</p>
+<p>最有效的檢查方法是請同事解釋總數並找出產生該總數的規則。如果一個資料夾裡全是名為「final」的文件，就會增加檢查難度。一個包含來源版本和兩個文字記錄的帶日期的資料夾可以為下一位分析人員提供可靠的起點。</p>
+<h2 id="check-your-session-download">檢查您的會話下載</h2>
+<ul>
+<li>將下載的檔案名稱與最終回應進行比對。</li>
+<li>在常用應用程式中開啟已完成的文件。</li>
+<li>驗證所有來源存檔是否包含預期的分支變更。</li>
+<li>檢查擷取的編輯內容是否有部分內容和重複的檔案名稱。</li>
+<li>檢查文字記錄，查看最後一次更正和任何未解決的問題。</li>
+<li>保留重現結果所需的原始輸入。</li>
+</ul>
+<h2 id="faq">Claude 會話文件常見問題解答</h2>
+<h3>為什麼我的 Claude Code 會話在 Cowork 過濾器下？</h3>
+<p>Pik 將兩種類型的網路會話都歸類在「庫」篩選器中的「Cowork」類別下。請尋找「Code」徽章以區分編碼會話和Cowork 任務。</p>
+<h3>如果我可以打開會話，但在 Pik 中找不到它怎麼辦？</h3>
+<p>在 Chrome 標籤頁中開啟單一網路會話，然後重新開啟「庫」。 Pik 可以從開啟的標籤頁中找到支援的會話。清除所有搜尋、項目或資料夾篩選器，並驗證 Claude 的工作區。嘗試在會話頁面上點選 <strong lang="en">This chat</strong>。</p>
+<h3>會話匯出是否會包含 Claude 操作過的所有檔案？</h3>
+<p>Pik 可以擷取訊息中存在的受支援文件內容。 Claude 讀取、透過命令更改或透過路徑引用的檔案可能沒有可提取的副本。若要取得完整文件集，請使用實際的工作資料夾或儲存庫。</p>
+<h3>我可以只下載會話檔案而不下載記錄嗎？</h3>
+<p>對於已完成的輸出，請使用其自身的下載控制。對於可提取的來源文本，請在「庫」中清除 <strong lang="en">Chats</strong>，然後選擇 <strong lang="en">Nested</strong> 或 <strong lang="en">Flat</strong>。沒有可識別檔案記錄的會話可能不會產生 ZIP 檔案。</p>
+<h3>Pik 的 Google 雲端硬碟備份是否包含這些會話？</h3>
+<p>Cowork 和 Claude Code 會話均不包含在 Pik 的完整雲端硬碟備份中。請從「庫」匯出所需的 Web 會話，並將下載的檔案與其他記錄一起儲存。</p>
+<h3>「僅檔案（ZIP）」按鈕是否適用於 Cowork 任務？</h3>
+<p>此按鈕適用於專案知識文件。任務可以使用專案材料並產生自己的新輸出。請查看任務的最終響應以了解這些輸出。</p>
+<h3>我可以從 Pik 的 JSON 恢復 Claude Code 會話嗎？</h3>
+<p>Pik 的 JSON 可用於查看可用的對話記錄。它不會重新建立運行環境、程式碼庫或終端會話。如果您想繼續工作，請使用原始會話或適用的 Claude 任務轉移選項。</p>
+<aside aria-label="相關教學" class="next"><p class="kicker">相關教學</p><ul><li><a href="/zh-hant/claude-code-detailed-transcript/">如何匯出 Claude Code 的詳細對話紀錄</a></li><li><a href="/zh-hant/download-claude-artifacts/">如何將 Claude Artifacts 下載為個別檔案</a></li></ul><a href="/zh-hant/guides/">所有 Pik 教學 →</a></aside>
+</article></main>
+<section aria-label="安裝" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>用 Pik 儲存你與 Claude 的下一段對話</h2>
+<p>選取需要的回覆，在 Chrome 中以 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 格式儲存。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-download-claude-session-files" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> 加到 Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/zh-hant/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">把 Claude.ai 聊天下載成 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 的 Chrome 擴充功能。</p>
+    </div>
+    <div>
+      <h2>安裝</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 擴充功能</a>
+    </div>
+    <div>
+      <h2>產品</h2>
+      <a href="/zh-hant/features/">功能</a>
+      <a href="/zh-hant/formats/">格式</a>
+      <a href="/zh-hant/bulk/">批次下載</a>
+      <a href="/zh-hant/how-it-works/">運作方式</a>
+    </div>
+    <div>
+      <h2>教學</h2>
+      <a href="/zh-hant/guides/">所有 Pik 教學</a>
+      <a href="/zh-hant/how-to-download-claude-chat/">如何下載 Claude 聊天</a>
+      <a href="/zh-hant/how-to-export-claude-chat/">如何匯出 Claude 聊天</a>
+      <a href="/zh-hant/export-claude-chat/">匯出 Claude 聊天</a>
+      <a href="/zh-hant/claude-conversation-extractor/">Claude 對話擷取工具</a>
+      <a href="/zh-hant/claude-code-export/">Claude Code 匯出</a>
+      <a href="/zh-hant/download-claude-chat-as-pdf/">Claude 聊天存成 PDF</a>
+      <a href="/zh-hant/export-claude-chat-to-pdf/">Claude 聊天匯出 PDF</a>
+      <a href="/zh-hant/export-claude-desktop-chat/">Claude Desktop 匯出</a>
+      <a href="/zh-hant/claude-export-conversation/">Claude 對話匯出</a>
+      <a href="/zh-hant/how-to-save-claude-conversation/">如何儲存 Claude 對話</a>
+      <a href="/zh-hant/download-claude-conversation/">下載 Claude 對話</a>
+    </div>
+    <div>
+      <h2>法律資訊</h2>
+      <a href="/zh-hant/about/">關於我們</a>
+      <a href="/zh-hant/about/#contact">聯絡我們</a>
+      <a href="/privacy/" hreflang="en">隱私權 （英文）</a>
+      <a href="/terms/" hreflang="en">條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 保留所有權利。</div>
+    <div>
+      <a href="/privacy/" hreflang="en">隱私權政策 （英文）</a>
+      <a href="/terms/" hreflang="en">服務條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/download-claude-session-files/" hreflang="en" lang="en">English</a> <a href="/de/claude-sitzungsdateien-sichern/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/fichiers-session-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/guardar-archivos-sesion-claude/" hreflang="es" lang="es">Español</a> <a href="/it/salvare-file-sessioni-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/salvar-arquivos-sessoes-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-sessiebestanden-opslaan/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/spara-claude-sessionsfiler/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/laste-ned-filer-fra-claude-okter/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/download-filer-fra-claude-sessioner/" hreflang="da" lang="da">Dansk</a> <a href="/fi/lataa-claude-istunnon-tiedostot/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/pobieranie-plikow-z-sesji-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/stazeni-souboru-z-relace-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/stiahnutie-suborov-z-relacie-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-munkamenet-fajljainak-letoltese/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/descarcare-fisiere-sesiuni-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/download-claude-session-files/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-oturum-dosyalarini-indirme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/download-claude-session-files/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/download-claude-session-files/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/download-claude-session-files/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/download-claude-session-files/" hreflang="he" lang="he">עברית</a> <a href="/ar/download-claude-session-files/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">你可以自行選擇是否備份到 Google 雲端硬碟。Pik 是獨立開發的 Chrome 擴充功能。Claude 是 Anthropic, PBC 的商標。客服： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

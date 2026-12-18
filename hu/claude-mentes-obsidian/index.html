@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="hu"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude-csevegések mentése Markdown-jegyzetként az Obsidianba</title>
+<meta name="description" content="Vidd át a beszélgetést az Obsidianba, kapcsold a válaszokat a jegyzeteidhez, és tömeges import előtt ellenőrizd a táblázatokat, a kódot és a képeket.">
+<link rel="canonical" href="https://chat-downloader.com/hu/claude-mentes-obsidian/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-to-obsidian/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-in-obsidian/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/claude-vers-obsidian/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/claude-a-obsidian/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/claude-in-obsidian/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/claude-para-obsidian/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-naar-obsidian/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-till-obsidian/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-til-obsidian/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/claude-til-obsidian/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-obsidianiin/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/claude-do-obsidian/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/claude-do-obsidianu/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/claude-do-obsidianu/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-mentes-obsidian/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/claude-in-obsidian/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-to-obsidian/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbetlerini-obsidiana-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-to-obsidian/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-to-obsidian/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-to-obsidian/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-to-obsidian/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-to-obsidian/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-to-obsidian/">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claude-csevegések mentése Markdown-jegyzetként az Obsidianba">
+<meta property="og:description" content="Vidd át a beszélgetést az Obsidianba, kapcsold a válaszokat a jegyzeteidhez, és tömeges import előtt ellenőrizd a táblázatokat, a kódot és a képeket.">
+<meta property="og:url" content="https://chat-downloader.com/hu/claude-mentes-obsidian/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/hu/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Csevegések és projektek exportálása · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude-csevegések mentése Markdown-jegyzetként az Obsidianba">
+<meta name="twitter:description" content="Vidd át a beszélgetést az Obsidianba, kapcsold a válaszokat a jegyzeteidhez, és tömeges import előtt ellenőrizd a táblázatokat, a kódot és a képeket.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/hu/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Csevegések és projektek exportálása · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude-csevegések mentése Markdown-jegyzetként az Obsidianba","description":"Vidd át a beszélgetést az Obsidianba, kapcsold a válaszokat a jegyzeteidhez, és tömeges import előtt ellenőrizd a táblázatokat, a kódot és a képeket.","inLanguage":"hu","articleSection":"Formátumok és integrációk","mainEntityOfPage":"https://chat-downloader.com/hu/claude-mentes-obsidian/","url":"https://chat-downloader.com/hu/claude-mentes-obsidian/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/hu/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/hu/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/hu/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Szükségem van Obsidian bővítményre?","acceptedAnswer":{"@type":"Answer","text":"Nem. Az alapvető munkafolyamathoz elegendő egy Markdown fájlt egy meglévő tárolóba helyezni."}},{"@type":"Question","name":"Tud a Pik automatikusan írni a tárolómba?","acceptedAnswer":{"@type":"Answer","text":"Ez az útmutató fájl letöltést és manuális áthelyezést használ. A Pik Google Drive biztonsági mentési beállításai nem választanak Obsidian-trezort, és nem szinkronizálják a helyi jegyzeteket a csevegéssel."}},{"@type":"Question","name":"Megtarthatom csak a kérdéseket?","acceptedAnswer":{"@type":"Answer","text":"Válassza az Human lehetőséget a Messages alatt. Egy csak kérdéseket tartalmazó jegyzet jól működik egy újrafelhasználható kérdéslistához. Adjon meg egy rövid magyarázatot, ha egy későbbi kérdés egy korábbi választól függ."}},{"@type":"Question","name":"Működni fog egy claude.ai link más trezorolvasók számára?","acceptedAnswer":{"@type":"Answer","text":"A beszélgetésre mutató linkhez fiókhozzáférés szükséges lehet. Ellenőrizze, hogy mit olvashat valaki magából a Markdownból, mielőtt átadná a jegyzetet."}},{"@type":"Question","name":"Titokban tarthatom a jegyzeteket?","acceptedAnswer":{"@type":"Answer","text":"Ellenőrizze, hogy hol található a trezor, és mely szinkronizálási vagy megosztási szolgáltatások használják azt a mappát. Egy megosztott trezorba áthelyezett jegyzet elérhető lehet más hozzáféréssel rendelkező személyek számára is."}},{"@type":"Question","name":"Mi van, ha nyomtatható rekordra is szükségem van?","acceptedAnswer":{"@type":"Answer","text":"Tartsa meg a Markdown forráskódot szerkesztéshez, és mentsen el egy külön PDF-et az áttekintett verzióhoz. Adja meg nekik ugyanazt az alap fájlnevet, hogy a pár könnyen megtalálható legyen."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kezdőlap","item":"https://chat-downloader.com/hu/"},{"@type":"ListItem","position":2,"name":"Útmutatók","item":"https://chat-downloader.com/hu/utmutatok/"},{"@type":"ListItem","position":3,"name":"Claude-csevegések mentése Markdown-jegyzetként az Obsidianba","item":"https://chat-downloader.com/hu/claude-mentes-obsidian/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Ugrás a tartalomra</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/hu/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/hu/claude-chat-letoltese/">Letöltés</a><a href="/hu/hogyan-exportaljam-a-claude-chatet/">Exportálás</a><a href="/hu/osszes-claude-chat-exportalasa/">Összes chat</a><a href="/hu/formatumok/">Formátumok</a><a href="/hu/utmutatok/">Útmutatók</a><a href="/hu/#faq">GYIK</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=hu-claude-to-obsidian" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Hozzáadás a Chrome-hoz</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=hu-claude-to-obsidian" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Hozzáadás a Chrome-hoz</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Nyelv: Magyar"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Magyar</span><span class="lang-code" aria-hidden="true">hu</span></summary><ul><li><a href="/claude-to-obsidian/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-in-obsidian/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/claude-vers-obsidian/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/claude-a-obsidian/" hreflang="es" lang="es">Español</a></li><li><a href="/it/claude-in-obsidian/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/claude-para-obsidian/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-naar-obsidian/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-till-obsidian/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/claude-til-obsidian/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/claude-til-obsidian/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-obsidianiin/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/claude-do-obsidian/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/claude-do-obsidianu/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/claude-do-obsidianu/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-mentes-obsidian/" hreflang="hu" lang="hu" aria-current="true">Magyar</a></li><li><a href="/ro/claude-in-obsidian/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-to-obsidian/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbetlerini-obsidiana-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-to-obsidian/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-to-obsidian/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-to-obsidian/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-to-obsidian/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-to-obsidian/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Navigációs útvonal" class="crumbs"><a href="/hu/">Kezdőlap</a> / <a href="/hu/utmutatok/">Útmutatók</a> / Claude-csevegések mentése Markdown-jegyzetként az Obsidianba</nav><main id="main"><article class="band prose">
+<p class="article-meta">Frissítve <time datetime="2026-12-18">2026. december</time> · Formátumok és integrációk · 10 perc olvasás</p>
+<h1 class="page-h1">Claude-csevegések mentése Markdown-jegyzetként az Obsidianba</h1>
+<p class="lead">Válassza a <strong>Markdown</strong> lehetőséget a Pikben, töltsön le egy Claude csevegést, majd helyezze át a kapott <code>.md</code> fájlt az Obsidian trezorjába. Nyissa meg az Obsidianban, és ellenőrizze a címsorokat és a kódblokkokat. Azokhoz a kutatásokhoz, amelyeket várhatóan újra meglátogat, őrizze meg a teljes átiratot egy rövid, rá mutató megjegyzés mellett.</p>
+<aside aria-label="Pik 1.24.1 az asztali Chrome-hoz" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 az asztali Chrome-hoz</strong><span>A Download Claude conversations 1.16.2-es verzióját használod? Az útmutatóban szereplő egyes funkciókhoz újabb verzió szükséges. A verziószámot a Chrome Bővítmények → Bővítmények kezelése menüpontjában nézheted meg.</span></div></aside>
+<nav aria-label="Ezen az oldalon" class="toc"><p>Ezen az oldalon</p><ol><li><a href="#where-does-the-markdown-file-go-in-obsidian">Hová kerül a Markdown fájl az Obsidianban?</a></li><li><a href="#how-to-export-a-conversation-for-an-obsidian-vault">Beszélgetés exportálása egy Obsidian-tárolóba</a></li><li><a href="#how-to-link-a-useful-answer-to-a-research-note">Hogyan csatoljunk egy hasznos választ egy kutatási jegyzethez</a></li><li><a href="#what-happens-to-code-tables-and-pictures">Mi történik a kóddal, a táblázatokkal és a képekkel?</a></li><li><a href="#how-to-add-several-chats-without-duplicating-notes">Hogyan adhat hozzá több csevegést jegyzetek duplikálása nélkül</a></li><li><a href="#how-to-track-a-claim-from-a-chat-to-a-source">Hogyan lehet követni egy követelést egy csevegéstől egy forrásig.</a></li><li><a href="#how-to-find-an-answer-when-you-forget-the-title">Hogyan találhat választ, ha elfelejti a címet</a></li><li><a href="#build-a-starting-note-for-the-next-research-day">Készítsen kezdő jegyzetet a következő kutatási napra</a></li><li><a href="#what-to-do-when-a-later-chat-changes-the-answer">Mi a teendő, ha egy későbbi csevegés megváltoztatja a választ</a></li><li><a href="#faq">Claude - Obsidian GYIK</a></li></ol></nav>
+<h2 id="where-does-the-markdown-file-go-in-obsidian">Hová kerül a Markdown fájl az Obsidianban?</h2>
+<p>Az Obsidian trezor egy jegyzeteket tartalmazó mappa. Ha már használja az Obsidiant, keresse meg azt a trezort, ahová a projekt tartozik, és hozzon létre benne egy beérkező üzenetek mappát. A letöltött Markdown fájlt áthelyezheti oda a fájlkezelőjével. Az Obsidian <a href="https://obsidian.md/help/data-storage">észleli a trezorban lévő fájlok módosításait</a>.</p>
+<p>Tegyük fel, hogy egy helyi színház történetét kutatja. Egy hosszú beszélgetés tartalmazhat hasznos nyomokat, interjúkérdéseket, találgatásokat és számos javítást. Egyetlen összefoglaló megjegyzés megnehezíti ezek megkülönböztetését. Kezdj egy egyszerű mappaszerkezettel, amely elválasztja a beszélgetést a következtetéseidtől.</p>
+<pre dir="ltr"><code class="language-text">Theater research/
+  Sources/
+    Claude/
+      2026-04-14 — Opening night research.md
+  Notes/
+    Opening night — questions for the archive.md
+  Evidence/
+    Opening night — newspaper clipping.pdf
+</code></pre>
+<p>Itt a <strong>Színházi kutatás</strong> a meglévő tároló. A többi mappa szokásos almappák. Kezdhetsz egy fájllal az <strong lang="en">Sources</strong> mappában, és később hozzáadhatsz mappákat.</p>
+<h2 id="how-to-export-a-conversation-for-an-obsidian-vault">Beszélgetés exportálása egy Obsidian-tárolóba</h2>
+<ol>
+<li>Nyisd meg a forrásbeszélgetést a claude.ai oldalon a Chrome-ban, és ellenőrizd a látható választ. Ha több választ is kipróbáltál, tartsd meg a jegyzeteidhez tartozó verziót.</li>
+<li>Nyisd meg a Pik-et, válaszd az <strong lang="en">This chat</strong>-t, és állítsd a <strong lang="en">Format</strong>-t <strong>Markdown</strong>-ra.</li>
+<li>Válaszd az <strong lang="en">All</strong>-t a <strong lang="en">Messages</strong> alatt, amikor a kérdések elmagyarázzák a válaszokat. Válassz ki egyes fordulókat egy rövidebb részletért. Az <a href="/hu/kijelolt-claude-uzenetek-exportalasa/">üzenetkiválasztási útmutató</a> bemutatja, hogyan ellenőrizhető a hatókör.</li>
+<li>Döntse el, hogy szeretne-e további anyagot hozzáadni. Ha egy beszélgetés webes keresést tartalmaz, érdemes lehet a <strong lang="en">Include web search sources</strong> lehetőséget kiválasztani a Beállításokban. Ellenőrizze ezeket a linkeket, mielőtt hivatkozna rájuk.</li>
+<li>Kattintson a <strong lang="en">Download</strong> gombra, keresse meg a <code>.md</code> fájlt, és helyezze át a kiválasztott mappába a trezorban.</li>
+<li>Nyissa meg a jegyzetet az Obsidianban. Keresse meg a címét, egy felismert kérdést és a végső választ. Váltson a szerkesztő és az olvasási nézet között a táblázatok vagy a zárt kód ellenőrzéséhez.</li>
+</ol>
+<p>A közvetlen Markdown letöltés tartalmaz egy beszélgetés címét és egy előadó címsorait. Ez megkönnyíti a navigációt, de a cím információkat is felfedhet a beszélgetés többi részéről. Olvassa el a nyitó sorokat, mielőtt megoszt egy részletet.</p>
+<h2 id="how-to-link-a-useful-answer-to-a-research-note">Hogyan csatoljunk egy hasznos választ egy kutatási jegyzethez</h2>
+<p>Egy átirat általában több, <strong>Claude</strong> nevű címsorral rendelkezik. Egy kétértelmű címsorra mutató hivatkozás nem megfelelő módja annak, hogy azonosítsa a szükséges választ. Adjon meg egy konkrét nevet a saját kutatási jegyzetének. Hivatkozzon a forrásfájlra, majd rögzítsen egy rövid kifejezést, amelyet kereshet benne.</p>
+<p>A színházi projekt esetében a munkajegyzet így nézhet ki.</p>
+<pre dir="ltr"><code class="language-markdown"># Opening night — questions for the archive
+
+Working hypothesis
+The preview and the public opening may have been on different dates.
+
+Conversation
+[[2026-04-14 — Opening night research]]
+
+Find the passage
+Search for “two dates on the playbill”.
+
+Check next
+- Compare the box-office notice with the review date.
+- Ask whether the invitation was for a private performance.
+</code></pre>
+<p>Az Obsidian támogatja a <a href="https://obsidian.md/help/links">belső hivatkozásokat mind Wikilink, mind Markdown formátumban</a>. A jegyzetválasztó használata csökkenti annak az esélyét, hogy hasonló nevű fájlra hivatkozzon. Ha a trezorban két „Megnyitó esti kutatás” nevű jegyzet található, válassza ki a kívánt mappában lévőt.</p>
+<p>Az átirat egy munkapéldányában egy szövegrész fölé új leíró címsort is elhelyezhet, és erre a címsorra mutató hivatkozást helyezhet el. Tartson meg egy érintetlen forrást, ha meg kell mutatnia, hogy mi hangzott el valójában. Az új címsor a párbeszéd leírása.</p>
+<h2 id="what-happens-to-code-tables-and-pictures">Mi történik a kóddal, a táblázatokkal és a képekkel?</h2>
+<p>A Markdown-megjelenítő az ismerős karaktereket formázásként értelmezi. Ez hasznos listák és forráskód esetén, de a Markdown-szintaxissal kapcsolatos válasz tartalmazhat szó szerinti címsorokat, kerítéseket vagy hivatkozásokat. Egy nagy gyűjtemény importálása előtt ellenőrizzen egy összetett választ az eredetivel szemben.</p>
+<table>
+<thead>
+<tr>
+<th>Amit észreveszel</th>
+<th>Amit ellenőrizni kell</th>
+<th>Gyakorlati javítás</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A jegyzet többi része kódként jelenik meg</td>
+<td>Az utolsó kódrészlet záró visszafelé mutató jelei</td>
+<td>Javítsd ki a kerítést a munkapéldányodban.</td>
+</tr>
+<tr>
+<td>Egy táblázatban van egy extra oszlop</td>
+<td>Egy függőleges vonal karakter egy cellában</td>
+<td>Hasonlítsd össze a nyers sort a forrással, és használd a literál függőleges vonalát.</td>
+</tr>
+<tr>
+<td>Hiányzik egy kép</td>
+<td>Tartalmaz-e a fájl hivatkozást, beágyazott értéket vagy csak feliratot</td>
+<td>Mentsd el az elérhető eredetit külön, és csatold a jegyzethez.</td>
+</tr>
+<tr>
+<td>Egy cím nem tűnik relevánsnak</td>
+<td>Melyik választ vagy ágat exportáltad</td>
+<td>Nyisd meg újra az eredeti szálat, és hasonlíts össze egy pontos mondatot.</td>
+</tr>
+</tbody>
+</table>
+<p>A Pik <strong lang="en">Embed images in Markdown</strong> lehetőséget kínál a Beállításokban. Megpróbálja az elérhető képeket adat URL-ként belefoglalni. Egy hosszú kódolt érték nehézkessé teheti a jegyzetek létrehozását, és a megjelenítés a nézőtől függ. Teszteljen egy képet, mielőtt eldönti, hogy ezt a lehetőséget használja-e a teljes tárolóban.</p>
+<h2 id="how-to-add-several-chats-without-duplicating-notes">Hogyan adhat hozzá több csevegést jegyzetek duplikálása nélkül</h2>
+<p>Egy kutatási gyűjteményhez válasszon ki egy kis csoportot a Könyvtárban, és exportálja Markdown ZIP fájlként. Először bontsa ki ezt a ZIP fájlt a tárolón kívülre. Tekintse át a fájlneveket, és távolítsa el a már a tárolóban lévő elemeket. Helyezze át a megtartani kívánt fájlokat a beérkezett üzenetek mappájába.</p>
+<p>Gondolja át, mi történjen, ha egy beszélgetés megváltozik. Ha rendszeresen jegyzetekkel látja el magát az átiratot, a cseréje elveheti a munkáját. Egy külön linkelt kutatási jegyzet lehetővé teszi, hogy ezeket a jegyzeteket megőrizze a forrás frissítése közben. Ha egy korábbi verzió számít, dátummal lássa el mindkét fájlt, és tüntesse fel, hogy a munkajegyzet melyik verziót használja.</p>
+<p>A jövőbeli letöltésekhez az <a href="/hu/uj-claude-csevegesek-exportalasa/">új és frissített csevegések útmutató</a> ismerteti a Pik exportálási előzményeit. Az előzményekből nem derül ki, hogy később áthelyezted-e, átnevezted-e vagy szerkesztetted-e a fájlt az Obsidianban. A trezorod továbbra is az a hely, ahol ellenőrizheted, hogy mi van a birtokodban.</p>
+<h2 id="how-to-track-a-claim-from-a-chat-to-a-source">Hogyan lehet követni egy követelést egy csevegéstől egy forrásig.</h2>
+<p>Képzeld el, hogy hazaérsz az archívumból egy újságkivágás szkennelt változatával. A beszélgetés során felmerült, hogy a mozi a nyilvános megnyitó előtt zártkörű bemutatót tartott. A szkennelésed tartalmaz egy jegypénztári hirdetést és egy kritikát. Mennyit tudsz most beletenni a történetből a cikkbe?</p>
+<p>Kezdj egy jegyzetet a <strong>Jegyzetek</strong> részben <code>Opening night — evidence.md</code> néven. Írd a megoldandó kérdést a tetejére. Minden bizonyítéknak adj egy saját címsort, hogy a vázlatodból hivatkozhass rá. Íme egy kidolgozott példa egy képzeletbeli színház és egy háromoldalas szkennelés használatával.</p>
+<pre dir="ltr"><code class="language-markdown"># Opening night — evidence
+
+Did the public opening follow a private preview?
+
+## How the question came up
+
+[[2026-04-14 — Opening night research]]
+Find “two dates on the playbill” in the conversation.
+
+## Box-office notice
+
+Page 2 advertises tickets for Friday, May 8.
+The notice establishes the advertised date.
+
+![[Opening night — newspaper clipping.pdf#page=2]]
+
+## Review
+
+Page 3 describes Friday’s performance.
+The reviewer mentions an earlier gathering for invited guests.
+
+## Still to check
+
+- [ ] Ask the archive for the guest invitation.
+- [ ] Check whether the invitation mentions a performance.
+- [ ] Look for a dated program from the earlier gathering.
+</code></pre>
+<p>A saját jegyzetedben cseréld ki a megfigyeléseket azzal, amit ténylegesen elolvasol a szkennelésben. Add meg a kiadvány nevét, a kiadás dátumát, a nyomtatott oldalszámot és az archív hivatkozást, amíg előtted vannak. A PDF második oldala lehet az újság 17. oldala. Mindkét szám megtartása segít annak az olvasónak, aki hozzáfér egy másik szkenneléshez.</p>
+<p>Az <code>!</code>-gyel kezdődő sor a megadott oldalon jeleníti meg a PDF-et. Először helyezze a PDF-et a <strong>Bizonyítékok</strong> mappába, és ellenőrizze a fájlnevet. Az Obsidian <a href="https://obsidian.md/help/embeds">fájlbeágyazási útmutatója</a> bemutatja, hogyan működik az oldalszámozás. Ha egyoldalas kivágása van, távolítsa el a <code>#page=2</code>-t a példából.</p>
+<p>Most nyissa meg a cikk tervezetét. A bizonyítékjegyzet pontos szakaszára egy címsorhivatkozás segítségével mutathat.</p>
+<pre dir="ltr"><code class="language-markdown">The theater advertised tickets for Friday, May 8.
+[[Opening night — evidence#Box-office notice]]
+
+An earlier gathering appears in the review.
+[[Opening night — evidence#Review]]
+</code></pre>
+<p>Ezen a ponton a korábbi esemény magánelőadásnak való nevezése túlmutatna a bizonyítékokon. Hagyja ezt az állítást a kérdéslistában. Ha a levéltáros később talál egy fogadásra szóló meghívót, pontosan tudni fogja, melyik mondatra kell figyelni, és miért hangzott hihetőnek az első gondolat.</p>
+<h2 id="how-to-find-an-answer-when-you-forget-the-title">Hogyan találhat választ, ha elfelejti a címet</h2>
+<p>Hónapokkal később emlékezhet egy mondatra a színlapról, és fogalma sem lesz, melyik beszélgetésből származik. Nyissa meg a Keresés funkciót az Obsidian bal oldalsávjában. Próbáld ki a következő kereséseket külön-külön, és cseréld le a mappaneveket, ha a trezorod más struktúrát használ.</p>
+<pre dir="ltr"><code class="language-text">path:"Sources/Claude" "two dates on the playbill"
+</code></pre>
+<p>Az idézőjelek pontosan ezt a kifejezést keresik. A keresés átiratmappára való korlátozása megakadályozza, hogy a munkajegyzeteid megjelenjenek az eredményekben. Ez akkor fontos, ha egy érdekes részletet több vázlatba is bemásoltál.</p>
+<p>Ha a pontos megfogalmazás nem világos, keress két szót ugyanabban a szakaszban.</p>
+<pre dir="ltr"><code class="language-text">path:"Sources/Claude" section:(invitation preview)
+</code></pre>
+<p>Nyiss meg egy találatot, és olvasd el a felette lévő promptot. A lehetséges magyarázatokra vonatkozó kérésre adott válaszban szereplő egyezés más súllyal bír, mint egy dokumentum átiratában szereplő egyezés. Ha a kifejezések egy előadó címsorának ellentétes oldalán fordulnak elő, bővítsd a keresést <code>path:"Sources/Claude" invitation preview</code>-ra, hogy mindkét szót tartalmazó jegyzeteket bárhol megtaláld.</p>
+<p>A következő archívumlátogatásod előtt keresd meg a befejezetlen elemeket, amelyeket leírtál.</p>
+<pre dir="ltr"><code class="language-text">path:"Notes" task-todo:invitation
+</code></pre>
+<p>Ez a keresés olyan ellenőrizetlen feladatokat talál, amelyek említik a meghívást. Miután megtekintetted a dokumentumot, jegyezd fel a megtudottakat a bizonyítékjegyzetben, és pipáld ki a feladatot. Próbáld újra a keresést. A befejezett elemnek ki kell tűnnie az eredmények közül. Az Obsidian <a href="https://obsidian.md/help/plugins/search">Keresési útmutatója</a> tartalmazza a pontos kifejezéseket, mappaútvonalakat, szakaszokat és feladatkereséseket.</p>
+<h2 id="build-a-starting-note-for-the-next-research-day">Készítsen kezdő jegyzetet a következő kutatási napra</h2>
+<p>Amikor több beszélgetést folytat egy történetről, készítsen egy <code>Theater research — start here.md</code> nevű jegyzetet. Gondolja át, mit szeretne tudni, amikor leül a következő héten. Melyik kérdés még nyitott? Hol hagyta a leghasznosabb forrást? Mit tehetne a következő tizenöt percben?</p>
+<p>Íme egy kezdő jegyzet, amelyet lemásolhat és adaptálhat.</p>
+<pre dir="ltr"><code class="language-markdown"># Theater research — start here
+
+## Current question
+
+Was the invitation for a reception or a performance?
+
+## Open these first
+
+- [[Opening night — evidence#Review]]
+- [[Opening night — questions for the archive]]
+
+## Conversations worth revisiting
+
+- [[2026-04-14 — Opening night research]] — two possible dates
+
+## Next visit
+
+- [ ] Bring the clipping reference and a copy of the playbill.
+- [ ] Ask for the invitation file under the theater’s former name.
+
+## Where I stopped
+
+I checked the advertisement and the review.
+The Friday performance is ready to describe in the draft.
+I still need the invitation before describing the earlier event.
+</code></pre>
+<p>Az utolsó bekezdés legyen elég rövid ahhoz, hogy elolvashassa, mielőtt megnyitná egyetlen átiratot. Amikor egy új beszélgetés megváltoztatja a következő lépését, adja hozzá a linkjét néhány szóval arról, hogy mi változott. Az archívum többi részét az <strong lang="en">Sources</strong>-ben hagyhatja, amíg szüksége nem lesz rá.</p>
+<h2 id="what-to-do-when-a-later-chat-changes-the-answer">Mi a teendő, ha egy későbbi csevegés megváltoztatja a választ</h2>
+<p>Tegyük fel, hogy megjelenik a meghívó. Visszatérsz ugyanahhoz a Claude-szálhoz, és megkérdezed, hogyan javítsd ki a bekezdést. Ezúttal meg szeretnéd tartani mind az eredeti javaslatot, mind a javítást. Mentsd el a frissített beszélgetést egy második, dátumozott név alatt, és add hozzá ezt a bejegyzést a munkajegyzetedhez.</p>
+<pre dir="ltr"><code class="language-markdown">## Revision after the archive visit
+
+Earlier suggestion — [[2026-04-14 — Opening night research]]
+Follow-up — [[2026-04-21 — Opening night research]]
+Source — [[Guest invitation.pdf]]
+
+The invitation describes a reception. I removed the reference
+to a private performance from the opening paragraph.
+</code></pre>
+<p>Használd a dátumokat következetesen. Ebben a példában a két másolat mentésének napját jelölik. Az esemény dátuma a bizonyítékjegyzetben található. Ha az átirat külön beszélgetési dátumot tartalmaz, őrizd meg az eredeti címmel és egyéb részletekkel együtt.</p>
+<p>Nyisd meg a munkajegyzet minden egyes hivatkozását, és ellenőrizd az utolsó üzenetváltást. Az első fájlnak a meghívó megérkezése előtt kell végződnie. A másodiknak tartalmaznia kell a javítást. Ha véletlenül kétszer ugyanarra a példányra hivatkoztál, a hivatkozások javítása most később zavaró összehasonlítást takarít meg.</p>
+<h2 id="faq">Claude - Obsidian GYIK</h2>
+<h3>Szükségem van Obsidian bővítményre?</h3>
+<p>Nem. Az alapvető munkafolyamathoz elegendő egy Markdown fájlt egy meglévő tárolóba helyezni.</p>
+<h3>Tud a Pik automatikusan írni a tárolómba?</h3>
+<p>Ez az útmutató fájl letöltést és manuális áthelyezést használ. A Pik Google Drive biztonsági mentési beállításai nem választanak Obsidian-trezort, és nem szinkronizálják a helyi jegyzeteket a csevegéssel.</p>
+<h3>Megtarthatom csak a kérdéseket?</h3>
+<p>Válassza az <strong lang="en">Human</strong> lehetőséget a <strong lang="en">Messages</strong> alatt. Egy csak kérdéseket tartalmazó jegyzet jól működik egy újrafelhasználható kérdéslistához. Adjon meg egy rövid magyarázatot, ha egy későbbi kérdés egy korábbi választól függ.</p>
+<h3>Működni fog egy claude.ai link más trezorolvasók számára?</h3>
+<p>A beszélgetésre mutató linkhez fiókhozzáférés szükséges lehet. Ellenőrizze, hogy mit olvashat valaki magából a Markdownból, mielőtt átadná a jegyzetet.</p>
+<h3>Titokban tarthatom a jegyzeteket?</h3>
+<p>Ellenőrizze, hogy hol található a trezor, és mely szinkronizálási vagy megosztási szolgáltatások használják azt a mappát. Egy megosztott trezorba áthelyezett jegyzet elérhető lehet más hozzáféréssel rendelkező személyek számára is.</p>
+<h3>Mi van, ha nyomtatható rekordra is szükségem van?</h3>
+<p>Tartsa meg a <a href="/hu/formatumok/markdown/">Markdown forráskódot</a> szerkesztéshez, és mentsen el egy külön PDF-et az áttekintett verzióhoz. Adja meg nekik ugyanazt az alap fájlnevet, hogy a pár könnyen megtalálható legyen.</p>
+<aside aria-label="Kapcsolódó útmutatók" class="next"><p class="kicker">Kapcsolódó útmutatók</p><ul><li><a href="/hu/claude-export-notion/">Claude-csevegések exportja Notion-oldalakra és adatbázisokba</a></li><li><a href="/hu/formatumok/csv/">Claude-csevegések CSV-ben Excelhez és Google Táblázatokhoz</a></li></ul><a href="/hu/utmutatok/">Az összes Pik-útmutató →</a></aside>
+</article></main>
+<section aria-label="Telepítés" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Mentsd el a következő Claude-beszélgetésedet a Pik segítségével</h2>
+<p>Válaszd ki a szükséges válaszokat, és mentsd őket a Chrome-ban PDF, Markdown, JSON, szöveg, CSV, XML vagy PNG formátumban.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=hu-claude-to-obsidian" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Hozzáadás a Chrome-hoz</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/hu/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Chrome-bővítmény Claude.ai-chatek letöltéséhez PDF, Markdown, JSON, egyszerű szöveg, CSV, XML vagy PNG formátumban.</p>
+    </div>
+    <div>
+      <h2>Telepítés</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=hu-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome-bővítmény</a>
+    </div>
+    <div>
+      <h2>Termék</h2>
+      <a href="/hu/funkciok/">Funkciók</a>
+      <a href="/hu/formatumok/">Formátumok</a>
+      <a href="/hu/osszes-claude-chat-exportalasa/">Összes chat exportálása</a>
+      <a href="/hu/hogyan-mukodik/">Hogyan működik</a>
+    </div>
+    <div>
+      <h2>Útmutatók</h2>
+      <a href="/hu/utmutatok/">Az összes Pik-útmutató</a>
+      <a href="/hu/claude-chat-letoltese/">Claude-chat letöltése</a>
+      <a href="/hu/hogyan-exportaljam-a-claude-chatet/">Hogyan exportáljam a Claude-chatet?</a>
+      <a href="/hu/claude-chat-exportalasa/">Claude-chat exportálása</a>
+      <a href="/hu/claude-beszelgetes-kinyero/">Claude-beszélgetés kinyerő</a>
+      <a href="/hu/claude-code-beszelgetes-exportalasa/">Claude Code-beszélgetés exportálása</a>
+      <a href="/hu/claude-chat-pdf-ben/">Claude-chat PDF-ben</a>
+      <a href="/hu/claude-chat-exportalasa-pdf-be/">Claude-chat exportálása PDF-be</a>
+      <a href="/hu/claude-desktop-chat-exportalasa/">Claude Desktop-chat exportálása</a>
+      <a href="/hu/claude-beszelgetes-exportalasa/">Claude-beszélgetés exportálása</a>
+      <a href="/hu/claude-beszelgetes-mentese/">Claude-beszélgetés mentése</a>
+      <a href="/hu/claude-beszelgetes-letoltese/">Claude-beszélgetés letöltése</a>
+    </div>
+    <div>
+      <h2>Jogi információk</h2>
+      <a href="/hu/rolunk/">Rólunk</a>
+      <a href="/hu/rolunk/#contact">Kapcsolat</a>
+      <a href="/privacy/" hreflang="en">Adatvédelem (angolul)</a>
+      <a href="/terms/" hreflang="en">Felhasználási feltételek (angolul)</a>
+      <a href="/refund/" hreflang="en">Visszatérítés (angolul)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Minden jog fenntartva.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Adatvédelmi irányelvek (angolul)</a>
+      <a href="/terms/" hreflang="en">Felhasználási feltételek (angolul)</a>
+      <a href="/refund/" hreflang="en">Visszatérítés (angolul)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-to-obsidian/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-in-obsidian/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/claude-vers-obsidian/" hreflang="fr" lang="fr">Français</a> <a href="/es/claude-a-obsidian/" hreflang="es" lang="es">Español</a> <a href="/it/claude-in-obsidian/" hreflang="it" lang="it">Italiano</a> <a href="/pt/claude-para-obsidian/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-naar-obsidian/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-till-obsidian/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-til-obsidian/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/claude-til-obsidian/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-obsidianiin/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/claude-do-obsidian/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/claude-do-obsidianu/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/claude-do-obsidianu/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-mentes-obsidian/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/claude-in-obsidian/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-to-obsidian/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbetlerini-obsidiana-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-to-obsidian/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-to-obsidian/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-to-obsidian/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-to-obsidian/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-to-obsidian/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">A Google Drive-ra történő biztonsági mentés választható. A Pik független Chrome-bővítmény. A Claude az Anthropic, PBC védjegye. Támogatás: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

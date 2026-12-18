@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude-keskustelujen varmuuskopiointi ja arkiston tarkistus</title>
+<meta name="description" content="Vertaa ZIP-arkistoa, tilin tietojen vientiä ja manuaalista Google Drive ‑varmuuskopiota sekä tarkista viestit, tiedostot ja linkit.">
+<link rel="canonical" href="https://chat-downloader.com/fi/claude-keskustelujen-varmuuskopiointi/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/backup-claude-chats/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-sichern/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/sauvegarder-chats-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/copia-seguridad-chats-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/backup-chat-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/backup-conversas-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/back-up-claude-chats/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/sakerhetskopiera-claude-chattar/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/sikkerhetskopiere-claude-samtaler/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/backup-af-claude-chats/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-keskustelujen-varmuuskopiointi/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/kopia-zapasowa-rozmow-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/zaloha-konverzaci-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/zaloha-konverzacii-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-beszelgetesek-biztonsagi-mentese/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/copie-de-siguranta-conversatii-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/backup-claude-chats/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbet-yedekleme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/backup-claude-chats/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/backup-claude-chats/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/backup-claude-chats/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/backup-claude-chats/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/backup-claude-chats/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/backup-claude-chats/">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claude-keskustelujen varmuuskopiointi ja arkiston tarkistus">
+<meta property="og:description" content="Vertaa ZIP-arkistoa, tilin tietojen vientiä ja manuaalista Google Drive ‑varmuuskopiota sekä tarkista viestit, tiedostot ja linkit.">
+<meta property="og:url" content="https://chat-downloader.com/fi/claude-keskustelujen-varmuuskopiointi/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/fi/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Vie keskustelut ja projektit · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude-keskustelujen varmuuskopiointi ja arkiston tarkistus">
+<meta name="twitter:description" content="Vertaa ZIP-arkistoa, tilin tietojen vientiä ja manuaalista Google Drive ‑varmuuskopiota sekä tarkista viestit, tiedostot ja linkit.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/fi/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Vie keskustelut ja projektit · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude-keskustelujen varmuuskopiointi ja arkiston tarkistus","description":"Vertaa ZIP-arkistoa, tilin tietojen vientiä ja manuaalista Google Drive ‑varmuuskopiota sekä tarkista viestit, tiedostot ja linkit.","inLanguage":"fi","articleSection":"Projektit ja varmuuskopiot","mainEntityOfPage":"https://chat-downloader.com/fi/claude-keskustelujen-varmuuskopiointi/","url":"https://chat-downloader.com/fi/claude-keskustelujen-varmuuskopiointi/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/fi/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/fi/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/fi/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Voinko varmuuskopioida Claude-keskusteluja ilman laajennusta?","acceptedAnswer":{"@type":"Answer","text":"Kyllä. Käytä Clauden tilin tietojen vientiä verkossa tai tietokoneella. Lataa kaikki saatavilla olevat osat sähköpostista ja tallenna tärkeät alkuperäiset lataukset ja esineet erikseen."}},{"@type":"Question","name":"Voinko ajoittaa päivittäisen varmuuskopioinnin kaikista Clauden keskusteluista?","acceptedAnswer":{"@type":"Answer","text":"Pik ajoittaa projektin ohjeet ja tiedostot. Päivittääksesi keskustelujen transkriptioita Drivessa, valitse Full backup with chats manuaalisesti. Tarkista viimeisin keskustelu jokaisen suorituksen jälkeen."}},{"@type":"Question","name":"Miksi \"Vie kaikki\" muuttui \"Vie valitut\" -asetukseksi?","acceptedAnswer":{"@type":"Answer","text":"Ainakin yksi rivi on valittuna. Tyhjennä valinta, mukaan lukien piilotetut rivit, ja poista sitten haku- ja kansiosuodattimet, jos haluat kaikki saatavilla olevat keskustelut."}},{"@type":"Question","name":"Voinko tallentaa vain keskustelut, jotka ovat muuttuneet viimeisimmän ZIP-tiedostoni jälkeen?","acceptedAnswer":{"@type":"Answer","text":"Valitse kirjastossa New / Updated ja tarkista luettelo ennen vientiä. Säilytä myös aiempi ZIP-tiedosto. Uusi lataus kattaa tämän erän keskustelut, ja aiemmat vientimerkinnät voivat heijastaa muunlaisia vientityyppejä."}},{"@type":"Question","name":"Poistaako keskustelun poistaminen Claudessa Drive-kopion?","acceptedAnswer":{"@type":"Answer","text":"Pik säilyttää aiemmin varmuuskopioidut tiedostot, kun keskustelu katoaa Clauden listalta. Tarkista todellinen sisältö Drivessa ennen kuin luotat niihin. Säilynyt kopio voi olla vanhempi kuin lopulliset muokkaukset."}},{"@type":"Question","name":"Miksi en löydä ZIP-tiedostoa yhden keskustelun viennin jälkeen?","acceptedAnswer":{"@type":"Answer","text":"Yksittäisen keskustelun voi ladata suoraan valitussa muodossa. Tarkista yksittäinen tiedosto. Jos olet ottanut käyttöön Copy instead of download yksittäisten tekstien viennille kirjastossa, tarkista leikepöytä tai tallenna tiedosto This chat → Download-näppäimellä."}},{"@type":"Question","name":"Voiko varmuuskopio palauttaa poistetun keskustelun Claudessa?","acceptedAnswer":{"@type":"Answer","text":"Voit lukea aiemmin tallennetun transkription ja käyttää sen sisältöä uudessa keskustelussa. Arkisto ei palauta poistettua ketjua Clauden sivupalkkiin. Jos varmuuskopio on vanhempi kuin viimeisin keskustelu, myös kyseinen keskustelu puuttuu."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Etusivu","item":"https://chat-downloader.com/fi/"},{"@type":"ListItem","position":2,"name":"Oppaat","item":"https://chat-downloader.com/fi/oppaat/"},{"@type":"ListItem","position":3,"name":"Claude-keskustelujen varmuuskopiointi ja arkiston tarkistus","item":"https://chat-downloader.com/fi/claude-keskustelujen-varmuuskopiointi/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Siirry sisältöön</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/fi/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/fi/lataa-claude-keskustelu/">Lataaminen</a><a href="/fi/nain-viet-claude-chatin/">Vienti</a><a href="/fi/vie-kaikki-claude-keskustelut/">Kaikki kerralla</a><a href="/fi/formaatit/">Muodot</a><a href="/fi/oppaat/">Oppaat</a><a href="/fi/#faq">UKK</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=fi-backup-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Lisää Chromeen</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=fi-backup-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Lisää Chromeen</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Kieli: Suomi"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Suomi</span><span class="lang-code" aria-hidden="true">fi</span></summary><ul><li><a href="/backup-claude-chats/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-sichern/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/sauvegarder-chats-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/copia-seguridad-chats-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/backup-chat-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/backup-conversas-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/back-up-claude-chats/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/sakerhetskopiera-claude-chattar/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/sikkerhetskopiere-claude-samtaler/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/backup-af-claude-chats/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-keskustelujen-varmuuskopiointi/" hreflang="fi" lang="fi" aria-current="true">Suomi</a></li><li><a href="/pl/kopia-zapasowa-rozmow-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/zaloha-konverzaci-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/zaloha-konverzacii-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-beszelgetesek-biztonsagi-mentese/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/copie-de-siguranta-conversatii-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/backup-claude-chats/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbet-yedekleme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/backup-claude-chats/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/backup-claude-chats/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/backup-claude-chats/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/backup-claude-chats/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/backup-claude-chats/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Valikko">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Murupolku" class="crumbs"><a href="/fi/">Etusivu</a> / <a href="/fi/oppaat/">Oppaat</a> / Claude-keskustelujen varmuuskopiointi ja arkiston tarkistus</nav><main id="main"><article class="band prose">
+<p class="article-meta">Päivitetty <time datetime="2026-12-18">joulukuu 2026</time> · Projektit ja varmuuskopiot · Lukuaika 9 min</p>
+<h1 class="page-h1">Claude-keskustelujen varmuuskopiointi ja arkiston tarkistus</h1>
+<p class="lead">Voit varmuuskopioida Clauden keskustelut pyytämällä tilitietojasi kohdassa <strong lang="en">Settings → Privacy → Export data</strong>, lataamalla keskustelut paikallisena ZIP-tiedostona Pikin kirjastosta tai suorittamalla kohdan <strong lang="en">Full backup with chats</strong> Pikin Google Drive -paneelissa. Jokainen menetelmä antaa sinulle erilaisen arkiston. Kaikki kolme vaativat manuaalisen vaiheen keskustelujen tallentamiseksi.</p>
+<aside aria-label="Pik 1.24.1 tietokoneen Chromelle" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 tietokoneen Chromelle</strong><span>Onko käytössäsi Download Claude conversations 1.16.2? Osa oppaan toiminnoista edellyttää uudempaa versiota. Tarkista versiosi Chromen kohdasta Laajennukset → Hallinnoi laajennuksia.</span></div></aside>
+<nav aria-label="Tällä sivulla" class="toc"><p>Tällä sivulla</p><ol><li><a href="#which-claude-chat-backup-should-you-use">Mitä Clauden keskustelujen varmuuskopiointia sinun pitäisi käyttää?</a></li><li><a href="#request-your-claude-account-archive">Pyydä Claude-tilisi arkistoa</a></li><li><a href="#save-original-files-and-artifacts-separately">Tallenna alkuperäiset tiedostot ja artefaktit erikseen</a></li><li><a href="#download-a-local-zip-of-claude-conversations">Lataa paikallinen ZIP-tiedosto Claude-keskusteluista</a></li><li><a href="#back-up-regular-chats-to-google-drive">Varmuuskopioi säännölliset keskustelut Google Driveen</a></li><li><a href="#test-whether-you-can-recover-useful-work">Kokeile, löydätkö varmuuskopiosta työssäsi tarvitsemasi tiedot</a></li><li><a href="#example-backup-before-changing-computers">Esimerkki varmuuskopiosta ennen tietokoneen vaihtoa</a></li><li><a href="#what-you-can-restore-from-a-chat-backup">Mitä keskustelun varmuuskopiosta voi palauttaa</a></li><li><a href="#faq">Claude-keskustelujen varmuuskopioinnin usein kysytyt kysymykset</a></li></ol></nav>
+<h2 id="which-claude-chat-backup-should-you-use">Mitä Clauden keskustelujen varmuuskopiointia sinun pitäisi käyttää?</h2>
+<p>Aloita tehtävästä, jonka haluat suorittaa tiedostojen tallentamisen jälkeen. Yhden päätöksen etsiminen, tilitietojen säilyttäminen ja ajantasaisen kopion pitäminen Drivessa vaativat erilaisia työnkulkuja.</p>
+<table>
+<thead>
+<tr>
+<th>Tavoitteesi</th>
+<th>Paras lähtökohta</th>
+<th>Mitä odottaa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Säilytä Clauden toimittama tilin vientitiedosto</td>
+<td>Clauden <strong lang="en">Export data</strong></td>
+<td>Sähköpostilinkki tietojesi lataamiseen, mahdollisesti useissa osissa</td>
+</tr>
+<tr>
+<td>Keskustelujen lukeminen tai hakeminen tietokoneellasi</td>
+<td>Pik <strong lang="en">Library → Export All</strong></td>
+<td>Paikallinen ZIP-tiedosto, jossa on yksittäiset transkriptiot, kun viet useita keskusteluja</td>
+</tr>
+<tr>
+<td>Valittujen keskustelujen ryhmän kopioiminen</td>
+<td>Pik <strong lang="en">Library → Export Selected</strong></td>
+<td>Valintasi rajoitettu lataus</td>
+</tr>
+<tr>
+<td>Säännöllisten keskustelujen päivittäminen Google Drivessa</td>
+<td>Pik <strong lang="en">Full backup with chats</strong></td>
+<td>Kansio, jossa on Google Docs- tai Markdown-tiedostoja tai molempia</td>
+</tr>
+<tr>
+<td>Yhden projektin säilyttäminen viitemateriaalineen</td>
+<td>Pik <strong lang="en">Download project</strong></td>
+<td>Yksi ZIP-tiedosto, jossa on saatavilla olevat ohjeet, projektitiedostot ja keskustelut</td>
+</tr>
+</tbody>
+</table>
+<p>Pyydä tiliä, jonka käyttöoikeudet olet menettämässä vie, kun voit vielä kirjautua sisään. Käytä odotusaikaa tallentaaksesi kopiot kaikista tärkeistä dokumenteista ja keskusteluista, jotka aiot lukea uudelleen.</p>
+<h2 id="request-your-claude-account-archive">Pyydä Claude-tilisi arkistoa</h2>
+<p>Claude tarjoaa sisäänrakennetun tietojen viennin yksittäisille käyttäjille. Voit pyytää sitä Clauden kautta verkossa tai työpöytäsovelluksessa. Mobiilisovellukset eivät tarjoa vientitoimintoa. Anthropic kuvaa prosessin ja tilirajoitukset <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">oppaassaan Claude-tietojen vientiin</a>.</p>
+<ol>
+<li>Avaa tili, jonka haluat varmuuskopioida. Tarkista, että voit edelleen vastaanottaa sähköpostia siihen liitettyyn osoitteeseen.</li>
+<li>Avaa <strong lang="en">Settings</strong>, valitse <strong lang="en">Privacy</strong> ja napsauta <strong lang="en">Export data</strong>.</li>
+<li>Tarkkaile lataussähköpostia postilaatikosta. Säilytä pääsy Claude-tiliin, kunnes olet lopettanut latauksen.</li>
+<li>Kirjaudu sisään samalle tilille ja käytä linkkiä viipymättä. Se vanhenee 24 tuntia luomisen jälkeen ja saattaa toimia vain kerran.</li>
+<li>Tallenna jokainen tarjottu ZIP-tiedosto. Anna jokaiselle osalle oma tyhjä kansio ennen sen purkamista. Kaksi osaa voi sisältää identtisesti nimettyjä tiedostoja, ja niiden purkaminen yhdessä voi korvata tietoja.</li>
+</ol>
+<p>Tiimi- tai yrityspaketissa omistajan on ehkä otettava käyttöön henkilökohtaiset viennit. Pääomistajalla on erillinen <a href="https://support.claude.com/en/articles/13346720-export-your-organization-s-data">organisaation vientiprosessi</a>.</p>
+<p>Etsi puretuista tiedostoista tiettyä lausetta viimeisimmästä keskustelusta. Jotkin uudemmat keskustelut voivat saapua erilliseen ZIP-tiedostoon, ja jotkin pitkät työkalutulokset voivat olla lyhennettyjä. Jos keskustelu näyttää puuttuvan, tarkista kaikki osat ennen uuden viennin pyytämistä.</p>
+<h2 id="save-original-files-and-artifacts-separately">Tallenna alkuperäiset tiedostot ja artefaktit erikseen</h2>
+<p>Tiliarkisto voi säilyttää tiedostoa koskevan keskustelun jättäen sinut ilman itse tiedostoa. Anthropicin <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">vientidokumentaatio</a> selittää, että alkuperäiset lataukset on jätetty pois ja että artefaktiluettelo sisältää linkkejä. Linkin käyttöoikeus voi päättyä, kun tili tai artefakti katoaa.</p>
+<p>Tee lyhyt lista tuotoksista, joiden puuttuminen estäisi sinua käyttämästä työtä. Data-analyysiprojektissa nämä voivat olla lähdelaskentataulukko, skripti ja lopullinen kaavio. Toimituksellisessa tehtävässä nämä voivat olla merkitty luonnos ja hyväksytty kopio.</p>
+<p>Tarkista jokainen kohde erikseen. Tallenna alkuperäiset lataukset omista tietueistasi. Avaa tärkeät artefaktit ja lataa tai vie ne, jos ne ovat saatavilla. Jos Pik pystyy poimimaan sisällön keskustelusta, voit myös <a href="/fi/lataa-claude-artefaktit/">tallentaa Clauden artefaktit erillisiksi tiedostoiksi</a>. Avaa tuloksena olevat tiedostot tarkistaaksesi, että sinulla on tarvitsemasi versio.</p>
+<p>Yksinkertainen testi auttaa tässä. Löydätkö varsinaisen laskentataulukon varmuuskopiokansiostasi ja voitko avata sen taulukkolaskentaohjelmassa? Tiedostonimen ja numeroiden yhteenvedon sisältävä transkriptio vastaa toiseen kysymykseen.</p>
+<h2 id="download-a-local-zip-of-claude-conversations">Lataa paikallinen ZIP-tiedosto Claude-keskusteluista</h2>
+<p>Paikallinen arkisto on hyödyllinen, kun haluat hakea transkriptiokokoelmasta, lukea vanhoja keskusteluja offline-tilassa tai säilyttää päivätyn kopion ennen suurta muutosta. Pik antaa sinulle hallinnan sekä valinnasta että muotoilusta.</p>
+<ol>
+<li>Avaa claude.ai Chromessa ja kirjaudu sisään työtilaan, jonka haluat varmuuskopioida. Avaa Pik, valitse <strong lang="en">Library</strong> ja valitse <strong lang="en">Chats</strong>.</li>
+<li>Saat koko käytettävissä olevan luettelon tyhjentämällä hakukentän ja mahdolliset projektisuodattimet. Valitse <strong lang="en">All conversations</strong> ja <strong lang="en">All folders</strong>, missä ne näkyvät. Tyhjennä kaikki olemassa olevat rivivalinnat.</li>
+<li>Lue vientipainike. <strong lang="en">Export All</strong> käyttää koko luetteloa. <strong lang="en">Export shown</strong> käyttää nykyisiä suodatettuja tuloksia. <strong lang="en">Export Selected</strong> käyttää valittuja rivejä, mukaan lukien myöhemmän haun piilottamat rivit.</li>
+<li>Valitse <strong>Markdown</strong> luettaville tiedostoille, joita voit hakea tekstieditorilla. Jos käsittelet varmuuskopiota ohjelmistolla, kokeile ensin JSON-muotoa yhdellä keskustelulla ja tarkista tuloksena oleva rakenne.</li>
+<li>Avaa <strong lang="en">Advanced Options</strong> ja jätä <strong lang="en">Chats</strong> valituksi. Ota <strong lang="en">Metadata</strong> käyttöön, jos haluat kontekstia, kuten päivämääriä tuetuissa muodoissa. Valitse <strong lang="en">Tools</strong> ja <strong lang="en">Sources</strong>, jos tarvitset saatavilla olevia työkaluohjeita tai verkkoviittauksia.</li>
+<li>Jos tarvitset myös erillisiä artefaktitiedostoja, valitse <strong lang="en">Nested</strong> tai <strong lang="en">Flat</strong>. Sisäkkäinen tallentaa jokaisen keskustelun tulosteineen. Tasainen erottaa transkriptiot ja artefaktit kahteen kansioon.</li>
+<li>Napsauta vientipainiketta. Pidä paneeli auki, kunnes ZIP-tiedosto on valmis, ja lue sitten tulos. Jos Pik listaa puutteita, kirjaa pois puuttuvat otsikot ennen näkymän vaihtamista.</li>
+<li>Pura ladattu ZIP-tiedosto päivättyyn kansioon. Avaa useita transkriptioita ja vertaa niitä Claudessa näkemiisi keskusteluihin.</li>
+</ol>
+<p>PDF-arkiston osalta tarkista <strong lang="en">PDFs in ZIP → Entire conversation</strong> ennen aloittamista. Vain vastauksia sisältävä kokoelma voi olla kätevä lukemiseen, mutta se jättää pois kysymykset, jotka antavat kullekin vastaukselle kontekstin.</p>
+<p>Pik tekee nämä PDF-tiedostot sivujen kuvista. Jos jonkun on etsittävä transkriptiota tai valittava tekstiä, avaa kyseinen keskustelu erikseen, valitse <strong lang="en">With text (via Print)</strong> ja <a href="/fi/tulosta-claude-keskustelu/">tallenna se PDF-tiedostona</a>.</p>
+<p>Ilmainen kiintiö kattaa kolme keskustelua paikallista kalenteripäivää kohden PDF- ja joukko-ZIP-vienneissä yhteensä. Kolmen keskustelun ZIP-tiedosto käyttää kaikkia kolmea, jos aloitit täydellä kiintiöllä. Yhden keskustelun Markdown-lataukset ovat saatavilla erikseen. Katso <a href="/fi/vie-kaikki-claude-keskustelut/">joukkovientioppaasta</a> lisätietoja suurempien valintojen käsittelystä.</p>
+<h2 id="back-up-regular-chats-to-google-drive">Varmuuskopioi säännölliset keskustelut Google Driveen</h2>
+<p>Pik Pro voi säilyttää kopioita säännöllisistä keskusteluista Google Drivessa Chromen kautta. Aloita <strong lang="en">Full backup with chats</strong> aina, kun haluat keskustelujen ajantasaistettavan. Päivittäiset, viikoittaiset ja kuukausittaiset aikataulut koskevat vain projektiohjeita ja tiedostoja.</p>
+<ol>
+<li>Avaa kohdassa <strong lang="en">Library</strong> → <strong lang="en">Backup to Google Drive</strong> ja yhdistä haluttu tili.</li>
+<li>Laajenna <strong lang="en">Project backups</strong> tarkistaaksesi kohdekansion ja -muodot. Valitse <strong>Google Docs</strong> Drivessa lukemista varten ja <strong>Markdown</strong> siirrettävää tekstiä varten. Pidä Markdown käytössä, jos haluat erilliset tiedostot purettaville artefakteille.</li>
+<li>Tallenna muutokset. Valitse <strong lang="en">Full backup with chats</strong> ja lue koko vahvistus ennen kuin valitset <strong lang="en">Create backup</strong>.</li>
+<li>Tarkista viimeisin synkronointiaika ja jäljellä olevien kopioitavien keskustelujen määrä. Jos suoritus päättyi puutteisiin, korjaa ilmoitettu ongelma ja suorita täysi varmuuskopiointi uudelleen.</li>
+<li>Valitse <strong lang="en">Open</strong> tarkastellaksesi aktiivista <code>Claude Backup</code>-kansiota. Etsi äskettäin muokattu keskustelu ja tarkista sen viimeisin viesti.</li>
+</ol>
+<p>Täysi varmuuskopiointi kattaa säännölliset keskustelut yhdistetyssä Claude-työtilassa. Kirjaston valinta ja tallennettujen yksittäisten projektien luettelo eivät rajoita sitä. Cowork- ja Claude Code -istunnot on suljettu pois. Jos tarvitset vain muutaman keskustelun Driveen, vie pieni paikallinen ZIP-tiedosto ja sijoita tiedostot itse valitsemaasi kansioon.</p>
+<p>Erilliset Google Docs ‑asiakirjat löydät kohdasta <code>Chats/</code> ja luettelossa oleviin projekteihin kuuluvat keskustelut kohdasta <code>Projects/&lt;project name&gt;/Chats/</code>. Markdown-kopiot on ryhmitelty samalla tavalla kansiossa <code>Markdown/</code>. Jos keskustelua ei voi muuntaa Google Docs ‑asiakirjaksi, se saattaa tallentua vain Markdown-muodossa. Jos asiakirja puuttuu, tarkista tilaviesti ennen kuin päättelet keskustelun kadonneen.</p>
+<p>Seuraavat täydet varmuuskopiot voivat päivittää muuttuneet keskustelut suoraan aiempiin tiedostoihin. Jos haluat säilyttää myös aiemmat sanamuodot, tallenna ne erilliseen paikalliseen arkistoon ja merkitse siihen päivämäärä. Voit lisäksi <a href="/fi/claude-projektien-varmuuskopiointi-google-driveen/">ajoittaa Claude-projektien varmuuskopioinnin</a>, jotta lähdeaineistoon tehdyt muutokset tallentuvat.</p>
+<h2 id="test-whether-you-can-recover-useful-work">Kokeile, löydätkö varmuuskopiosta työssäsi tarvitsemasi tiedot</h2>
+<p>Varmuuskopiota kannattaa testata pienellä tehtävällä, joka voisi tulla eteen, jos menettäisit pääsyn tiliisi. Yritä vastata kysymykseen pelkän varmuuskopiokansion avulla. Selvitä esimerkiksi, miksi määräaikaa siirrettiin ja kuka ehdotti uutta päivämäärää, ja avaa sitten päivitetty suunnitelma.</p>
+<table>
+<thead>
+<tr>
+<th>Tarkista</th>
+<th>Testausohjeet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kattavuus</td>
+<td>Etsi yksi vanha keskustelu, yksi tuore keskustelu ja yksi projektin sisältä</td>
+</tr>
+<tr>
+<td>Täydellisyys</td>
+<td>Vertaa kysymystä, sen vastausta ja lopullista keskustelua Clauden kanssa</td>
+</tr>
+<tr>
+<td>Luettavuus</td>
+<td>Avaa transkriptio sovelluksessa, jota aiot käyttää myöhemmin</td>
+</tr>
+<tr>
+<td>Tukitiedostot</td>
+<td>Avaa lähdetiedosto ja luotu tuloste suoraan arkistosta</td>
+</tr>
+<tr>
+<td>Itsenäisyys</td>
+<td>Lue paikallinen transkriptio seuraamatta linkkejä takaisin Claudeen</td>
+</tr>
+<tr>
+<td>Poikkeukset</td>
+<td>Vertaa vientiraportin puutteita tallennettuihin tiedostoihisi</td>
+</tr>
+</tbody>
+</table>
+<p>Pikin vientihistoria auttaa sinua havaitsemaan uudet tai muokatut keskustelut. Se ei voi kertoa, onko tiedosto vielä Lataukset-kansiossasi. Keskustelussa voi myös olla vientimerkki sen jälkeen, kun olet tallentanut vain sen artefaktit. Pidä omat kirjasi päivämäärästä, työtilasta, muodosta ja puuttuvista tiedoista.</p>
+<h2 id="example-backup-before-changing-computers">Esimerkki varmuuskopiosta ennen tietokoneen vaihtoa</h2>
+<p>Kuvittele, että vaihdat kannettavan tietokoneen pitkän kirjoitusprojektin jälkeen. Pääasiallinen huolenaiheesi on sarja haastatteluja, joista keskustellaan useissa keskusteluissa. Sinulla on myös Google Drive -kansio, joka sisältää viikoittaisen aikataulun projektin ohjeet.</p>
+<p>Tarkista ensin viimeisin haastattelu Drivesta. Jos keskustelu puuttuu, pelkkä onnistunut projektin varmuuskopiointi ei voi täyttää tätä aukkoa. Aloita täydellinen manuaalinen varmuuskopiointi, jos haluat jokaisen tavallisen keskustelun kyseiseen kohteeseen. Valitse vain haastattelut kirjastosta ja vie ne Markdown-tiedostona.</p>
+<p>Luo päivätty kansio, jossa on tilin vienti, luettavat litteroinnit ja alkuperäiset haastattelutiedostot erillisissä alikansioissa. Kopioi se uudelle tietokoneelle. Etsi litteroinneista epätavallinen lause viimeisestä haastattelusta ja avaa sitten lähdetallenne omista tiedostoistasi.</p>
+<p>Vasta tämän testin jälkeen voit selvittää, onko uudessa tietokoneessa tarvitsemasi. Onnistunut vienti vanhalla kannettavalla tietokoneella kertoo vain vähän siitä, mitä uudelle tietokoneelle todellisuudessa saapui.</p>
+<h2 id="what-you-can-restore-from-a-chat-backup">Mitä keskustelun varmuuskopiosta voi palauttaa</h2>
+<p>Voit lukea keskustelun, kopioida tekstin, käyttää koodia uudelleen tai tuoda lyhyen yhteenvedon uuteen keskusteluun. Pitkäkestoisessa projektissa hyödyllinen uudelleenkäynnistysmuistiinpano sisältää tavoitteen, viimeisimmän hyväksytyn päätöksen, lähdetiedostot ja yhden ratkaisemattoman kysymyksen.</p>
+<p>Anthropic sanoo, että tietojen vientiä <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">ei voida tuoda toiselle henkilökohtaiselle Claude-tilille</a>. Pikillä ei myöskään ole komentoa alkuperäisten Claude-ketjujen uudelleenluomiseksi paikallisesta ZIP-tiedostosta tai Drive-kansiosta.</p>
+<p>Pikin <strong lang="en">Settings → Backup &amp; Restore</strong>-komennolla on erillinen tarkoitus. Sen <strong lang="en">Export Backup</strong>- ja <strong lang="en">Import Backup</strong>-säätimet käsittelevät laajennustietoja, kuten asetuksia, mallin tilannekuvia ja vientihistoriaa. Tallenna todelliset keskustelusi kirjaston tai täyden Drive-varmuuskopion kautta.</p>
+<h2 id="faq">Claude-keskustelujen varmuuskopioinnin usein kysytyt kysymykset</h2>
+<h3>Voinko varmuuskopioida Claude-keskusteluja ilman laajennusta?</h3>
+<p>Kyllä. Käytä Clauden tilin tietojen vientiä verkossa tai tietokoneella. Lataa kaikki saatavilla olevat osat sähköpostista ja tallenna tärkeät alkuperäiset lataukset ja esineet erikseen.</p>
+<h3>Voinko ajoittaa päivittäisen varmuuskopioinnin kaikista Clauden keskusteluista?</h3>
+<p>Pik ajoittaa projektin ohjeet ja tiedostot. Päivittääksesi keskustelujen transkriptioita Drivessa, valitse <strong lang="en">Full backup with chats</strong> manuaalisesti. Tarkista viimeisin keskustelu jokaisen suorituksen jälkeen.</p>
+<h3>Miksi "Vie kaikki" muuttui "Vie valitut" -asetukseksi?</h3>
+<p>Ainakin yksi rivi on valittuna. Tyhjennä valinta, mukaan lukien piilotetut rivit, ja poista sitten haku- ja kansiosuodattimet, jos haluat kaikki saatavilla olevat keskustelut.</p>
+<h3>Voinko tallentaa vain keskustelut, jotka ovat muuttuneet viimeisimmän ZIP-tiedostoni jälkeen?</h3>
+<p>Valitse kirjastossa <strong lang="en">New / Updated</strong> ja tarkista luettelo ennen vientiä. Säilytä myös aiempi ZIP-tiedosto. Uusi lataus kattaa tämän erän keskustelut, ja aiemmat vientimerkinnät voivat heijastaa muunlaisia vientityyppejä.</p>
+<h3>Poistaako keskustelun poistaminen Claudessa Drive-kopion?</h3>
+<p>Pik säilyttää aiemmin varmuuskopioidut tiedostot, kun keskustelu katoaa Clauden listalta. Tarkista todellinen sisältö Drivessa ennen kuin luotat niihin. Säilynyt kopio voi olla vanhempi kuin lopulliset muokkaukset.</p>
+<h3>Miksi en löydä ZIP-tiedostoa yhden keskustelun viennin jälkeen?</h3>
+<p>Yksittäisen keskustelun voi ladata suoraan valitussa muodossa. Tarkista yksittäinen tiedosto. Jos olet ottanut käyttöön <strong lang="en">Copy instead of download</strong> yksittäisten tekstien viennille kirjastossa, tarkista leikepöytä tai tallenna tiedosto <strong lang="en">This chat → Download</strong>-näppäimellä.</p>
+<h3>Voiko varmuuskopio palauttaa poistetun keskustelun Claudessa?</h3>
+<p>Voit lukea aiemmin tallennetun transkription ja käyttää sen sisältöä uudessa keskustelussa. Arkisto ei palauta poistettua ketjua Clauden sivupalkkiin. Jos varmuuskopio on vanhempi kuin viimeisin keskustelu, myös kyseinen keskustelu puuttuu.</p>
+<aside aria-label="Aiheeseen liittyvät oppaat" class="next"><p class="kicker">Aiheeseen liittyvät oppaat</p><ul><li><a href="/fi/lataa-claude-projekti/">Lataa Claude-projekti keskusteluineen ja tiedostoineen</a></li><li><a href="/fi/claude-projektien-varmuuskopiointi-google-driveen/">Ajasta Claude-projektien varmuuskopiointi Google Driveen</a></li></ul><a href="/fi/oppaat/">Kaikki Pik-oppaat →</a></aside>
+</article></main>
+<section aria-label="Asenna" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Tallenna seuraava Claude-keskustelusi Pikillä</h2>
+<p>Valitse haluamasi vastaukset ja tallenna ne Chromessa PDF-, Markdown-, JSON-, teksti-, CSV-, XML- tai PNG-muodossa.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=fi-backup-claude-chats" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Lisää Chromeen</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/fi/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Chrome-laajennus Claude.ai-keskustelujen lataamiseen PDF-, Markdown-, JSON-, pelkkä teksti-, CSV-, XML- tai PNG-muodossa.</p>
+    </div>
+    <div>
+      <h2>Asenna</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=fi-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome-laajennus</a>
+    </div>
+    <div>
+      <h2>Tuote</h2>
+      <a href="/fi/ominaisuudet/">Ominaisuudet</a>
+      <a href="/fi/formaatit/">Muodot</a>
+      <a href="/fi/vie-kaikki-claude-keskustelut/">Vie kaikki keskustelut</a>
+      <a href="/fi/nain-se-toimii/">Näin se toimii</a>
+    </div>
+    <div>
+      <h2>Oppaat</h2>
+      <a href="/fi/oppaat/">Kaikki Pik-oppaat</a>
+      <a href="/fi/lataa-claude-keskustelu/">Näin lataat Claude-keskustelun</a>
+      <a href="/fi/nain-viet-claude-chatin/">Näin viet Claude-chatin</a>
+      <a href="/fi/vie-claude-chat/">Vie Claude-chat</a>
+      <a href="/fi/claude-keskustelu-extractor/">Claude-keskustelujen extractor</a>
+      <a href="/fi/claude-code-keskustelun-vienti/">Claude Code -keskustelun vienti</a>
+      <a href="/fi/claude-keskustelu-pdf/">Claude-chat PDF-muodossa</a>
+      <a href="/fi/vie-claude-keskustelu-pdf/">Vie Claude-keskustelu PDF:ksi</a>
+      <a href="/fi/vie-claude-desktop-chat/">Vie Claude Desktop -chat</a>
+      <a href="/fi/claude-keskustelun-vienti/">Claude-keskustelun vienti</a>
+      <a href="/fi/tallenna-claude-keskustelu/">Tallenna Claude-keskustelu</a>
+      <a href="/fi/claude-keskustelun-lataus/">Claude-keskustelun lataus</a>
+    </div>
+    <div>
+      <h2>Oikeudelliset tiedot</h2>
+      <a href="/fi/tietoa-meista/">Tietoa meistä</a>
+      <a href="/fi/tietoa-meista/#contact">Yhteystiedot</a>
+      <a href="/privacy/" hreflang="en">Tietosuoja (englanniksi)</a>
+      <a href="/terms/" hreflang="en">Käyttöehdot (englanniksi)</a>
+      <a href="/refund/" hreflang="en">Palautukset (englanniksi)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Kaikki oikeudet pidätetään.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Tietosuojaseloste (englanniksi)</a>
+      <a href="/terms/" hreflang="en">Käyttöehdot (englanniksi)</a>
+      <a href="/refund/" hreflang="en">Palautukset (englanniksi)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/backup-claude-chats/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-sichern/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/sauvegarder-chats-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/copia-seguridad-chats-claude/" hreflang="es" lang="es">Español</a> <a href="/it/backup-chat-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/backup-conversas-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/back-up-claude-chats/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/sakerhetskopiera-claude-chattar/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/sikkerhetskopiere-claude-samtaler/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/backup-af-claude-chats/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-keskustelujen-varmuuskopiointi/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/kopia-zapasowa-rozmow-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/zaloha-konverzaci-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/zaloha-konverzacii-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-beszelgetesek-biztonsagi-mentese/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/copie-de-siguranta-conversatii-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/backup-claude-chats/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbet-yedekleme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/backup-claude-chats/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/backup-claude-chats/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/backup-claude-chats/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/backup-claude-chats/" hreflang="he" lang="he">עברית</a> <a href="/ar/backup-claude-chats/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Varmuuskopiointi Google Driveen on valinnaista. Pik on itsenäinen Chrome-laajennus. Claude on Anthropic, PBC:n tavaramerkki. Tuki: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

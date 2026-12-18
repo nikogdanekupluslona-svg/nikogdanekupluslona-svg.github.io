@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome에서 Claude 대화 내보내기 오류 해결하기</title>
+<meta name="description" content="Pik 버튼과 현재 열린 대화를 확인하고 다운로드가 시작되지 않는 원인과 파일 저장 위치를 찾는 방법을 안내합니다.">
+<link rel="canonical" href="https://chat-downloader.com/ko/claude-export-not-working/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-export-not-working/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-export-fehler/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/probleme-export-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/error-exportacion-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/problemi-esportazione-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/erro-exportacao-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-export-werkt-niet/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-export-fungerar-inte/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/feil-ved-eksport-fra-claude/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/fejl-ved-eksport-fra-claude/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-vientiongelmat-chromessa/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/eksport-z-claude-nie-dziala/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/nefunguje-export-z-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/nefunguje-export-z-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-export-hibak-chrome/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/export-claude-nu-functioneaza/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-export-not-working/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbet-disa-aktarma-sorunlari/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-export-not-working/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-export-not-working/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-export-not-working/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-export-not-working/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-export-not-working/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-export-not-working/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Chrome에서 Claude 대화 내보내기 오류 해결하기">
+<meta property="og:description" content="Pik 버튼과 현재 열린 대화를 확인하고 다운로드가 시작되지 않는 원인과 파일 저장 위치를 찾는 방법을 안내합니다.">
+<meta property="og:url" content="https://chat-downloader.com/ko/claude-export-not-working/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/ko/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 채팅 및 프로젝트 내보내기 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chrome에서 Claude 대화 내보내기 오류 해결하기">
+<meta name="twitter:description" content="Pik 버튼과 현재 열린 대화를 확인하고 다운로드가 시작되지 않는 원인과 파일 저장 위치를 찾는 방법을 안내합니다.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/ko/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 채팅 및 프로젝트 내보내기 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Chrome에서 Claude 대화 내보내기 오류 해결하기","description":"Pik 버튼과 현재 열린 대화를 확인하고 다운로드가 시작되지 않는 원인과 파일 저장 위치를 찾는 방법을 안내합니다.","inLanguage":"ko","articleSection":"라이브러리 및 문제 해결","mainEntityOfPage":"https://chat-downloader.com/ko/claude-export-not-working/","url":"https://chat-downloader.com/ko/claude-export-not-working/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/ko/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ko/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ko/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Pik이 고정되어 있는데 Claude 안에 보이지 않는 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"고정 기능은 툴바 아이콘을 제어합니다. claude.ai에 대한 사이트 접근 권한을 확인하고, 저장된 대화를 열고 해당 탭을 새로고침하세요. 버튼이 접혀 있으면 작은 새 모양 아이콘을 확인하세요."}},{"@type":"Question","name":"단일 채팅을 다운로드하려면 Google 계정 로그인이 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"일반적인 단일 채팅 일반 텍스트 또는 Markdown 다운로드는 Google 계정 로그인 없이도 가능합니다. Claude 대화에 대한 접근 권한은 여전히 필요합니다. Pik Pro 복원 및 Drive 백업에는 연결된 Google 계정이 사용됩니다."}},{"@type":"Question","name":"Pik에서 다른 대화 목록이 표시되는 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"활성화된 Claude 작업 공간, 수동으로 저장된 조직 ID, 라이브러리의 폴더, 검색 및 상태 필터를 확인하세요. 알려진 대화를 직접 열어 어떤 계정이 읽을 수 있는지 확인하세요."}},{"@type":"Question","name":"복사는 되는데 다운로드는 안 되는 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"복사는 텍스트를 클립보드에 복사합니다. 다운로드는 저장 위치와 브라우저 다운로드 완료가 필요합니다. 다운로드 목록과 파일 저장 대화 상자를 확인하세요."}},{"@type":"Question","name":"다른 내보내기를 사용하지 않고 PDF를 다시 시도할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"동일한 라이브 미리보기 탭에서 다시 인쇄을 사용하세요. 무료 버전에서는 새 텍스트 PDF 미리보기를 시작하면 내보내기 횟수에 추가됩니다."}},{"@type":"Question","name":"예약된 백업에서 모든 채팅이 건너뛴 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"예약된 백업은 프로젝트 파일과 지침을 포함합니다. 수동 채팅을 포함한 전체 백업 작업에는 일반 대화가 포함됩니다. 시작하기 전에 백업 범위를 검토하세요."}},{"@type":"Question","name":"내보내기가 실패하면 Pik을 다시 설치해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"먼저 Chrome 프로필, 확장 프로그램 상태, 사이트 액세스 및 작업 공간을 확인하세요. 문제가 지속되면 설치를 변경하기 전에 진단 정보를 생성하여 최근 오류 세부 정보를 확인하세요."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://chat-downloader.com/ko/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://chat-downloader.com/ko/guides/"},{"@type":"ListItem","position":3,"name":"Chrome에서 Claude 대화 내보내기 오류 해결하기","item":"https://chat-downloader.com/ko/claude-export-not-working/"}]}</script>
+</head><body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/ko/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/ko/how-to-download-claude-chat/">다운로드 방법</a><a href="/ko/how-to-export-claude-chat/">내보내기</a><a href="/ko/bulk/">일괄 내보내기</a><a href="/ko/formats/">형식</a><a href="/ko/guides/">가이드</a><a href="/ko/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ko-claude-export-not-working" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome에 추가</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ko-claude-export-not-working" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome에 추가</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="언어: 한국어"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">한국어</span><span class="lang-code" aria-hidden="true">ko</span></summary><ul><li><a href="/claude-export-not-working/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-export-fehler/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/probleme-export-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/error-exportacion-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/problemi-esportazione-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/erro-exportacao-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-export-werkt-niet/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-export-fungerar-inte/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/feil-ved-eksport-fra-claude/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/fejl-ved-eksport-fra-claude/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-vientiongelmat-chromessa/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/eksport-z-claude-nie-dziala/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/nefunguje-export-z-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/nefunguje-export-z-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-export-hibak-chrome/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/export-claude-nu-functioneaza/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-export-not-working/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbet-disa-aktarma-sorunlari/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-export-not-working/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-export-not-working/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/zh-hant/claude-export-not-working/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-export-not-working/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-export-not-working/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="탐색 경로" class="crumbs"><a href="/ko/">홈</a> / <a href="/ko/guides/">가이드</a> / Chrome에서 Claude 대화 내보내기 오류 해결하기</nav><main id="main"><article class="band prose">
+<p class="article-meta">최종 업데이트 <time datetime="2026-12-18">2026년 12월</time> · 라이브러리 및 문제 해결 · 읽는 시간 약 10분</p>
+<h1 class="page-h1">Chrome에서 Claude 대화 내보내기 오류 해결하기</h1>
+<p class="lead">Claude 내보내기가 작동하지 않으면 먼저 시작 위치를 확인하세요. Claude의 <strong>Export data</strong>은 이메일 링크를 보냅니다. Pik은 채팅을 복사하거나 파일을 다운로드하거나 인쇄 창을 열 수 있습니다. Pik을 빠르게 테스트하려면 claude.ai에서 저장된 대화를 열고 일반 텍스트로 다운로드하세요.</p>
+<aside aria-label="데스크톱 Chrome용 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>데스크톱 Chrome용 Pik 1.24.1</strong><span>Download Claude conversations 1.16.2를 사용하시나요? 이 가이드의 일부 기능에는 더 새로운 버전이 필요합니다. Chrome의 확장 프로그램 → 확장 프로그램 관리에서 현재 버전을 확인할 수 있습니다.</span></div></aside>
+<nav aria-label="이 페이지의 내용" class="toc"><p>이 페이지의 내용</p><ol><li><a href="#start-with-the-symptom">증상부터 시작하세요</a></li><li><a href="#test-one-small-conversation-first">먼저 간단한 대화 하나를 테스트해 보세요</a></li><li><a href="#find-a-missing-pik-icon-or-export-button">Pik 아이콘 또는 내보내기 버튼이 누락된 경우 찾기</a></li><li><a href="#fix-zero-results-or-unavailable-messages">검색 결과가 없거나 메시지를 사용할 수 없는 경우 수정</a></li><li><a href="#find-a-download-that-seems-to-have-disappeared">사라진 것처럼 보이는 다운로드를 찾으세요.</a></li><li><a href="#finish-a-pending-print-job">보류 중인 인쇄 작업 완료</a></li><li><a href="#check-which-account-needs-verification">어떤 계정 인증이 필요한지 확인하세요.</a></li><li><a href="#find-a-missing-drive-backup">누락된 Drive 백업 찾기</a></li><li><a href="#recover-a-missing-claude-export-email">누락된 Claude 내보내기 이메일 복구</a></li><li><a href="#isolate-a-failure-in-a-group-of-chats">채팅 그룹에서 오류 발생 시 해결 방법</a></li><li><a href="#report-a-problem-without-sending-private-chats">개인 채팅을 보내지 않고 문제를 보고하세요.</a></li><li><a href="#faq">Claude 내보내기 문제 해결 FAQ</a></li></ol></nav>
+<h2 id="start-with-the-symptom">증상부터 시작하세요</h2>
+<table>
+<thead>
+<tr>
+<th>보이는 내용</th>
+<th>먼저 확인해야 할 사항</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude에서 내보내기 이메일을 받지 못함</td>
+<td>내보내기를 요청한 Claude 계정의 이메일 주소</td>
+</tr>
+<tr>
+<td>Chrome에 Pik 아이콘이 없음</td>
+<td>활성 Chrome 프로필 및 확장 프로그램 메뉴</td>
+</tr>
+<tr>
+<td>Pik이 설치되어 있지만 claude.ai에서 보이지 않음</td>
+<td>열었던 페이지와 해당 사이트에 대한 Pik의 접근 권한</td>
+</tr>
+<tr>
+<td>라이브러리에서 검색 결과가 없음</td>
+<td>검색어, 필터 및 활성 Claude 작업 공간</td>
+</tr>
+<tr>
+<td>다운로드가 비활성화됨</td>
+<td>메시지 수 및 선택된 행 수</td>
+</tr>
+<tr>
+<td>Pik에서 복사 또는 내보내기가 완료되었다고 표시되지만 파일이 없음</td>
+<td>클릭한 작업 및 Chrome의 다운로드 기록</td>
+</tr>
+<tr>
+<td>PDF 파일이 멈춘 것처럼 보임</td>
+<td>열려 있는 미리 보기 탭 또는 인쇄 창</td>
+</tr>
+<tr>
+<td>Pik Pro 기능은 다음과 같습니다. 누락됨</td>
+<td>Pik의 Google 계정 및 구독 상태</td>
+</tr>
+<tr>
+<td>Google Drive 백업에는 채팅이 없습니다</td>
+<td>프로젝트 백업 또는 전체 백업을 실행했는지 여부</td>
+</tr>
+</tbody>
+</table>
+<h2 id="test-one-small-conversation-first">먼저 간단한 대화 하나를 테스트해 보세요</h2>
+<p>로컬에 저장해도 괜찮은 간단한 질문과 답변이 포함된 기존의 일반 Claude 채팅을 사용하세요. 테스트 내내 동일한 Chrome 창과 계정을 유지하세요.</p>
+<ol>
+<li>claude.ai에서 저장된 대화를 엽니다. 두 메시지를 모두 읽을 수 있는지 확인합니다.</li>
+<li>Chrome의 확장 프로그램 메뉴에서 <strong>대화 내보내기</strong>(Pik 새 모양 아이콘) 또는 Pik을 클릭합니다.</li>
+<li><strong>이 대화</strong>을 선택합니다. 올바른 제목과 0보다 큰 메시지 수를 확인합니다.</li>
+<li><strong>메시지</strong>을 <strong>전체</strong>로, <strong>형식</strong>을 <strong>일반 텍스트</strong>로 설정합니다. <strong>다운로드</strong>을 클릭합니다.</li>
+<li>.txt 파일을 찾아 엽니다. 질문과 답변이 모두 있는지 확인합니다.</li>
+</ol>
+<p>테스트가 성공하면 Pik이 이 채팅을 읽고 로컬 다운로드를 시작할 수 있음을 의미합니다. 다른 프로젝트에서도 여전히 실패하는 경우 해당 프로젝트의 액세스 권한 및 콘텐츠에 집중하세요. PDF만 실패하는 경우, 작업 중인 텍스트 사본을 유지하고 인쇄 창을 확인하세요. 패널에서 테스트 대화를 로드할 수 없는 경우, 아래의 브라우저 및 작업 공간 확인부터 시작하세요.</p>
+<h2 id="find-a-missing-pik-icon-or-export-button">Pik 아이콘 또는 내보내기 버튼이 누락된 경우 찾기</h2>
+<p>Chrome 프로필을 확인하세요. Chrome 프로필 메뉴를 열고 Pik을 설치한 프로필에 있는지 확인하세요. 개인용 창과 업무용 창은 거의 동일하게 보일 수 있습니다. <a href="https://support.google.com/chrome/answer/2364824?hl=en">Google의 Chrome 프로필 가이드</a>에서 프로필 전환 방법을 확인할 수 있습니다.</p>
+<p>확장 프로그램을 확인하세요. 주소 표시줄 옆에 있는 퍼즐 조각 아이콘을 클릭합니다. Pik이 표시되면 클릭하여 확장 프로그램을 열거나 핀 아이콘을 사용하여 도구 모음에 고정합니다. Pik이 표시되지 않으면 확장 프로그램 및 확장 프로그램 관리에서 Pik이 해당 프로필에 설치되어 있고 활성화되어 있는지 확인하세요.</p>
+<p><strong>사이트 접근 권한을 확인하세요.</strong> claude.ai 탭을 열고 Pik의 사이트 접근 옵션을 확인하세요. 확장 프로그램을 선택할 때만 접근이 허용되는 경우, 채팅이 활성화된 상태에서 Pik을 클릭하세요. 해당 사이트에 Pik이 자동으로 표시되도록 하려면 claude.ai에서 접근 권한을 허용하세요. <a href="https://support.google.com/chrome_webstore/answer/2664769?hl=en">Chrome 확장 프로그램 설정 가이드</a>에서 선택 사항과 관리 방법을 확인할 수 있습니다.</p>
+<p><strong>페이지를 확인하세요.</strong> 저장된 대화를 열고, Pik을 설치하거나 활성화할 때 Claude 페이지가 이미 열려 있었다면 페이지를 새로고침하세요. 시작 페이지와 계정 설정에는 내보낼 대화가 없습니다. 프로젝트 페이지에는 <strong>프로젝트 내보내기</strong>이 있습니다. 접힌 Pik 버튼은 작은 새 모양으로 표시될 수 있습니다.</p>
+<p>Claude 데스크톱 앱을 사용하는 경우, 확장 프로그램을 사용하려면 Chrome에서 동일한 저장된 대화를 여세요. Chrome 도구 모음은 브라우저 창에 속합니다. 거기에서 <a href="/ko/download-claude-conversation/">단일 Claude 대화를 다운로드</a>할 수 있습니다.</p>
+<h2 id="fix-zero-results-or-unavailable-messages">검색 결과가 없거나 메시지를 사용할 수 없는 경우 수정</h2>
+<p>먼저, 결과가 없는 이유를 파악합니다. 일치하는 대화가 없는 라이브러리, 메시지가 없는 채팅, 선택된 행이 없는 선택기의 경우 각각 다른 해결 방법이 필요합니다.</p>
+<h3>라이브러리가 비어 있음</h3>
+<p>검색 상자와 프로젝트 필터를 모두 지웁니다. 대화 필터를 <strong>모든 대화</strong>로 되돌리고 폴더 선택을 확인합니다. <strong>새 항목 / 업데이트됨</strong>와 같은 필터는 어제 내보낸 채팅을 숨길 수 있습니다.</p>
+<p>구문 검색에서 알려진 채팅을 찾지 못하면 제목을 검색해 봅니다. <strong>라이브러리</strong> 아래의 <strong>설정</strong>에서 <strong>메시지 본문 검색</strong>이 활성화된 경우 Pik은 메시지 텍스트를 검색할 수 있습니다. 검색이 계속 업데이트되거나 일부 채팅을 읽을 수 없다는 메시지가 표시되면 Claude에서 직접 대화를 열고 <strong>이 대화</strong>에서 내보냅니다.</p>
+<h3>열려 있는 채팅에 메시지가 없음</h3>
+<p>동일한 프로필에서 claude.ai에서 채팅을 읽을 수 있는지 확인합니다. 특히 개인 채팅은 열리지만 팀 프로젝트에서 액세스 오류가 발생하는 경우 Claude 계정과 작업 공간을 확인하십시오. Pik으로 돌아가서 <strong>새로고침</strong>이 나타나면 클릭하십시오.</p>
+<p>이전에 Pik에 조직 ID를 입력한 경우 <strong>설정</strong>을 열고 <strong>워크스페이스 설정(선택 사항)</strong>을 확장하십시오. 수동으로 저장된 ID가 다른 작업 공간을 가리킬 수 있습니다. 자동 감지로 되돌리려면 필드를 지우고 <strong>설정 저장</strong>을 클릭하십시오. 특정 저장된 ID를 의도적으로 사용하는 경우 해당 ID를 원하는 작업 공간과 비교하여 확인하고 <strong>연결 테스트</strong>을 사용하십시오.</p>
+<h3>선택기에 선택된 행이 없습니다.</h3>
+<p>메시지 하나 이상을 선택하거나 선택기에서 <strong>전체</strong>을 선택하세요. Pik에서 선택한 메시지를 더 이상 사용할 수 없다고 표시되면 대화를 새로고침하고 원하는 버전을 찾은 다음 해당 턴을 다시 선택하세요. 프롬프트를 편집하면 현재 분기에 속하는 답글이 변경될 수 있습니다.</p>
+<h2 id="find-a-download-that-seems-to-have-disappeared">사라진 것처럼 보이는 다운로드를 찾으세요.</h2>
+<p>상태 메시지에 찾을 위치가 표시됩니다.</p>
+<ul>
+<li><strong>복사됨</strong>은 콘텐츠가 클립보드에 복사되었음을 의미합니다. 개인 문서에 붙여넣으세요. 저장된 파일이 필요한 경우 명시적인 <strong>다운로드</strong> 버튼을 사용하세요.</li>
+<li><strong>내보낸 날짜</strong>은 Pik에서 내보내기 단계를 완료했음을 의미합니다. Chrome의 <strong>다운로드</strong> 목록을 열고 최근 항목을 찾은 다음, 가능한 경우 <strong>폴더에서 보기</strong>를 사용하세요. PDF를 예상했는데 Markdown이 다운로드된 경우 파일 이름과 파일 형식을 확인하세요.</li>
+<li>"인쇄 창이 열렸습니다"는 문서가 저장될 위치를 기다리고 있음을 의미합니다. 인쇄 대화 상자에서 "PDF로 저장"을 선택하고 저장을 완료하세요. 선택한 폴더를 확인하세요.</li>
+</ul>
+<p><a href="https://support.google.com/chrome/answer/95759?hl=en">Google의 다운로드 안내</a>는 최근 다운로드를 찾고 기본 위치를 확인하는 방법을 설명합니다. Chrome에서 다운로드 실패 또는 차단 메시지가 표시되면 다시 시도하기 전에 해당 메시지를 읽어보세요. 로컬 저장 공간과 선택한 폴더에 작은 파일을 저장할 수 있는지 확인하세요.</p>
+<p>예를 들어, <strong>PDF</strong>을 선택하여 답변을 복사한 후 붙여넣기하면 Markdown이 생성되는 경우 복사 작업은 의도대로 작동한 것입니다. Pik은 PDF 및 PNG 선택 항목을 Markdown으로 복사합니다. <strong>다운로드</strong>을 선택하여 문서 또는 이미지를 생성하세요.</p>
+<h2 id="finish-a-pending-print-job">보류 중인 인쇄 작업 완료</h2>
+<p>Pik에서 열려 있는 PDF 인쇄 대화 상자를 완료하라는 메시지가 표시되면 미리 보기 탭과 Chrome 인쇄 창(다른 브라우저 창 포함)을 확인하세요. 다른 PDF 인쇄를 시작하기 전에 해당 대화 상자를 완료하거나 취소하세요. 미리보기가 열려 있는 동안 인쇄 창이 닫히면 미리보기에서 <strong>다시 인쇄</strong>을 사용하세요.</p>
+<p>작업 중인 미리보기를 다시 로드하지 마세요. Pik은 각 인쇄 작업을 하나의 탭에 대해 준비하므로 다시 로드하면 작업이 만료될 수 있습니다. 무료 버전에서는 인쇄를 취소하더라도 미리보기를 열면 내보내기가 한 번 사용됩니다. 잘린 콘텐츠나 인쇄 제한을 초과하는 채팅의 경우 <a href="/ko/claude-pdf-export-problems/">Claude PDF 문제 해결 방법</a>을 참조하세요.</p>
+<h2 id="check-which-account-needs-verification">어떤 계정 인증이 필요한지 확인하세요.</h2>
+<p>세 가지 계정이 관련될 수 있습니다. Chrome 프로필은 확장 프로그램 설치 위치를 결정합니다. Claude 계정과 작업 공간은 열 수 있는 채팅을 결정합니다. Pik에 연결된 Google 계정은 Pik Pro 액세스 권한을 복원하는 데 사용됩니다.</p>
+<p>Pik에 <strong>Pro</strong>가 표시되어야 하는데 <strong>Free</strong>가 표시되는 경우 <strong>설정</strong>을 열고 <strong>구독</strong> 아래를 확인하세요. 연결된 Google 계정을 확인한 다음 <strong>상태 새로 고침</strong>을 클릭하세요. Pik에서 구독을 확인할 수 없다는 메시지가 표시되면 마지막으로 알려진 요금제가 여전히 표시되고 있을 수 있습니다. 연결 상태를 확인하고 상태 새로 고침을 다시 시도해 보세요.</p>
+<p>무료 버전에서는 Google 로그인 없이도 단일 채팅 일반 텍스트 다운로드가 가능합니다. 요금제 확인 문제와 대화 접근 문제를 구분하기 위해 먼저 이 기능을 테스트해 보세요. Pik에 연결된 Google 계정을 변경해야 하는 경우, 계정을 변경하면 Google Drive 연결이 끊어진다는 점에 유의하세요.</p>
+<p>일일 사용량 제한 메시지는 다른 원인으로 발생합니다. 무료 버전에서는 PDF 내보내기와 대량 ZIP 다운로드에 포함된 채팅이 로컬 달력 기준으로 하루에 3개의 사용량 제한을 공유합니다. 대량 ZIP에 저장된 각 채팅은 별도로 계산됩니다. 다른 형식의 단일 대화는 계속 사용할 수 있습니다.</p>
+<h2 id="find-a-missing-drive-backup">누락된 Drive 백업 찾기</h2>
+<p>Pik의 <strong>라이브러리</strong>에서 <strong>Google Drive</strong> 또는 상단의 Drive 상태를 엽니다. Drive 연결이 끊어진 경우 메인 패널의 작은 상태 표시줄이 표시되지 않을 수 있습니다. Google Drive 백업은 Google Chrome용 Pik Pro 기능입니다.</p>
+<p>대상 계정과 마지막 동기화 세부 정보를 확인하세요. 드라이브만 연결하면 아무것도 업로드되지 않습니다. 예약된 백업이 성공적으로 완료되더라도 예상했던 채팅 내용이 폴더에 포함되지 않을 수 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th>작업</th>
+<th>포함 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>예시 저장</strong></td>
+<td>개인 채팅이나 프로젝트가 포함되지 않은 샘플 파일</td>
+</tr>
+<tr>
+<td><strong>지금 프로젝트 백업</strong> 또는 예약 실행</td>
+<td>구성된 프로젝트에 대한 파일 및 지침</td>
+</tr>
+<tr>
+<td><strong>채팅을 포함한 전체 백업</strong></td>
+<td>Cowork 및 Code 세션을 제외한 일반 채팅, 아티팩트, 프로젝트 파일 및 지침</td>
+</tr>
+</tbody>
+</table>
+<p>전체 백업에는 현재 라이브러리 필터에 포함되지 않은 채팅이 포함될 수 있습니다. 업로드를 확인하기 전에 범위와 대상을 검토하세요. 마지막 실행에서 채팅이 Google Docs에 저장하기에는 너무 길다고 보고되면 Markdown 사본을 찾으세요.</p>
+<p>만료된 Drive 액세스의 경우, 원하는 계정으로 <strong>다시 연결</strong>을 사용하세요. Pik에서 다른 Claude 계정이 활성화되어 있다고 표시되면 예상 작업 공간으로 돌아가세요. 다른 컴퓨터에서 동기화 중인 경우, 다시 시도하기 전에 해당 작업이 완료될 때까지 기다리세요.</p>
+<h2 id="recover-a-missing-claude-export-email">누락된 Claude 내보내기 이메일 복구</h2>
+<p>Claude의 <strong>설정</strong> 및 <strong>개인정보 처리방침</strong>에서 <strong>Export data</strong>을 사용한 경우, 스팸 메일함을 포함하여 Claude 계정에 연결된 사서함을 확인하세요. 처리하는 데 시간이 걸릴 수 있습니다. 다운로드 링크를 요청한 계정으로 로그인한 상태에서 링크를 여세요.</p>
+<p><a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Anthropic의 데이터 내보내기 지침</a>에 따르면 링크는 생성 후 24시간이 지나면 만료되며 한 번만 사용할 수 있습니다. 활성 계정의 경우 링크가 만료되면 다시 내보내기를 요청하세요. 여러 개의 ZIP 파일을 받은 경우, 동일한 파일 이름으로 인해 파일이 덮어쓰기되지 않도록 각 파일을 별도의 폴더에 압축 해제하세요.</p>
+<p>팀 또는 엔터프라이즈 계정의 경우, 소유자가 개별 내보내기를 활성화해야 할 수 있습니다. <strong>Export data</strong> 버튼이 보이지 않으면 조직 소유자에게 해당 설정을 확인하세요. Pik의 Chrome 권한을 변경해도 Claude 내부의 제어는 변경되지 않습니다.</p>
+<h2 id="isolate-a-failure-in-a-group-of-chats">채팅 그룹에서 오류 발생 시 해결 방법</h2>
+<p>테스트 채팅은 성공적으로 다운로드되었지만 그룹 내보내기에서 특정 대화가 누락된 경우, 전체 작업을 다시 수행하기 전에 선택 항목을 확인하세요. 검색을 지우고 필터에 의해 숨겨진 선택된 대화에 대한 경고를 확인하세요. 선택한 제목을 ZIP 파일 내부의 파일과 비교하세요. 두 채팅의 이름이 거의 동일할 수 있으므로, 확실하지 않을 때는 파일을 열고 첫 메시지를 비교해 보세요.</p>
+<p>누락된 대화를 일반 텍스트로 단독으로 시도해 보세요. 제대로 작동하면 처음에 선택했던 형식을 확인하고, 그룹 내보내기에서 제한이나 누락된 항목이 보고되었는지 확인하세요. 개별 테스트도 실패하면 Claude에서 해당 채팅을 열고 활성 작업 공간에서 읽을 수 있는지 확인하세요.</p>
+<p>대체 파일을 확인하기 전까지는 성공적으로 저장된 아카이브를 보관하세요. 두 다운로드 파일을 모두 압축 해제하는 경우, 제대로 작동한 파일을 덮어쓰지 않고 내용을 비교할 수 있도록 별도의 폴더를 사용하세요.</p>
+<h2 id="report-a-problem-without-sending-private-chats">개인 채팅을 보내지 않고 문제를 보고하세요.</h2>
+<p>Pik <strong>설정</strong>을 열고 <strong>문의 및 진단</strong>을 확장한 다음 <strong>진단 파일 생성</strong>을 선택하세요. 보고서에는 확장 프로그램 및 브라우저 세부 정보, 횟수, 기본 설정 및 최근 오류가 포함됩니다. Pik은 캡처된 오류에서 UUID를 마스킹합니다. 첨부하기 전에 다운로드한 보고서를 직접 검토하세요.</p>
+<p><a href="/ko/contact/">Pik 지원</a>을 이용하시고, 문제 재현 단계, 형식, 상태 메시지, 그리고 간단한 일반 텍스트 테스트가 성공했는지 여부를 포함해 주세요. 내보내기 실패는 두 개의 메시지가 선택된 일반 채팅으로 설명하시면 됩니다. 채팅 URL, 대화 내용, 조직 ID, 비공개 파일 이름, 계정 정보는 제외해 주세요. 스크린샷은 관련 컨트롤만 잘라서 첨부해 주세요.</p>
+<h2 id="faq">Claude 내보내기 문제 해결 FAQ</h2>
+<h3>Pik이 고정되어 있는데 Claude 안에 보이지 않는 이유는 무엇인가요?</h3>
+<p>고정 기능은 툴바 아이콘을 제어합니다. claude.ai에 대한 사이트 접근 권한을 확인하고, 저장된 대화를 열고 해당 탭을 새로고침하세요. 버튼이 접혀 있으면 작은 새 모양 아이콘을 확인하세요.</p>
+<h3>단일 채팅을 다운로드하려면 Google 계정 로그인이 필요한가요?</h3>
+<p>일반적인 단일 채팅 일반 텍스트 또는 Markdown 다운로드는 Google 계정 로그인 없이도 가능합니다. Claude 대화에 대한 접근 권한은 여전히 필요합니다. Pik Pro 복원 및 Drive 백업에는 연결된 Google 계정이 사용됩니다.</p>
+<h3>Pik에서 다른 대화 목록이 표시되는 이유는 무엇인가요?</h3>
+<p>활성화된 Claude 작업 공간, 수동으로 저장된 조직 ID, 라이브러리의 폴더, 검색 및 상태 필터를 확인하세요. 알려진 대화를 직접 열어 어떤 계정이 읽을 수 있는지 확인하세요.</p>
+<h3>복사는 되는데 다운로드는 안 되는 이유는 무엇인가요?</h3>
+<p>복사는 텍스트를 클립보드에 복사합니다. 다운로드는 저장 위치와 브라우저 다운로드 완료가 필요합니다. 다운로드 목록과 파일 저장 대화 상자를 확인하세요.</p>
+<h3>다른 내보내기를 사용하지 않고 PDF를 다시 시도할 수 있나요?</h3>
+<p>동일한 라이브 미리보기 탭에서 <strong>다시 인쇄</strong>을 사용하세요. 무료 버전에서는 새 텍스트 PDF 미리보기를 시작하면 내보내기 횟수에 추가됩니다.</p>
+<h3>예약된 백업에서 모든 채팅이 건너뛴 이유는 무엇인가요?</h3>
+<p>예약된 백업은 프로젝트 파일과 지침을 포함합니다. 수동 <strong>채팅을 포함한 전체 백업</strong> 작업에는 일반 대화가 포함됩니다. 시작하기 전에 백업 범위를 검토하세요.</p>
+<h3>내보내기가 실패하면 Pik을 다시 설치해야 하나요?</h3>
+<p>먼저 Chrome 프로필, 확장 프로그램 상태, 사이트 액세스 및 작업 공간을 확인하세요. 문제가 지속되면 설치를 변경하기 전에 진단 정보를 생성하여 최근 오류 세부 정보를 확인하세요.</p>
+<aside aria-label="관련 가이드" class="next"><p class="kicker">관련 가이드</p><ul><li><a href="/ko/claude-chat-history-missing/">Claude 대화 기록이 사라졌을 때 확인할 곳</a></li><li><a href="/ko/search-claude-chat-history/">제목이나 메시지로 Claude 대화 기록 검색하기</a></li></ul><a href="/ko/guides/">Pik 가이드 전체 보기 →</a></aside>
+</article></main>
+<section aria-label="설치" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>다음 Claude 대화는 Pik으로 저장하세요</h2>
+<p>필요한 답변을 선택하고 Chrome에서 PDF, Markdown, JSON, 텍스트, CSV, XML 또는 PNG 형식으로 저장하세요.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ko-claude-export-not-working" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Chrome에 추가</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/ko/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Claude.ai 채팅을 PDF, Markdown, JSON, 일반 텍스트, CSV, XML, PNG로 다운로드하는 Chrome 확장 프로그램.</p>
+    </div>
+    <div>
+      <h2>설치</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ko-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 확장 프로그램</a>
+    </div>
+    <div>
+      <h2>제품</h2>
+      <a href="/ko/features/">기능</a>
+      <a href="/ko/formats/">형식</a>
+      <a href="/ko/bulk/">일괄 다운로드</a>
+      <a href="/ko/how-it-works/">작동 방식</a>
+    </div>
+    <div>
+      <h2>가이드</h2>
+      <a href="/ko/guides/">Pik 가이드 전체 보기</a>
+      <a href="/ko/how-to-download-claude-chat/">Claude 채팅 다운로드 방법</a>
+      <a href="/ko/how-to-export-claude-chat/">Claude 채팅 내보내는 방법</a>
+      <a href="/ko/export-claude-chat/">Claude 채팅 내보내기</a>
+      <a href="/ko/claude-conversation-extractor/">Claude 대화 추출기</a>
+      <a href="/ko/claude-code-export/">Claude Code 대화 내보내기</a>
+      <a href="/ko/download-claude-chat-as-pdf/">Claude 채팅 PDF 저장</a>
+      <a href="/ko/export-claude-chat-to-pdf/">Claude 채팅 PDF 내보내기</a>
+      <a href="/ko/export-claude-desktop-chat/">Claude Desktop 채팅 내보내기</a>
+      <a href="/ko/claude-export-conversation/">Claude 대화 기록 내보내기</a>
+      <a href="/ko/how-to-save-claude-conversation/">Claude 대화 저장 방법</a>
+      <a href="/ko/download-claude-conversation/">Claude 대화 다운로드</a>
+    </div>
+    <div>
+      <h2>법적 고지</h2>
+      <a href="/ko/about/">소개</a>
+      <a href="/ko/about/#contact">문의</a>
+      <a href="/privacy/" hreflang="en">개인정보 (영어)</a>
+      <a href="/terms/" hreflang="en">약관 (영어)</a>
+      <a href="/refund/" hreflang="en">환불 (영어)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 모든 권리 보유.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">개인정보처리방침 (영어)</a>
+      <a href="/terms/" hreflang="en">서비스 약관 (영어)</a>
+      <a href="/refund/" hreflang="en">환불 (영어)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-export-not-working/" hreflang="en" lang="en">English</a> <a href="/de/claude-export-fehler/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/probleme-export-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/error-exportacion-claude/" hreflang="es" lang="es">Español</a> <a href="/it/problemi-esportazione-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/erro-exportacao-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-export-werkt-niet/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-export-fungerar-inte/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/feil-ved-eksport-fra-claude/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/fejl-ved-eksport-fra-claude/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-vientiongelmat-chromessa/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/eksport-z-claude-nie-dziala/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/nefunguje-export-z-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/nefunguje-export-z-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-export-hibak-chrome/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/export-claude-nu-functioneaza/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-export-not-working/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbet-disa-aktarma-sorunlari/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-export-not-working/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-export-not-working/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-export-not-working/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-export-not-working/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-export-not-working/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Google Drive 백업은 선택 사항입니다. Pik은 독립적으로 개발된 Chrome 확장 프로그램입니다. Claude는 Anthropic, PBC의 상표입니다. 고객 지원: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

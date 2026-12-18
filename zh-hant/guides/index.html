@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude 對話匯出、備份與列印指南</title>
+<meta name="description" content="25 篇實用教學帶你儲存 Claude 對話和專案、排除 PDF 問題、搜尋舊對話，並設定 Google 雲端硬碟定期備份。">
+<link rel="canonical" href="https://chat-downloader.com/zh-hant/guides/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/guides/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/anleitungen/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/guides/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/guias/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/guide/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/guias/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/handleidingen/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/guider/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/veiledninger/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/vejledninger/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/oppaat/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/poradniki/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/navody/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/navody/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/utmutatok/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/ghiduri/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/guides/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/rehberler/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/guides/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/guides/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/guides/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/guides/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/guides/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/guides/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claude 對話匯出、備份與列印指南">
+<meta property="og:description" content="25 篇實用教學帶你儲存 Claude 對話和專案、排除 PDF 問題、搜尋舊對話，並設定 Google 雲端硬碟定期備份。">
+<meta property="og:url" content="https://chat-downloader.com/zh-hant/guides/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude 對話匯出、備份與列印指南">
+<meta name="twitter:description" content="25 篇實用教學帶你儲存 Claude 對話和專案、排除 PDF 問題、搜尋舊對話，並設定 Google 雲端硬碟定期備份。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Claude 對話匯出、備份與列印指南","url":"https://chat-downloader.com/zh-hant/guides/","inLanguage":"zh-Hant","mainEntity":{"@type":"ItemList","numberOfItems":25,"itemListElement":[{"@type":"ListItem","position":1,"name":"如何備份 Claude 對話並確認備份內容","url":"https://chat-downloader.com/zh-hant/backup-claude-chats/"},{"@type":"ListItem","position":2,"name":"如何下載整個 Claude 專案，包含對話和檔案","url":"https://chat-downloader.com/zh-hant/download-claude-project/"},{"@type":"ListItem","position":3,"name":"定期備份 Claude 專案到 Google 雲端硬碟","url":"https://chat-downloader.com/zh-hant/backup-claude-projects-google-drive/"},{"@type":"ListItem","position":4,"name":"如何列印完整的 Claude 對話或只印回覆","url":"https://chat-downloader.com/zh-hant/how-to-print-a-claude-conversation/"},{"@type":"ListItem","position":5,"name":"如何選擇性匯出 Claude 訊息、回覆或提示詞","url":"https://chat-downloader.com/zh-hant/export-selected-claude-messages/"},{"@type":"ListItem","position":6,"name":"Claude 匯出 PDF 時常見的問題與解法","url":"https://chat-downloader.com/zh-hant/claude-pdf-export-problems/"},{"@type":"ListItem","position":7,"name":"如何將 Claude 分享連結中的對話存成 PDF","url":"https://chat-downloader.com/zh-hant/claude-shared-chat-to-pdf/"},{"@type":"ListItem","position":8,"name":"Claude 對話紀錄不見了？先檢查這幾個地方","url":"https://chat-downloader.com/zh-hant/claude-chat-history-missing/"},{"@type":"ListItem","position":9,"name":"依標題或訊息內容搜尋 Claude 對話紀錄","url":"https://chat-downloader.com/zh-hant/search-claude-chat-history/"},{"@type":"ListItem","position":10,"name":"如何用資料夾整理 Claude 對話","url":"https://chat-downloader.com/zh-hant/organize-claude-chats-in-folders/"},{"@type":"ListItem","position":11,"name":"如何只匯出新增或更新過的 Claude 對話","url":"https://chat-downloader.com/zh-hant/export-new-claude-chats/"},{"@type":"ListItem","position":12,"name":"Claude 對話太長，如何在新對話中接續？","url":"https://chat-downloader.com/zh-hant/claude-chat-too-long/"},{"@type":"ListItem","position":13,"name":"Claude 對話無法匯出？在 Chrome 找出原因","url":"https://chat-downloader.com/zh-hant/claude-export-not-working/"},{"@type":"ListItem","position":14,"name":"將 Claude 對話匯出成 CSV，方便在 Excel 中分析","url":"https://chat-downloader.com/zh-hant/formats/csv/"},{"@type":"ListItem","position":15,"name":"將 Claude 對話儲存為純文字檔","url":"https://chat-downloader.com/zh-hant/formats/text/"},{"@type":"ListItem","position":16,"name":"將 Claude 對話匯出到 Word 或 Google 文件","url":"https://chat-downloader.com/zh-hant/export-claude-to-word/"},{"@type":"ListItem","position":17,"name":"將 Claude 對話存為 Obsidian 筆記","url":"https://chat-downloader.com/zh-hant/claude-to-obsidian/"},{"@type":"ListItem","position":18,"name":"將 Claude 對話匯入 Notion 頁面或資料庫","url":"https://chat-downloader.com/zh-hant/claude-to-notion/"},{"@type":"ListItem","position":19,"name":"如何匯出 Claude Code 的詳細對話紀錄","url":"https://chat-downloader.com/zh-hant/claude-code-detailed-transcript/"},{"@type":"ListItem","position":20,"name":"如何將 Claude Artifacts 下載為個別檔案","url":"https://chat-downloader.com/zh-hant/download-claude-artifacts/"},{"@type":"ListItem","position":21,"name":"儲存 Cowork 與 Claude Code 的工作階段檔案","url":"https://chat-downloader.com/zh-hant/download-claude-session-files/"},{"@type":"ListItem","position":22,"name":"如何開啟 Claude 匯出的資料並找出對話","url":"https://chat-downloader.com/zh-hant/how-to-open-claude-data-export/"},{"@type":"ListItem","position":23,"name":"Claude 對話可以轉移到另一個帳戶嗎？","url":"https://chat-downloader.com/zh-hant/transfer-claude-chats-to-another-account/"},{"@type":"ListItem","position":24,"name":"Claude 對話匯出限制：Pik 免費版與 Pro 比較","url":"https://chat-downloader.com/zh-hant/claude-chat-export-free-vs-pro/"},{"@type":"ListItem","position":25,"name":"用 Pik 匯出 Claude 對話時如何保護隱私","url":"https://chat-downloader.com/zh-hant/claude-export-privacy/"}]},"description":"25 篇實用教學帶你儲存 Claude 對話和專案、排除 PDF 問題、搜尋舊對話，並設定 Google 雲端硬碟定期備份。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chat-downloader.com/zh-hant/"},{"@type":"ListItem","position":2,"name":"教學","item":"https://chat-downloader.com/zh-hant/guides/"}]}</script>
+</head><body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/zh-hant/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/zh-hant/how-to-download-claude-chat/">下載教學</a><a href="/zh-hant/how-to-export-claude-chat/">匯出</a><a href="/zh-hant/bulk/">批次</a><a href="/zh-hant/formats/">格式</a><a href="/zh-hant/guides/" aria-current="page">教學</a><a href="/zh-hant/#faq">常見問題</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-guides" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-guides" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="語言: 繁體中文"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span><span class="lang-code" aria-hidden="true">zh</span></summary><ul><li><a href="/guides/" hreflang="en" lang="en">English</a></li><li><a href="/de/anleitungen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/guides/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/guias/" hreflang="es" lang="es">Español</a></li><li><a href="/it/guide/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/guias/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/handleidingen/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/guider/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/veiledninger/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/vejledninger/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/oppaat/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/poradniki/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/navody/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/navody/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/utmutatok/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/ghiduri/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/guides/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/rehberler/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/guides/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/guides/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/guides/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="/he/guides/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/guides/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="導覽路徑" class="crumbs"><a href="/zh-hant/">首頁</a> / 教學</nav><main id="main"><div class="guides" id="library">
+<div class="guides-lead"><div><p class="kicker">Pik 1.24.1</p><h1 class="page-h1">Claude 對話匯出、備份與列印指南</h1>
+<p class="lead">25 篇實用教學帶你儲存 Claude 對話和專案、排除 PDF 問題、搜尋舊對話，並設定 Google 雲端硬碟定期備份。</p></div>
+<img alt="" height="520" src="/assets/pik/flight.svg" width="640"/></div>
+<nav aria-label="教學主題" class="pills"><a href="#backup">專案與備份</a><a href="#pdf-print">PDF 與列印</a><a href="#history">資料庫與疑難排解</a><a href="#formats">格式與應用程式整合</a><a href="#files">檔案與開發</a><a href="#accounts">帳戶與隱私權</a></nav>
+<div id="allgroups"><section class="group" id="topic-backup"><h2 id="backup">專案與備份 <small>3</small></h2><div class="cards"><a class="card" href="/zh-hant/backup-claude-chats/"><h3>如何備份 Claude 對話並確認備份內容</h3><p>比較本機 ZIP、帳戶資料匯出和手動備份至 Google 雲端硬碟三種方式，並確認最近的訊息、上傳的檔案與連結是否齊全。</p><span>閱讀時間約 9 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/download-claude-project/"><h3>如何下載整個 Claude 專案，包含對話和檔案</h3><p>將專案指示、檔案和對話打包成 ZIP，與免費的「僅下載檔案」選項比較，並在解壓縮後確認內容是否齊全。</p><span>閱讀時間約 9 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/backup-claude-projects-google-drive/"><h3>定期備份 Claude 專案到 Google 雲端硬碟</h3><p>在 Pik Pro 選擇雲端硬碟資料夾和專案，設定每月備份，並瞭解哪些檔案會自動儲存、哪些對話需要另外備份。</p><span>閱讀時間約 9 分鐘 <b aria-hidden="true">→</b></span></a>
+</div></section>
+<section class="group" id="topic-pdf-print"><h2 id="pdf-print">PDF 與列印 <small>4</small></h2><div class="cards"><a class="card" href="/zh-hant/how-to-print-a-claude-conversation/"><h3>如何列印完整的 Claude 對話或只印回覆</h3><p>列印整段對話或選取的 Claude 回覆，隱藏姓名和時間、檢查版面配置，並確認何時會扣除 PDF 匯出額度。</p><span>閱讀時間約 9 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/export-selected-claude-messages/"><h3>如何選擇性匯出 Claude 訊息、回覆或提示詞</h3><p>只儲存一則回覆、幾輪問答或自己的提示詞，並在分享前確認 Pik 下載的檔案或複製到剪貼簿的內容。</p><span>閱讀時間約 10 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/claude-pdf-export-problems/"><h3>Claude 匯出 PDF 時常見的問題與解法</h3><p>先選一小段內容測試，排除程式碼被截斷、預覽空白或分頁位置不當等問題，再選用可搜尋文字的 PDF 或影像式 PDF。</p><span>閱讀時間約 10 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/claude-shared-chat-to-pdf/"><h3>如何將 Claude 分享連結中的對話存成 PDF</h3><p>列印分享連結中看得到的內容，確認有哪些資料沒顯示，並判斷何時該請對話擁有者提供檔案。</p><span>閱讀時間約 9 分鐘 <b aria-hidden="true">→</b></span></a>
+</div></section>
+<section class="group" id="topic-history"><h2 id="history">資料庫與疑難排解 <small>6</small></h2><div class="cards"><a class="card" href="/zh-hant/claude-chat-history-missing/"><h3>Claude 對話紀錄不見了？先檢查這幾個地方</h3><p>確認 Claude 帳戶、工作區和對話分支，先保存畫面上還看得到的文字，再檢查備份中有哪些內容可以找回。</p><span>閱讀時間約 9 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/search-claude-chat-history/"><h3>依標題或訊息內容搜尋 Claude 對話紀錄</h3><p>切換標題和訊息搜尋、清除篩選條件，再檢查本機索引涵蓋的範圍，找出舊對話中的特定字句。</p><span>閱讀時間約 9 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/organize-claude-chats-in-folders/"><h3>如何用資料夾整理 Claude 對話</h3><p>在 Pik 建立資料夾並移動選取的對話，瞭解如何排序，以及為什麼切換成依資料夾排序後清單可能看起來沒變。</p><span>閱讀時間約 9 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/export-new-claude-chats/"><h3>如何只匯出新增或更新過的 Claude 對話</h3><p>找出上次匯出後新增或修改的對話、檢查選取的檔案，並瞭解匯出紀錄如何影響下一次的批次備份。</p><span>閱讀時間約 10 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/claude-chat-too-long/"><h3>Claude 對話太長，如何在新對話中接續？</h3><p>儲存原始對話、整理已做出的決定，再利用可自行修改的提示詞範例，在新對話中接續原本的工作。</p><span>閱讀時間約 9 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/claude-export-not-working/"><h3>Claude 對話無法匯出？在 Chrome 找出原因</h3><p>透過檢查清單找回 Pik 按鈕、確認目前的對話，並查明下載未開始的原因或 Chrome 儲存檔案的位置。</p><span>閱讀時間約 10 分鐘 <b aria-hidden="true">→</b></span></a>
+</div></section>
+<section class="group" id="topic-formats"><h2 id="formats">格式與應用程式整合 <small>5</small></h2><div class="cards"><a class="card" href="/zh-hant/formats/csv/"><h3>將 Claude 對話匯出成 CSV，方便在 Excel 中分析</h3><p>下載含 7 個欄位的 CSV，參考範例和公式，將多行回覆保留在同一個儲存格，並在 Excel 或 Google 試算表統計提示詞數量。</p><span>閱讀時間約 5 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/formats/text/"><h3>將 Claude 對話儲存為純文字檔</h3><p>選取需要的提示詞或回覆，下載 TXT 檔或直接複製文字，並查看發言者標籤、Artifacts 與表格在純文字中的呈現方式。</p><span>閱讀時間約 4 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/export-claude-to-word/"><h3>將 Claude 對話匯出到 Word 或 Google 文件</h3><p>把 Claude 回覆轉成可編輯的文件，調整標題和表格，再存成 Word 檔案或透過 Google 文件共用。</p><span>閱讀時間約 9 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/claude-to-obsidian/"><h3>將 Claude 對話存為 Obsidian 筆記</h3><p>把對話加入 Obsidian 儲存庫，將實用回覆連結到研究筆記，並在大量匯入前確認表格、程式碼與圖片的顯示效果。</p><span>閱讀時間約 10 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/claude-to-notion/"><h3>將 Claude 對話匯入 Notion 頁面或資料庫</h3><p>用 Markdown 將對話匯入 Notion 頁面，或以 CSV 將每個提示詞存成一筆資料，並避免再次匯入時產生重複項目。</p><span>閱讀時間約 10 分鐘 <b aria-hidden="true">→</b></span></a>
+</div></section>
+<section class="group" id="topic-files"><h2 id="files">檔案與開發 <small>3</small></h2><div class="cards"><a class="card" href="/zh-hant/claude-code-detailed-transcript/"><h3>如何匯出 Claude Code 的詳細對話紀錄</h3><p>儲存 Claude Code 對話並檢查匯出檔的內容，將修訂過程、決策與專案檔案一併整理好，方便交接。</p><span>閱讀時間約 10 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/download-claude-artifacts/"><h3>如何將 Claude Artifacts 下載為個別檔案</h3><p>將 Claude 產生的成品分別儲存，從不同的壓縮檔結構中找出所需版本，並辨別哪些是專案原始附件。</p><span>閱讀時間約 9 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/download-claude-session-files/"><h3>儲存 Cowork 與 Claude Code 的工作階段檔案</h3><p>找出 Cowork 與網頁版 Claude Code 產生的檔案，區分工作階段紀錄和實際成品，並檢查下載結果。</p><span>閱讀時間約 9 分鐘 <b aria-hidden="true">→</b></span></a>
+</div></section>
+<section class="group" id="topic-accounts"><h2 id="accounts">帳戶與隱私權 <small>4</small></h2><div class="cards"><a class="card" href="/zh-hant/how-to-open-claude-data-export/"><h3>如何開啟 Claude 匯出的資料並找出對話</h3><p>申請匯出帳戶資料，分別解壓縮各個 ZIP 檔，在本機搜尋對話，並排查檔案遺失或未收到匯出郵件的原因。</p><span>閱讀時間約 9 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/transfer-claude-chats-to-another-account/"><h3>Claude 對話可以轉移到另一個帳戶嗎？</h3><p>瞭解 Claude 支援哪些帳戶轉移方式，準備好備份和交接摘要，以便保留既有決策與檔案，繼續處理專案。</p><span>閱讀時間約 9 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/claude-chat-export-free-vs-pro/"><h3>Claude 對話匯出限制：Pik 免費版與 Pro 比較</h3><p>瞭解 PDF 和批次匯出的每日共用額度、可免費下載的專案內容，以及哪些雲端備份和資料庫功能需要 Pik Pro。</p><span>閱讀時間約 9 分鐘 <b aria-hidden="true">→</b></span></a>
+<a class="card" href="/zh-hant/claude-export-privacy/"><h3>用 Pik 匯出 Claude 對話時如何保護隱私</h3><p>確認對話文字、下載檔案與搜尋索引的儲存位置，檢視 Google 雲端硬碟設定，並在分享前檢查對話摘錄。</p><span>閱讀時間約 9 分鐘 <b aria-hidden="true">→</b></span></a>
+</div></section>
+</div>
+</div></main><section aria-label="安裝" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>用 Pik 儲存你與 Claude 的下一段對話</h2>
+<p>選取需要的回覆，在 Chrome 中以 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 格式儲存。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-guides" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> 加到 Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/zh-hant/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">把 Claude.ai 聊天下載成 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 的 Chrome 擴充功能。</p>
+    </div>
+    <div>
+      <h2>安裝</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 擴充功能</a>
+    </div>
+    <div>
+      <h2>產品</h2>
+      <a href="/zh-hant/features/">功能</a>
+      <a href="/zh-hant/formats/">格式</a>
+      <a href="/zh-hant/bulk/">批次下載</a>
+      <a href="/zh-hant/how-it-works/">運作方式</a>
+    </div>
+    <div>
+      <h2>教學</h2>
+      <a href="/zh-hant/guides/">所有 Pik 教學</a>
+      <a href="/zh-hant/how-to-download-claude-chat/">如何下載 Claude 聊天</a>
+      <a href="/zh-hant/how-to-export-claude-chat/">如何匯出 Claude 聊天</a>
+      <a href="/zh-hant/export-claude-chat/">匯出 Claude 聊天</a>
+      <a href="/zh-hant/claude-conversation-extractor/">Claude 對話擷取工具</a>
+      <a href="/zh-hant/claude-code-export/">Claude Code 匯出</a>
+      <a href="/zh-hant/download-claude-chat-as-pdf/">Claude 聊天存成 PDF</a>
+      <a href="/zh-hant/export-claude-chat-to-pdf/">Claude 聊天匯出 PDF</a>
+      <a href="/zh-hant/export-claude-desktop-chat/">Claude Desktop 匯出</a>
+      <a href="/zh-hant/claude-export-conversation/">Claude 對話匯出</a>
+      <a href="/zh-hant/how-to-save-claude-conversation/">如何儲存 Claude 對話</a>
+      <a href="/zh-hant/download-claude-conversation/">下載 Claude 對話</a>
+    </div>
+    <div>
+      <h2>法律資訊</h2>
+      <a href="/zh-hant/about/">關於我們</a>
+      <a href="/zh-hant/about/#contact">聯絡我們</a>
+      <a href="/privacy/" hreflang="en">隱私權 （英文）</a>
+      <a href="/terms/" hreflang="en">條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 保留所有權利。</div>
+    <div>
+      <a href="/privacy/" hreflang="en">隱私權政策 （英文）</a>
+      <a href="/terms/" hreflang="en">服務條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/guides/" hreflang="en" lang="en">English</a> <a href="/de/anleitungen/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/guides/" hreflang="fr" lang="fr">Français</a> <a href="/es/guias/" hreflang="es" lang="es">Español</a> <a href="/it/guide/" hreflang="it" lang="it">Italiano</a> <a href="/pt/guias/" hreflang="pt" lang="pt">Português</a> <a href="/nl/handleidingen/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/guider/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/veiledninger/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/vejledninger/" hreflang="da" lang="da">Dansk</a> <a href="/fi/oppaat/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/poradniki/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/navody/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/navody/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/utmutatok/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/ghiduri/" hreflang="ro" lang="ro">Română</a> <a href="/el/guides/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/rehberler/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/guides/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/guides/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/guides/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/guides/" hreflang="he" lang="he">עברית</a> <a href="/ar/guides/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">你可以自行選擇是否備份到 Google 雲端硬碟。Pik 是獨立開發的 Chrome 擴充功能。Claude 是 Anthropic, PBC 的商標。客服： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

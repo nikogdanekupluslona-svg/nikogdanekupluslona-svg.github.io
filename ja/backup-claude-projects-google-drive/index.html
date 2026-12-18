@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaudeのプロジェクトをGoogle ドライブに定期保存</title>
+<meta name="description" content="Pik Proで保存先のフォルダと対象のプロジェクトを選び、毎月のバックアップを設定する手順と、会話を別途保存する方法を説明します。">
+<link rel="canonical" href="https://chat-downloader.com/ja/backup-claude-projects-google-drive/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/backup-claude-projects-google-drive/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-projekte-google-drive/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/sauvegarder-projets-claude-google-drive/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/copias-proyectos-claude-google-drive/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/backup-progetti-claude-google-drive/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/backup-projetos-claude-google-drive/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-projecten-google-drive/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-projekt-google-drive/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/sikkerhetskopiere-claude-prosjekter-google-disk/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/backup-af-claude-projekter-google-drev/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-projektien-varmuuskopiointi-google-driveen/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/kopia-projektow-claude-dysk-google/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/zalohovani-projektu-claude-disk-google/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/zalohovanie-projektov-claude-disk-google/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-projektek-mentese-google-drive/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/backup-proiecte-claude-google-drive/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/backup-claude-projects-google-drive/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-projelerini-google-drivea-yedekleme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/backup-claude-projects-google-drive/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/backup-claude-projects-google-drive/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/backup-claude-projects-google-drive/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/backup-claude-projects-google-drive/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/backup-claude-projects-google-drive/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/backup-claude-projects-google-drive/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="ClaudeのプロジェクトをGoogle ドライブに定期保存">
+<meta property="og:description" content="Pik Proで保存先のフォルダと対象のプロジェクトを選び、毎月のバックアップを設定する手順と、会話を別途保存する方法を説明します。">
+<meta property="og:url" content="https://chat-downloader.com/ja/backup-claude-projects-google-drive/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/ja/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · チャットとプロジェクトをエクスポート · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ClaudeのプロジェクトをGoogle ドライブに定期保存">
+<meta name="twitter:description" content="Pik Proで保存先のフォルダと対象のプロジェクトを選び、毎月のバックアップを設定する手順と、会話を別途保存する方法を説明します。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/ja/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · チャットとプロジェクトをエクスポート · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ClaudeのプロジェクトをGoogle ドライブに定期保存","description":"Pik Proで保存先のフォルダと対象のプロジェクトを選び、毎月のバックアップを設定する手順と、会話を別途保存する方法を説明します。","inLanguage":"ja","articleSection":"プロジェクトとバックアップ","mainEntityOfPage":"https://chat-downloader.com/ja/backup-claude-projects-google-drive/","url":"https://chat-downloader.com/ja/backup-claude-projects-google-drive/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/ja/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ja/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ja/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Claudeチャットのバックアップもスケジュールできますか？","acceptedAnswer":{"@type":"Answer","text":"スケジュール実行では、プロジェクトファイルと手順書のみが対象となります。定期的な会話も含める場合は、チャットを含む完全バックアップを選択してください。Claudeチャットバックアップガイドでは、より大きなアーカイブを確認する方法について説明しています。"}},{"@type":"Question","name":"1つのプロジェクトだけをGoogleドライブにバックアップできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。選択したプロジェクトを選択し、所有するプロジェクトを1つ選択して保存してください。今すぐプロジェクトをバックアップを使用するか、スケジュールを有効にしてください。チャットを含むフルバックアップは、より広範囲を対象とします。"}},{"@type":"Question","name":"バックアップごとに日付付きの新しいフォルダが作成されますか？","acceptedAnswer":{"@type":"Answer","text":"Pikは通常、変更された手順書とナレッジファイルをその場で更新し、変更されていないコピーはスキップします。特定の締め切りの正確な記録が必要な場合は、日付付きのコピーを別途保存してください。"}},{"@type":"Question","name":"Googleドキュメントで手順書を編集するとどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"PikはClaudeからGoogleドライブに資料をコピーします。バックアップドキュメントの編集はClaudeには反映されません。 Claudeで後から変更を加えるとバックアップの内容が上書きされる可能性があるため、編集する前に別の作業用コピーを作成してください。"}},{"@type":"Question","name":"プロジェクト専用のバックアップフォルダにチャットが保存されているのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"以前のフルバックアップでそこに保存された可能性があります。プロジェクトのみの実行では、既存のチャットフォルダは変更されません。これらのトランスクリプトが最新であると考える前に、最近の会話の日付と内容を確認してください。"}},{"@type":"Question","name":"自動バックアップを一時的に停止するにはどうすればよいですか？","acceptedAnswer":{"@type":"Answer","text":"スケジュールを一時停止を使用してください。保存したプロジェクト設定は、手動バックアップで使用できます。再開する準備ができたら、頻度と時間を再度選択し、設定を保存してスケジュールを確認してください。"}},{"@type":"Question","name":"コンピュータを変更するとバックアップスケジュールは移動しますか？","acceptedAnswer":{"@type":"Answer","text":"Pikはバックアップ設定をChromeにローカルに保存します。バックアップを実行するコンピュータで接続とスケジュールを確認してください。スケジュールを変更する場合は、以前のコンピュータで一時停止し、新しいコンピュータで次の実行を確認してください。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://chat-downloader.com/ja/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://chat-downloader.com/ja/guides/"},{"@type":"ListItem","position":3,"name":"ClaudeのプロジェクトをGoogle ドライブに定期保存","item":"https://chat-downloader.com/ja/backup-claude-projects-google-drive/"}]}</script>
+</head><body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/ja/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/ja/how-to-download-claude-chat/">ダウンロード方法</a><a href="/ja/how-to-export-claude-chat/">エクスポート</a><a href="/ja/bulk/">一括保存</a><a href="/ja/formats/">形式</a><a href="/ja/guides/">ガイド</a><a href="/ja/#faq">よくある質問</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-backup-claude-projects-google-drive" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chromeに追加</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-backup-claude-projects-google-drive" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chromeに追加</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="言語: 日本語"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">日本語</span><span class="lang-code" aria-hidden="true">ja</span></summary><ul><li><a href="/backup-claude-projects-google-drive/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-projekte-google-drive/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/sauvegarder-projets-claude-google-drive/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/copias-proyectos-claude-google-drive/" hreflang="es" lang="es">Español</a></li><li><a href="/it/backup-progetti-claude-google-drive/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/backup-projetos-claude-google-drive/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-projecten-google-drive/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-projekt-google-drive/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/sikkerhetskopiere-claude-prosjekter-google-disk/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/backup-af-claude-projekter-google-drev/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-projektien-varmuuskopiointi-google-driveen/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/kopia-projektow-claude-dysk-google/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/zalohovani-projektu-claude-disk-google/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/zalohovanie-projektov-claude-disk-google/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-projektek-mentese-google-drive/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/backup-proiecte-claude-google-drive/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/backup-claude-projects-google-drive/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-projelerini-google-drivea-yedekleme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/backup-claude-projects-google-drive/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="/ko/backup-claude-projects-google-drive/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/backup-claude-projects-google-drive/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/backup-claude-projects-google-drive/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/backup-claude-projects-google-drive/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="パンくずリスト" class="crumbs"><a href="/ja/">ホーム</a> / <a href="/ja/guides/">ガイド</a> / ClaudeのプロジェクトをGoogle ドライブに定期保存</nav><main id="main"><article class="band prose">
+<p class="article-meta">最終更新 <time datetime="2026-12-18">2026年12月</time> · プロジェクトとバックアップ · 読了目安 約9分</p>
+<h1 class="page-h1">ClaudeのプロジェクトをGoogle ドライブに定期保存</h1>
+<p class="lead">Pikの<strong>ライブラリ</strong>で<strong>Google Drive へのバックアップ</strong>を開き、アカウントを接続して<strong>プロジェクトのバックアップ</strong>を展開します。フォルダを選択し、所有するプロジェクトを選択し、頻度を設定してスケジュールを保存します。自動バックアップでは、プロジェクトの手順とファイルがコピーされます。定期的な会話を含めるには、<strong>チャットを含む完全バックアップ</strong>を手動で実行してください。</p>
+<aside aria-label="パソコン版Chrome向けPik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>パソコン版Chrome向けPik 1.24.1</strong><span>Download Claude conversations 1.16.2をお使いの場合、このガイドで紹介する一部の機能には新しいバージョンが必要です。バージョンはChromeの「拡張機能」→「拡張機能を管理」で確認できます。</span></div></aside>
+<nav aria-label="このページの内容" class="toc"><p>このページの内容</p><ol><li><a href="#what-runs-automatically">自動実行されるものは何ですか？</a></li><li><a href="#connect-the-right-claude-workspace-and-drive">適切なClaudeワークスペースとDriveを接続する</a></li><li><a href="#choose-a-folder-on-google-drive">Googleドライブ上のフォルダを選択してください。</a></li><li><a href="#select-all-projects-or-a-specific-list">すべてのプロジェクトまたは特定のリストを選択します。</a></li><li><a href="#pick-formats-and-find-the-resulting-files">フォーマットを選択し、生成されたファイルを見つけます。</a></li><li><a href="#set-a-daily-weekly-or-monthly-backup">日次、週次、または月次のバックアップを設定してください。</a></li><li><a href="#save-the-schedule-and-verify-the-first-copy">スケジュールを保存し、最初のコピーを確認します。</a></li><li><a href="#example-workflow-for-a-museum-publication">美術館出版物のワークフロー例</a></li><li><a href="#troubleshoot-a-missing-or-stale-backup">バックアップが見つからない、または古い場合のトラブルシューティング</a></li><li><a href="#faq">Googleドライブプロジェクトバックアップに関するよくある質問</a></li></ol></nav>
+<h2 id="what-runs-automatically">自動実行されるものは何ですか？</h2>
+<p>Google Chrome版Pik Proでは、プロジェクト資料をGoogleドライブにコピーする方法が2つあり、チャット履歴用の別の操作も用意されています。保存先を選択する際には、この違いが重要になります。プロジェクト概要に適したフォルダが、会話アーカイブ全体の保存先として適切でない場合もあります。</p>
+<table>
+<thead>
+<tr>
+<th>アクション</th>
+<th>コピー対象</th>
+<th>実行タイミング</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スケジュールを有効にする</strong></td>
+<td>所有するすべてのプロジェクト、または選択したプロジェクトの指示書と知識ファイル</td>
+<td>設定した現地時間</td>
+</tr>
+<tr>
+<td><strong>今すぐプロジェクトをバックアップ</strong></td>
+<td>保存した選択内容を使用した同じプロジェクト資料</td>
+<td>確認後、1回のみ</td>
+</tr>
+<tr>
+<td><strong>チャットを含む完全バックアップ</strong></td>
+<td>接続されたClaudeワークスペース内のすべての通常のチャット、利用可能な成果物、およびプロジェクトファイルと指示書</td>
+<td>別途確認後、1回のみ</td>
+</tr>
+</tbody>
+</table>
+<p>フルバックアップは、選択したプロジェクトの範囲を超えます。ライブラリフィルターは無視され、CoworkセッションとClaude Codeセッションは除外されます。特定のプロジェクトの会話のみが必要な場合は、<a href="/ja/download-claude-project/">そのClaudeプロジェクトをZIPファイルとしてダウンロード</a>し、関連するプロジェクトレコードと一緒に保管してください。</p>
+<h2 id="connect-the-right-claude-workspace-and-drive">適切なClaudeワークスペースとDriveを接続する</h2>
+<ol>
+<li>Chromeでclaude.aiを開き、コピーしたいプロジェクトを所有するワークスペースに切り替えます。</li>
+<li>Pikを開き、<strong>ライブラリ</strong>を選択して、上部付近にあるGoogleドライブのアイコンを探します。狭いパネルで、<strong>Google Drive へのバックアップ</strong>と表示されたアイコンを探してください。</li>
+<li><strong>Google Drive を接続</strong>を選択し、Googleのプロンプトに必要事項を入力します。バックアップパネルに表示されているメールアドレスを確認してください。</li>
+<li><strong>プロジェクトのバックアップ</strong>と<strong>手動のみ</strong>を探します。接続が完了すると、Pikは宛先にアクセスできるようになります。プロジェクト資料をコピーするには、スケジュールを保存するか、手動バックアップを確定する必要があります。</li>
+</ol>
+<p>仕事用と個人用で異なるGoogleアカウントを使用している場合は、先にアドレスを確認してください。Pikは設定の保存時またはバックアップ開始時にリンクされたアカウントを確認します。アカウントが一致しない場合、操作が一時停止することがあります。</p>
+<p>簡単な接続テストを行うには、<strong>サンプルを保存</strong>を選択してプロンプトを確認してください。Pikはチャットやプロジェクト資料をアップロードせずに、マイドライブに<code>Pik - Sample.md</code>を作成または再利用します。<strong>サンプルを開く</strong>を使用して確認してください。このテストで接続が確認されます。実際のプロジェクトバックアップを使用して、特定のプロジェクトと保存先へのアクセスを確認します。</p>
+<figure class="in-guide-shot"><div style="width:min(100%,398px)"><img alt="Pik Proで月に一度バックアップされる2つのプロジェクトを選択" decoding="async" height="1252" loading="lazy" src="/assets/pik/ja/drive.png" style="position:static;width:100%;height:auto" width="796"/></div><figcaption>保存先、プロジェクト数、次回のバックアップ日時を一緒に確認してください。個別のフルバックアップにはチャットが含まれます。</figcaption></figure><h2 id="choose-a-folder-on-google-drive">Googleドライブ上のフォルダを選択してください。</h2>
+<p><strong>プロジェクトのバックアップ</strong>を展開して<strong>Google Drive のフォルダ</strong>を開きます。選択したフォルダは、Pikが作成する<code>Claude Backup</code>というフォルダの親フォルダになります。<strong>マイドライブ</strong>を選択すると、バックアップがドライブの上部付近に配置されます。 「編集アーカイブ」などのフォルダを選択すると、<code>Editorial archive / Claude Backup</code>が表示されます。</p>
+<p>ピッカーには、Pikで使用可能なフォルダが表示されます。目的の保存先が表示されない場合は、<strong>更新</strong>を選択して接続先を確認してください。パネルから親フォルダを作成することもできます。</p>
+<ol>
+<li><strong>新しいフォルダ…</strong>をクリックし、他のアーカイブと区別できる名前を入力します。</li>
+<li><strong>フォルダを作成</strong>をクリックします。Pikはマイドライブにフォルダを作成し、エディタで選択します。</li>
+<li><strong>プロジェクトのバックアップ</strong>の下に表示されている保存先を確認します。保存する前に、プロジェクトとスケジュールの設定に進みます。</li>
+</ol>
+<p>フォルダの作成は別の操作です。後で設定変更をキャンセルした場合でも、新しいフォルダはドライブに残ります。以前に保存したバックアップ先は引き続き有効です。</p>
+<p>別の親フォルダを保存すると、以前のバックアップは元の場所に残ります。次回の実行では、新しく選択した親フォルダが使用されます。ドライブを検索中に<code>Claude Backup</code>という名前のフォルダが2つ見つかった場合、この点が重要になります。 Pikで正常に実行した後、<strong>開く</strong>を使用して現在のプロジェクトを確認してください。</p>
+<h2 id="select-all-projects-or-a-specific-list">すべてのプロジェクトまたは特定のリストを選択します。</h2>
+<p><strong>すべてのプロジェクト</strong>は、新しいプロジェクトをすべてバックアップに追加したい個人研究ワークスペースに適しています。Pikは実行ごとに所有プロジェクトのリストを確認します。明日作成するプロジェクトは、設定画面を再度開くことなく追加できます。</p>
+<p><strong>選択したプロジェクト</strong>は、バックアップ先に含めるプロジェクトが少ない場合に便利です。プロジェクトを選択し、タイトルを検索し、関連するチェックボックスをオンにして、選択数を確認してください。検索をクリアすると、リストの残りの部分が表示されます。少なくとも1つのプロジェクトは選択したままにしてください。</p>
+<p>このピッカーは、プロジェクトの所有権が確認されていることを前提としています。同僚のプロジェクトは、このリストに表示されていなくても、Claudeでは表示される場合があります。保存したプロジェクトが利用できなくなった場合は、<strong>更新</strong>をクリックしてワークスペースを確認してから選択を変更してください。<strong>利用できないプロジェクトの選択を解除</strong>は、それらのエントリを下書きから削除します。意図したとおりに修正した選択を保存してください。</p>
+<p>プロジェクト数を減らすと、今後のプロジェクト実行回数が制限されます。以前のバックアップファイルはそのまま残ります。新しい選択項目のみを含むフォルダが必要な場合は、別の保存先を作成し、最初の実行後にその内容を確認してください。</p>
+<h2 id="pick-formats-and-find-the-resulting-files">フォーマットを選択し、生成されたファイルを見つけます。</h2>
+<p><strong>Google Docs</strong>、<strong>Markdown</strong>、または両方にチェックを入れたままにします。これらのオプションは、プロジェクト手順書のコピーを制御します。Googleドキュメントは、Googleドライブで閲覧するのに便利です。Markdown形式は、エディタで開いたり、以前のコピーと比較したりできるテキストファイルを作成します。フォーマットの選択は、手動でフルバックアップを開始した場合のトランスクリプトにも適用されます。サポートされている成果物ごとに個別のファイルが必要な場合は、その実行でMarkdownを有効にしてください。</p>
+<p>例えば、両方のフォーマットを選択した場合、プロジェクト<em>博物館ガイド</em>では、次のようなファイルが生成される可能性があります。</p>
+<pre dir="ltr"><code class="language-text">Claude Backup/
+├── Projects/
+│   └── Museum guide/
+│       ├── Instructions
+│       └── Files/
+│           ├── Object list.csv
+│           └── Editorial brief.md
+└── Markdown/
+    └── Projects/
+        └── Museum guide/
+            └── Instructions.md
+</code></pre>
+<p>指示フォーマットがMarkdownのみの場合でも、<strong>Projects → Museum guide → Files</strong>にあるナレッジファイルを探してください。Pikはプロジェクトファイルを1セットのみ保持します。Markdownフォルダ内で重複したファイルを探す必要はありません。</p>
+<p>ソースファイルは、最初にアップロードしたファイルとは異なる形式で届く場合があります。例えば、抽出テキストとして利用可能なWord文書がMarkdown形式で表示されたり、プレビューとして利用可能な画像がWebP形式で表示されたりすることがあります。フォーマットや解像度に依存する場合は、代表的なファイルを確認してください。</p>
+<p><code>backup-index.json</code>と<code>backup-lock.json</code>が表示される場合もあります。Pikはこれらを使用して以前のコピーを追跡し、実行を調整します。これらのファイルはそのままにしておいてください。</p>
+<h2 id="set-a-daily-weekly-or-monthly-backup">日次、週次、または月次のバックアップを設定してください。</h2>
+<p><strong>バックアップのスケジュール</strong>を選択し、エディタに表示されるローカルクロックを使用してください。通常Chromeを起動し、Claudeアカウントにログインしている時間帯を選択してください。</p>
+<table>
+<thead>
+<tr>
+<th>スケジュール</th>
+<th>設定内容</th>
+<th>便利なタイミング</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>手動のみ</strong></td>
+<td>時間は不要</td>
+<td>引き継ぎ時のみ変更されるプロジェクト</td>
+</tr>
+<tr>
+<td><strong>1日1回</strong></td>
+<td>現地時間</td>
+<td>チームが週を通して参考資料を改訂する場合</td>
+</tr>
+<tr>
+<td><strong>1週間に1回</strong></td>
+<td>曜日と現地時間</td>
+<td>週ごとの編集レビューまたは調査レビュー</td>
+</tr>
+<tr>
+<td><strong>月に1回</strong></td>
+<td>日付と現地時間</td>
+<td>月次締め処理または報告サイクル</td>
+</tr>
+</tbody>
+</table>
+<p>月末バックアップの場合は、31日を選択してください。月が短い場合は、Pikは利用可能な最終日を使用します。2月の実行日を28日または29日に設定しても、3月の実行日は31日になります。</p>
+<p>スケジュールは、設定したコンピューターのChromeで実行されます。スケジュールされた時間に Chrome が閉じられた場合、Pik は Chrome が再起動した際にバックアップの漏れがないか確認します。現在のデータについては、バックアップが追いつくように実行されます。数日分のバックアップが漏れても、各日の履歴コピーは個別に作成されません。</p>
+<h2 id="save-the-schedule-and-verify-the-first-copy">スケジュールを保存し、最初のコピーを確認します。</h2>
+<p><strong>設定を保存</strong> をクリックするまで、編集内容は下書きです。以前に保存した選択範囲、フォルダ、スケジュールが引き続き適用されます。エディタを折りたたむと、保存されていない設定が表示されることがあるため、保存コントロールを探してください。</p>
+<ol>
+<li>次回のバックアップ時刻を確認し、<strong>設定を保存</strong> をクリックします。</li>
+<li>自動スケジュールを設定する場合は、Claude ワークスペース、Drive メール、フォルダ、フォーマット、プロジェクト範囲、次回のバックアップ時刻を確認してください。特定のプロジェクトを選択した場合は、プロジェクト名を確認してください。</li>
+<li><strong>スケジュールを有効にする</strong> をクリックし、設定が保存されたことを示す確認メッセージが表示されます。確認をキャンセルすると、以前のスケジュールが有効になります。</li>
+<li>最初のコピーをすぐに作成するには、<strong>今すぐプロジェクトをバックアップ</strong>を選択します。プロジェクトリストと保存先を確認してから、<strong>バックアップを作成</strong>をクリックします。</li>
+<li>「最終同期日時」と「コピーされたプロジェクト数」を確認します。「コピーされなかったプロジェクト数」が表示された場合は、バックアップに頼る前に調査してください。複数のファイルが失敗したプロジェクトは、1つの失敗したプロジェクトとしてカウントされる場合があります。</li>
+<li><strong>開く</strong>をクリックし、1セットの指示と最近変更されたファイルが1つあることを確認します。Pikに戻り、次のスケジュール時刻を確認します。</li>
+</ol>
+<p>保存済みのスケジュールは<strong>まだ同期していません</strong>と共存できます。最初の実行が正常に完了するまでは、この組み合わせが想定されます。スケジュール時刻が経過したら、最終同期を再度確認して、自動バックアップが正常に機能していることを確認してください。</p>
+<p>最初のテストとして、サンプルプロジェクトの指示に<code>Catalogue proof 14, revised Thursday</code>などの特徴的な行を追加します。実行後、ドライブのコピーでその行を正確に見つけます。これは、複数のフォルダ名が似ていても、最新のリビジョンを開き、目的のプロジェクトを選択したことを確認するものです。</p>
+<h2 id="example-workflow-for-a-museum-publication">美術館出版物のワークフロー例</h2>
+<p>美術館の編集者は3つのプロジェクトを管理しています。2つは常設コレクションと巡回展に関するもので、3つ目は個人的な執筆プロジェクトです。編集者は毎週木曜日に、作品リストを更新し、キャプションにおける日付の表示方法に関する指示を改訂します。</p>
+<p>編集者はマイドライブに「編集アーカイブ」を作成し、<strong>選択したプロジェクト</strong>を選択して、2つの美術館プロジェクトを確認します。両方の指示フォーマットは有効のままです。スケジュールは<strong>1週間に1回</strong>、木曜日の午後4時（現地時間）、編集会議の直後です。</p>
+<p>初回実行では、編集者は<strong>今すぐプロジェクトをバックアップ</strong>を使用して宛先を開きます。重要なチェック項目は具体的です。改訂されたオブジェクトリストに新しく追加された彫刻が含まれているか、各プロジェクトの指示文書に新しい日付表記が使用されているかを確認します。</p>
+<p>発行日には、編集者は承認された文言とその背景にある議論を永続的に記録したいと考えています。その版の日付が付けられた別のローカルプロジェクトZIPファイルに、マイルストーンが保存されます。後日スケジュールされたバックアップは、ドライブ内の作業ファイルを引き続き更新できます。</p>
+<h2 id="troubleshoot-a-missing-or-stale-backup">バックアップが見つからない、または古い場合のトラブルシューティング</h2>
+<ul>
+<li><strong>バックアップボタンが消えました。</strong> 保存されていない変更がないか確認します。下書きを保存するか、キャンセルしてアクティブな設定に戻ります。</li>
+<li><strong>宛先が利用できません。</strong>フォルダリストを更新し、書き込み可能なフォルダを選択してください。保存された宛先が無効な場合、Pikは停止します。</li>
+<li><strong>間違ったClaudeアカウントが開いています。</strong>Pikに表示されているワークスペースに戻り、もう一度お試しください。</li>
+<li><strong>ドライブへのアクセス権が期限切れです。</strong><strong>再接続</strong>を選択し、メールアドレスを確認してから、スケジュールを確認してください。手動モードで明示的な接続が開始されます。</li>
+<li><strong>別のコンピュータが同期中です。</strong>同期が完了するまで待ってから、宛先を確認してから再試行してください。</li>
+<li><strong>プロジェクトが完了していないようです。</strong>所有権を確認し、不足しているファイルがClaudeで開くことを確認してから、別のプロジェクトバックアップを実行してください。更新されたカウントを確認してください。</li>
+</ul>
+<h2 id="faq">Googleドライブプロジェクトバックアップに関するよくある質問</h2>
+<h3>Claudeチャットのバックアップもスケジュールできますか？</h3>
+<p>スケジュール実行では、プロジェクトファイルと手順書のみが対象となります。定期的な会話も含める場合は、<strong>チャットを含む完全バックアップ</strong>を選択してください。<a href="/ja/backup-claude-chats/">Claudeチャットバックアップガイド</a>では、より大きなアーカイブを確認する方法について説明しています。</p>
+<h3>1つのプロジェクトだけをGoogleドライブにバックアップできますか？</h3>
+<p>はい。<strong>選択したプロジェクト</strong>を選択し、所有するプロジェクトを1つ選択して保存してください。<strong>今すぐプロジェクトをバックアップ</strong>を使用するか、スケジュールを有効にしてください。チャットを含むフルバックアップは、より広範囲を対象とします。</p>
+<h3>バックアップごとに日付付きの新しいフォルダが作成されますか？</h3>
+<p>Pikは通常、変更された手順書とナレッジファイルをその場で更新し、変更されていないコピーはスキップします。特定の締め切りの正確な記録が必要な場合は、日付付きのコピーを別途保存してください。</p>
+<h3>Googleドキュメントで手順書を編集するとどうなりますか？</h3>
+<p>PikはClaudeからGoogleドライブに資料をコピーします。バックアップドキュメントの編集はClaudeには反映されません。 Claudeで後から変更を加えるとバックアップの内容が上書きされる可能性があるため、編集する前に別の作業用コピーを作成してください。</p>
+<h3>プロジェクト専用のバックアップフォルダにチャットが保存されているのはなぜですか？</h3>
+<p>以前のフルバックアップでそこに保存された可能性があります。プロジェクトのみの実行では、既存のチャットフォルダは変更されません。これらのトランスクリプトが最新であると考える前に、最近の会話の日付と内容を確認してください。</p>
+<h3>自動バックアップを一時的に停止するにはどうすればよいですか？</h3>
+<p><strong>スケジュールを一時停止</strong>を使用してください。保存したプロジェクト設定は、手動バックアップで使用できます。再開する準備ができたら、頻度と時間を再度選択し、設定を保存してスケジュールを確認してください。</p>
+<h3>コンピュータを変更するとバックアップスケジュールは移動しますか？</h3>
+<p>Pikはバックアップ設定をChromeにローカルに保存します。バックアップを実行するコンピュータで接続とスケジュールを確認してください。スケジュールを変更する場合は、以前のコンピュータで一時停止し、新しいコンピュータで次の実行を確認してください。</p>
+<aside aria-label="関連ガイド" class="next"><p class="kicker">関連ガイド</p><ul><li><a href="/ja/backup-claude-chats/">Claudeのチャットをバックアップして中身を確認する方法</a></li><li><a href="/ja/download-claude-project/">Claudeのプロジェクトを会話やファイルごとダウンロード</a></li></ul><a href="/ja/guides/">Pikのガイド一覧 →</a></aside>
+</article></main>
+<section aria-label="インストール" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>次のClaudeの会話もPikで保存しましょう</h2>
+<p>必要な回答を選び、ChromeでPDF、Markdown、JSON、テキスト、CSV、XML、PNGのいずれかの形式で保存できます。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-backup-claude-projects-google-drive" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Chromeに追加</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/ja/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Claude.aiのチャットをPDF、Markdown、JSON、プレーンテキスト、CSV、XML、PNGでダウンロードできるChrome拡張機能。</p>
+    </div>
+    <div>
+      <h2>インストール</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome拡張機能</a>
+    </div>
+    <div>
+      <h2>製品</h2>
+      <a href="/ja/features/">機能</a>
+      <a href="/ja/formats/">形式</a>
+      <a href="/ja/bulk/">一括ダウンロード</a>
+      <a href="/ja/how-it-works/">仕組み</a>
+    </div>
+    <div>
+      <h2>ガイド</h2>
+      <a href="/ja/guides/">Pikのガイド一覧</a>
+      <a href="/ja/how-to-download-claude-chat/">Claudeのチャットをダウンロードする方法</a>
+      <a href="/ja/how-to-export-claude-chat/">Claudeのチャットをエクスポートする方法</a>
+      <a href="/ja/export-claude-chat/">Claudeのチャットをエクスポート</a>
+      <a href="/ja/claude-conversation-extractor/">Claudeの会話抽出ツール</a>
+      <a href="/ja/claude-code-export/">Claude Codeのエクスポート</a>
+      <a href="/ja/download-claude-chat-as-pdf/">ClaudeのチャットをPDFで保存</a>
+      <a href="/ja/export-claude-chat-to-pdf/">ClaudeのチャットをPDFにエクスポート</a>
+      <a href="/ja/export-claude-desktop-chat/">Claude Desktopのエクスポート</a>
+      <a href="/ja/claude-export-conversation/">Claudeの会話エクスポート</a>
+      <a href="/ja/how-to-save-claude-conversation/">Claudeの会話を保存する方法</a>
+      <a href="/ja/download-claude-conversation/">Claudeの会話をダウンロード</a>
+    </div>
+    <div>
+      <h2>法的情報</h2>
+      <a href="/ja/about/">運営者情報</a>
+      <a href="/ja/about/#contact">お問い合わせ</a>
+      <a href="/privacy/" hreflang="en">プライバシー （英語）</a>
+      <a href="/terms/" hreflang="en">利用規約 （英語）</a>
+      <a href="/refund/" hreflang="en">返金 （英語）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. All rights reserved.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">プライバシーポリシー （英語）</a>
+      <a href="/terms/" hreflang="en">利用規約 （英語）</a>
+      <a href="/refund/" hreflang="en">返金 （英語）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/backup-claude-projects-google-drive/" hreflang="en" lang="en">English</a> <a href="/de/claude-projekte-google-drive/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/sauvegarder-projets-claude-google-drive/" hreflang="fr" lang="fr">Français</a> <a href="/es/copias-proyectos-claude-google-drive/" hreflang="es" lang="es">Español</a> <a href="/it/backup-progetti-claude-google-drive/" hreflang="it" lang="it">Italiano</a> <a href="/pt/backup-projetos-claude-google-drive/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-projecten-google-drive/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-projekt-google-drive/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/sikkerhetskopiere-claude-prosjekter-google-disk/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/backup-af-claude-projekter-google-drev/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-projektien-varmuuskopiointi-google-driveen/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/kopia-projektow-claude-dysk-google/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/zalohovani-projektu-claude-disk-google/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/zalohovanie-projektov-claude-disk-google/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-projektek-mentese-google-drive/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/backup-proiecte-claude-google-drive/" hreflang="ro" lang="ro">Română</a> <a href="/el/backup-claude-projects-google-drive/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-projelerini-google-drivea-yedekleme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/backup-claude-projects-google-drive/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/backup-claude-projects-google-drive/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/backup-claude-projects-google-drive/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/backup-claude-projects-google-drive/" hreflang="he" lang="he">עברית</a> <a href="/ar/backup-claude-projects-google-drive/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Google ドライブへのバックアップは任意です。Pikは独立して開発されたChrome拡張機能です。ClaudeはAnthropic, PBCの商標です。サポート： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

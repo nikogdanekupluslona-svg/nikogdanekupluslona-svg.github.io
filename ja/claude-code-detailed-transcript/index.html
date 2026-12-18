@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Codeの詳しい会話記録をエクスポートする方法</title>
+<meta name="description" content="Claude Codeの出力ファイルに含まれる内容を確かめ、修正履歴や決定事項、作業ファイルをまとめて引き継ぐ方法を解説します。">
+<link rel="canonical" href="https://chat-downloader.com/ja/claude-code-detailed-transcript/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-code-detailed-transcript/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-code-protokoll-exportieren/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/transcription-claude-code/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/transcripcion-claude-code/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/trascrizione-claude-code/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/transcricao-claude-code/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-code-transcript-exporteren/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-code-sessionslogg/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-code-detaljert-samtalelogg/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/claude-code-detaljeret-samtalelog/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-code-keskustelulokin-vienti/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/claude-code-szczegolowy-zapis-rozmowy/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/claude-code-podrobny-prepis-relace/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/claude-code-podrobny-prepis-relacie/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-code-reszletes-naplo-exportalasa/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/claude-code-export-transcriere-detaliata/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-code-detailed-transcript/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-code-ayrintili-sohbet-dokumu/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-code-detailed-transcript/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-code-detailed-transcript/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-code-detailed-transcript/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-code-detailed-transcript/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-code-detailed-transcript/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-code-detailed-transcript/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claude Codeの詳しい会話記録をエクスポートする方法">
+<meta property="og:description" content="Claude Codeの出力ファイルに含まれる内容を確かめ、修正履歴や決定事項、作業ファイルをまとめて引き継ぐ方法を解説します。">
+<meta property="og:url" content="https://chat-downloader.com/ja/claude-code-detailed-transcript/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/ja/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · チャットとプロジェクトをエクスポート · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Codeの詳しい会話記録をエクスポートする方法">
+<meta name="twitter:description" content="Claude Codeの出力ファイルに含まれる内容を確かめ、修正履歴や決定事項、作業ファイルをまとめて引き継ぐ方法を解説します。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/ja/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · チャットとプロジェクトをエクスポート · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Codeの詳しい会話記録をエクスポートする方法","description":"Claude Codeの出力ファイルに含まれる内容を確かめ、修正履歴や決定事項、作業ファイルをまとめて引き継ぐ方法を解説します。","inLanguage":"ja","articleSection":"ファイルと開発","mainEntityOfPage":"https://chat-downloader.com/ja/claude-code-detailed-transcript/","url":"https://chat-downloader.com/ja/claude-code-detailed-transcript/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/ja/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ja/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ja/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Claude Codeには詳細なエクスポートフラグがありますか？","acceptedAnswer":{"@type":"Answer","text":"ドキュメントに記載されている/export構文では、オプションのファイル名を指定できます。トランスクリプトビューアを使用してツールの詳細なアクティビティを確認し、保存されたテキストを必要な詳細情報と照合してください。"}},{"@type":"Question","name":"Ctrl+Oでエクスポートされる内容は変わりますか？","acceptedAnswer":{"@type":"Answer","text":"Ctrl+O はトランスクリプトビューアを開閉します。Anthropicでは、これをビューアコントロールとして文書化しています。展開されたツール結果がエクスポートにも含まれると想定する前に、結果ファイルを直接確認してください。"}},{"@type":"Question","name":"圧縮後に会話全体をエクスポートできますか？","acceptedAnswer":{"@type":"Answer","text":"現在の会話をエクスポートできます。特に、圧縮されたターンが省略されるという警告がインターフェースに表示される場合は、最初のターンを元の文言と照らし合わせて確認してください。文書化された欠落部分がある場合は、以前に保存したコピーを使用して補完してください。"}},{"@type":"Question","name":"2つのエクスポートが同じ開始部分で終了部分が異なるのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"それらは、最初の会話を共有する別々のブランチから作成されている可能性があります。最初の異なる要求を探し、必要な決定が含まれている会話を記録してください。"}},{"@type":"Question","name":"トランスクリプトをテスト合格の証明として使用できますか？","acceptedAnswer":{"@type":"Answer","text":"特定のテスト結果と、それが対象とするリビジョンを確認してください。トランスクリプトにテスト合格の記述のみが含まれている場合は、対応するテストレポートをエクスポートファイルと一緒に保管してください。"}},{"@type":"Question","name":"Claudeの最後の回答の前にファイルが終了してしまった場合はどうすればよいですか？","acceptedAnswer":{"@type":"Answer","text":"エクスポートする前に、応答が完了していることを確認してください。会話を確認し、最後に表示されたやり取りを比較して、新しいファイル名で試してみてください。古いクライアントでは、長いエクスポートが途中で途切れてしまう問題がありました。"}},{"@type":"Question","name":"欠落しているやり取りをClaudeに再構築してもらうべきでしょうか？","acceptedAnswer":{"@type":"Answer","text":"要約は、読者が作業内容を理解するのに役立ちます。要約としてラベルを付け、元のトランスクリプトとは別に保管してください。正確な表現が重要な場合は、保存したコピーまたは検証可能な会話の抜粋を使用してください。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://chat-downloader.com/ja/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://chat-downloader.com/ja/guides/"},{"@type":"ListItem","position":3,"name":"Claude Codeの詳しい会話記録をエクスポートする方法","item":"https://chat-downloader.com/ja/claude-code-detailed-transcript/"}]}</script>
+</head><body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/ja/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/ja/how-to-download-claude-chat/">ダウンロード方法</a><a href="/ja/how-to-export-claude-chat/">エクスポート</a><a href="/ja/bulk/">一括保存</a><a href="/ja/formats/">形式</a><a href="/ja/guides/">ガイド</a><a href="/ja/#faq">よくある質問</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-claude-code-detailed-transcript" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chromeに追加</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-claude-code-detailed-transcript" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chromeに追加</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="言語: 日本語"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">日本語</span><span class="lang-code" aria-hidden="true">ja</span></summary><ul><li><a href="/claude-code-detailed-transcript/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-code-protokoll-exportieren/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/transcription-claude-code/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/transcripcion-claude-code/" hreflang="es" lang="es">Español</a></li><li><a href="/it/trascrizione-claude-code/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/transcricao-claude-code/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-code-transcript-exporteren/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-code-sessionslogg/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/claude-code-detaljert-samtalelogg/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/claude-code-detaljeret-samtalelog/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-code-keskustelulokin-vienti/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/claude-code-szczegolowy-zapis-rozmowy/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/claude-code-podrobny-prepis-relace/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/claude-code-podrobny-prepis-relacie/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-code-reszletes-naplo-exportalasa/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/claude-code-export-transcriere-detaliata/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-code-detailed-transcript/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-code-ayrintili-sohbet-dokumu/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-code-detailed-transcript/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="/ko/claude-code-detailed-transcript/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-code-detailed-transcript/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-code-detailed-transcript/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-code-detailed-transcript/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="パンくずリスト" class="crumbs"><a href="/ja/">ホーム</a> / <a href="/ja/guides/">ガイド</a> / Claude Codeの詳しい会話記録をエクスポートする方法</nav><main id="main"><article class="band prose">
+<p class="article-meta">最終更新 <time datetime="2026-12-18">2026年12月</time> · ファイルと開発 · 読了目安 約10分</p>
+<h1 class="page-h1">Claude Codeの詳しい会話記録をエクスポートする方法</h1>
+<p class="lead">作業中の会話全体をエクスポートするには、Claude Code プロンプトで <code>/export review-01.txt</code> と入力します。保存したファイルを開き、ターミナルで <strong>Ctrl+O</strong> と入力して利用できる詳細なトランスクリプト ビューアと比較します。エクスポートしたファイルを使用する前に、元のリクエスト、主要なツール結果、修正、および最終回答を確認してください。</p>
+<aside aria-label="パソコン版Chrome向けPik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>パソコン版Chrome向けPik 1.24.1</strong><span>Download Claude conversations 1.16.2をお使いの場合、このガイドで紹介する一部の機能には新しいバージョンが必要です。バージョンはChromeの「拡張機能」→「拡張機能を管理」で確認できます。</span></div></aside>
+<nav aria-label="このページの内容" class="toc"><p>このページの内容</p><ol><li><a href="#what-counts-as-a-detailed-transcript">詳細なトランスクリプトとはどのようなものですか？</a></li><li><a href="#inspect-the-detail-before-you-save">保存する前に詳細を確認してください。</a></li><li><a href="#export-the-current-conversation-to-a-text-file">現在の会話をテキストファイルにエクスポートします。</a></li><li><a href="#check-for-missing-turns-in-a-long-conversation">長い会話でターンが欠落していないか確認してください。</a></li><li><a href="#account-for-branches-and-earlier-conversations">分岐と以前の会話を考慮する</a></li><li><a href="#what-older-claude-code-versions-may-miss">古いClaude Codeバージョンで欠落している可能性のあるもの</a></li><li><a href="#keep-the-transcript-test-evidence-and-code-distinct">トランスクリプト、テスト証拠、コードは区別して保管してください。</a></li><li><a href="#worked-example-for-a-date-filter-regression">日付フィルタの回帰バグに関する実例</a></li><li><a href="#verify-the-transcript-before-sharing-it">トランスクリプトを共有する前に、内容を確認してください。</a></li><li><a href="#faq">Claude Codeの詳細なトランスクリプトに関するFAQ</a></li></ol></nav>
+<h2 id="what-counts-as-a-detailed-transcript">詳細なトランスクリプトとはどのようなものですか？</h2>
+<p>チームメイトが明日、特定の質問に答えるためにあなたのトランスクリプトを開くことを想像してみてください。提案された修正は実際に失敗したテストに合格したのでしょうか、それとも Claude は実行を提案しただけなのでしょうか？詳細な記録があれば、読者は元の失敗、アプローチの変更、次のテストの結果を確認できます。また、これらの要素のいずれかが欠落している場合も明確に示されます。</p>
+<p>Claude Code では、この作業に関する 2 つの便利なビューが提供されます。インタラクティブなトランスクリプト ビューアを使用すると、セッション中にツールのアクティビティを検査し、詳細を展開できます。組み込みのエクスポートコマンドは、現在の会話をプレーンテキスト形式で保存します。Anthropicでは、<a href="https://code.claude.com/docs/en/interactive-mode#transcript-viewer">トランスクリプトビューア</a>と<a href="https://code.claude.com/docs/en/commands">会話エクスポートコマンド</a>についてそれぞれ個別にドキュメント化されています。ビューアに表示されているすべての詳細がエクスポートされていると想定する前に、必ずファイルを確認してください。</p>
+<table>
+<thead>
+<tr>
+<th>読者が必要とするもの</th>
+<th>開始点</th>
+<th>トランスクリプトと併せて保管すべきもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>決定の根拠</td>
+<td>関連する要求と応答</td>
+<td>選択したアプローチを示す短いメモ</td>
+</tr>
+<tr>
+<td>正確なエラーメッセージ</td>
+<td>セッション中に表示されるツールの結果</td>
+<td>テキストが省略されている場合の元のテストレポート</td>
+</tr>
+<tr>
+<td>修正後の動作</td>
+<td>後続の検証手順</td>
+<td>レビュー対象のリビジョンのテスト出力</td>
+</tr>
+<tr>
+<td>実装自体</td>
+<td>レビュー対象のソースリビジョン</td>
+<td>ブランチまたはコミット参照</td>
+</tr>
+<tr>
+<td>検討した代替案</td>
+<td>別個の会話ブランチ</td>
+<td>そのブランチの別個の名前付きエクスポート</td>
+</tr>
+</tbody>
+</table>
+<p>必要な答えが既に分かっている場合は、エクスポートする前に質問形式で記述してください。「どの日付ルールを採用し、どこでテストしましたか？」といった具体的な質問は、検証すべき具体的な情報となります。</p>
+<h2 id="inspect-the-detail-before-you-save">保存する前に詳細を確認してください。</h2>
+<p>Claude Code端末で<strong>Ctrl+O</strong>を押すと、トランスクリプトビューアが開きます。通常の会話では折りたたまれて表示されるツールのアクティビティに加え、アシスタントメッセージの時間とモデルも表示されます。初期のリクエスト、重要な修正、そして最後に関連する結果を探してください。</p>
+<p>ショートカットは、端末でのClaude Codeの表示方法によって異なります。フルスクリーンモードでは、ビューアで<strong>?</strong>を押すと、使用可能なキーを確認できます。<strong>{</strong>と<strong>}</strong>キーは、ユーザープロンプト間を移動します。これは、修正がツールの出力の長い間隔で区切られている場合に便利です。クラシックインターフェースでは、<strong>Ctrl+E</strong>ですべてのコンテンツの表示を切り替えます。その切り替え機能はクラシックインターフェース専用です。違いについては、Anthropicの<a href="https://code.claude.com/docs/en/interactive-mode#transcript-viewer">インタラクティブモードリファレンス</a>を参照してください。</p>
+<p>保存ファイル内で検索しやすいように、いくつかの詳細情報を選択してください。テスト名、最初の指示からの短いフレーズ、正確なエラー行などが良いでしょう。<em>fixed</em>や<em>done</em>のような一般的な単語は使用しないでください。これらの単語は何度も出現する可能性があり、どの試行を読んでいるのかほとんど分かりません。</p>
+<p>エクスポートの準備ができたら、<strong>Esc</strong>でビューアを閉じます。ビューアのコントロールは、画面上で確認できる内容に影響します。ドキュメントに記載されているエクスポート構文では、ファイル名を省略できます。このコマンドに追加できる詳細レベルはドキュメントに記載されていません。</p>
+<h2 id="export-the-current-conversation-to-a-text-file">現在の会話をテキストファイルにエクスポートします。</h2>
+<ol>
+<li><strong>会話を確認します。</strong>保存したい作業に固有のリクエストまたは結果を探します。同じ問題に関する2つの会話は、同じ開始プロンプトを共有している場合があります。</li>
+<li><strong>停止ポイントを選択してください。</strong>実行中のテストの結果が重要な場合は、保存する前にその結果とClaudeの応答を待ってください。未完了の状態の記録が必要な場合は、エクスポートに独自のファイル名を付けてください。</li>
+<li><strong>Claude Codeのプロンプトでコマンドを入力してください。</strong>新しいメッセージの先頭に入力してください。例えば、<code>/export date-filter-review-01.txt</code>と入力します。</li>
+<li><strong>保存したファイルをテキストエディタで開いてください。</strong>元の会話を閉じる前に、最初と最後のやり取りを確認してください。ビューアで選択した検索語を比較してください。</li>
+<li><strong>最初のエクスポートはそのままにしておいてください。</strong>調査を続ける場合は、<code>date-filter-review-02.txt</code>などの別の名前を使用してください。編集上の変更は、別のレビュー用コピーで行ってください。</li>
+</ol>
+<p>ファイル名を指定せずに<code>/export</code>と入力すると、会話を保存またはコピーするオプションが表示されるダイアログが開きます。ファイル名を指定すると、ファイルに直接書き込まれます。バージョン2.1.327以降、この直接書き込み方式では既存のファイル名は受け付けられません。バージョンを問わず、新しいファイル名を使用することをお勧めします。これらの動作については、<a href="https://code.claude.com/docs/en/commands">Claude Codeコマンドリファレンス</a>に記載されています。</p>
+<p>ファイルに回答が1つしか含まれていない場合は、使用したコマンドを確認してください。<code>/copy</code>はアシスタントの応答を対象とし、さらに選択範囲を個々のブロックに絞り込むことができます。その応答に関連する会話については、<code>/export</code>を使用してください。<a href="/ja/claude-code-export/">Claude Codeエクスポートガイド</a>では、基本的なコマンドの選択肢について説明しています。</p>
+<h2 id="check-for-missing-turns-in-a-long-conversation">長い会話でターンが欠落していないか確認してください。</h2>
+<p>会話は複数の作業段階にまたがる場合があります。また、Claude Codeは次の回答を生成するために使用できるアクティブなコンテキストが限られています。これらの2つの事実から、Claudeが現在使用できる情報と、トランスクリプトに残っている情報を区別することが重要です。</p>
+<p>アクティブなコンテキストが埋まっていくにつれて、Claude Codeは以前の内容を要約できます。また、<code>/compact</code>コマンドを使用して要約と空き領域を要求することもできます。Anthropicは、一部の初期の指示は<a href="https://code.claude.com/docs/en/how-claude-code-works">コンテキストの圧縮</a>の際に詳細が失われる可能性があると説明しています。<code>/context</code>コマンドは現在のコンテキストの使用状況を表示します。保存された会話に含まれるターン数は表示されません。</p>
+<p>長いエクスポートは、言い換えが誤って解釈されやすい初期の指示と照らし合わせて確認してください。たとえば、レコードに時刻が含まれている場合でも、日付範囲の最終日を含めるように指定したとします。後の要約では、日付フィルタの修正についてのみ言及されている場合があります。正確な元の表現を探し、その周辺のやり取りを読んでください。</p>
+<p>要約しか見つからない場合は、詳細なやり取りが利用可能だった以前のエクスポートを探してください。2つのファイルを一緒に保存し、以前のテキストがどこで終わっているかを説明してください。ビューアで欠落している箇所がまだ確認できる場合は、関連する抜粋を別途保存し、その出典を明記してください。どちらの出典も利用できない場合は、欠落部分を明確に示してください。</p>
+<p>新しい調査を行う場合は、後で見直す必要が生じる可能性のある各決定の時点でコピーを保存することを検討してください。問題の再現、妥当な説明の排除、最終変更の確認などが重要なポイントです。これにより、後でアクティブなコンテキストを短縮した場合でも、これらの段階の記録が残ります。</p>
+<h2 id="account-for-branches-and-earlier-conversations">分岐と以前の会話を考慮する</h2>
+<p>一見完全なトランスクリプトに決定が欠落している一般的な理由は、その決定が別の場所で行われたためです。会話の分岐は、元の会話と同じ開始点を共有しながら、異なる結論に至る可能性があります。どちらのエクスポートの最初のページも、同じように説得力があるように見えるかもしれません。</p>
+<p>Claude Codeの<code>/branch</code>は、現在のポイントで別の会話を作成し、その会話に移動します。元の会話は<code>/resume</code>まで利用可能です。<code>/clear</code>コマンドは新しい会話を開始し、<code>/resume</code>は前の会話に戻るのに役立ちます。Anthropicは、これらの境界を<a href="https://code.claude.com/docs/en/commands">コマンドドキュメント</a>で説明しています。</p>
+<p>複数の会話が重要な場合は、次の方法を使用してください。</p>
+<ol>
+<li>切り替える前に、現在の会話をエクスポートしてください。</li>
+<li><code>/resume</code>を使用して会話選択ツールを開き、必要な関連会話を選択してください。</li>
+<li>2つのパスで異なる最初のやり取りを見つけてください。これが保存しようとした代替案であることを確認してください。</li>
+<li>2番目の会話を、<code>date-filter-query.txt</code>や<code>date-filter-display.txt</code>など、アプローチを説明する名前で保存してください。</li>
+<li>どちらのパスが最終的な変更につながったのか、そしてもう一方のパスがなぜ依然として重要なのかを説明する短いメモを追加してください。</li>
+</ol>
+<p>会話ブランチとソース管理ブランチは異なるものを表します。一方は議論のパスを示し、もう一方はコードの開発ラインを示します。特定の実装を説明するためにトランスクリプトが必要な場合は、両方を記録してください。</p>
+<h2 id="what-older-claude-code-versions-may-miss">古いClaude Codeバージョンで欠落している可能性のあるもの</h2>
+<p>エクスポートが不完全であると思われる場合は、設定を比較する前にインストールされているバージョンを確認してください。別のシェルで、<code>claude --version</code>コマンドを実行すると、<a href="https://code.claude.com/docs/en/cli-reference">CLIリファレンス</a>に記載されているように、インストールされているCLIのバージョンが表示されます。エディタ拡張機能からエクスポートした場合は、その拡張機能のバージョンを別途記録してください。</p>
+<p>Anthropicの<a href="https://code.claude.com/docs/en/changelog">Claude Code変更履歴</a>には、古いファイルをレビューする際に重要な修正がいくつか記載されています。</p>
+<ul>
+<li><strong>エクスポートが途中で終了してしまうことがあります。</strong>以前の問題では、ロードされなくなったMCPツールへの呼び出しが長時間続いた後にエクスポートが停止してしまうことがありました。ファイルサイズが大きくても、最後のやり取りを探してください。</li>
+<li><strong>モデルラベルは誤解を招く可能性があります。</strong>以前のバグでは、会話に使用されたモデルの代わりにデフォルトモデルが表示されることがありました。モデルの帰属が重要な場合は、ラベルと、関連するメッセージについて確認できる情報を比較してください。</li>
+<li><strong>ファイルの上書き保存方法が変更されました。</strong>以前のバージョンでは、確認なしに既存の保存先を上書きすることがありました。エクスポートごとにファイル名を分けてください。</li>
+<li><strong>エディターのインターフェースが異なる場合があります。</strong>変更履歴には、VS Codeでの会話エクスポート機能の追加と、圧縮されたターンを除外する変更に関する通知が記載されています。実際に使用したインターフェースのダイアログを確認してください。</li>
+</ul>
+<p>元の会話がまだ利用可能な場合は、現在サポートされているクライアントで新しいエクスポートを実行し、以前のファイルと比較してください。違いを確認するまで、両方のファイルを保存してください。新しいクライアントは、利用可能なコンテンツの書き方を修正できますが、見つからない箇所の正確な文言を特定することはできません。</p>
+<h2 id="keep-the-transcript-test-evidence-and-code-distinct">トランスクリプト、テスト証拠、コードは区別して保管してください。</h2>
+<p>トランスクリプトは、レビュー担当者に要求内容とClaudeの報告内容を示します。テストレポートは、実行結果を正確に示します。成果物は、レビュー担当者が使用するコード、ドキュメント、またはその他の出力です。それぞれが異なる疑問に答えるのに役立ちます。</p>
+<p>複数のテストを経た変更については、関連する実行結果をトランスクリプトの横に記録してください。テスト名、実行対象となったリビジョン、最終編集前後の結果を記録してください。後でテストを再実行する場合は、新しい実行としてラベルを付けてください。その結果は、その後の状態を示します。</p>
+<p>完全な実行トレースには、会話外の作業も含め、関連するすべての操作と結果を記録する必要があります。プレーンテキストのエクスポートコマンドは、より限定的な情報しか提供しません。特定のビルドログが必要な場合は、使用したビルドシステムから取得し、元のコンテキストを保持してください。最終的な出力が必要な場合は、<a href="/ja/download-claude-session-files/">Claudeセッションファイル</a>に関する別のガイドを参照してください。</p>
+<h2 id="worked-example-for-a-date-filter-regression">日付フィルタの回帰バグに関する実例</h2>
+<p>レポートツールが、選択した日付範囲の最終日の遅い時間に発注された注文を省略する。最初の会話では、インターフェースが日付をどのようにフォーマットしているかを調査する。2番目のパスでは、データベースクエリが範囲の終了をどのように設定しているかを調査する。どちらも、同じユーザーからのレポートから始まる。</p>
+<p>開発者は、クエリの会話でトランスクリプトビューアを開く。彼女は、「<em>最終日全体を含める</em>」というフレーズ、テスト名<code>includes_last_evening_order</code>、および変更前に失敗したアサーションを特定する。彼女は会話を<code>date-filter-query-01.txt</code>としてエクスポートし、これら3つすべてを検索する。</p>
+<p>リクエストとテスト名がエクスポートされたファイルに表示される。修正内容を説明する返信には、例が合格したと記載されているが、トランスクリプトにはアサーションの出力が含まれていない。開発者は、その改訂版のテストレポートをトランスクリプトと一緒に保存する。彼女は、レポートで正確なテスト名を確認し、無関係なテストスイートの合格結果が欠落した証拠の代わりにならないようにする。</p>
+<p>次に、彼女は以前の会話に戻り、それを<code>date-filter-display-01.txt</code>としてエクスポートします。このファイルには、日付ラベルのみを変更しても、基となる結果が変わらない理由が説明されています。レビュー担当者が、チームがクエリ変更を選択した理由を具体的に質問したため、彼女はこのファイルを保存しています。</p>
+<p>これで、引き継ぎ資料には2つの会話、テストレポート、およびレビュー対象のソースリビジョンを特定する短いメモが含まれています。メモの中で、開発者は却下されたアプローチを含むファイルと、テスト結果の場所を明記しています。レビュー担当者は、両方の会話を最初から最後まで読まなくても、決定内容を把握できます。</p>
+<h2 id="verify-the-transcript-before-sharing-it">トランスクリプトを共有する前に、内容を確認してください。</h2>
+<ul>
+<li>会話の冒頭から、元のリクエストと、その会話で指定された制約を1つ見つけてください。</li>
+<li>主要な修正箇所が、変更後のアプローチの後に表示されていることを確認してください。</li>
+<li>関連する最後のツール結果を見つけ、ツール実行の提案と区別してください。</li>
+<li>ファイルの末尾と、Claude Codeで表示される最終的なやり取りを比較してください。</li>
+<li>個別の会話、要約された箇所、または欠落している結果がないか確認してください。</li>
+<li>付属のレポートを開き、レビュー対象の変更に適用されていることを確認してください。</li>
+<li>共有コピーを読んで、無関係な資料、個人情報、内部プロジェクト参照がないか確認してください。</li>
+</ul>
+<h2 id="faq">Claude Codeの詳細なトランスクリプトに関するFAQ</h2>
+<h3>Claude Codeには詳細なエクスポートフラグがありますか？</h3>
+<p>ドキュメントに記載されている<code>/export</code>構文では、オプションのファイル名を指定できます。トランスクリプトビューアを使用してツールの詳細なアクティビティを確認し、保存されたテキストを必要な詳細情報と照合してください。</p>
+<h3>Ctrl+Oでエクスポートされる内容は変わりますか？</h3>
+<p><strong>Ctrl+O</strong> はトランスクリプトビューアを開閉します。Anthropicでは、これをビューアコントロールとして文書化しています。展開されたツール結果がエクスポートにも含まれると想定する前に、結果ファイルを直接確認してください。</p>
+<h3>圧縮後に会話全体をエクスポートできますか？</h3>
+<p>現在の会話をエクスポートできます。特に、圧縮されたターンが省略されるという警告がインターフェースに表示される場合は、最初のターンを元の文言と照らし合わせて確認してください。文書化された欠落部分がある場合は、以前に保存したコピーを使用して補完してください。</p>
+<h3>2つのエクスポートが同じ開始部分で終了部分が異なるのはなぜですか？</h3>
+<p>それらは、最初の会話を共有する別々のブランチから作成されている可能性があります。最初の異なる要求を探し、必要な決定が含まれている会話を記録してください。</p>
+<h3>トランスクリプトをテスト合格の証明として使用できますか？</h3>
+<p>特定のテスト結果と、それが対象とするリビジョンを確認してください。トランスクリプトにテスト合格の記述のみが含まれている場合は、対応するテストレポートをエクスポートファイルと一緒に保管してください。</p>
+<h3>Claudeの最後の回答の前にファイルが終了してしまった場合はどうすればよいですか？</h3>
+<p>エクスポートする前に、応答が完了していることを確認してください。会話を確認し、最後に表示されたやり取りを比較して、新しいファイル名で試してみてください。古いクライアントでは、長いエクスポートが途中で途切れてしまう問題がありました。</p>
+<h3>欠落しているやり取りをClaudeに再構築してもらうべきでしょうか？</h3>
+<p>要約は、読者が作業内容を理解するのに役立ちます。要約としてラベルを付け、元のトランスクリプトとは別に保管してください。正確な表現が重要な場合は、保存したコピーまたは検証可能な会話の抜粋を使用してください。</p>
+<aside aria-label="関連ガイド" class="next"><p class="kicker">関連ガイド</p><ul><li><a href="/ja/download-claude-artifacts/">Claudeのアーティファクトを個別にダウンロードする方法</a></li><li><a href="/ja/download-claude-session-files/">Claude CoworkとClaude Codeのファイル保存</a></li></ul><a href="/ja/guides/">Pikのガイド一覧 →</a></aside>
+</article></main>
+<section aria-label="インストール" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>次のClaudeの会話もPikで保存しましょう</h2>
+<p>必要な回答を選び、ChromeでPDF、Markdown、JSON、テキスト、CSV、XML、PNGのいずれかの形式で保存できます。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-claude-code-detailed-transcript" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Chromeに追加</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/ja/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Claude.aiのチャットをPDF、Markdown、JSON、プレーンテキスト、CSV、XML、PNGでダウンロードできるChrome拡張機能。</p>
+    </div>
+    <div>
+      <h2>インストール</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome拡張機能</a>
+    </div>
+    <div>
+      <h2>製品</h2>
+      <a href="/ja/features/">機能</a>
+      <a href="/ja/formats/">形式</a>
+      <a href="/ja/bulk/">一括ダウンロード</a>
+      <a href="/ja/how-it-works/">仕組み</a>
+    </div>
+    <div>
+      <h2>ガイド</h2>
+      <a href="/ja/guides/">Pikのガイド一覧</a>
+      <a href="/ja/how-to-download-claude-chat/">Claudeのチャットをダウンロードする方法</a>
+      <a href="/ja/how-to-export-claude-chat/">Claudeのチャットをエクスポートする方法</a>
+      <a href="/ja/export-claude-chat/">Claudeのチャットをエクスポート</a>
+      <a href="/ja/claude-conversation-extractor/">Claudeの会話抽出ツール</a>
+      <a href="/ja/claude-code-export/">Claude Codeのエクスポート</a>
+      <a href="/ja/download-claude-chat-as-pdf/">ClaudeのチャットをPDFで保存</a>
+      <a href="/ja/export-claude-chat-to-pdf/">ClaudeのチャットをPDFにエクスポート</a>
+      <a href="/ja/export-claude-desktop-chat/">Claude Desktopのエクスポート</a>
+      <a href="/ja/claude-export-conversation/">Claudeの会話エクスポート</a>
+      <a href="/ja/how-to-save-claude-conversation/">Claudeの会話を保存する方法</a>
+      <a href="/ja/download-claude-conversation/">Claudeの会話をダウンロード</a>
+    </div>
+    <div>
+      <h2>法的情報</h2>
+      <a href="/ja/about/">運営者情報</a>
+      <a href="/ja/about/#contact">お問い合わせ</a>
+      <a href="/privacy/" hreflang="en">プライバシー （英語）</a>
+      <a href="/terms/" hreflang="en">利用規約 （英語）</a>
+      <a href="/refund/" hreflang="en">返金 （英語）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. All rights reserved.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">プライバシーポリシー （英語）</a>
+      <a href="/terms/" hreflang="en">利用規約 （英語）</a>
+      <a href="/refund/" hreflang="en">返金 （英語）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-code-detailed-transcript/" hreflang="en" lang="en">English</a> <a href="/de/claude-code-protokoll-exportieren/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/transcription-claude-code/" hreflang="fr" lang="fr">Français</a> <a href="/es/transcripcion-claude-code/" hreflang="es" lang="es">Español</a> <a href="/it/trascrizione-claude-code/" hreflang="it" lang="it">Italiano</a> <a href="/pt/transcricao-claude-code/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-code-transcript-exporteren/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-code-sessionslogg/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-code-detaljert-samtalelogg/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/claude-code-detaljeret-samtalelog/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-code-keskustelulokin-vienti/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/claude-code-szczegolowy-zapis-rozmowy/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/claude-code-podrobny-prepis-relace/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/claude-code-podrobny-prepis-relacie/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-code-reszletes-naplo-exportalasa/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/claude-code-export-transcriere-detaliata/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-code-detailed-transcript/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-code-ayrintili-sohbet-dokumu/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-code-detailed-transcript/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-code-detailed-transcript/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-code-detailed-transcript/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-code-detailed-transcript/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-code-detailed-transcript/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Google ドライブへのバックアップは任意です。Pikは独立して開発されたChrome拡張機能です。ClaudeはAnthropic, PBCの商標です。サポート： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

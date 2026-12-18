@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="sk"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ako uložiť chaty z Claude do Obsidianu vo formáte Markdown</title>
+<meta name="description" content="Preneste konverzáciu do Obsidianu, prepojte odpovede s poznámkami a pred hromadným importom skontrolujte tabuľky, kód a obrázky.">
+<link rel="canonical" href="https://chat-downloader.com/sk/claude-do-obsidianu/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-to-obsidian/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-in-obsidian/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/claude-vers-obsidian/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/claude-a-obsidian/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/claude-in-obsidian/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/claude-para-obsidian/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-naar-obsidian/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-till-obsidian/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-til-obsidian/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/claude-til-obsidian/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-obsidianiin/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/claude-do-obsidian/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/claude-do-obsidianu/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/claude-do-obsidianu/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-mentes-obsidian/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/claude-in-obsidian/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-to-obsidian/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbetlerini-obsidiana-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-to-obsidian/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-to-obsidian/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-to-obsidian/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-to-obsidian/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-to-obsidian/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-to-obsidian/">
+  <meta property="og:locale" content="sk_SK">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Ako uložiť chaty z Claude do Obsidianu vo formáte Markdown">
+<meta property="og:description" content="Preneste konverzáciu do Obsidianu, prepojte odpovede s poznámkami a pred hromadným importom skontrolujte tabuľky, kód a obrázky.">
+<meta property="og:url" content="https://chat-downloader.com/sk/claude-do-obsidianu/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/sk/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Exportujte chaty a projekty · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ako uložiť chaty z Claude do Obsidianu vo formáte Markdown">
+<meta name="twitter:description" content="Preneste konverzáciu do Obsidianu, prepojte odpovede s poznámkami a pred hromadným importom skontrolujte tabuľky, kód a obrázky.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/sk/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Exportujte chaty a projekty · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Ako uložiť chaty z Claude do Obsidianu vo formáte Markdown","description":"Preneste konverzáciu do Obsidianu, prepojte odpovede s poznámkami a pred hromadným importom skontrolujte tabuľky, kód a obrázky.","inLanguage":"sk","articleSection":"Formáty a integrácie","mainEntityOfPage":"https://chat-downloader.com/sk/claude-do-obsidianu/","url":"https://chat-downloader.com/sk/claude-do-obsidianu/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/sk/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/sk/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/sk/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Potrebujem doplnok Obsidian?","acceptedAnswer":{"@type":"Answer","text":"Nie. Vloženie súboru Markdown do existujúceho trezoru stačí pre základný pracovný postup."}},{"@type":"Question","name":"Dokáže Pik automaticky zapisovať do môjho trezoru?","acceptedAnswer":{"@type":"Answer","text":"Táto príručka používa sťahovanie súborov a manuálny presun. Nastavenia zálohovania na Disk Google v Piku nevyberajú trezor Obsidian ani neuchovávajú lokálnu poznámku synchronizovanú s chatom."}},{"@type":"Question","name":"Môžem si ponechať iba výzvy?","acceptedAnswer":{"@type":"Answer","text":"Vyberte Human v časti Messages. Poznámka iba s výzvami funguje dobre pre opakovane použiteľný zoznam otázok. Ak neskoršia výzva závisí od skoršej odpovede, uveďte krátke vysvetlenie."}},{"@type":"Question","name":"Bude odkaz na claude.ai fungovať aj pre ostatných čitateľov trezoru?","acceptedAnswer":{"@type":"Answer","text":"Odkaz späť na vašu konverzáciu môže vyžadovať prístup k účtu. Pred odovzdaním poznámky skontrolujte, čo si niekto môže prečítať zo samotného Markdownu."}},{"@type":"Question","name":"Môžem si poznámky ponechať súkromné?","acceptedAnswer":{"@type":"Answer","text":"Skontrolujte, kde sa nachádza váš trezor a ktoré synchronizačné alebo zdieľacie služby používajú tento priečinok. Poznámka, ktorú presuniete do zdieľaného trezoru, môže byť dostupná aj iným ľuďom s prístupom."}},{"@type":"Question","name":"Čo ak potrebujem aj tlačiteľný záznam?","acceptedAnswer":{"@type":"Answer","text":"Ponechajte si Zdrojový kód Markdown na úpravy a pre recenzovanú verziu uložte samostatný PDF súbor. Dajte im rovnaký základný názov súboru, aby sa dvojica ľahko našla."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Domov","item":"https://chat-downloader.com/sk/"},{"@type":"ListItem","position":2,"name":"Návody","item":"https://chat-downloader.com/sk/navody/"},{"@type":"ListItem","position":3,"name":"Ako uložiť chaty z Claude do Obsidianu vo formáte Markdown","item":"https://chat-downloader.com/sk/claude-do-obsidianu/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Preskočiť na obsah</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/sk/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/sk/ako-stiahnut-chat-claude/">Stiahnutie</a><a href="/sk/ako-exportovat-chat-claude/">Export</a><a href="/sk/export-vsetkych-chatov-claude/">Všetky chaty</a><a href="/sk/formaty/">Formáty</a><a href="/sk/navody/">Návody</a><a href="/sk/#faq">Otázky</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=sk-claude-to-obsidian" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Pridať do Chromu</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=sk-claude-to-obsidian" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Pridať do Chromu</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Jazyk: Slovenčina"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Slovenčina</span><span class="lang-code" aria-hidden="true">sk</span></summary><ul><li><a href="/claude-to-obsidian/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-in-obsidian/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/claude-vers-obsidian/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/claude-a-obsidian/" hreflang="es" lang="es">Español</a></li><li><a href="/it/claude-in-obsidian/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/claude-para-obsidian/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-naar-obsidian/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-till-obsidian/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/claude-til-obsidian/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/claude-til-obsidian/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-obsidianiin/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/claude-do-obsidian/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/claude-do-obsidianu/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/claude-do-obsidianu/" hreflang="sk" lang="sk" aria-current="true">Slovenčina</a></li><li><a href="/hu/claude-mentes-obsidian/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/claude-in-obsidian/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-to-obsidian/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbetlerini-obsidiana-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/claude-to-obsidian/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-to-obsidian/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-to-obsidian/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-to-obsidian/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-to-obsidian/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Navigačná cesta" class="crumbs"><a href="/sk/">Domov</a> / <a href="/sk/navody/">Návody</a> / Ako uložiť chaty z Claude do Obsidianu vo formáte Markdown</nav><main id="main"><article class="band prose">
+<p class="article-meta">Aktualizované <time datetime="2026-12-18">december 2026</time> · Formáty a integrácie · Čas čítania 10 min</p>
+<h1 class="page-h1">Ako uložiť chaty z Claude do Obsidianu vo formáte Markdown</h1>
+<p class="lead">Vyberte <strong>Markdown</strong> v Pik, stiahnite si chat Claude a potom presuňte výsledný súbor <code>.md</code> do vášho úložiska Obsidian. Otvorte ho v Obsidiane a skontrolujte nadpisy a bloky kódu. Pre výskum, ku ktorému sa plánujete vrátiť, si uschovajte celý prepis spolu s krátkou poznámkou, ktorá naň odkazuje.</p>
+<aside aria-label="Pik 1.24.1 pre Chrome v počítači" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 pre Chrome v počítači</strong><span>Používate Download Claude conversations 1.16.2? Niektoré funkcie v tomto návode vyžadujú novšiu verziu. Verziu si v Chrome overíte v ponuke Rozšírenia → Spravovať rozšírenia.</span></div></aside>
+<nav aria-label="Na tejto stránke" class="toc"><p>Na tejto stránke</p><ol><li><a href="#where-does-the-markdown-file-go-in-obsidian">Kam sa súbor Markdown v Obsidiane umiestni?</a></li><li><a href="#how-to-export-a-conversation-for-an-obsidian-vault">Ako exportovať konverzáciu pre trezor Obsidian</a></li><li><a href="#how-to-link-a-useful-answer-to-a-research-note">Ako prepojiť užitočnú odpoveď s výskumnou poznámkou</a></li><li><a href="#what-happens-to-code-tables-and-pictures">Čo sa stane s kódom, tabuľkami a obrázkami?</a></li><li><a href="#how-to-add-several-chats-without-duplicating-notes">Ako pridať niekoľko chatov bez duplikovania poznámok</a></li><li><a href="#how-to-track-a-claim-from-a-chat-to-a-source">Ako sledovať nárok z chatu k zdroju</a></li><li><a href="#how-to-find-an-answer-when-you-forget-the-title">Ako nájsť odpoveď, keď zabudnete názov</a></li><li><a href="#build-a-starting-note-for-the-next-research-day">Vytvorte si úvodnú poznámku na nasledujúci deň výskumu</a></li><li><a href="#what-to-do-when-a-later-chat-changes-the-answer">Čo robiť, keď neskorší chat zmení odpoveď</a></li><li><a href="#faq">Často kladené otázky o Claudovi a Obsidiane</a></li></ol></nav>
+<h2 id="where-does-the-markdown-file-go-in-obsidian">Kam sa súbor Markdown v Obsidiane umiestni?</h2>
+<p>Úložisko Obsidian je priečinok obsahujúci poznámky. Ak už používate Obsidian, nájdite úložisko, kam projekt patrí, a vytvorte v ňom priečinok doručenej pošty. Stiahnutý súbor Markdown tam môžete presunúť pomocou správcu súborov. Obsidian <a href="https://obsidian.md/help/data-storage">zisťuje zmeny súborov v úložisku</a>.</p>
+<p>Predpokladajme, že skúmate históriu miestneho divadla. Dlhý rozhovor môže obsahovať užitočné indície, otázky z rozhovoru, dohady a niekoľko opráv. Jedna súhrnná poznámka sťažuje ich rozlíšenie. Začnite s jednoduchou štruktúrou priečinkov, ktorá oddeľuje konverzáciu od vašich záverov.</p>
+<pre dir="ltr"><code class="language-text">Theater research/
+  Sources/
+    Claude/
+      2026-04-14 — Opening night research.md
+  Notes/
+    Opening night — questions for the archive.md
+  Evidence/
+    Opening night — newspaper clipping.pdf
+</code></pre>
+<p>Tu je <strong>Divadelný výskum</strong> existujúci trezor. Ostatné priečinky sú bežné podpriečinky. Môžete začať s jedným súborom v <strong lang="en">Sources</strong> a priečinky pridať neskôr.</p>
+<h2 id="how-to-export-a-conversation-for-an-obsidian-vault">Ako exportovať konverzáciu pre trezor Obsidian</h2>
+<ol>
+<li>Otvorte zdrojovú konverzáciu na claude.ai v prehliadači Chrome a skontrolujte viditeľnú odpoveď. Ak ste vyskúšali viacero odpovedí, ponechajte si verziu, ktorá patrí k vašim poznámkam.</li>
+<li>Otvorte Pik, vyberte <strong lang="en">This chat</strong> a nastavte <strong lang="en">Format</strong> na <strong>Markdown</strong>.</li>
+<li>Vyberte <strong lang="en">All</strong> pod <strong lang="en">Messages</strong>, keď otázky vysvetľujú odpovede. Vyberte jednotlivé kroky pre kratší úryvok. <a href="/sk/export-vybranych-sprav-claude/">Sprievodca výberom správ</a> ukazuje, ako skontrolovať rozsah.</li>
+<li>Rozhodnite sa, či chcete zahrnúť ďalší materiál. Ak konverzácia obsahuje vyhľadávanie na webe, možno budete chcieť <strong lang="en">Include web search sources</strong> v Nastaveniach. Pred citovaním týchto odkazov si ich sami skontrolujte.</li>
+<li>Kliknite na <strong lang="en">Download</strong>, vyhľadajte súbor <code>.md</code> a presuňte ho do vybraného priečinka vo vašom trezore.</li>
+<li>Otvorte poznámku v Obsidiane. Vyhľadajte jej názov, otázku, ktorú poznáte, a konečnú odpoveď. Prepínajte medzi editorom a zobrazením na čítanie, aby ste si prezreli všetky tabuľky alebo chránený kód.</li>
+</ol>
+<p>Priame stiahnutie v Markdowne má názov konverzácie a nadpisy rečníkov. To uľahčuje navigáciu, ale názov môže tiež odhaliť informácie o zvyšku diskusie. Pred zdieľaním úryvku si prečítajte úvodné riadky.</p>
+<h2 id="how-to-link-a-useful-answer-to-a-research-note">Ako prepojiť užitočnú odpoveď s výskumnou poznámkou</h2>
+<p>Prepis má zvyčajne niekoľko nadpisov s názvom <strong>Claude</strong>. Odkaz na nejednoznačný nadpis je zlý spôsob, ako identifikovať jednu odpoveď, ktorú potrebujete. Dajte svojej vlastnej výskumnej poznámke konkrétny názov. Prepojte so zdrojovým súborom a potom nahrajte krátku frázu, ktorú v ňom môžete vyhľadať.</p>
+<p>Pre divadelný projekt môže pracovná poznámka vyzerať takto.</p>
+<pre dir="ltr"><code class="language-markdown"># Opening night — questions for the archive
+
+Working hypothesis
+The preview and the public opening may have been on different dates.
+
+Conversation
+[[2026-04-14 — Opening night research]]
+
+Find the passage
+Search for “two dates on the playbill”.
+
+Check next
+- Compare the box-office notice with the review date.
+- Ask whether the invitation was for a private performance.
+</code></pre>
+<p>Obsidian podporuje <a href="https://obsidian.md/help/links">interné odkazy vo formáte Wikilink aj Markdown</a>. Používanie výberu poznámok znižuje pravdepodobnosť prepojenia na súbor s podobným názvom. Ak váš trezor obsahuje dve poznámky s názvom „Výskum otváracej noci“, vyberte tú v zamýšľanom priečinku.</p>
+<p>Môžete tiež umiestniť nový popisný nadpis nad pasáž v <strong>pracovnej kópii</strong> prepisu a prepojiť ho s týmto nadpisom. Ak potrebujete ukázať, čo bolo skutočne povedané, ponechajte nedotknutý zdroj. Nový nadpis je váš popis výmeny.</p>
+<h2 id="what-happens-to-code-tables-and-pictures">Čo sa stane s kódom, tabuľkami a obrázkami?</h2>
+<p>Prehliadač Markdown interpretuje známe znaky ako formátovanie. Toto je užitočné pre zoznamy a zdrojový kód, ale odpoveď týkajúca sa syntaxe Markdown môže obsahovať doslovné nadpisy, ploty alebo odkazy. Pred importovaním veľkej kolekcie porovnajte jednu zložitú odpoveď s originálom.</p>
+<table>
+<thead>
+<tr>
+<th>Čo si všimnete</th>
+<th>Čo skontrolovať</th>
+<th>Praktická oprava</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zvyšok poznámky sa zobrazuje ako kód</td>
+<td>Koniec spätných čiarok posledného úryvku</td>
+<td>Opravte plot vo vašej pracovnej kópii.</td>
+</tr>
+<tr>
+<td>Tabuľka má stĺpec navyše</td>
+<td>Znak zvislej čiary vo vnútri bunky</td>
+<td>Porovnajte surový riadok so zdrojom a uvoľnite doslovnú zvislú čiaru.</td>
+</tr>
+<tr>
+<td>Chýba obrázok</td>
+<td>Či súbor obsahuje odkaz, vloženú hodnotu alebo len popis</td>
+<td>Uložte dostupný originál samostatne a priložte ho k poznámke.</td>
+</tr>
+<tr>
+<td>Názov vyzerá nesúvisiaci</td>
+<td>Ktorú odpoveď alebo vetvu ste exportovali</td>
+<td>Znova otvorte pôvodné vlákno a porovnajte jednu presnú vetu.</td>
+</tr>
+</tbody>
+</table>
+<p>Pik ponúka <strong lang="en">Embed images in Markdown</strong> v Nastaveniach. Pokúša sa zahrnúť dostupné obrázky ako adresy URL údajov. Dlhá kódovaná hodnota môže poznámku urobiť nepraktickou a vykresľovanie závisí od prehliadača. Pred rozhodnutím, či túto možnosť použijete v celom trezore, otestujte jeden obrázok.</p>
+<h2 id="how-to-add-several-chats-without-duplicating-notes">Ako pridať niekoľko chatov bez duplikovania poznámok</h2>
+<p>Pre výskumnú kolekciu vyberte malú skupinu v knižnici a exportujte ju ako ZIP súbor Markdown. Najprv extrahujte tento ZIP súbor <strong>mimo</strong> trezoru. Skontrolujte názvy súborov a odstráňte položky, ktoré sa už v trezore nachádzajú. Do doručenej pošty presuňte iba súbory, ktoré chcete ponechať.</p>
+<p>Zvážte, čo by sa malo stať, keď sa konverzácia zmení. Ak pravidelne anotujete samotný prepis, jeho nahradenie by mohlo vašu prácu zničiť. Samostatná prepojená výskumná poznámka vám umožňuje ponechať si tieto anotácie pri aktualizácii zdroja. Ak je dôležitá staršia verzia, datujte oba súbory a uveďte, ktorú verziu používa pracovná poznámka.</p>
+<p>Pre budúce sťahovania <a href="/sk/export-novych-chatov-claude/">sprievodca novými a aktualizovanými chatmi</a> pokrýva históriu exportu Piku. Táto história nedokáže určiť, či ste neskôr súbor v Obsidiane presunuli, premenovali alebo upravili. Váš trezor zostáva miestom na overenie toho, čo máte.</p>
+<h2 id="how-to-track-a-claim-from-a-chat-to-a-source">Ako sledovať nárok z chatu k zdroju</h2>
+<p>Predstavte si, že ste sa vrátili z archívu so skenom výstrižku z novín. V rozhovore sa naznačilo, že divadlo pred verejným otvorením usporiadalo súkromnú predpremiéru. Váš sken obsahuje reklamu na pokladňu a recenziu. Koľko z príbehu teraz môžete vložiť do článku?</p>
+<p>Začnite poznámku v časti <strong>Poznámky</strong> s názvom <code>Opening night — evidence.md</code>. Otázku, na ktorú potrebujete odpovedať, uveďte na začiatok. Každému dôkazu dajte vlastný nadpis, aby ste naň mohli odkazovať z vášho konceptu. Tu je rozpracovaný príklad s použitím imaginárneho divadla a trojstranového skenu.</p>
+<pre dir="ltr"><code class="language-markdown"># Opening night — evidence
+
+Did the public opening follow a private preview?
+
+## How the question came up
+
+[[2026-04-14 — Opening night research]]
+Find “two dates on the playbill” in the conversation.
+
+## Box-office notice
+
+Page 2 advertises tickets for Friday, May 8.
+The notice establishes the advertised date.
+
+![[Opening night — newspaper clipping.pdf#page=2]]
+
+## Review
+
+Page 3 describes Friday’s performance.
+The reviewer mentions an earlier gathering for invited guests.
+
+## Still to check
+
+- [ ] Ask the archive for the guest invitation.
+- [ ] Check whether the invitation mentions a performance.
+- [ ] Look for a dated program from the earlier gathering.
+</code></pre>
+<p>Vo svojej vlastnej poznámke nahraďte pozorovania tým, čo skutočne môžete prečítať zo skenu. Pridajte názov publikácie, dátum vydania, číslo tlačenej strany a odkaz na archív, kým ich máte pred sebou. Druhá strana vášho PDF súboru môže byť strana 17 novín. Zachovanie oboch čísel pomôže čitateľovi, ktorý má prístup k inému skenu.</p>
+<p>Riadok začínajúci znakom <code>!</code> zobrazuje PDF súbor na zadanej strane. Najprv vložte PDF súbor do priečinka <strong>Dôkazy</strong> a skontrolujte názov súboru. <a href="https://obsidian.md/help/embeds">Sprievodca vkladaním súborov</a> od Obsidianu ukazuje, ako funguje číslovanie strán. Ak máte výstrižok na jednu stranu, odstráňte z príkladu znak <code>#page=2</code>.</p>
+<p>Teraz otvorte koncept článku. Na presnú časť poznámky k dôkazom môžete ukázať pomocou odkazu v nadpise.</p>
+<pre dir="ltr"><code class="language-markdown">The theater advertised tickets for Friday, May 8.
+[[Opening night — evidence#Box-office notice]]
+
+An earlier gathering appears in the review.
+[[Opening night — evidence#Review]]
+</code></pre>
+<p>V tomto bode by nazvanie skoršej udalosti súkromným predstavením presiahlo rámec dôkazov. Toto tvrdenie nechajte v zozname otázok. Ak archivár neskôr nájde pozvánku na recepciu, budete presne vedieť, ktorá veta si vyžaduje pozornosť a prečo prvá myšlienka znela vierohodne.</p>
+<h2 id="how-to-find-an-answer-when-you-forget-the-title">Ako nájsť odpoveď, keď zabudnete názov</h2>
+<p>O niekoľko mesiacov neskôr si možno spomeniete na frázu o divadelnom pláne a nebudete mať tušenie, z ktorej konverzácie pochádza. Otvorte vyhľadávanie v ľavom bočnom paneli Obsidianu. Vyskúšajte každé z nasledujúcich vyhľadávaní samostatne a nahraďte názvy priečinkov, ak váš trezor používa inú štruktúru.</p>
+<pre dir="ltr"><code class="language-text">path:"Sources/Claude" "two dates on the playbill"
+</code></pre>
+<p>Citáty hľadajú presnú frázu. Obmedzenie vyhľadávania na priečinok s prepismi zabráni tomu, aby sa vaše pracovné poznámky zobrazili vo výsledkoch. To je dôležité, keď ste zaujímavú pasáž skopírovali do niekoľkých konceptov.</p>
+<p>Ak vám presné znenie uniká, hľadajte dve slová v tej istej sekcii.</p>
+<pre dir="ltr"><code class="language-text">path:"Sources/Claude" section:(invitation preview)
+</code></pre>
+<p>Otvorte výsledok a prečítajte si výzvu nad ním. Zhoda v odpovedi na žiadosť o možné vysvetlenia má inú váhu ako zhoda v prepise dokumentu. Ak sa výrazy vyskytujú na opačných stranách nadpisu rečníka, rozšírte vyhľadávanie na <code>path:"Sources/Claude" invitation preview</code>, aby ste kdekoľvek našli poznámky obsahujúce obe slová.</p>
+<p>Pred ďalšou návštevou archívu nájdite nedokončené položky, ktoré ste si zapísali.</p>
+<pre dir="ltr"><code class="language-text">path:"Notes" task-todo:invitation
+</code></pre>
+<p>Toto vyhľadávanie nájde neskontrolované úlohy, ktoré spomínajú pozvánku. Keď si dokument pozriete, zaznamenajte si, čo ste sa dozvedeli, do poznámky s dôkazmi a úlohu odškrtnite. Skúste vyhľadávanie znova. Dokončená položka by mala z výsledkov vypadnúť. Obsidian <a href="https://obsidian.md/help/plugins/search">Referenčný odkaz na vyhľadávanie</a> zahŕňa presné frázy, cesty k priečinkom, sekcie a vyhľadávanie úloh.</p>
+<h2 id="build-a-starting-note-for-the-next-research-day">Vytvorte si úvodnú poznámku na nasledujúci deň výskumu</h2>
+<p>Keď máte niekoľko konverzácií o jednom príbehu, vytvorte si poznámku s názvom <code>Theater research — start here.md</code>. Premýšľajte o tom, čo budete chcieť vedieť, keď si sadnete budúci týždeň. Ktorá otázka je stále otvorená? Kde ste nechali najužitočnejší zdroj? Čo by ste mohli urobiť v nasledujúcich pätnástich minútach?</p>
+<p>Tu je úvodná poznámka, ktorú si môžete skopírovať a upraviť.</p>
+<pre dir="ltr"><code class="language-markdown"># Theater research — start here
+
+## Current question
+
+Was the invitation for a reception or a performance?
+
+## Open these first
+
+- [[Opening night — evidence#Review]]
+- [[Opening night — questions for the archive]]
+
+## Conversations worth revisiting
+
+- [[2026-04-14 — Opening night research]] — two possible dates
+
+## Next visit
+
+- [ ] Bring the clipping reference and a copy of the playbill.
+- [ ] Ask for the invitation file under the theater’s former name.
+
+## Where I stopped
+
+I checked the advertisement and the review.
+The Friday performance is ready to describe in the draft.
+I still need the invitation before describing the earlier event.
+</code></pre>
+<p>Posledný odsek nechajte dostatočne krátky na to, aby ste si ho mohli prečítať pred otvorením jedného prepisu. Keď nová konverzácia zmení váš ďalší krok, pridajte jej odkaz s niekoľkými slovami o tom, čo sa zmenilo. Zvyšok archívu môžete nechať v <strong lang="en">Sources</strong>, kým ho nebudete potrebovať.</p>
+<h2 id="what-to-do-when-a-later-chat-changes-the-answer">Čo robiť, keď neskorší chat zmení odpoveď</h2>
+<p>Predpokladajme, že sa objaví pozvánka. Vrátite sa do toho istého vlákna o Claudovi a spýtate sa, ako upraviť odsek. Tentoraz chcete zachovať pôvodný návrh aj opravu. Uložte aktualizovanú konverzáciu pod druhým datovaným menom a pridajte tento záznam do svojej pracovnej poznámky.</p>
+<pre dir="ltr"><code class="language-markdown">## Revision after the archive visit
+
+Earlier suggestion — [[2026-04-14 — Opening night research]]
+Follow-up — [[2026-04-21 — Opening night research]]
+Source — [[Guest invitation.pdf]]
+
+The invitation describes a reception. I removed the reference
+to a private performance from the opening paragraph.
+</code></pre>
+<p>Používajte dátumy konzistentne. V tomto príklade identifikujú dni, kedy ste si uložili obe kópie. Dátum udalosti patrí do dôkazovej poznámky. Ak prepis obsahuje samostatný dátum konverzácie, ponechajte si ho s pôvodným názvom a ďalšími podrobnosťami.</p>
+<p>Otvorte každý odkaz z pracovnej poznámky a skontrolujte poslednú výmenu. Prvý súbor by mal končiť pred príchodom pozvánky. Druhý by mal obsahovať opravu. Ak ste omylom dvakrát odkazovali na tú istú kópiu, oprava odkazov teraz ušetrí neskoršie mätúce porovnávanie.</p>
+<h2 id="faq">Často kladené otázky o Claudovi a Obsidiane</h2>
+<h3>Potrebujem doplnok Obsidian?</h3>
+<p>Nie. Vloženie súboru Markdown do existujúceho trezoru stačí pre základný pracovný postup.</p>
+<h3>Dokáže Pik automaticky zapisovať do môjho trezoru?</h3>
+<p>Táto príručka používa sťahovanie súborov a manuálny presun. Nastavenia zálohovania na Disk Google v Piku nevyberajú trezor Obsidian ani neuchovávajú lokálnu poznámku synchronizovanú s chatom.</p>
+<h3>Môžem si ponechať iba výzvy?</h3>
+<p>Vyberte <strong lang="en">Human</strong> v časti <strong lang="en">Messages</strong>. Poznámka iba s výzvami funguje dobre pre opakovane použiteľný zoznam otázok. Ak neskoršia výzva závisí od skoršej odpovede, uveďte krátke vysvetlenie.</p>
+<h3>Bude odkaz na claude.ai fungovať aj pre ostatných čitateľov trezoru?</h3>
+<p>Odkaz späť na vašu konverzáciu môže vyžadovať prístup k účtu. Pred odovzdaním poznámky skontrolujte, čo si niekto môže prečítať zo samotného Markdownu.</p>
+<h3>Môžem si poznámky ponechať súkromné?</h3>
+<p>Skontrolujte, kde sa nachádza váš trezor a ktoré synchronizačné alebo zdieľacie služby používajú tento priečinok. Poznámka, ktorú presuniete do zdieľaného trezoru, môže byť dostupná aj iným ľuďom s prístupom.</p>
+<h3>Čo ak potrebujem aj tlačiteľný záznam?</h3>
+<p>Ponechajte si <a href="/sk/formaty/markdown/">Zdrojový kód Markdown</a> na úpravy a pre recenzovanú verziu uložte samostatný PDF súbor. Dajte im rovnaký základný názov súboru, aby sa dvojica ľahko našla.</p>
+<aside aria-label="Súvisiace návody" class="next"><p class="kicker">Súvisiace návody</p><ul><li><a href="/sk/claude-do-notion/">Export konverzácií z Claude na stránky a do databáz Notion</a></li><li><a href="/sk/formaty/csv/">Export chatov z Claude do CSV pre Excel a Tabuľky Google</a></li></ul><a href="/sk/navody/">Všetky návody na používanie rozšírenia Pik →</a></aside>
+</article></main>
+<section aria-label="Inštalácia" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Uložte si ďalšiu konverzáciu s Claude pomocou rozšírenia Pik</h2>
+<p>Vyberte potrebné odpovede a uložte ich v Chrome ako PDF, Markdown, JSON, text, CSV, XML alebo PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=sk-claude-to-obsidian" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Pridať do Chromu</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/sk/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Rozšírenie pre Chrome na stiahnutie chatov z Claude.ai ako PDF, Markdown, JSON, obyčajný text, CSV, XML alebo PNG.</p>
+    </div>
+    <div>
+      <h2>Inštalácia</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=sk-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Rozšírenie pre Chrome</a>
+    </div>
+    <div>
+      <h2>Produkt</h2>
+      <a href="/sk/funkcie/">Funkcie</a>
+      <a href="/sk/formaty/">Formáty</a>
+      <a href="/sk/export-vsetkych-chatov-claude/">Export všetkých chatov</a>
+      <a href="/sk/ako-to-funguje/">Ako to funguje</a>
+    </div>
+    <div>
+      <h2>Návody</h2>
+      <a href="/sk/navody/">Všetky návody na používanie rozšírenia Pik</a>
+      <a href="/sk/ako-stiahnut-chat-claude/">Ako stiahnuť chat Claude</a>
+      <a href="/sk/ako-exportovat-chat-claude/">Ako exportovať chat Claude</a>
+      <a href="/sk/export-chatu-claude/">Export chatu Claude</a>
+      <a href="/sk/extraktor-konverzacii-claude/">Extraktor konverzácií Claude</a>
+      <a href="/sk/export-konverzacie-claude-code/">Export z Claude Code</a>
+      <a href="/sk/chat-claude-do-pdf/">Chat Claude do PDF</a>
+      <a href="/sk/export-chatu-claude-do-pdf/">Export chatu Claude do PDF</a>
+      <a href="/sk/export-chatu-claude-desktop/">Export chatu z Claude Desktop</a>
+      <a href="/sk/export-konverzacie-claude/">Export konverzácie Claude</a>
+      <a href="/sk/ako-ulozit-konverzaciu-claude/">Ako uložiť konverzáciu Claude</a>
+      <a href="/sk/stiahnut-konverzaciu-claude/">Stiahnuť konverzáciu Claude</a>
+    </div>
+    <div>
+      <h2>Právne informácie</h2>
+      <a href="/sk/o-nas/">O nás</a>
+      <a href="/sk/o-nas/#contact">Kontakt</a>
+      <a href="/privacy/" hreflang="en">Súkromie (po anglicky)</a>
+      <a href="/terms/" hreflang="en">Podmienky (po anglicky)</a>
+      <a href="/refund/" hreflang="en">Vrátenie peňazí (po anglicky)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Všetky práva vyhradené.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Zásady ochrany osobných údajov (po anglicky)</a>
+      <a href="/terms/" hreflang="en">Podmienky používania (po anglicky)</a>
+      <a href="/refund/" hreflang="en">Vrátenie peňazí (po anglicky)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-to-obsidian/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-in-obsidian/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/claude-vers-obsidian/" hreflang="fr" lang="fr">Français</a> <a href="/es/claude-a-obsidian/" hreflang="es" lang="es">Español</a> <a href="/it/claude-in-obsidian/" hreflang="it" lang="it">Italiano</a> <a href="/pt/claude-para-obsidian/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-naar-obsidian/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-till-obsidian/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-til-obsidian/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/claude-til-obsidian/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-obsidianiin/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/claude-do-obsidian/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/claude-do-obsidianu/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/claude-do-obsidianu/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-mentes-obsidian/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/claude-in-obsidian/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-to-obsidian/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbetlerini-obsidiana-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-to-obsidian/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-to-obsidian/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-to-obsidian/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-to-obsidian/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-to-obsidian/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Zálohovanie na Disk Google je voliteľné. Pik je nezávislé rozšírenie pre Chrome. Claude je ochranná známka spoločnosti Anthropic, PBC. Podpora: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

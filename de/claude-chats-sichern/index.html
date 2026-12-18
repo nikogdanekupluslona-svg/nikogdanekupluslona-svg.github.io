@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude-Chats sichern und das Archiv prüfen</title>
+<meta name="description" content="Vergleichen Sie ZIP, Kontoexport und manuelles Backup auf Google Drive und prüfen Sie, ob Nachrichten, Dateien und Links vollständig sind.">
+<link rel="canonical" href="https://chat-downloader.com/de/claude-chats-sichern/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/backup-claude-chats/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-sichern/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/sauvegarder-chats-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/copia-seguridad-chats-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/backup-chat-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/backup-conversas-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/back-up-claude-chats/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/sakerhetskopiera-claude-chattar/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/sikkerhetskopiere-claude-samtaler/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/backup-af-claude-chats/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-keskustelujen-varmuuskopiointi/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/kopia-zapasowa-rozmow-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/zaloha-konverzaci-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/zaloha-konverzacii-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-beszelgetesek-biztonsagi-mentese/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/copie-de-siguranta-conversatii-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/backup-claude-chats/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbet-yedekleme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/backup-claude-chats/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/backup-claude-chats/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/backup-claude-chats/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/backup-claude-chats/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/backup-claude-chats/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/backup-claude-chats/">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claude-Chats sichern und das Archiv prüfen">
+<meta property="og:description" content="Vergleichen Sie ZIP, Kontoexport und manuelles Backup auf Google Drive und prüfen Sie, ob Nachrichten, Dateien und Links vollständig sind.">
+<meta property="og:url" content="https://chat-downloader.com/de/claude-chats-sichern/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/de/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Chats &amp; Projekte exportieren · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude-Chats sichern und das Archiv prüfen">
+<meta name="twitter:description" content="Vergleichen Sie ZIP, Kontoexport und manuelles Backup auf Google Drive und prüfen Sie, ob Nachrichten, Dateien und Links vollständig sind.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/de/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Chats &amp; Projekte exportieren · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude-Chats sichern und das Archiv prüfen","description":"Vergleichen Sie ZIP, Kontoexport und manuelles Backup auf Google Drive und prüfen Sie, ob Nachrichten, Dateien und Links vollständig sind.","inLanguage":"de","articleSection":"Projekte und Backups","mainEntityOfPage":"https://chat-downloader.com/de/claude-chats-sichern/","url":"https://chat-downloader.com/de/claude-chats-sichern/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/de/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/de/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/de/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kann ich meine Claude-Chats auch ohne Erweiterung sichern?","acceptedAnswer":{"@type":"Answer","text":"Ja. Nutzen Sie Claudes Kontodatenexport im Web oder auf dem Desktop. Laden Sie alle verfügbaren Teile aus der E-Mail herunter und speichern Sie wichtige Original-Uploads und Artefakte separat."}},{"@type":"Question","name":"Kann ich eine tägliche Sicherung aller Claude-Chats planen?","acceptedAnswer":{"@type":"Answer","text":"Pik plant Projektanweisungen und Dateien. Um Chatprotokolle in Drive zu aktualisieren, wählen Sie Vollständiges Backup mit Chats manuell. Überprüfen Sie nach jedem Durchlauf eine kürzlich durchgeführte Konversation."}},{"@type":"Question","name":"Warum wurde „Alle exportieren“ in „Ausgewählte exportieren“ geändert?","acceptedAnswer":{"@type":"Answer","text":"Mindestens eine Zeile ist ausgewählt. Löschen Sie die Auswahl, einschließlich aller ausgeblendeten Zeilen, und entfernen Sie anschließend die Such- und Ordnerfilter, wenn Sie alle verfügbaren Konversationen exportieren möchten."}},{"@type":"Question","name":"Kann ich nur Chats speichern, die sich seit meinem letzten ZIP-Archiv geändert haben?","acceptedAnswer":{"@type":"Answer","text":"Wählen Sie Neu / aktualisiert in der Bibliothek und überprüfen Sie die Liste vor dem Export. Bewahren Sie auch das vorherige ZIP-Archiv auf. Der neue Download umfasst die Konversationen in diesem Batch, und vorherige Exportmarkierungen können andere Exportarten widerspiegeln."}},{"@type":"Question","name":"Wird beim Löschen eines Chats in Claude auch die Kopie in Google Drive entfernt?","acceptedAnswer":{"@type":"Answer","text":"Pik speichert zuvor gesicherte Dateien, wenn ein Chat aus Claudes Liste verschwindet. Überprüfen Sie den aktuellen Inhalt in Google Drive, bevor Sie sich darauf verlassen. Eine vorhandene Kopie kann vor den letzten Bearbeitungen erstellt worden sein."}},{"@type":"Question","name":"Warum finde ich nach dem Exportieren einer Konversation keine ZIP-Datei?","acceptedAnswer":{"@type":"Answer","text":"Eine einzelne Konversation kann direkt im gewählten Format heruntergeladen werden. Suchen Sie nach einer einzelnen Datei. Wenn Sie in der Bibliothek Kopieren statt herunterladen für den Export einzelner Texte aktiviert haben, überprüfen Sie die Zwischenablage oder verwenden Sie Dieser Chat → Herunterladen, um eine Datei zu speichern."}},{"@type":"Question","name":"Kann eine Sicherung eine gelöschte Konversation in Claude wiederherstellen?","acceptedAnswer":{"@type":"Answer","text":"Sie können ein zuvor gespeichertes Protokoll lesen und dessen Inhalt in einer neuen Konversation verwenden. Das Archiv stellt den gelöschten Verlauf nicht in Claudes Seitenleiste wieder her. Wenn die Sicherung vor dem letzten Austausch erstellt wurde, fehlt dieser Austausch ebenfalls."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://chat-downloader.com/de/"},{"@type":"ListItem","position":2,"name":"Anleitungen","item":"https://chat-downloader.com/de/anleitungen/"},{"@type":"ListItem","position":3,"name":"Claude-Chats sichern und das Archiv prüfen","item":"https://chat-downloader.com/de/claude-chats-sichern/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/de/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/de/claude-chat-herunterladen/">Herunterladen</a><a href="/de/anleitung-claude-chat-exportieren/">Exportieren</a><a href="/de/alle-claude-chats-exportieren/">Alle Chats</a><a href="/de/formate/">Formate</a><a href="/de/anleitungen/">Anleitungen</a><a href="/de/#faq">FAQ</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=de-backup-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Zu Chrome hinzufügen</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=de-backup-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Zu Chrome hinzufügen</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Sprache: Deutsch"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Deutsch</span><span class="lang-code" aria-hidden="true">de</span></summary><ul><li><a href="/backup-claude-chats/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-sichern/" hreflang="de" lang="de" aria-current="true">Deutsch</a></li><li><a href="/fr/sauvegarder-chats-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/copia-seguridad-chats-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/backup-chat-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/backup-conversas-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/back-up-claude-chats/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/sakerhetskopiera-claude-chattar/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/sikkerhetskopiere-claude-samtaler/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/backup-af-claude-chats/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-keskustelujen-varmuuskopiointi/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/kopia-zapasowa-rozmow-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/zaloha-konverzaci-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/zaloha-konverzacii-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-beszelgetesek-biztonsagi-mentese/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/copie-de-siguranta-conversatii-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/backup-claude-chats/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbet-yedekleme/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/backup-claude-chats/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/backup-claude-chats/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/backup-claude-chats/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/backup-claude-chats/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/backup-claude-chats/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Navigationspfad" class="crumbs"><a href="/de/">Startseite</a> / <a href="/de/anleitungen/">Anleitungen</a> / Claude-Chats sichern und das Archiv prüfen</nav><main id="main"><article class="band prose">
+<p class="article-meta">Aktualisiert <time datetime="2026-12-18">Dezember 2026</time> · Projekte und Backups · 9 Min. Lesezeit</p>
+<h1 class="page-h1">Claude-Chats sichern und das Archiv prüfen</h1>
+<p class="lead">Um Ihre Claude-Chats zu sichern, fordern Sie Ihre Kontodaten unter <strong>Settings → Privacy → Export data</strong> an, laden Sie die Konversationen als lokale ZIP-Datei aus der Pik-Bibliothek herunter oder führen Sie <strong>Vollständiges Backup mit Chats</strong> im Google Drive-Panel von Pik aus. Jede Methode erzeugt ein anderes Archiv. Alle drei erfordern einen manuellen Schritt, um Ihre Chats zu erfassen.</p>
+<aside aria-label="Pik 1.24.1 für Chrome auf dem Computer" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Pik 1.24.1 für Chrome auf dem Computer</strong><span>Verwenden Sie Download Claude conversations 1.16.2? Für einige Funktionen dieser Anleitung benötigen Sie eine neuere Version. Ihre Version finden Sie in Chrome unter Erweiterungen → Erweiterungen verwalten.</span></div></aside>
+<nav aria-label="Auf dieser Seite" class="toc"><p>Auf dieser Seite</p><ol><li><a href="#which-claude-chat-backup-should-you-use">Welche Claude-Chat-Sicherung sollten Sie verwenden?</a></li><li><a href="#request-your-claude-account-archive">Fordern Sie Ihr Claude-Kontoarchiv an.</a></li><li><a href="#save-original-files-and-artifacts-separately">Speichern Sie Originaldateien und Artefakte separat.</a></li><li><a href="#download-a-local-zip-of-claude-conversations">Laden Sie eine lokale ZIP-Datei mit Claudes Konversationen herunter.</a></li><li><a href="#back-up-regular-chats-to-google-drive">Regelmäßige Chats in Google Drive sichern</a></li><li><a href="#test-whether-you-can-recover-useful-work">Testen Sie, ob Sie nützliche Arbeit wiederherstellen können.</a></li><li><a href="#example-backup-before-changing-computers">Beispiel für eine Datensicherung vor einem Computerwechsel</a></li><li><a href="#what-you-can-restore-from-a-chat-backup">Was Sie aus einer Chat-Sicherung wiederherstellen können</a></li><li><a href="#faq">Häufig gestellte Fragen zur Chat-Sicherung in Claude</a></li></ol></nav>
+<h2 id="which-claude-chat-backup-should-you-use">Welche Claude-Chat-Sicherung sollten Sie verwenden?</h2>
+<p>Beginnen Sie mit der Aufgabe, die Sie nach dem Speichern der Dateien erledigen möchten. Das Nachschlagen einer Entscheidung, das Erhalten von Kontodaten und das Speichern einer aktuellen Kopie in Drive erfordern unterschiedliche Arbeitsabläufe.</p>
+<table>
+<thead>
+<tr>
+<th>Ihr Ziel</th>
+<th>Optimaler Ausgangspunkt</th>
+<th>Was Sie erwartet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Den von Claude bereitgestellten Kontoexport behalten</td>
+<td>Claudes <strong>Export data</strong></td>
+<td>Ein E-Mail-Link zum Herunterladen Ihrer Daten, ggf. in mehreren Teilen</td>
+</tr>
+<tr>
+<td>Konversationen auf Ihrem Computer lesen oder durchsuchen</td>
+<td>Pik <strong>Bibliothek → Alle exportieren</strong></td>
+<td>Eine lokale ZIP-Datei mit einzelnen Transkripten beim Export mehrerer Chats</td>
+</tr>
+<tr>
+<td>Eine Gruppe ausgewählter Chats kopieren</td>
+<td>Pik <strong>Bibliothek → Export Selected</strong></td>
+<td>Ein auf Ihre Auswahl beschränkter Download</td>
+</tr>
+<tr>
+<td>Regelmäßige Chats in Google Drive aktualisieren</td>
+<td>Pik <strong>Vollständiges Backup mit Chats</strong></td>
+<td>Ein Ordner mit Google Docs, Markdown-Dateien oder beidem</td>
+</tr>
+<tr>
+<td>Ein Projekt mit zugehörigem Referenzmaterial behalten</td>
+<td>Pik <strong>Projekt herunterladen</strong></td>
+<td>Eine ZIP-Datei mit verfügbaren Anleitungen, Projektdateien und Chats</td>
+</tr>
+</tbody>
+</table>
+<p>Für ein Konto, auf das Sie demnächst keinen Zugriff mehr haben Um den Kontoexport zu beantragen, sollten Sie sich noch anmelden. Nutzen Sie die Wartezeit, um Kopien wichtiger Dokumente und Konversationen zu speichern, die Sie später noch einmal lesen möchten.</p>
+<h2 id="request-your-claude-account-archive">Fordern Sie Ihr Claude-Kontoarchiv an.</h2>
+<p>Claude bietet einen integrierten Datenexport für Einzelnutzer. Sie können diesen über Claude im Web oder in der Desktop-App anfordern. Die mobilen Apps bieten diese Exportfunktion nicht. Anthropic beschreibt den Vorgang und die Kontobeschränkungen in der <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Anleitung zum Exportieren von Claude-Daten</a>.</p>
+<ol>
+<li>Öffnen Sie das Konto, das Sie sichern möchten. Stellen Sie sicher, dass Sie unter der zugehörigen E-Mail-Adresse weiterhin E-Mails empfangen können.</li>
+<li>Öffnen Sie <strong>Einstellungen</strong>, wählen Sie <strong>Datenschutz</strong> und klicken Sie auf <strong>Export data</strong>.</li>
+<li>Achten Sie auf die E-Mail mit dem Download-Link in Ihrem Posteingang. Behalten Sie Zugriff auf Ihr Claude-Konto, bis der Download abgeschlossen ist.</li>
+<li>Melden Sie sich mit demselben Konto an und verwenden Sie den Link umgehend. Die Datei ist 24 Stunden nach ihrer Erstellung gültig und kann möglicherweise nur einmal verwendet werden.</li>
+<li>Speichern Sie alle angebotenen ZIP-Dateien. Legen Sie jedem Teil einen eigenen, leeren Ordner zu, bevor Sie ihn entpacken. Zwei Teile können Dateien mit identischen Namen enthalten. Wenn Sie diese zusammen entpacken, können Daten überschrieben werden.</li>
+</ol>
+<p>Bei einem Team- oder Enterprise-Plan muss ein Besitzer möglicherweise persönliche Exporte aktivieren. Der Hauptbesitzer hat einen separaten <a href="https://support.claude.com/en/articles/13346720-export-your-organization-s-data">Organisationsexportprozess</a>.</p>
+<p>Suchen Sie in den extrahierten Dateien nach einer markanten Formulierung aus einem kürzlich geführten Chat. Einige neuere Konversationen werden möglicherweise in einer separaten ZIP-Datei gespeichert, und einige lange Suchergebnisse können gekürzt sein. Wenn eine Konversation zu fehlen scheint, überprüfen Sie alle Teile, bevor Sie einen weiteren Export anfordern.</p>
+<h2 id="save-original-files-and-artifacts-separately">Speichern Sie Originaldateien und Artefakte separat.</h2>
+<p>Ein Kontoarchiv kann die Konversation zu einer Datei bewahren, die Datei selbst jedoch nicht. Die <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Exportdokumentation</a> von Anthropic erklärt, dass Original-Uploads ausgeschlossen sind und die Artefaktliste Links enthält. Der Zugriff auf einen Link kann enden, wenn das Konto oder das Artefakt gelöscht wird.</p>
+<p>Erstellen Sie eine kurze Liste der Ergebnisse, deren Fehlen die Nutzung der Arbeit verhindern würde. Bei einem Datenanalyseprojekt könnten dies die Quelltabelle, ein Skript und das finale Diagramm sein. Bei einem redaktionellen Auftrag wären es der markierte Entwurf und die freigegebene Fassung.</p>
+<p>Überprüfen Sie jedes Element einzeln. Speichern Sie Original-Uploads aus Ihren eigenen Aufzeichnungen. Öffnen Sie wichtige Artefakte und laden Sie diese herunter oder exportieren Sie sie, sofern verfügbar. Wenn Pik den Inhalt einer Konversation extrahieren kann, können Sie <a href="/de/claude-artefakte-herunterladen/">Claude-Artefakte auch als separate Dateien</a> speichern. Öffnen Sie die resultierenden Dateien, um zu überprüfen, ob Sie die benötigte Version haben.</p>
+<p>Ein einfacher Test hilft hier. Können Sie die eigentliche Tabelle in Ihrem Sicherungsordner finden und in einem Tabellenkalkulationsprogramm öffnen? Ein Protokoll mit Dateiname und einer Zusammenfassung der Zahlen beantwortet eine andere Frage.</p>
+<h2 id="download-a-local-zip-of-claude-conversations">Laden Sie eine lokale ZIP-Datei mit Claudes Konversationen herunter.</h2>
+<p>Ein lokales Archiv ist nützlich, wenn Sie eine Sammlung von Protokollen durchsuchen, alte Konversationen offline lesen oder vor einer größeren Änderung eine datierte Kopie speichern möchten. Mit Pik haben Sie die Kontrolle über die Auswahl und das Format.</p>
+<ol>
+<li>Öffnen Sie claude.ai in Chrome und melden Sie sich in dem Arbeitsbereich an, den Sie sichern möchten. Öffnen Sie Pik, wählen Sie <strong>Bibliothek</strong> und anschließend <strong>Chats</strong>.</li>
+<li>Leeren Sie für die gesamte Liste das Suchfeld und alle Projektfilter. Wählen Sie <strong>Alle Chats</strong> und <strong>Alle Ordner</strong>, wo angezeigt. Heben Sie die Auswahl aller vorhandenen Zeilen auf.</li>
+<li>Lesen Sie die Informationen zum Exportieren. <strong>Alle exportieren</strong> verwendet die vollständige Liste. <strong>Export shown</strong> verwendet die aktuell gefilterten Ergebnisse. <strong>Export Selected</strong> verwendet markierte Zeilen, einschließlich solcher, die durch eine spätere Suche ausgeblendet wurden.</li>
+<li>Wählen Sie <strong>Markdown</strong> für lesbare Dateien, die Sie mit einem Texteditor durchsuchen können. Wenn Sie die Sicherung mit einer Software verarbeiten, testen Sie zunächst JSON für eine Konversation und überprüfen Sie die resultierende Struktur.</li>
+<li>Öffnen Sie <strong>Erweiterte Optionen</strong> und lassen Sie <strong>Chats</strong> ausgewählt. Aktivieren Sie <strong>Metadaten</strong>, wenn Sie Kontextinformationen wie Datumsangaben in unterstützten Formaten benötigen. Wählen Sie <strong>Tools</strong> und <strong>Quellen</strong>, wenn Sie verfügbare Tool-Schritte oder Web-Referenzen benötigen.</li>
+<li>Wenn Sie auch separate Artefaktdateien benötigen, wählen Sie <strong>Verschachtelt</strong> oder <strong>Flach</strong>. „Verschachtelt“ behält jede Konversation mit ihren Ausgaben bei. „Flach“ trennt Transkripte und Artefakte in zwei Ordner.</li>
+<li>Klicken Sie auf die Export-Schaltfläche. Lassen Sie das Fenster geöffnet, bis der ZIP-Export abgeschlossen ist, und lesen Sie anschließend das Ergebnis. Falls Pik fehlende Einträge anzeigt, notieren Sie sich die betroffenen Titel, bevor Sie die Ansicht ändern.</li>
+<li>Entpacken Sie die heruntergeladene ZIP-Datei in einen Ordner mit Datumsangabe. Öffnen Sie mehrere Transkripte und vergleichen Sie diese mit den Konversationen, die Sie in Claude gesehen haben.</li>
+</ol>
+<p>Überprüfen Sie bei einem PDF-Archiv vor dem Öffnen Punkt <strong>PDFs im ZIP-Archiv → Gesamter Chat</strong>. Eine Sammlung von Antworten allein ist zwar praktisch zum Lesen, lässt aber die Fragen aus, die den Kontext jeder Antwort liefern.</p>
+<p>Pik erstellt diese PDFs aus Bildern der Seiten. Wenn jemand ein Transkript durchsuchen oder Text auswählen möchte, öffnen Sie den entsprechenden Chat separat, wählen Sie Punkt <strong>Mit Text</strong> und <a href="/de/claude-chat-drucken/">speichern Sie ihn als PDF</a>.</p>
+<p>Das kostenlose Kontingent umfasst drei Chats pro Kalendertag (PDF- und ZIP-Exporte kombiniert). Ein ZIP-Archiv mit drei Chats nutzt alle drei, wenn Sie mit dem vollen Kontingent begonnen haben. Markdown-Downloads einzelner Chats sind separat erhältlich. Informationen zum Exportieren größerer Datenmengen finden Sie in der <a href="/de/alle-claude-chats-exportieren/">Anleitung zum Massenexport</a>.</p>
+<h2 id="back-up-regular-chats-to-google-drive">Regelmäßige Chats in Google Drive sichern</h2>
+<p>Pik Pro kann Kopien regelmäßiger Konversationen über Chrome in Google Drive speichern. Starten Sie <strong>Vollständiges Backup mit Chats</strong>, wann immer Sie die Konversationen aktualisieren möchten. Die täglichen, wöchentlichen und monatlichen Zeitpläne gelten nur für Projektanweisungen und -dateien.</p>
+<ol>
+<li>Öffnen Sie in <strong>Bibliothek</strong> → <strong>Backup in Google Drive</strong> und verbinden Sie das gewünschte Konto.</li>
+<li>Erweitern Sie <strong>Projekt-Backups</strong>, um den Zielordner und die Formate zu überprüfen. Wählen Sie <strong>Google Docs</strong> zum Lesen in Drive und <strong>Markdown</strong> für portablen Text. Aktivieren Sie Markdown, wenn Sie separate Dateien für extrahierbare Artefakte benötigen.</li>
+<li>Speichern Sie alle Änderungen. Wählen Sie <strong>Vollständiges Backup mit Chats</strong> und lesen Sie die vollständige Bestätigung, bevor Sie <strong>Backup erstellen</strong> auswählen.</li>
+<li>Überprüfen Sie den Zeitpunkt der letzten Synchronisierung und die Anzahl der noch zu kopierenden Chats. Falls bei der Sicherung Daten fehlen, beheben Sie das gemeldete Problem und führen Sie die vollständige Sicherung erneut durch.</li>
+<li>Wählen Sie <strong>Öffnen</strong>, um den aktiven Ordner <code>Claude Backup</code> zu überprüfen. Suchen Sie eine kürzlich bearbeitete Konversation und überprüfen Sie deren letzte Nachricht.</li>
+</ol>
+<p>Eine vollständige Sicherung umfasst alle regulären Chats im gesamten verbundenen Claude-Arbeitsbereich. Die Auswahl in der Bibliothek und eine gespeicherte Liste einzelner Projekte schränken die Sicherung nicht ein. Cowork- und Claude Code-Sitzungen sind ausgeschlossen. Falls Sie nur wenige Konversationen in Drive benötigen, exportieren Sie eine kleine lokale ZIP-Datei und speichern Sie diese Dateien manuell im gewünschten Ordner.</p>
+<p>Unter <code>Chats/</code> finden Sie eigenständige Google Docs und unter <code>Projects/&lt;project name&gt;/Chats/</code> Unterhaltungen, die einem Projekt zugeordnet sind. Markdown-Kopien folgen demselben Muster in <code>Markdown/</code>. Eine Unterhaltung, die nicht in Google Docs konvertiert werden kann, wird möglicherweise nur als Markdown gespeichert. Überprüfen Sie die Statusmeldung, bevor Sie ein fehlendes Dokument als verlorenen Chat behandeln.</p>
+<p>Nachfolgende vollständige Backups können geänderte Unterhaltungen direkt aktualisieren. Wenn Sie auch eine dauerhafte Aufzeichnung früherer Formulierungen wünschen, führen Sie ein separates, datiertes lokales Archiv. Sie können dies mit <a href="/de/claude-projekte-google-drive/">geplanten Claude-Projekt-Backups</a> für Änderungen an Referenzmaterial kombinieren.</p>
+<h2 id="test-whether-you-can-recover-useful-work">Testen Sie, ob Sie nützliche Arbeit wiederherstellen können.</h2>
+<p>Der beste Test ist eine kleine Aufgabe, die Sie möglicherweise nach einem Zugriffsverlust erledigen müssen. Versuchen Sie, eine Frage nur mithilfe des Backup-Ordners zu beantworten. Finden Sie beispielsweise heraus, warum eine Frist verschoben wurde, identifizieren Sie, wer das neue Datum vorgeschlagen hat, und öffnen Sie den überarbeiteten Plan.</p>
+<table>
+<thead>
+<tr>
+<th>Überprüfung</th>
+<th>So testen Sie es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abdeckung</td>
+<td>Suchen Sie einen alten Chat, einen aktuellen Chat und einen innerhalb eines Projekts.</td>
+</tr>
+<tr>
+<td>Vollständigkeit</td>
+<td>Vergleichen Sie eine Frage, ihre Antwort und den abschließenden Austausch mit Claude.</td>
+</tr>
+<tr>
+<td>Lesbarkeit</td>
+<td>Öffnen Sie ein Protokoll in der Anwendung, die Sie später verwenden möchten.</td>
+</tr>
+<tr>
+<td>Begleitdateien</td>
+<td>Öffnen Sie eine Quelldatei und eine generierte Ausgabe direkt aus dem Archiv.</td>
+</tr>
+<tr>
+<td>Unabhängigkeit</td>
+<td>Lesen Sie ein lokales Protokoll, ohne Links zurück zu Claude zu folgen.</td>
+</tr>
+<tr>
+<td>Ausnahmen</td>
+<td>Vergleichen Sie etwaige Auslassungen im Exportbericht mit Ihren gespeicherten Dateien.</td>
+</tr>
+</tbody>
+</table>
+<p>Piks Exportverlauf hilft Ihnen, neue oder geänderte Konversationen zu erkennen. Er kann Ihnen nicht sagen, ob sich eine Datei noch in Ihrem Download-Ordner befindet. Ein Chat kann auch eine Exportmarkierung enthalten, nachdem Sie nur seine Artefakte gespeichert haben. Notieren Sie sich Datum, Arbeitsbereich, Format und fehlende Elemente.</p>
+<h2 id="example-backup-before-changing-computers">Beispiel für eine Datensicherung vor einem Computerwechsel</h2>
+<p>Stellen Sie sich vor, Sie ersetzen Ihren Laptop nach einem längeren Schreibprojekt. Ihr Hauptanliegen ist eine Reihe von Interviews, die in mehreren Chats besprochen wurden. Sie haben außerdem einen Google Drive-Ordner mit Projektanweisungen aus einem Wochenplan.</p>
+<p>Überprüfen Sie zunächst das letzte Interview in Google Drive. Falls die Diskussion fehlt, kann eine erfolgreiche Projektsicherung diese Lücke nicht schließen. Starten Sie eine vollständige manuelle Datensicherung, wenn Sie alle regulären Chats in diesem Ordner haben möchten. Um nur die Interviews zu sichern, wählen Sie die entsprechenden Konversationen in der Bibliothek aus und exportieren Sie sie als Markdown.</p>
+<p>Erstellen Sie einen Ordner mit Datum und Unterordnern, in dem sich der Kontoexport, die lesbaren Transkripte und die Original-Interviewdateien befinden. Kopieren Sie diesen Ordner auf den neuen Computer. Suchen Sie in den Transkripten nach einer ungewöhnlichen Formulierung aus dem letzten Interview und öffnen Sie dann die Originalaufnahme aus Ihren eigenen Dateien.</p>
+<p>Erst nach diesem Test können Sie feststellen, ob der neue Computer alle benötigten Daten enthält. Ein erfolgreicher Export auf dem alten Laptop sagt wenig darüber aus, was tatsächlich auf dem neuen Laptop gelandet ist.</p>
+<h2 id="what-you-can-restore-from-a-chat-backup">Was Sie aus einer Chat-Sicherung wiederherstellen können</h2>
+<p>Sie können eine Konversation lesen, eine Passage kopieren, Code wiederverwenden oder eine kurze Zusammenfassung in einen neuen Chat einfügen. Bei einem länger laufenden Projekt enthält eine hilfreiche Neustart-Notiz das Ziel, die letzte genehmigte Entscheidung, die Quelldateien und eine offene Frage.</p>
+<p>Anthropic gibt an, dass ein Datenexport <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">nicht in ein anderes persönliches Claude-Konto</a> importiert werden kann. Pik bietet außerdem keinen Befehl, um die ursprünglichen Claude-Threads aus einer lokalen ZIP-Datei oder einem Drive-Ordner wiederherzustellen.</p>
+<p>Piks <strong>Einstellungen → Sicherung und Wiederherstellung</strong> dient einem anderen Zweck. Die Steuerelemente <strong>Sicherung exportieren</strong> und <strong>Sicherung importieren</strong> verwalten Erweiterungsdaten wie Einstellungen, Modell-Snapshots und den Exportverlauf. Speichern Sie Ihre eigentlichen Konversationen über die Bibliothek oder eine vollständige Drive-Sicherung.</p>
+<h2 id="faq">Häufig gestellte Fragen zur Chat-Sicherung in Claude</h2>
+<h3>Kann ich meine Claude-Chats auch ohne Erweiterung sichern?</h3>
+<p>Ja. Nutzen Sie Claudes Kontodatenexport im Web oder auf dem Desktop. Laden Sie alle verfügbaren Teile aus der E-Mail herunter und speichern Sie wichtige Original-Uploads und Artefakte separat.</p>
+<h3>Kann ich eine tägliche Sicherung aller Claude-Chats planen?</h3>
+<p>Pik plant Projektanweisungen und Dateien. Um Chatprotokolle in Drive zu aktualisieren, wählen Sie <strong>Vollständiges Backup mit Chats</strong> manuell. Überprüfen Sie nach jedem Durchlauf eine kürzlich durchgeführte Konversation.</p>
+<h3>Warum wurde „Alle exportieren“ in „Ausgewählte exportieren“ geändert?</h3>
+<p>Mindestens eine Zeile ist ausgewählt. Löschen Sie die Auswahl, einschließlich aller ausgeblendeten Zeilen, und entfernen Sie anschließend die Such- und Ordnerfilter, wenn Sie alle verfügbaren Konversationen exportieren möchten.</p>
+<h3>Kann ich nur Chats speichern, die sich seit meinem letzten ZIP-Archiv geändert haben?</h3>
+<p>Wählen Sie <strong>Neu / aktualisiert</strong> in der Bibliothek und überprüfen Sie die Liste vor dem Export. Bewahren Sie auch das vorherige ZIP-Archiv auf. Der neue Download umfasst die Konversationen in diesem Batch, und vorherige Exportmarkierungen können andere Exportarten widerspiegeln.</p>
+<h3>Wird beim Löschen eines Chats in Claude auch die Kopie in Google Drive entfernt?</h3>
+<p>Pik speichert zuvor gesicherte Dateien, wenn ein Chat aus Claudes Liste verschwindet. Überprüfen Sie den aktuellen Inhalt in Google Drive, bevor Sie sich darauf verlassen. Eine vorhandene Kopie kann vor den letzten Bearbeitungen erstellt worden sein.</p>
+<h3>Warum finde ich nach dem Exportieren einer Konversation keine ZIP-Datei?</h3>
+<p>Eine einzelne Konversation kann direkt im gewählten Format heruntergeladen werden. Suchen Sie nach einer einzelnen Datei. Wenn Sie in der Bibliothek <strong>Kopieren statt herunterladen</strong> für den Export einzelner Texte aktiviert haben, überprüfen Sie die Zwischenablage oder verwenden Sie <strong>Dieser Chat → Herunterladen</strong>, um eine Datei zu speichern.</p>
+<h3>Kann eine Sicherung eine gelöschte Konversation in Claude wiederherstellen?</h3>
+<p>Sie können ein zuvor gespeichertes Protokoll lesen und dessen Inhalt in einer neuen Konversation verwenden. Das Archiv stellt den gelöschten Verlauf nicht in Claudes Seitenleiste wieder her. Wenn die Sicherung vor dem letzten Austausch erstellt wurde, fehlt dieser Austausch ebenfalls.</p>
+<aside aria-label="Verwandte Anleitungen" class="next"><p class="kicker">Verwandte Anleitungen</p><ul><li><a href="/de/claude-projekt-herunterladen/">Claude-Projekt mit Chats und Dateien herunterladen</a></li><li><a href="/de/claude-projekte-google-drive/">Claude-Projekte automatisch in Google Drive sichern</a></li></ul><a href="/de/anleitungen/">Alle Pik-Anleitungen →</a></aside>
+</article></main>
+<section aria-label="Installieren" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Speichern Sie Ihren nächsten Claude-Chat mit Pik</h2>
+<p>Wählen Sie die gewünschten Antworten aus und speichern Sie sie in Chrome als PDF, Markdown, JSON, Text, CSV, XML oder PNG.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=de-backup-claude-chats" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Zu Chrome hinzufügen</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/de/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Chrome-Erweiterung zum Herunterladen von Claude.ai-Chats als PDF, Markdown, JSON, Nur-Text, CSV, XML oder PNG.</p>
+    </div>
+    <div>
+      <h2>Installieren</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=de-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome-Erweiterung</a>
+    </div>
+    <div>
+      <h2>Produkt</h2>
+      <a href="/de/funktionen/">Funktionen</a>
+      <a href="/de/formate/">Formate</a>
+      <a href="/de/alle-claude-chats-exportieren/">Alle Chats exportieren</a>
+      <a href="/de/so-funktioniert-es/">So funktioniert es</a>
+    </div>
+    <div>
+      <h2>Anleitungen</h2>
+      <a href="/de/anleitungen/">Alle Pik-Anleitungen</a>
+      <a href="/de/claude-chat-herunterladen/">Claude Chat herunterladen</a>
+      <a href="/de/anleitung-claude-chat-exportieren/">Anleitung: Claude Chat exportieren</a>
+      <a href="/de/claude-chat-exportieren/">Claude Chat exportieren</a>
+      <a href="/de/claude-chat-extractor/">Claude Chat Extractor</a>
+      <a href="/de/claude-code-chat-exportieren/">Claude Code Chat exportieren</a>
+      <a href="/de/claude-chat-als-pdf/">Claude Chat als PDF</a>
+      <a href="/de/claude-chat-als-pdf-exportieren/">Claude Chat als PDF exportieren</a>
+      <a href="/de/claude-desktop-chat-exportieren/">Claude Desktop Chat exportieren</a>
+      <a href="/de/claude-unterhaltung-exportieren/">Claude Unterhaltung exportieren</a>
+      <a href="/de/claude-chat-speichern/">Claude Chat speichern</a>
+      <a href="/de/claude-unterhaltung-herunterladen/">Claude Unterhaltung herunterladen</a>
+    </div>
+    <div>
+      <h2>Rechtliches</h2>
+      <a href="/de/ueber-uns/">Über uns</a>
+      <a href="/de/ueber-uns/#contact">Kontakt</a>
+      <a href="/privacy/" hreflang="en">Datenschutz (Englisch)</a>
+      <a href="/terms/" hreflang="en">Nutzungsbedingungen (Englisch)</a>
+      <a href="/refund/" hreflang="en">Rückerstattung (Englisch)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Alle Rechte vorbehalten.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Datenschutzerklärung (Englisch)</a>
+      <a href="/terms/" hreflang="en">Nutzungsbedingungen (Englisch)</a>
+      <a href="/refund/" hreflang="en">Rückerstattung (Englisch)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/backup-claude-chats/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-sichern/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/sauvegarder-chats-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/copia-seguridad-chats-claude/" hreflang="es" lang="es">Español</a> <a href="/it/backup-chat-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/backup-conversas-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/back-up-claude-chats/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/sakerhetskopiera-claude-chattar/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/sikkerhetskopiere-claude-samtaler/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/backup-af-claude-chats/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-keskustelujen-varmuuskopiointi/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/kopia-zapasowa-rozmow-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/zaloha-konverzaci-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/zaloha-konverzacii-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-beszelgetesek-biztonsagi-mentese/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/copie-de-siguranta-conversatii-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/backup-claude-chats/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbet-yedekleme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/backup-claude-chats/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/backup-claude-chats/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/backup-claude-chats/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/backup-claude-chats/" hreflang="he" lang="he">עברית</a> <a href="/ar/backup-claude-chats/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Backups in Google Drive sind optional. Pik ist eine unabhängige Chrome-Erweiterung. Claude ist eine Marke von Anthropic, PBC. Support: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

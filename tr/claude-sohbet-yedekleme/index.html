@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude sohbetlerini yedekleme ve arşivi kontrol etme</title>
+<meta name="description" content="Yerel ZIP, hesap verilerini dışa aktarma ve Google Drive’a elle yedekleme seçeneklerini karşılaştırın, mesajları, dosyaları ve bağlantıları kontrol edin.">
+<link rel="canonical" href="https://chat-downloader.com/tr/claude-sohbet-yedekleme/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/backup-claude-chats/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-sichern/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/sauvegarder-chats-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/copia-seguridad-chats-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/backup-chat-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/backup-conversas-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/back-up-claude-chats/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/sakerhetskopiera-claude-chattar/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/sikkerhetskopiere-claude-samtaler/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/backup-af-claude-chats/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-keskustelujen-varmuuskopiointi/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/kopia-zapasowa-rozmow-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/zaloha-konverzaci-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/zaloha-konverzacii-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-beszelgetesek-biztonsagi-mentese/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/copie-de-siguranta-conversatii-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/backup-claude-chats/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbet-yedekleme/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/backup-claude-chats/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/backup-claude-chats/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/backup-claude-chats/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/backup-claude-chats/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/backup-claude-chats/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/backup-claude-chats/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claude sohbetlerini yedekleme ve arşivi kontrol etme">
+<meta property="og:description" content="Yerel ZIP, hesap verilerini dışa aktarma ve Google Drive’a elle yedekleme seçeneklerini karşılaştırın, mesajları, dosyaları ve bağlantıları kontrol edin.">
+<meta property="og:url" content="https://chat-downloader.com/tr/claude-sohbet-yedekleme/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/tr/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Sohbetleri ve projeleri dışa aktar · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude sohbetlerini yedekleme ve arşivi kontrol etme">
+<meta name="twitter:description" content="Yerel ZIP, hesap verilerini dışa aktarma ve Google Drive’a elle yedekleme seçeneklerini karşılaştırın, mesajları, dosyaları ve bağlantıları kontrol edin.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/tr/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Sohbetleri ve projeleri dışa aktar · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude sohbetlerini yedekleme ve arşivi kontrol etme","description":"Yerel ZIP, hesap verilerini dışa aktarma ve Google Drive’a elle yedekleme seçeneklerini karşılaştırın, mesajları, dosyaları ve bağlantıları kontrol edin.","inLanguage":"tr","articleSection":"Projeler ve yedekler","mainEntityOfPage":"https://chat-downloader.com/tr/claude-sohbet-yedekleme/","url":"https://chat-downloader.com/tr/claude-sohbet-yedekleme/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/tr/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/tr/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/tr/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bir uzantı olmadan Claude sohbetlerini yedekleyebilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Evet. Claude'un hesap verilerini web veya masaüstü üzerinden dışa aktarın. E-postadan mevcut tüm parçaları indirin ve önemli orijinal yüklemeleri ve dosyaları ayrı olarak kaydedin."}},{"@type":"Question","name":"Tüm Claude sohbetlerinin günlük yedeğini planlayabilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Pik, proje talimatlarını ve dosyalarını planlar. Drive'daki sohbet dökümlerini yenilemek için Sohbetler dahil tam yedekleme'i manuel olarak seçin. Her çalıştırmadan sonra son bir konuşmayı kontrol edin."}},{"@type":"Question","name":"Tümünü Dışa Aktar neden Seçilenleri Dışa Aktar olarak değişti?","acceptedAnswer":{"@type":"Answer","text":"En az bir satır işaretli. Gizli satırlar da dahil olmak üzere seçimi temizleyin, ardından mevcut tüm konuşmaları istiyorsanız arama ve klasör filtrelerini kaldırın."}},{"@type":"Question","name":"Son ZIP dosyamdan bu yana değişen sohbetleri kaydedebilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Kütüphanede Yeni / güncellenen'i seçin ve dışa aktarmadan önce listeyi inceleyin. Önceki ZIP dosyasını da saklayın. Yeni indirme, bu gruptaki konuşmaları kapsar ve önceki dışa aktarma işaretleri diğer dışa aktarma türlerini yansıtabilir."}},{"@type":"Question","name":"Claude'da bir sohbeti silmek, Drive kopyasını da siler mi?","acceptedAnswer":{"@type":"Answer","text":"Pik, bir sohbet Claude'un listesinden kaybolduğunda önceden yedeklenmiş dosyaları saklar. Bunlara güvenmeden önce Drive'daki gerçek içeriği kontrol edin. Hayatta kalan bir kopya, son düzenlemelerden önce olabilir."}},{"@type":"Question","name":"Bir konuşmayı dışa aktardıktan sonra neden bir ZIP dosyası bulamıyorum?","acceptedAnswer":{"@type":"Answer","text":"Tek bir konuşma, seçilen biçimde doğrudan indirilebilir. Tek bir dosya olup olmadığını kontrol edin. Kütüphanede tek metin dışa aktarımları için İndirmek yerine kopyala'i etkinleştirdiyseniz, panoyu kontrol edin veya bir dosya kaydetmek için Bu sohbet → İndir'i kullanın."}},{"@type":"Question","name":"Bir yedekleme, Claude'da silinen bir konuşmayı geri getirebilir mi?","acceptedAnswer":{"@type":"Answer","text":"Daha önce kaydedilmiş bir transkripti okuyabilir ve içeriğini yeni bir konuşmada kullanabilirsiniz. Arşiv, silinen ileti dizisini Claude'un kenar çubuğuna geri yüklemez. Yedekleme son görüşmeden önceyse, o görüşme de eksik olacaktır."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://chat-downloader.com/tr/"},{"@type":"ListItem","position":2,"name":"Rehberler","item":"https://chat-downloader.com/tr/rehberler/"},{"@type":"ListItem","position":3,"name":"Claude sohbetlerini yedekleme ve arşivi kontrol etme","item":"https://chat-downloader.com/tr/claude-sohbet-yedekleme/"}]}</script>
+</head><body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/tr/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/tr/claude-sohbet-nasil-indirilir/">Nasıl indirilir</a><a href="/tr/claude-sohbet-nasil-disa-aktarilir/">Dışa aktar</a><a href="/tr/tum-claude-sohbetlerini-disa-aktarma/">Toplu</a><a href="/tr/formatlar/">Formatlar</a><a href="/tr/rehberler/">Rehberler</a><a href="/tr/#faq">SSS</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=tr-backup-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome’a ekle</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=tr-backup-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome’a ekle</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Dil: Türkçe"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Türkçe</span><span class="lang-code" aria-hidden="true">tr</span></summary><ul><li><a href="/backup-claude-chats/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-sichern/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/sauvegarder-chats-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/copia-seguridad-chats-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/backup-chat-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/backup-conversas-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/back-up-claude-chats/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/sakerhetskopiera-claude-chattar/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/sikkerhetskopiere-claude-samtaler/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/backup-af-claude-chats/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-keskustelujen-varmuuskopiointi/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/kopia-zapasowa-rozmow-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/zaloha-konverzaci-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/zaloha-konverzacii-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-beszelgetesek-biztonsagi-mentese/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/copie-de-siguranta-conversatii-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/backup-claude-chats/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbet-yedekleme/" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li><li><a href="/ja/backup-claude-chats/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/backup-claude-chats/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/backup-claude-chats/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/backup-claude-chats/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/backup-claude-chats/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Gezinme yolu" class="crumbs"><a href="/tr/">Ana sayfa</a> / <a href="/tr/rehberler/">Rehberler</a> / Claude sohbetlerini yedekleme ve arşivi kontrol etme</nav><main id="main"><article class="band prose">
+<p class="article-meta">Son güncelleme <time datetime="2026-12-18">Aralık 2026</time> · Projeler ve yedekler · 9 dk. okuma süresi</p>
+<h1 class="page-h1">Claude sohbetlerini yedekleme ve arşivi kontrol etme</h1>
+<p class="lead">Claude sohbetlerinizi yedeklemek için <strong>Settings → Privacy → Export data</strong>'te hesap verilerinizi isteyin, Pik'in Kütüphanesinden sohbetleri yerel bir ZIP dosyası olarak indirin veya Pik'in Google Drive panelinde <strong>Sohbetler dahil tam yedekleme</strong>'yi çalıştırın. Her yöntem size farklı bir arşiv sunar. Her üç yöntem de sohbetlerinizi yakalamak için manuel bir adım gerektirir.</p>
+<aside aria-label="Masaüstü Chrome için Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Masaüstü Chrome için Pik 1.24.1</strong><span>Download Claude conversations 1.16.2 sürümünü mü kullanıyorsunuz? Bu rehberdeki bazı özellikler için daha yeni bir sürüm gerekir. Sürümünüzü Chrome’da Uzantılar → Uzantıları yönet bölümünden kontrol edebilirsiniz.</span></div></aside>
+<nav aria-label="Bu sayfada" class="toc"><p>Bu sayfada</p><ol><li><a href="#which-claude-chat-backup-should-you-use">Hangi Claude sohbet yedekleme yöntemini kullanmalısınız?</a></li><li><a href="#request-your-claude-account-archive">Claude hesap arşivinizi isteyin</a></li><li><a href="#save-original-files-and-artifacts-separately">Orijinal dosyaları ve yapıtları ayrı ayrı kaydedin.</a></li><li><a href="#download-a-local-zip-of-claude-conversations">Claude konuşmalarının yerel bir ZIP dosyasını indirin</a></li><li><a href="#back-up-regular-chats-to-google-drive">Düzenli sohbetleri Google Drive'a yedekleyin</a></li><li><a href="#test-whether-you-can-recover-useful-work">Yararlı çalışmayı kurtarıp kurtaramayacağınızı test edin</a></li><li><a href="#example-backup-before-changing-computers">Bilgisayar değiştirmeden önce örnek yedekleme</a></li><li><a href="#what-you-can-restore-from-a-chat-backup">Sohbet yedeklemesinden geri yükleyebilecekleriniz</a></li><li><a href="#faq">Claude sohbet yedekleme SSS</a></li></ol></nav>
+<h2 id="which-claude-chat-backup-should-you-use">Hangi Claude sohbet yedekleme yöntemini kullanmalısınız?</h2>
+<p>Dosyaları kaydettikten sonra tamamlamak istediğiniz görevle başlayın. Bir kararı aramak, hesap verilerini korumak ve Drive'da güncel bir kopyayı saklamak farklı iş akışları gerektirir.</p>
+<table>
+<thead>
+<tr>
+<th>Hedefiniz</th>
+<th>En iyi başlangıç noktası</th>
+<th>Ne beklemelisiniz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude'un sağladığı hesap dışa aktarımını saklayın</td>
+<td>Claude'un <strong>Export data</strong></td>
+<td>Verilerinizi indirmek için bir e-posta bağlantısı, muhtemelen birden fazla parça halinde</td>
+</tr>
+<tr>
+<td>Konuşmaları bilgisayarınızda okuyun veya arayın</td>
+<td>Pik <strong>Kitaplık → Tümünü dışa aktar</strong></td>
+<td>Birden fazla sohbeti dışa aktardığınızda bireysel transkriptleri içeren yerel bir ZIP dosyası</td>
+</tr>
+<tr>
+<td>Seçilen sohbetlerden bir grubu kopyalayın</td>
+<td>Pik <strong>Kitaplık → Export Selected</strong></td>
+<td>Seçiminize sınırlı bir indirme</td>
+</tr>
+<tr>
+<td>Google Drive'da düzenli sohbetleri güncelleyin</td>
+<td>Pik <strong>Sohbetler dahil tam yedekleme</strong></td>
+<td>Google Dokümanlar, Markdown dosyaları veya her ikisini içeren bir klasör</td>
+</tr>
+<tr>
+<td>Referans materyaliyle birlikte bir projeyi saklayın</td>
+<td>Pik <strong>Projeyi indir</strong></td>
+<td>Mevcut talimatlar, proje dosyaları ve sohbetleri içeren bir ZIP dosyası</td>
+</tr>
+</tbody>
+</table>
+<p>Kaybetmek üzere olduğunuz bir hesap için Erişiminiz varken, oturumunuz açıkken hesap dışa aktarma isteğinde bulunun. Bekleme süresini, önemli belgelerin ve tekrar okumayı beklediğiniz konuşmaların kopyalarını kaydetmek için kullanın.</p>
+<h2 id="request-your-claude-account-archive">Claude hesap arşivinizi isteyin</h2>
+<p>Claude, bireysel kullanıcılar için yerleşik bir veri dışa aktarma özelliği sunar. Bunu Claude web sitesi veya masaüstü uygulaması üzerinden talep edebilirsiniz. Mobil uygulamalar dışa aktarma işlemini sunmaz. Anthropic, <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Claude verilerini dışa aktarma kılavuzunda</a> süreci ve hesap kısıtlamalarını açıklamaktadır.</p>
+<ol>
+<li>Yedeklemek istediğiniz hesabı açın. Hesaba bağlı adrese hala e-posta alabileceğinizi kontrol edin.</li>
+<li><strong>Ayarlar</strong>'i açın, <strong>Gizlilik</strong>'yi seçin ve <strong>Export data</strong>'e tıklayın.</li>
+<li>İndirme e-postası için gelen kutunuzu kontrol edin. İndirme işlemi tamamlanana kadar Claude hesabınıza erişiminizi sürdürün.</li>
+<li>Aynı hesaba giriş yapın ve bağlantıyı hemen kullanın. Oluşturulduktan 24 saat sonra süresi dolar ve yalnızca bir kez çalışabilir.</li>
+<li>Sunulan her ZIP dosyasını kaydedin. Çıkarma işleminden önce her bir parçaya kendi boş klasörünü verin. İki parça aynı ada sahip dosyalar içerebilir ve bunları birlikte çıkarmak verilerin üzerine yazılmasına neden olabilir.</li>
+</ol>
+<p>Bir Ekip veya Kurumsal planda, bir sahibin kişisel dışa aktarımları etkinleştirmesi gerekebilir. Birincil sahibin ayrı bir <a href="https://support.claude.com/en/articles/13346720-export-your-organization-s-data">kuruluş dışa aktarım işlemi</a> vardır.</p>
+<p>Çıkarılan dosyalarda yakın tarihli bir sohbetten ayırt edici bir ifade arayın. Bazı daha yeni konuşmalar ayrı bir ZIP dosyasında gelebilir ve bazı uzun araç sonuçları kısaltılabilir. Bir konuşma eksik görünüyorsa, başka bir dışa aktarım istemeden önce tüm parçaları kontrol edin.</p>
+<h2 id="save-original-files-and-artifacts-separately">Orijinal dosyaları ve yapıtları ayrı ayrı kaydedin.</h2>
+<p>Bir hesap arşivi, dosyanın kendisi olmadan sizi bırakırken, dosya etrafındaki tartışmayı koruyabilir. Anthropic'in <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">dışa aktarma dokümanı</a>, orijinal yüklemelerin hariç tutulduğunu ve yapıt listesinin bağlantılar içerdiğini açıklıyor. Bir bağlantıya erişim, hesap veya yapıt ortadan kalktığında sona erebilir.</p>
+<p>Çalışmayı kullanmanızı engelleyecek çıktıların kısa bir listesini yapın. Bir veri analizi projesi için bu, kaynak elektronik tablo, bir komut dosyası ve son grafik olabilir. Bir editörlük görevi için ise işaretlenmiş taslak ve onaylanmış kopya olabilir.</p>
+<p>Her öğeyi ayrı ayrı kontrol edin. Kendi kayıtlarınızdan orijinal yüklemeleri kaydedin. Önemli yapıtları açın ve mevcutsa indirin veya dışa aktarın. Pik bir konuşmadan içerik çıkarabiliyorsa, <a href="/tr/claude-artifacts-dosyalarini-indirme/">Claude yapıtlarını ayrı dosyalar olarak da kaydedebilirsiniz</a>. İhtiyacınız olan sürüme sahip olduğunuzu kontrol etmek için ortaya çıkan dosyaları açın.</p>
+<p>Basit bir test burada yardımcı olur. Yedekleme klasörünüzde gerçek elektronik tabloyu bulup bir elektronik tablo uygulamasında açabilir misiniz? Dosya adını ve sayıların özetini içeren bir transkript farklı bir soruyu yanıtlar.</p>
+<h2 id="download-a-local-zip-of-claude-conversations">Claude konuşmalarının yerel bir ZIP dosyasını indirin</h2>
+<p>Yerel bir arşiv, transkript koleksiyonunda arama yapmak, eski konuşmaları çevrimdışı okumak veya büyük bir değişiklikten önce tarihli bir kopyayı saklamak istediğinizde kullanışlıdır. Pik, hem seçim hem de biçim üzerinde kontrol sağlar.</p>
+<ol>
+<li>Chrome'da claude.ai adresini açın ve yedeklemek istediğiniz çalışma alanına giriş yapın. Pik'i açın, <strong>Kitaplık</strong>'i ve <strong>Sohbetler</strong>'yi seçin.</li>
+<li>Mevcut tüm liste için arama kutusunu ve herhangi bir proje filtresini temizleyin. Gösterildiği yerde <strong>Tüm sohbetler</strong> ve <strong>Tüm klasörler</strong>'yi seçin. Mevcut satır seçimini temizleyin.</li>
+<li>Dışa aktarma düğmesini okuyun. <strong>Tümünü dışa aktar</strong> tam listeyi kullanır. <strong>Export shown</strong> mevcut filtrelenmiş sonuçları kullanır. <strong>Export Selected</strong> daha sonraki bir arama tarafından gizlenenler de dahil olmak üzere işaretli satırları kullanır.</li>
+<li>Metin düzenleyiciyle arayabileceğiniz okunabilir dosyalar için <strong>Markdown</strong>'i seçin. Yedeklemeyi bir yazılımla işliyorsanız, önce bir konuşmada JSON'u deneyin ve ortaya çıkan yapıyı inceleyin.</li>
+<li><strong>Gelişmiş seçenekler</strong>'i açın ve <strong>Sohbetler</strong>'yi işaretli bırakın. Desteklenen formatlarda tarihler gibi bağlam istiyorsanız <strong>Meta veriler</strong>'ü açın. Kullanılabilir araç adımlarına veya web referanslarına ihtiyacınız varsa <strong>Araçlar</strong> ve <strong>Kaynaklar</strong>'i seçin.</li>
+<li>Ayrıca ayrı yapıt dosyalarına da ihtiyacınız varsa <strong>İç içe</strong> veya <strong>Düz</strong>'yi seçin. İç içe, her konuşmayı çıktılarıyla birlikte tutar. Düz, transkriptleri ve yapıtları iki klasöre ayırır.</li>
+<li>Dışa aktarma düğmesine tıklayın. ZIP işlemi tamamlanana kadar paneli açık tutun, ardından sonucu okuyun. Pik eksiklikler listeliyorsa, görünümü değiştirmeden önce etkilenen başlıkları kaydedin.</li>
+<li>İndirilen ZIP dosyasını tarihli bir klasöre çıkarın. Birkaç transkripti açın ve bunları Claude'da gördüğünüz konuşmalarla karşılaştırın.</li>
+</ol>
+<p>PDF arşivi için, başlamadan önce <strong>ZIP içindeki PDF’ler → Tüm sohbet</strong>'i doğrulayın. Yalnızca cevaplardan oluşan bir koleksiyon okuma için uygun olabilir, ancak her cevaba bağlam kazandıran soruları dışarıda bırakır.</p>
+<p>Pik bu PDF'leri sayfaların görüntülerinden oluşturur. Birinin bir transkripti araması veya metin seçmesi gerekiyorsa, o sohbeti ayrı olarak açın, <strong>Metinli</strong>'i seçin ve <a href="/tr/claude-sohbeti-yazdirma/">PDF olarak kaydedin</a>.</p>
+<p>Ücretsiz izin, PDF ve toplu ZIP dışa aktarımları dahil olmak üzere yerel takvim günü başına üç sohbeti kapsar. Tam izinle başladıysanız, üç sohbetlik bir ZIP, üçünü de kullanır. Tek sohbetlik Markdown indirmeleri ayrı olarak mevcuttur. Daha büyük seçimleri işlemek için <a href="/tr/tum-claude-sohbetlerini-disa-aktarma/">toplu dışa aktarma kılavuzuna</a> bakın.</p>
+<h2 id="back-up-regular-chats-to-google-drive">Düzenli sohbetleri Google Drive'a yedekleyin</h2>
+<p>Pik Pro, Chrome aracılığıyla düzenli konuşmaların kopyalarını Google Drive'da saklayabilir. Konuşmaları güncel hale getirmek istediğinizde <strong>Sohbetler dahil tam yedekleme</strong>'i başlatın. Günlük, haftalık ve aylık programlar yalnızca proje talimatları ve dosyaları için geçerlidir.</p>
+<ol>
+<li><strong>Kitaplık</strong>'te, <strong>Google Drive'a yedekleme</strong>'yi açın ve amaçlanan hesabı bağlayın.</li>
+<li>Hedef klasörü ve biçimleri kontrol etmek için <strong>Proje yedekleri</strong>'i genişletin. Drive'da okumak için <strong>Google Docs</strong>'yi ve taşınabilir metin için <strong>Markdown</strong>'ü seçin. Çıkarılabilir öğeler için ayrı dosyalar istiyorsanız Markdown'ı etkin tutun.</li>
+<li>Değişiklikleri kaydedin. <strong>Sohbetler dahil tam yedekleme</strong>'i seçin ve <strong>Yedek oluştur</strong>'yi seçmeden önce tüm onayı okuyun.</li>
+<li>Son senkronizasyon zamanını ve kopyalanacak sohbet sayısını kontrol edin. Çalıştırma eksikliklerle sonuçlandıysa, bildirilen sorunu giderin ve tam yedeklemeyi tekrar çalıştırın.</li>
+<li>Etkin <code>Claude Backup</code> klasörünü incelemek için <strong>Aç</strong>'i seçin. Yakın zamanda düzenlenmiş bir konuşmayı bulun ve son mesajını kontrol edin.</li>
+</ol>
+<p>Tam çalıştırma, bağlı Claude çalışma alanındaki düzenli sohbetleri kapsar. Kütüphanedeki seçim ve kaydedilmiş bireysel proje listesi bunu kısıtlamaz. Cowork ve Claude Code oturumları hariç tutulur. Drive'da yalnızca birkaç konuşmaya ihtiyacınız varsa, küçük bir yerel ZIP dosyası dışa aktarın ve bu dosyaları seçtiğiniz klasöre kendiniz yerleştirin.</p>
+<p>Bağımsız Google Dokümanlar için <code>Chats/</code>'e ve listelenen bir projeye atanmış konuşmalar için <code>Projects/&lt;project name&gt;/Chats/</code>'ye bakın. Markdown kopyaları <code>Markdown/</code> içinde aynı deseni izler. Google Dokümanlar'a dönüştürülemeyen bir konuşma yalnızca Markdown olarak kaydedilebilir. Eksik bir Dokümanı kayıp bir sohbet olarak değerlendirmeden önce durum mesajını kontrol edin.</p>
+<p>Sonraki tam yedeklemeler, değiştirilen konuşmaları yerinde güncelleyebilir. Ayrıca önceki metinlerin kalıcı bir kaydını istiyorsanız, ayrı bir tarihli yerel arşiv tutun. Bunu, referans materyalindeki değişiklikler için <a href="/tr/claude-projelerini-google-drivea-yedekleme/">planlanmış Claude proje yedeklemeleri</a> ile eşleştirebilirsiniz.</p>
+<h2 id="test-whether-you-can-recover-useful-work">Yararlı çalışmayı kurtarıp kurtaramayacağınızı test edin</h2>
+<p>En iyi kontrol, erişimi kaybettikten sonra yapmanız gerekebilecek küçük bir görevdir. Yalnızca yedekleme klasörünü kullanarak bir soruyu yanıtlamaya çalışın. Örneğin, bir son tarihin neden değiştiğini bulun, yeni tarihi kimin önerdiğini belirleyin ve revize edilmiş planı açın.</p>
+<table>
+<thead>
+<tr>
+<th>Kontrol Et</th>
+<th>Nasıl test edilir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kapsam</td>
+<td>Bir eski sohbet, bir yeni sohbet ve bir proje içindeki bir sohbeti bulun</td>
+</tr>
+<tr>
+<td>Tamlık</td>
+<td>Bir soruyu, cevabını ve Claude ile olan son görüşmeyi karşılaştırın</td>
+</tr>
+<tr>
+<td>Okunabilirlik</td>
+<td>Daha sonra kullanmayı beklediğiniz uygulamada bir transkripti açın</td>
+</tr>
+<tr>
+<td>Destekleyici dosyalar</td>
+<td>Bir kaynak dosyayı ve oluşturulan çıktıyı doğrudan arşivden açın</td>
+</tr>
+<tr>
+<td>Bağımsızlık</td>
+<td>Claude'a geri bağlantıları takip etmeden yerel bir transkripti okuyun</td>
+</tr>
+<tr>
+<td>İstisnalar</td>
+<td>Dışa aktarma raporundaki eksiklikleri kaydedilmiş dosyalarınızla karşılaştırın</td>
+</tr>
+</tbody>
+</table>
+<p>Pik'in dışa aktarma geçmişi, yeni veya revize edilmiş konuşmaları tespit etmenize yardımcı olur. Bir dosyanın hala İndirilenler klasörünüzde olup olmadığını size söyleyemez. Bir sohbet, yalnızca öğelerini kaydettikten sonra bile dışa aktarma işareti taşıyabilir. Tarih, çalışma alanı, biçim ve eksik öğelerle ilgili kendi kaydınızı tutun.</p>
+<h2 id="example-backup-before-changing-computers">Bilgisayar değiştirmeden önce örnek yedekleme</h2>
+<p>Uzun bir yazma projesinden sonra bir dizüstü bilgisayarı değiştirdiğinizi düşünün. Asıl endişeniz, birkaç sohbette tartışılan bir dizi röportajdır. Ayrıca haftalık bir programdan proje talimatlarını içeren bir Google Drive klasörünüz de var.</p>
+<p>İlk olarak, en son röportajı Drive'da kontrol edin. Tartışma yoksa, başarılı bir proje yedeklemesi tek başına bu boşluğu dolduramaz. Bu hedefte her düzenli sohbeti istiyorsanız, tam bir manuel yedekleme başlatın. Yalnızca röportajlar için, Kütüphanede bu konuşmaları seçin ve bunları Markdown olarak dışa aktarın.</p>
+<p>Hesap dışa aktarımı, okunabilir transkriptler ve orijinal röportaj dosyalarını ayrı alt klasörlerde içeren tarihli bir klasör oluşturun. Bunu yeni bilgisayara kopyalayın. Oradaki transkriptlerde son röportajdan alışılmadık bir ifade arayın, ardından kendi dosyalarınızdan kaynak kaydı açın.</p>
+<p>Yeni bilgisayarın ihtiyaç duyduklarınıza sahip olup olmadığını ancak bu testten sonra anlayabilirsiniz. Eski dizüstü bilgisayarda başarılı bir dışa aktarma, yeni bilgisayarda gerçekte neyin geldiği hakkında çok az şey söyler.</p>
+<h2 id="what-you-can-restore-from-a-chat-backup">Sohbet yedeklemesinden geri yükleyebilecekleriniz</h2>
+<p>Bir konuşmayı okuyabilir, bir pasajı kopyalayabilir, kodu yeniden kullanabilir veya kısa bir özeti yeni bir sohbete getirebilirsiniz. Uzun süreli bir proje için, yararlı bir yeniden başlatma notu, hedefi, en son onaylanan kararı, kaynak dosyaları ve çözülmemiş bir soruyu içerir.</p>
+<p>Anthropic, bir veri dışa aktarımının <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">başka bir kişisel Claude hesabına aktarılamayacağını</a> söylüyor. Pik'in ayrıca yerel bir ZIP veya Drive klasöründen orijinal Claude konularını yeniden oluşturmak için bir komutu da yok.</p>
+<p>Pik'in <strong>Ayarlar → Yedekleme ve geri yükleme</strong>'i ayrı bir amaca hizmet eder. <strong>Yedeği dışa aktar</strong> ve <strong>Yedeği içe aktar</strong> kontrolleri, tercihler, model anlık görüntüleri ve dışa aktarma geçmişi gibi uzantı verilerini işler. Gerçek konuşmalarınızı Kütüphane aracılığıyla veya tam bir Drive yedeklemesiyle kaydedin.</p>
+<h2 id="faq">Claude sohbet yedekleme SSS</h2>
+<h3>Bir uzantı olmadan Claude sohbetlerini yedekleyebilir miyim?</h3>
+<p>Evet. Claude'un hesap verilerini web veya masaüstü üzerinden dışa aktarın. E-postadan mevcut tüm parçaları indirin ve önemli orijinal yüklemeleri ve dosyaları ayrı olarak kaydedin.</p>
+<h3>Tüm Claude sohbetlerinin günlük yedeğini planlayabilir miyim?</h3>
+<p>Pik, proje talimatlarını ve dosyalarını planlar. Drive'daki sohbet dökümlerini yenilemek için <strong>Sohbetler dahil tam yedekleme</strong>'i manuel olarak seçin. Her çalıştırmadan sonra son bir konuşmayı kontrol edin.</p>
+<h3>Tümünü Dışa Aktar neden Seçilenleri Dışa Aktar olarak değişti?</h3>
+<p>En az bir satır işaretli. Gizli satırlar da dahil olmak üzere seçimi temizleyin, ardından mevcut tüm konuşmaları istiyorsanız arama ve klasör filtrelerini kaldırın.</p>
+<h3>Son ZIP dosyamdan bu yana değişen sohbetleri kaydedebilir miyim?</h3>
+<p>Kütüphanede <strong>Yeni / güncellenen</strong>'i seçin ve dışa aktarmadan önce listeyi inceleyin. Önceki ZIP dosyasını da saklayın. Yeni indirme, bu gruptaki konuşmaları kapsar ve önceki dışa aktarma işaretleri diğer dışa aktarma türlerini yansıtabilir.</p>
+<h3>Claude'da bir sohbeti silmek, Drive kopyasını da siler mi?</h3>
+<p>Pik, bir sohbet Claude'un listesinden kaybolduğunda önceden yedeklenmiş dosyaları saklar. Bunlara güvenmeden önce Drive'daki gerçek içeriği kontrol edin. Hayatta kalan bir kopya, son düzenlemelerden önce olabilir.</p>
+<h3>Bir konuşmayı dışa aktardıktan sonra neden bir ZIP dosyası bulamıyorum?</h3>
+<p>Tek bir konuşma, seçilen biçimde doğrudan indirilebilir. Tek bir dosya olup olmadığını kontrol edin. Kütüphanede tek metin dışa aktarımları için <strong>İndirmek yerine kopyala</strong>'i etkinleştirdiyseniz, panoyu kontrol edin veya bir dosya kaydetmek için <strong>Bu sohbet → İndir</strong>'i kullanın.</p>
+<h3>Bir yedekleme, Claude'da silinen bir konuşmayı geri getirebilir mi?</h3>
+<p>Daha önce kaydedilmiş bir transkripti okuyabilir ve içeriğini yeni bir konuşmada kullanabilirsiniz. Arşiv, silinen ileti dizisini Claude'un kenar çubuğuna geri yüklemez. Yedekleme son görüşmeden önceyse, o görüşme de eksik olacaktır.</p>
+<aside aria-label="İlgili rehberler" class="next"><p class="kicker">İlgili rehberler</p><ul><li><a href="/tr/claude-projesi-indirme/">Claude projesini sohbetleri ve dosyalarıyla indirme</a></li><li><a href="/tr/claude-projelerini-google-drivea-yedekleme/">Claude projelerini Google Drive’a düzenli yedekleme</a></li></ul><a href="/tr/rehberler/">Tüm Pik rehberleri →</a></aside>
+</article></main>
+<section aria-label="Yükle" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Bir sonraki Claude sohbetinizi Pik ile kaydedin</h2>
+<p>İhtiyacınız olan yanıtları seçip Chrome’da PDF, Markdown, JSON, metin, CSV, XML veya PNG olarak kaydedin.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=tr-backup-claude-chats" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Chrome’a ekle</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/tr/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Claude.ai sohbetlerini PDF, Markdown, JSON, düz metin, CSV, XML veya PNG olarak indiren Chrome uzantısı.</p>
+    </div>
+    <div>
+      <h2>Yükle</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=tr-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome uzantısı</a>
+    </div>
+    <div>
+      <h2>Ürün</h2>
+      <a href="/tr/ozellikler/">Özellikler</a>
+      <a href="/tr/formatlar/">Formatlar</a>
+      <a href="/tr/tum-claude-sohbetlerini-disa-aktarma/">Toplu indirme</a>
+      <a href="/tr/nasil-calisir/">Nasıl çalışır</a>
+    </div>
+    <div>
+      <h2>Rehberler</h2>
+      <a href="/tr/rehberler/">Tüm Pik rehberleri</a>
+      <a href="/tr/claude-sohbet-nasil-indirilir/">Claude sohbeti nasıl indirilir</a>
+      <a href="/tr/claude-sohbet-nasil-disa-aktarilir/">Claude sohbeti nasıl dışa aktarılır</a>
+      <a href="/tr/claude-sohbet-disa-aktarma/">Claude sohbetini dışa aktarma</a>
+      <a href="/tr/claude-konusma-cikarici/">Claude konuşma çıkarıcı</a>
+      <a href="/tr/claude-code-konusma-disa-aktarma/">Claude Code dışa aktarma</a>
+      <a href="/tr/claude-sohbet-pdf/">Claude sohbeti PDF olarak</a>
+      <a href="/tr/claude-sohbetini-pdf-olarak-disa-aktarma/">Claude sohbetini PDF’e dışa aktarma</a>
+      <a href="/tr/claude-desktop-sohbet-disa-aktarma/">Claude Desktop dışa aktarma</a>
+      <a href="/tr/claude-konusma-disa-aktarma/">Claude konuşmasını dışa aktarma</a>
+      <a href="/tr/claude-sohbet-kaydetme/">Claude sohbeti nasıl kaydedilir</a>
+      <a href="/tr/claude-konusma-indir/">Claude konuşması indirme</a>
+    </div>
+    <div>
+      <h2>Yasal</h2>
+      <a href="/tr/hakkimizda/">Hakkımızda</a>
+      <a href="/tr/hakkimizda/#contact">İletişim</a>
+      <a href="/privacy/" hreflang="en">Gizlilik (İngilizce)</a>
+      <a href="/terms/" hreflang="en">Koşullar (İngilizce)</a>
+      <a href="/refund/" hreflang="en">İadeler (İngilizce)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Tüm hakları saklıdır.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Gizlilik Politikası (İngilizce)</a>
+      <a href="/terms/" hreflang="en">Hizmet Koşulları (İngilizce)</a>
+      <a href="/refund/" hreflang="en">İadeler (İngilizce)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/backup-claude-chats/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-sichern/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/sauvegarder-chats-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/copia-seguridad-chats-claude/" hreflang="es" lang="es">Español</a> <a href="/it/backup-chat-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/backup-conversas-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/back-up-claude-chats/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/sakerhetskopiera-claude-chattar/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/sikkerhetskopiere-claude-samtaler/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/backup-af-claude-chats/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-keskustelujen-varmuuskopiointi/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/kopia-zapasowa-rozmow-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/zaloha-konverzaci-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/zaloha-konverzacii-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-beszelgetesek-biztonsagi-mentese/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/copie-de-siguranta-conversatii-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/backup-claude-chats/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbet-yedekleme/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/backup-claude-chats/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/backup-claude-chats/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/backup-claude-chats/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/backup-claude-chats/" hreflang="he" lang="he">עברית</a> <a href="/ar/backup-claude-chats/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Google Drive’a yedekleme isteğe bağlıdır. Pik bağımsız bir Chrome uzantısıdır. Claude, Anthropic, PBC şirketinin ticari markasıdır. Destek: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

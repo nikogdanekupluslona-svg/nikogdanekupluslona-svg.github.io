@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude sohbetlerini Notion’a aktarmanın iki yolu</title>
+<meta name="description" content="Markdown ile sohbeti bir sayfaya, CSV ile istemleri veritabanı satırlarına aktarın ve ikinci aktarımda yinelenen kayıtları önleyin.">
+<link rel="canonical" href="https://chat-downloader.com/tr/claude-sohbetlerini-notiona-aktarma/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/claude-to-notion/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-chats-in-notion/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/claude-vers-notion/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/claude-a-notion/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/claude-in-notion/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/claude-para-notion/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-naar-notion/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/claude-till-notion/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/claude-til-notion/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/claude-til-notion/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/claude-notioniin/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/claude-do-notion/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/claude-do-notion/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/claude-do-notion/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/claude-export-notion/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/claude-in-notion/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/claude-to-notion/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbetlerini-notiona-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/claude-to-notion/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/claude-to-notion/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/claude-to-notion/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/claude-to-notion/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/claude-to-notion/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/claude-to-notion/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claude sohbetlerini Notion’a aktarmanın iki yolu">
+<meta property="og:description" content="Markdown ile sohbeti bir sayfaya, CSV ile istemleri veritabanı satırlarına aktarın ve ikinci aktarımda yinelenen kayıtları önleyin.">
+<meta property="og:url" content="https://chat-downloader.com/tr/claude-sohbetlerini-notiona-aktarma/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/tr/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · Sohbetleri ve projeleri dışa aktar · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude sohbetlerini Notion’a aktarmanın iki yolu">
+<meta name="twitter:description" content="Markdown ile sohbeti bir sayfaya, CSV ile istemleri veritabanı satırlarına aktarın ve ikinci aktarımda yinelenen kayıtları önleyin.">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/tr/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · Sohbetleri ve projeleri dışa aktar · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude sohbetlerini Notion’a aktarmanın iki yolu","description":"Markdown ile sohbeti bir sayfaya, CSV ile istemleri veritabanı satırlarına aktarın ve ikinci aktarımda yinelenen kayıtları önleyin.","inLanguage":"tr","articleSection":"Biçimler ve entegrasyonlar","mainEntityOfPage":"https://chat-downloader.com/tr/claude-sohbetlerini-notiona-aktarma/","url":"https://chat-downloader.com/tr/claude-sohbetlerini-notiona-aktarma/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/tr/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/tr/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/tr/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Notion hesabımı Pik'e bağlamam gerekiyor mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Bu iş akışında Pik yerel bir dosya oluşturur. Notion çalışma alanını seçer ve dosyayı oraya kendiniz içe aktarırsınız."}},{"@type":"Question","name":"Sadece bir cevap içe aktarabilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Evet. Pik panelinde bu cevabı seçin ve Markdown olarak dışa aktarın. Oluşturulan sayfayı paylaşmadan önce başlığı ve önceki bir soruya yapılan herhangi bir referansı kontrol edin."}},{"@type":"Question","name":"Birkaç sohbeti ayrı sayfalara dönüştürebilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Bir grup sohbeti Markdown olarak indirin, arşivi çıkarın ve içe aktarmak istediğiniz dosyaları seçin. Sayfa adlarının ve yerleşimin çalışma alanınız için uygun olup olmadığını doğrulamak için iki dosyayla başlayın."}},{"@type":"Question","name":"Her Claude tablosu aynı mı görünecek?","acceptedAnswer":{"@type":"Answer","text":"Karmaşık tablolar farklı şekilde görüntülenebilir. Başlığı ve ilk satırı orijinaliyle karşılaştırın. Filtreleme gerektiren bir tablo için, tablonun kendisini ayrı bir CSV olarak hazırlayın."}},{"@type":"Question","name":"Görüntülere ne olur?","acceptedAnswer":{"@type":"Answer","text":"Dışa aktarılan Markdown'ın resmi, harici bir bağlantıyı veya bir dosyaya referansı içerip içermediğini kontrol edin. Görüntü önemliyse, erişilebilir bir kopyasını kaydedin ve Notion'da amaçlanan okuyucu için göründüğünü doğrulayın."}},{"@type":"Question","name":"Canlı bir kopyayı nasıl senkronize ederim?","acceptedAnswer":{"@type":"Answer","text":"Dosya içe aktarma işlemi, belirli bir zaman noktasını kaydeder. Claude'da daha sonra yapılan değişiklikler, Notion'da manuel bir güncelleme gerektirir. Tekrarlanan incelemeler için, her içe aktarmaya bir sahip ve bir inceleme tarihi atayın."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://chat-downloader.com/tr/"},{"@type":"ListItem","position":2,"name":"Rehberler","item":"https://chat-downloader.com/tr/rehberler/"},{"@type":"ListItem","position":3,"name":"Claude sohbetlerini Notion’a aktarmanın iki yolu","item":"https://chat-downloader.com/tr/claude-sohbetlerini-notiona-aktarma/"}]}</script>
+</head><body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/tr/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/tr/claude-sohbet-nasil-indirilir/">Nasıl indirilir</a><a href="/tr/claude-sohbet-nasil-disa-aktarilir/">Dışa aktar</a><a href="/tr/tum-claude-sohbetlerini-disa-aktarma/">Toplu</a><a href="/tr/formatlar/">Formatlar</a><a href="/tr/rehberler/">Rehberler</a><a href="/tr/#faq">SSS</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=tr-claude-to-notion" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome’a ekle</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=tr-claude-to-notion" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome’a ekle</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="Dil: Türkçe"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">Türkçe</span><span class="lang-code" aria-hidden="true">tr</span></summary><ul><li><a href="/claude-to-notion/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-chats-in-notion/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/claude-vers-notion/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/claude-a-notion/" hreflang="es" lang="es">Español</a></li><li><a href="/it/claude-in-notion/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/claude-para-notion/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-naar-notion/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/claude-till-notion/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/claude-til-notion/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/claude-til-notion/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/claude-notioniin/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/claude-do-notion/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/claude-do-notion/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/claude-do-notion/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/claude-export-notion/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/claude-in-notion/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/claude-to-notion/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbetlerini-notiona-aktarma/" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li><li><a href="/ja/claude-to-notion/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/claude-to-notion/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/claude-to-notion/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/claude-to-notion/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/claude-to-notion/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Gezinme yolu" class="crumbs"><a href="/tr/">Ana sayfa</a> / <a href="/tr/rehberler/">Rehberler</a> / Claude sohbetlerini Notion’a aktarmanın iki yolu</nav><main id="main"><article class="band prose">
+<p class="article-meta">Son güncelleme <time datetime="2026-12-18">Aralık 2026</time> · Biçimler ve entegrasyonlar · 10 dk. okuma süresi</p>
+<h1 class="page-h1">Claude sohbetlerini Notion’a aktarmanın iki yolu</h1>
+<p class="lead">Bir Claude konuşmasını okunabilir bir Notion sayfasına dönüştürmek için Pik'te Markdown'ı seçin. Veritabanındaki tek tek mesajları filtrelemek veya sınıflandırmak istiyorsanız CSV'yi seçin. Dosyayı açık sohbetten indirin, ardından materyalin bulunmasını istediğiniz çalışma alanında Notion'ın içe aktarma menüsünü kullanın.</p>
+<aside aria-label="Masaüstü Chrome için Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>Masaüstü Chrome için Pik 1.24.1</strong><span>Download Claude conversations 1.16.2 sürümünü mü kullanıyorsunuz? Bu rehberdeki bazı özellikler için daha yeni bir sürüm gerekir. Sürümünüzü Chrome’da Uzantılar → Uzantıları yönet bölümünden kontrol edebilirsiniz.</span></div></aside>
+<nav aria-label="Bu sayfada" class="toc"><p>Bu sayfada</p><ol><li><a href="#do-you-want-a-notion-page-or-a-database">Notion sayfası mı yoksa veritabanı mı istiyorsunuz?</a></li><li><a href="#how-to-turn-one-claude-conversation-into-a-page">Bir Claude konuşmasını sayfaya nasıl dönüştürebilirsiniz?</a></li><li><a href="#how-to-turn-prompts-into-a-notion-database">İstemleri Notion veritabanına nasıl dönüştürebilirsiniz?</a></li><li><a href="#try-a-three-question-import-before-moving-your-archive">Arşivinizi taşımadan önce üç soruluk bir içe aktarma deneyin</a></li><li><a href="#how-do-i-avoid-duplicate-notion-entries">Yinelenen Notion girişlerinden nasıl kaçınırım?</a></li><li><a href="#recover-from-a-failed-or-incomplete-import">Başarısız veya eksik içe aktarmadan kurtarma</a></li><li><a href="#what-should-i-check-before-sharing-the-notion-page">Notion sayfasını paylaşmadan önce neyi kontrol etmeliyim?</a></li><li><a href="#faq">Claude'dan Notion'a SSS</a></li></ol></nav>
+<h2 id="do-you-want-a-notion-page-or-a-database">Notion sayfası mı yoksa veritabanı mı istiyorsunuz?</h2>
+<p>Birinin konuşmayı nasıl kullanacağını düşünün. Bir yazar, müşterinin ne sorduğunu ve hemen ardından gelen yanıtı görmek isteyebilir. Bir destek yöneticisi, bir tür soruya verilen tüm taslak yanıtları toplamak isteyebilir. Bu görevler farklı dosyalar gerektirir.</p>
+<table>
+<thead>
+<tr>
+<th>Notion'da Hedef</th>
+<th>Pik'te Seçim</th>
+<th>Ne beklemelisiniz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tüm konuşmayı oku</td>
+<td>Markdown, Tümü</td>
+<td>Konuşmanın sırayla yer aldığı tek sayfa</td>
+</tr>
+<tr>
+<td>Taslağın en son sürümünü sakla</td>
+<td>Markdown, bireysel seçim</td>
+<td>Düzenleyebileceğiniz kısa bir sayfa</td>
+</tr>
+<tr>
+<td>Yeniden kullanılabilir soruları topla</td>
+<td>CSV, İnsan</td>
+<td>Seçilen her istem için bir kayıt</td>
+</tr>
+<tr>
+<td>Yardımcı cevaplarını incele</td>
+<td>CSV, Yardımcı</td>
+<td>Sınıflandırabileceğiniz veya açıklama ekleyebileceğiniz satırlar</td>
+</tr>
+<tr>
+<td>Onaylanmış bir belgenin görünümünü koru</td>
+<td>PDF</td>
+<td>Bir sayfaya eklemek için sabit bir referans dosyası</td>
+</tr>
+</tbody>
+</table>
+<p>Pik'in CSV dışa aktarımı, her <strong>mesaj</strong> için kendi satırını verir. Eğer bir cevap 40 şirketin yer aldığı bir tablo içeriyorsa, CSV dosyası bu cevabın tamamını tek bir hücrede içerebilir. 40 şirketten oluşan bir veritabanı oluşturmak için öncelikle her satırda bir şirket bulunan ayrı bir tablo hazırlayın.</p>
+<h2 id="how-to-turn-one-claude-conversation-into-a-page">Bir Claude konuşmasını sayfaya nasıl dönüştürebilirsiniz?</h2>
+<ol>
+<li>Chrome'da claude.ai adresindeki ilgili sohbeti açın. En son yanıtı ve başlığı kontrol edin.</li>
+<li>Pik'te <strong>Bu sohbet</strong>'i açın. <strong>Biçim</strong> altında <strong>Markdown</strong>'yi seçin.</li>
+<li>Sorular önemliyse <strong>Tümü</strong>'i seçin. Sadece iki veya üç görüşmeyi saklamak için <strong>Mesajları tek tek seç…</strong>'yi seçin ve seçimi gözden geçirin.</li>
+<li><strong>İndir</strong>'e tıklayın ve Markdown dosyasını bir metin düzenleyicide açın. Başlığı, varsa web referanslarını ve son paragrafı kontrol edin.</li>
+<li>Notion'da hangi çalışma alanının etkin olduğunu doğrulayın. <strong>Settings → Import</strong>'i açın ve <strong>Metin ve Markdown</strong>'ı seçin. <code>.md</code> dosyasını seçin.</li>
+<li>Paylaşılan bir bölüme taşımadan önce ortaya çıkan sayfayı inceleyin. Konuşmada varsa bir liste, bir alıntı ve bir kod örneği inceleyin.</li>
+</ol>
+<p>Notion, <a href="https://www.notion.com/help/import-data-into-notion">desteklenen içe aktarma türlerini ve menü konumlarını</a> belgeler. Mevcut bir sayfadan başlıyorsanız, o sayfanın menüsünde <strong>İçe Aktar</strong>'ı da bulabilirsiniz. Küçük bir test, ilgisiz dışa aktarımların bulunduğu bir klasörden daha hızlı değerlendirilebilir.</p>
+<h2 id="how-to-turn-prompts-into-a-notion-database">İstemleri Notion veritabanına nasıl dönüştürebilirsiniz?</h2>
+<p>Diyelim ki bir editörlük masası işletiyorsunuz ve yazarlarla röportaj yapmak için aranabilir bir soru listesi istiyorsunuz. Claude'da birkaç sürüm denediniz. Bazıları kullanışlı, bazıları ise sadece küçük bir kelime değişikliği istiyor. Sohbetin sizin tarafınızdaki mesajlarıyla başlayın.</p>
+<p>Pik'te <strong>İnsan</strong> ve <strong>CSV</strong>'yi seçin. "Daha kısa yapın" gibi takip sorularını hariç tutmak için, görüşme sorularını tek tek seçin. Dosyayı indirin ve bir elektronik tabloda inceleyin. İçe aktarmaya başlamadan önce orijinal bir kopyasını saklayın.</p>
+<p><strong>Soru adı</strong> adlı açıklayıcı bir ilk sütun ekleyin. Amacı, veritabanının taranmasını kolaylaştırmaktır. Bir zaman damgası, konuya göre bir soru bulmaya çalışan biri için kötü bir sayfa başlığıdır. Aşağıdaki üç satır, hazırlanmış bir çalışma sayfasının örneğidir.</p>
+<table>
+<thead>
+<tr>
+<th>Soru adı</th>
+<th>Orijinal istem</th>
+<th>Konu</th>
+<th>İnceleme durumu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>İlk sayfa</td>
+<td>Açılış sahnesini neden değiştirdiniz?</td>
+<td>Tasarım</td>
+<td>Onaylandı</td>
+</tr>
+<tr>
+<td>Okuyucu sürprizi</td>
+<td>En az beklediğiniz okuyucu tepkisi hangisiydi?</td>
+<td>Hedef Kitle</td>
+<td>Test</td>
+</tr>
+<tr>
+<td>Bir bölümü kısaltma</td>
+<td>Bölümün böyle olabileceğini nasıl bildiniz?</td>
+<td>Düzenleme</td>
+<td>Onaylandı</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Konu</strong> ve <strong>İnceleme durumu</strong> editöryel eklemelerdir. Pik, mesaj metnini, göndereni, zaman damgasını ve isteğe bağlı destekleyici alanları sağlar. Orijinal şema için <a href="/tr/formatlar/csv/">eksiksiz CSV sütun kılavuzuna</a> bakın.</p>
+<p>Çalışma sayfasını CSV olarak kaydedin. Notion'da <strong>Import → CSV</strong>'i seçin. Soru adlarının sayfa başlıkları haline geldiğini ve tam istem metninin bir özellik olarak mevcut olduğunu doğrulayın. Uzun soruların korunduğundan emin olmak için bir kaydı açın. Ekibiniz için uygun özellik türlerini konu ve inceleme durumuna atayın.</p>
+<h2 id="try-a-three-question-import-before-moving-your-archive">Arşivinizi taşımadan önce üç soruluk bir içe aktarma deneyin</h2>
+<p>İşte görüşme veritabanını test etmek için kopyalayabileceğiniz küçük bir dosya. Kurgusal editoryal materyal kullanır, böylece herhangi bir müşteri görüşmesini çalışma alanınıza göndermeden sonucu kontrol edebilirsiniz. Aşağıdaki dört satırı düz metin düzenleyiciye kopyalayın ve dosyayı UTF-8 kodlaması kullanarak <code>interview-questions-april.csv</code> olarak kaydedin. Çevreleyen kod bloklarını kaldırın.</p>
+<pre dir="ltr"><code class="language-csv">Question name,Original prompt,Topic,Review status,Question ID,Source batch
+The first page,"Thinking back to the first draft, what made you change the opening scene?",Craft,Approved,INT-001,author-interviews-april
+Reader surprise,"Which reader reaction did you least expect?",Audience,Test,INT-002,author-interviews-april
+Cutting a chapter,"How did you know the chapter could go?",Editing,Approved,INT-003,author-interviews-april
+</code></pre>
+<p>Örnek, ilk soruyu virgül içerecek şekilde genişletir. Bu istemin etrafındaki tırnak işaretleri tüm soruyu bir arada tutar. Son iki sütun, düzenleyiciye başlığı değiştikten sonra bir soruyu tanıma ve geldiği grubu belirleme olanağı sağlar. Kendi sayfanızı hazırlarken bu değerleri eklersiniz.</p>
+<ol>
+<li>Sonucu özel olarak test edebileceğiniz bir çalışma alanında, <strong>Settings → Import → CSV</strong>'i seçin ve örnek dosyayı yükleyin.</li>
+<li>Veritabanı başlığı özelliği için <strong>Soru adı</strong> kullanın. <strong>Orijinal istem</strong>, <strong>Soru Kimliği</strong> ve <strong>Kaynak grubu</strong>'yu metin özelliklerine eşleyin. <strong>Konu</strong> ve <strong>İnceleme durumu</strong> için, her sorunun bir geçerli konusu ve bir inceleme kararı olabilmesi için her biri için bir <strong>Seç</strong> özelliği deneyin.</li>
+<li>Üç kayıt arayın. <em>İlk sayfayı</em> açın ve istemin virgülden sonra devam ettiğini doğrulayın. Konusu El Sanatları ve soru kimliği <code>INT-001</code> olmalıdır.</li>
+<li>İnceleme kararlarını kontrol edin. Birinci ve üçüncü sorular onaylanmıştır. Yalnızca <em>Okuyucu sürprizi</em>'nin değeri Test olmalıdır. Bu değerler yanlış sütunlarda görünüyorsa, kendi sorularınızı içe aktarmadan önce CSV dosyasını bir metin düzenleyicide inceleyin.</li>
+</ol>
+<p>Gerçek bir dışa aktarma için, Pik'in <strong>metin</strong> sütunundaki içeriği çalışma sayfanızdaki <strong>Orijinal istem</strong> alanına kopyalayın. Her soru için kısa bir başlık yazın. Benzersiz bir kimlik ve toplu etiket atayın, ardından konularınızı ve inceleme kararlarınızı ekleyin. Bir soruyu belirli bir görüşmeye kadar izlemeniz gerekiyorsa, orijinal zaman damgalarını ayrı bir metin sütununda saklayın.</p>
+<h3>Bir istemi yeniden kullanılabilir kılan bağlamı koruyun.</h3>
+<p>Bir görüşme sorusu, sunucunun yüksek sesle okuması için hazır olabilir. Claude'dan görüşme soruları üretmesini isteyen bir istem genellikle biraz daha fazla bağlam gerektirir. İkinci soruya üç alternatif isteyen bir mesajı düşünün. Altı ay sonra bu satırı açan bir meslektaşın, anlamak için önceki yanıtı bulması gerekecektir.</p>
+<p><strong>Orijinal istem</strong> alanında tam metni koruyun. Bir meslektaşın uyarlayabileceği sürüm için ayrı bir <strong>Yeniden kullanılabilir istem</strong> alanı ekleyin. İşte takip metnini yeniden yazmanın bir yolu.</p>
+<pre dir="ltr"><code class="language-text">Write three alternatives to the following interview question.
+Which reader reaction did you least expect?
+The guest is an author discussing a first novel.
+The listeners have yet to read the book.
+Keep each question short enough to read aloud in one breath.
+Avoid revealing the ending.
+</code></pre>
+<p>Bir sonraki röportaj için konuğu ve dinleyiciyi değiştirin, ardından son talimatı gözden geçirin. Romanı zaten bitirmiş bir kitap kulübüyle yapılan bir tartışma, sonuyla ilgili bir sorudan fayda sağlayabilir. Her iki talimat sürümünü de saklamak, editörün orijinalin neden işe yaradığını ve hangi kısımların değiştirilmesi gerektiğini görmesini sağlar.</p>
+<h2 id="how-do-i-avoid-duplicate-notion-entries">Yinelenen Notion girişlerinden nasıl kaçınırım?</h2>
+<p>İçe aktarılan bir dosyayı anlık görüntü olarak ele alın. Daha sonraki bir CSV içe aktarımı, aynı kayıtların ikinci bir kopyasını ekleyebilir. <a href="https://www.notion.com/help/import-data-into-notion">Notion CSV dokümantasyonu</a>, satırların nasıl öğe haline geldiğini ve birleştirmenin mevcut girişleri neden değiştirmediğini açıklar.</p>
+<p>Röportaj projesi için, her revizyonun kalıcı bir kaydını mı yoksa tek bir onaylanmış soruyu mu istediğinize karar verin. Tek bir onaylanmış soru istiyorsanız, incelemeden sonra mevcut kaydı düzenleyin. Bir revizyon kaydına ihtiyacınız varsa, eski soruyu saklayın ve yenisine bir sürüm numarası veya inceleme tarihi ekleyin.</p>
+<p>Yeni bir parti için, içe aktarmadan önce <code>author-interviews-april</code> gibi bir kaynak sütunu ekleyin. Son parti zaten incelenmişse, başka bir içe aktarma oluşturmadan önce bu kaynaktan gelen satırları filtreleyebilirsiniz. Kısa bir parti etiketi, sütun eşleştirmesinin düzeltilmesi gerekiyorsa grubu tekrar bulmanızı da sağlar.</p>
+<h3>İnceleme notlarını kaybetmeden ikinci bir parti ekleyin</h3>
+<p>Mayıs ayı dışa aktarımının iki soru içerdiğini varsayalım. <em>Okuyucu sürprizi</em> ifadesinin metnini revize ettiniz ve kitabın kapağıyla ilgili yeni bir soru eklediniz. Bu arada, bir editör Notion'daki orijinal <em>Okuyucu sürprizi</em> kaydına yorumlar ekledi.</p>
+<p>Veritabanınız her sorunun bir güncel sürümünü saklıyorsa, <code>INT-002</code>'i bulun ve yeni metni editörün yorumlarıyla birlikte inceleyin. Onaylandıktan sonra bu kayıttaki metni güncelleyin. Editör başlığı <em>Beklenmedik tepkiler</em> olarak değiştirse bile mevcut kimliği koruyun. Yalnızca yeni kapak sorusunu ve Nisan dosyasındakiyle aynı sütun adlarını içeren bir CSV dosyası hazırlayın.</p>
+<pre dir="ltr"><code class="language-csv">Question name,Original prompt,Topic,Review status,Question ID,Source batch
+Judging the cover,"What did the designer notice in your story that you had missed?",Design,Test,INT-004,author-interviews-may
+</code></pre>
+<p>Mevcut tam sayfa veritabanını açın, <strong>••• → Merge with CSV</strong>'i seçin ve sütunları mevcut özelliklerle eşleştirin. CSV başlıklarının veritabanı özellik adlarıyla tam olarak eşleştiğinden emin olun. Nisan ayı içe aktarımından sonra bir özellik adını değiştirdiyseniz, önce Mayıs dosyasındaki o sütun başlığını güncelleyin.</p>
+<p>Birleştirmeden sonra, örnek veritabanında dört soru olmalıdır. Revize edilmiş sorunun hala editör notlarına sahip olduğunu doğrulamak için <code>INT-002</code>'i arayın. Ardından <code>INT-004</code>'yi arayın ve kaynak grubunu kontrol edin. Beş kayıt görürseniz, daha fazla değişiklik yapmadan önce kimlikleri karşılaştırın. Zaten incelediğiniz bir sorunun ikinci bir sürümünü içe aktarmış olabilirsiniz.</p>
+<h2 id="recover-from-a-failed-or-incomplete-import">Başarısız veya eksik içe aktarmadan kurtarma</h2>
+<p>Öncelikle amaçlanan çalışma alanına neyin geldiğini kontrol edin. Bulabildiğiniz sayfaları veya soru kimliklerini not edin. Sorunun tüm dosyayı, tek bir satırı veya tek bir özelliği etkileyip etkilemediğini bildiğinizde yeniden denemeyi planlamak daha kolaydır.</p>
+<h3>CSV karışık sütunlarla açılırsa</h3>
+<p>Hazırlanan dosyayı bir elektronik tabloda açın ve başlıkta sütunları sayın. Noktalama işareti içeren bir satırı kontrol edin. Bir istem içindeki virgül, tırnak içinde kalmalıdır. Eğer elektronik tablodaki hücreler zaten kaymışsa, çalışma sayfanızı onarın ve tekrar CSV olarak dışa aktarın. Tırnak işaretlerini elektronik tablonun halletmesine izin verin.</p>
+<p>Sayfa doğru görünüyorsa ancak içe aktarılan bir değer kayboluyorsa, özellik türünü kontrol edin. <em>Yiyecek, seyahat ve anı</em> gibi bir konu, <strong>Seç</strong>'e eşlendiğinde sorun yaratabilecek bir virgül içerir. Bu alanı <strong>Metin</strong> olarak içe aktarın ve orijinal metni doğruladıktan sonra kategorileri düzenleyin. Aksanlı isimler bozuk görünüyorsa, çalışma CSV'sini tekrar UTF-8 olarak dışa aktarın. Her iki düzeltme de <a href="https://www.notion.com/help/import-data-into-notion">Notion'ın CSV sorun giderme kılavuzunda</a> ele alınmıştır.</p>
+<h3>Markdown arşivinin yalnızca bir kısmı görünüyorsa</h3>
+<p>Orijinal klasördeki dosya adlarını bulabildiğiniz sayfalarla karşılaştırın. On iki konuşmadan üçü eksikse, <strong>Metin ve Markdown</strong>'ı kullanarak bu üçünden birini tek başına deneyin. İlk başlığını ve son yanıtını kontrol edin. Eğer doğru şekilde içe aktarılırsa, kalan eksik dosyaları daha küçük bir grup halinde tekrar deneyin.</p>
+<p>Sürekli başarısız olan büyük bir dosya için boyutunu kontrol edin. <a href="https://www.notion.com/help/import-data-into-notion">Notion, Markdown ve CSV için dosya başına limitleri</a> Ücretsiz planında 5 MB ve ücretli planlarda 50 MB olarak listeler. Uzun bir transkripti tam yazışmalar arasında bölün. Bir kod bloğunun açılış ve kapanış satırlarını bir arada tutun. CSV için, mesaj kayıtları arasında bölün ve her dosyaya başlık satırını ekleyin.</p>
+<h3>Bir sayfa açılıyor ancak düzenleyemiyorsanız</h3>
+<p>Notion Desktop ile yerel bir Markdown dosyasını açmak, salt okunur bir kopya oluşturur. Düzenlenebilir bir çalışma alanı sayfası oluşturmak için <strong>Settings → Import → Text &amp; Markdown</strong> kullanın. <a href="https://www.notion.com/help/import-data-into-notion">Notion'ın Markdown dosyalarını açma kılavuzu</a> bu ayrımı açıklar. Sayfayı zaten içe aktardıysanız ve bir meslektaşınız düzenleyebiliyorsa, başka bir kopya oluşturmadan önce o sayfaya erişiminizi kontrol edin.</p>
+<h2 id="what-should-i-check-before-sharing-the-notion-page">Notion sayfasını paylaşmadan önce neyi kontrol etmeliyim?</h2>
+<p>Önce başlığı okuyun. Bir alıntı, bir müşterinin adını içeren bir başlık altında zararsız bir cevaba sahip olabilir. Hesap bağlantılarını, kişisel adları, yapıştırılmış notları, eser içeriğini ve daha sonra değiştirilmiş önceki talimatları tarayın. Sayfanın Notion'daki gerçek hedef kitlesini kontrol edin.</p>
+<p>Sonucu amacına göre doğrulayın. Sayfa düzenleme içinse, bölüm başlıklarını ve kod bloklarını <a href="/tr/formatlar/markdown/">Markdown orijinali</a> ile karşılaştırın. Sayfa onay içinse, gözden geçirilmiş PDF'yi ekleyin ve hangi sürümün son olduğunu belirtin. Kişiler istemleri yeniden kullanacaksa, bir kaydı açın ve gerekli bağlamın onunla birlikte taşındığını doğrulayın.</p>
+<h2 id="faq">Claude'dan Notion'a SSS</h2>
+<h3>Notion hesabımı Pik'e bağlamam gerekiyor mu?</h3>
+<p>Hayır. Bu iş akışında Pik yerel bir dosya oluşturur. Notion çalışma alanını seçer ve dosyayı oraya kendiniz içe aktarırsınız.</p>
+<h3>Sadece bir cevap içe aktarabilir miyim?</h3>
+<p>Evet. Pik panelinde bu cevabı seçin ve Markdown olarak dışa aktarın. Oluşturulan sayfayı paylaşmadan önce başlığı ve önceki bir soruya yapılan herhangi bir referansı kontrol edin.</p>
+<h3>Birkaç sohbeti ayrı sayfalara dönüştürebilir miyim?</h3>
+<p>Bir grup sohbeti Markdown olarak indirin, arşivi çıkarın ve içe aktarmak istediğiniz dosyaları seçin. Sayfa adlarının ve yerleşimin çalışma alanınız için uygun olup olmadığını doğrulamak için iki dosyayla başlayın.</p>
+<h3>Her Claude tablosu aynı mı görünecek?</h3>
+<p>Karmaşık tablolar farklı şekilde görüntülenebilir. Başlığı ve ilk satırı orijinaliyle karşılaştırın. Filtreleme gerektiren bir tablo için, tablonun kendisini ayrı bir CSV olarak hazırlayın.</p>
+<h3>Görüntülere ne olur?</h3>
+<p>Dışa aktarılan Markdown'ın resmi, harici bir bağlantıyı veya bir dosyaya referansı içerip içermediğini kontrol edin. Görüntü önemliyse, erişilebilir bir kopyasını kaydedin ve Notion'da amaçlanan okuyucu için göründüğünü doğrulayın.</p>
+<h3>Canlı bir kopyayı nasıl senkronize ederim?</h3>
+<p>Dosya içe aktarma işlemi, belirli bir zaman noktasını kaydeder. Claude'da daha sonra yapılan değişiklikler, Notion'da manuel bir güncelleme gerektirir. Tekrarlanan incelemeler için, her içe aktarmaya bir sahip ve bir inceleme tarihi atayın.</p>
+<aside aria-label="İlgili rehberler" class="next"><p class="kicker">İlgili rehberler</p><ul><li><a href="/tr/formatlar/csv/">Claude sohbetlerini Excel için CSV’ye aktarma</a></li><li><a href="/tr/formatlar/duz-metin/">Claude sohbetini düz metin dosyası olarak kaydetme</a></li></ul><a href="/tr/rehberler/">Tüm Pik rehberleri →</a></aside>
+</article></main>
+<section aria-label="Yükle" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>Bir sonraki Claude sohbetinizi Pik ile kaydedin</h2>
+<p>İhtiyacınız olan yanıtları seçip Chrome’da PDF, Markdown, JSON, metin, CSV, XML veya PNG olarak kaydedin.</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=tr-claude-to-notion" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Chrome’a ekle</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/tr/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Claude.ai sohbetlerini PDF, Markdown, JSON, düz metin, CSV, XML veya PNG olarak indiren Chrome uzantısı.</p>
+    </div>
+    <div>
+      <h2>Yükle</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=tr-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome uzantısı</a>
+    </div>
+    <div>
+      <h2>Ürün</h2>
+      <a href="/tr/ozellikler/">Özellikler</a>
+      <a href="/tr/formatlar/">Formatlar</a>
+      <a href="/tr/tum-claude-sohbetlerini-disa-aktarma/">Toplu indirme</a>
+      <a href="/tr/nasil-calisir/">Nasıl çalışır</a>
+    </div>
+    <div>
+      <h2>Rehberler</h2>
+      <a href="/tr/rehberler/">Tüm Pik rehberleri</a>
+      <a href="/tr/claude-sohbet-nasil-indirilir/">Claude sohbeti nasıl indirilir</a>
+      <a href="/tr/claude-sohbet-nasil-disa-aktarilir/">Claude sohbeti nasıl dışa aktarılır</a>
+      <a href="/tr/claude-sohbet-disa-aktarma/">Claude sohbetini dışa aktarma</a>
+      <a href="/tr/claude-konusma-cikarici/">Claude konuşma çıkarıcı</a>
+      <a href="/tr/claude-code-konusma-disa-aktarma/">Claude Code dışa aktarma</a>
+      <a href="/tr/claude-sohbet-pdf/">Claude sohbeti PDF olarak</a>
+      <a href="/tr/claude-sohbetini-pdf-olarak-disa-aktarma/">Claude sohbetini PDF’e dışa aktarma</a>
+      <a href="/tr/claude-desktop-sohbet-disa-aktarma/">Claude Desktop dışa aktarma</a>
+      <a href="/tr/claude-konusma-disa-aktarma/">Claude konuşmasını dışa aktarma</a>
+      <a href="/tr/claude-sohbet-kaydetme/">Claude sohbeti nasıl kaydedilir</a>
+      <a href="/tr/claude-konusma-indir/">Claude konuşması indirme</a>
+    </div>
+    <div>
+      <h2>Yasal</h2>
+      <a href="/tr/hakkimizda/">Hakkımızda</a>
+      <a href="/tr/hakkimizda/#contact">İletişim</a>
+      <a href="/privacy/" hreflang="en">Gizlilik (İngilizce)</a>
+      <a href="/terms/" hreflang="en">Koşullar (İngilizce)</a>
+      <a href="/refund/" hreflang="en">İadeler (İngilizce)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. Tüm hakları saklıdır.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">Gizlilik Politikası (İngilizce)</a>
+      <a href="/terms/" hreflang="en">Hizmet Koşulları (İngilizce)</a>
+      <a href="/refund/" hreflang="en">İadeler (İngilizce)</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/claude-to-notion/" hreflang="en" lang="en">English</a> <a href="/de/claude-chats-in-notion/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/claude-vers-notion/" hreflang="fr" lang="fr">Français</a> <a href="/es/claude-a-notion/" hreflang="es" lang="es">Español</a> <a href="/it/claude-in-notion/" hreflang="it" lang="it">Italiano</a> <a href="/pt/claude-para-notion/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-naar-notion/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/claude-till-notion/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/claude-til-notion/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/claude-til-notion/" hreflang="da" lang="da">Dansk</a> <a href="/fi/claude-notioniin/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/claude-do-notion/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/claude-do-notion/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/claude-do-notion/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/claude-export-notion/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/claude-in-notion/" hreflang="ro" lang="ro">Română</a> <a href="/el/claude-to-notion/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbetlerini-notiona-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/claude-to-notion/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/claude-to-notion/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/claude-to-notion/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/claude-to-notion/" hreflang="he" lang="he">עברית</a> <a href="/ar/claude-to-notion/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Google Drive’a yedekleme isteğe bağlıdır. Pik bağımsız bir Chrome uzantısıdır. Claude, Anthropic, PBC şirketinin ticari markasıdır. Destek: <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

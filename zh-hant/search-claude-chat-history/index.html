@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>依標題或訊息內容搜尋 Claude 對話紀錄</title>
+<meta name="description" content="切換標題和訊息搜尋、清除篩選條件，再檢查本機索引涵蓋的範圍，找出舊對話中的特定字句。">
+<link rel="canonical" href="https://chat-downloader.com/zh-hant/search-claude-chat-history/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/search-claude-chat-history/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/claude-verlauf-durchsuchen/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/rechercher-historique-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/buscar-historial-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/cercare-cronologia-claude/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/pesquisar-historico-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/claude-geschiedenis-doorzoeken/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/sok-claude-historik/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/soke-i-claude-historikk/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/soeg-i-claude-historik/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/haku-claude-keskusteluhistoriasta/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/wyszukiwanie-w-historii-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/vyhledavani-v-historii-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/vyhladavanie-v-historii-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/kereses-claude-elozmenyek/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/cautare-istoric-conversatii-claude/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/search-claude-chat-history/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/claude-sohbet-gecmisinde-arama/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/search-claude-chat-history/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/search-claude-chat-history/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/search-claude-chat-history/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/search-claude-chat-history/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/search-claude-chat-history/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/search-claude-chat-history/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="依標題或訊息內容搜尋 Claude 對話紀錄">
+<meta property="og:description" content="切換標題和訊息搜尋、清除篩選條件，再檢查本機索引涵蓋的範圍，找出舊對話中的特定字句。">
+<meta property="og:url" content="https://chat-downloader.com/zh-hant/search-claude-chat-history/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="依標題或訊息內容搜尋 Claude 對話紀錄">
+<meta name="twitter:description" content="切換標題和訊息搜尋、清除篩選條件，再檢查本機索引涵蓋的範圍，找出舊對話中的特定字句。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/zh-hant/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · 匯出對話與專案 · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"依標題或訊息內容搜尋 Claude 對話紀錄","description":"切換標題和訊息搜尋、清除篩選條件，再檢查本機索引涵蓋的範圍，找出舊對話中的特定字句。","inLanguage":"zh-Hant","articleSection":"資料庫與疑難排解","mainEntityOfPage":"https://chat-downloader.com/zh-hant/search-claude-chat-history/","url":"https://chat-downloader.com/zh-hant/search-claude-chat-history/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/zh-hant/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/zh-hant/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"我可以搜尋我在提示中寫的內容嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。訊息包含您的提示和 Claude 的回覆。您可以分段搜尋某個特定的片語，然後開啟聊天記錄確認相關語句的作者。"}},{"@type":"Question","name":"為什麼搜尋結果有標題但沒有高亮文字？","acceptedAnswer":{"@type":"Answer","text":"標題本身可能滿足查詢條件。如果符合的字詞僅出現在標題中，則 Pik 沒有符合的正文段落可供顯示。此外，如果您關閉了訊息搜尋功能，則可能處於僅顯示標題的模式。"}},{"@type":"Question","name":"我可以在所有聊天記錄中搜尋確切的句子嗎？","acceptedAnswer":{"@type":"Answer","text":"Pik 的索引搜尋會檢查整個對話中的字詞。從句子中選擇兩個不常見的字詞來尋找可能的聊天記錄，然後在每個開啟的聊天記錄或已儲存的記錄中檢查完整的句子。"}},{"@type":"Question","name":"免費搜尋次數限制每天都會重置嗎？","acceptedAnswer":{"@type":"Answer","text":"搜尋次數限制是針對每個結果集的。更精確的查詢或新的篩選條件會立即產生不同的符合結果集。您無需等到第二天才能再次搜尋。"}},{"@type":"Question","name":"為什麼某個聊天記錄會排在搜尋結果的頂端？","acceptedAnswer":{"@type":"Answer","text":"訊息會根據聊天記錄的最新更新時間來對符合結果進行排序。即使相符的段落已有數年歷史，繼續先前的對話也可能使其排名高於您之後創建的聊天記錄。"}},{"@type":"Question","name":"我可以用這種方式搜尋 Cowork 或 Claude Code 會話嗎？","acceptedAnswer":{"@type":"Answer","text":"Pik 的訊息索引涵蓋了常規的 Claude 聊天記錄。對於會話，請切換到 Chats 並嘗試Cowork篩選器，該篩選器會將清單中可用的Cowork 和 Claude Code 工作階段分組。您可以在那裡搜尋它們的標題或摘要。"}},{"@type":"Question","name":"關閉 Claude 記憶體是否會停用 Pik 搜尋？","acceptedAnswer":{"@type":"Answer","text":"Pik 有自己的本地搜尋設定。 Claude 的記憶體控制會影響 Claude 記住的內容。保存在歷史記錄中的常規聊天記錄，只要 Pik 可以讀取，仍然可以被索引。 隱身聊天 不會出現在常規歷史記錄中。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chat-downloader.com/zh-hant/"},{"@type":"ListItem","position":2,"name":"教學","item":"https://chat-downloader.com/zh-hant/guides/"},{"@type":"ListItem","position":3,"name":"依標題或訊息內容搜尋 Claude 對話紀錄","item":"https://chat-downloader.com/zh-hant/search-claude-chat-history/"}]}</script>
+</head><body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/zh-hant/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/zh-hant/how-to-download-claude-chat/">下載教學</a><a href="/zh-hant/how-to-export-claude-chat/">匯出</a><a href="/zh-hant/bulk/">批次</a><a href="/zh-hant/formats/">格式</a><a href="/zh-hant/guides/">教學</a><a href="/zh-hant/#faq">常見問題</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-search-claude-chat-history" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-search-claude-chat-history" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> 加到 Chrome</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="語言: 繁體中文"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">繁體中文</span><span class="lang-code" aria-hidden="true">zh</span></summary><ul><li><a href="/search-claude-chat-history/" hreflang="en" lang="en">English</a></li><li><a href="/de/claude-verlauf-durchsuchen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/rechercher-historique-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/buscar-historial-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/cercare-cronologia-claude/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/pesquisar-historico-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/claude-geschiedenis-doorzoeken/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/sok-claude-historik/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/soke-i-claude-historikk/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/soeg-i-claude-historik/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/haku-claude-keskusteluhistoriasta/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/wyszukiwanie-w-historii-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/vyhledavani-v-historii-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/vyhladavanie-v-historii-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/kereses-claude-elozmenyek/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/cautare-istoric-conversatii-claude/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/search-claude-chat-history/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/claude-sohbet-gecmisinde-arama/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/search-claude-chat-history/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/search-claude-chat-history/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/search-claude-chat-history/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="/he/search-claude-chat-history/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/search-claude-chat-history/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="選單">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="導覽路徑" class="crumbs"><a href="/zh-hant/">首頁</a> / <a href="/zh-hant/guides/">教學</a> / 依標題或訊息內容搜尋 Claude 對話紀錄</nav><main id="main"><article class="band prose">
+<p class="article-meta">上次更新 <time datetime="2026-12-18">2026 年 12 月</time> · 資料庫與疑難排解 · 閱讀時間約 9 分鐘</p>
+<h1 class="page-h1">依標題或訊息內容搜尋 Claude 對話紀錄</h1>
+<p class="lead">若要根據您或 Claude 的輸入內容尋找 Claude 的對話，請開啟 Pik 的 <strong lang="en">Library</strong>，選擇 <strong lang="en">Messages</strong>，然後輸入對話中的關鍵字。如果您記得對話標題，請從 <strong lang="en">Chats</strong> 開始。這兩個搜尋涵蓋不同的文本，因此切換視圖可以找到第一次搜尋遺漏的對話。</p>
+<aside aria-label="電腦版 Chrome 適用的 Pik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>電腦版 Chrome 適用的 Pik 1.24.1</strong><span>你正在使用 Download Claude conversations 1.16.2 嗎？這篇教學中的部分功能需要較新的版本。你可以在 Chrome 的「擴充功能」→「管理擴充功能」查看版本。</span></div></aside>
+<nav aria-label="本頁內容" class="toc"><p>本頁內容</p><ol><li><a href="#choose-a-search-based-on-what-you-remember">根據您的記憶選擇搜尋方式。</a></li><li><a href="#search-across-prompts-replies-and-artifacts">搜尋提示、回覆與工件</a></li><li><a href="#how-pik-matches-the-words-you-enter">Pik如何搭配您輸入的字詞</a></li><li><a href="#find-a-decision-in-an-old-design-discussion">在舊的設計討論中找出決策</a></li><li><a href="#narrow-results-with-dates-projects-and-folders">依日期、項目和資料夾縮小搜尋結果範圍</a></li><li><a href="#why-free-shows-only-20-matches">為什麼免費聊天只顯示 20 個匹配項</a></li><li><a href="#what-to-check-when-a-search-misses-a-chat">搜尋未找到聊天記錄時需要檢查什麼</a></li><li><a href="#where-pik-keeps-searchable-text">Pik 儲存可搜尋文字的位置</a></li><li><a href="#faq">Claude 聊天記錄搜尋常見問題解答</a></li></ol></nav>
+<h2 id="choose-a-search-based-on-what-you-remember">根據您的記憶選擇搜尋方式。</h2>
+<p>假設你記得曾經討論過餐廳照明。你可能記得標題，想起某個燈具的名字，或只記得你最終放棄了某種設計方案。每條線索都能提供你不同的切入點。</p>
+<table>
+<thead>
+<tr>
+<th>你記得的內容</th>
+<th>在哪裡找</th>
+<th>嘗試什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>聊天名稱的一部分</td>
+<td>Pik 庫 → 聊天記錄</td>
+<td>輸入標題或摘要的一部分</td>
+</tr>
+<tr>
+<td>提示或回覆中的一個詞</td>
+<td>Pik 庫 → 訊息</td>
+<td>搜尋最獨特的詞</td>
+</tr>
+<tr>
+<td>文字工件中的一行</td>
+<td>Pik 庫 → 訊息</td>
+<td>輸入工件中的變數名稱或標題</td>
+</tr>
+<tr>
+<td>Claude 專案名稱</td>
+<td>聊天記錄 → 篩選對話 → 搜尋項目</td>
+<td>輸入項目名稱的一部分</td>
+</tr>
+<tr>
+<td>不包含文字內容的決定</td>
+<td>Claude 的過往聊天記錄（如有）</td>
+<td>描述該決定並請求原始對話</td>
+</tr>
+<tr>
+<td>聊天記錄中已存在的句子打開</td>
+<td>使用瀏覽器的查找指令</td>
+<td>在已載入的頁面中尋找短語</td>
+</tr>
+</tbody>
+</table>
+<p>若要尋找最近的對話，請先試試 <a href="https://claude.ai/recents">Claude 的完整聊天清單</a>。 Anthropic 在其 <a href="https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation">對話管理指南</a> 中提供了該頁面的連結。您或許一眼就能認出正確的標題。</p>
+<p>在 <a href="https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude">Claude 的新佈局</a> 中，開啟側邊欄底部的 <strong>搜尋</strong>。快捷鍵為 Mac 上的 Command+K 或 Windows 和 Linux 上的 Ctrl+K。</p>
+<p>在支援的 Claude 付費方案中，您也可以讓 Claude 搜尋過去的對話。例如，您可以詢問 Claude 之前排除了哪些餐廳照明方案以及原因。若要尋找專案內的討論，請在該專案中發起搜尋要求。 Anthropic 在其 <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">聊天搜尋和記憶指南</a> 中解釋了專案內外的搜尋範圍。</p>
+<figure class="in-guide-shot"><div style="width:min(100%,440px)"><img alt="搜尋訊息" decoding="async" height="1296" loading="lazy" src="/assets/pik/zh-hant/library.png" style="position:static;width:100%;height:auto" width="880"/></div><figcaption>此處「庫」顯示了聊天中的六個匹配項。切換到“訊息”以在對話中搜尋。</figcaption></figure><h2 id="search-across-prompts-replies-and-artifacts">搜尋提示、回覆與工件</h2>
+<p>Pik 是一個 Chrome 擴充功能。它的庫會建立一個可搜尋的索引，其中包含它可以從目前 Claude 工作區讀取的常規聊天記錄。此索引包括對話名稱、您的提示、Claude 的回覆以及工件中的文字。您可以在 Pik 仍在讀取聊天記錄時進行搜尋。</p>
+<ol>
+<li>在 Chrome 中開啟 claude.ai 並登入您進行對話的工作區。</li>
+<li>從瀏覽器工具列或 Claude 聊天中的 Pik 按鈕開啟 Pik。選擇 <strong lang="en">Library</strong>。</li>
+<li>在搜尋框上方選擇 <strong lang="en">Messages</strong>。檢查該框是否顯示 <strong lang="en">Search all messages…</strong>。如果顯示 <strong lang="en">Search chat titles…</strong>，請參閱下面的設定部分。</li>
+<li>輸入一個獨特的字。姓氏、產品代碼、地名或不常用的動詞通常比描述整個任務更有效。</li>
+<li>閱讀高亮顯示的片段。如果配對的聊天記錄過多，請新增其他關鍵字或選擇篩選條件。</li>
+<li>點擊標題或 <strong lang="en">Open chat</strong> 即可在Claude中閱讀對話。檢查匹配前後的訊息，尤其是在需要最終決策版本時。</li>
+</ol>
+<p>每個結果代表一段對話。即使某個字在十筆不同的回覆中出現，該聊天記錄仍會顯示一行。片段顯示的是匹配項周圍的一小段文字。如果您需要最後一次提及，請開啟聊天記錄並對載入的文字使用「尋找」功能。對於較長的對話，<a href="/zh-hant/formats/markdown/">Markdown格式的聊天記錄</a>文件可供您在文字編輯器中搜尋。</p>
+<h2 id="how-pik-matches-the-words-you-enter">Pik如何搭配您輸入的字詞</h2>
+<p><strong lang="en">Chats</strong> 會在標題或可用摘要中尋找連續的文字。大小寫無關緊要。例如，搜尋「照明方案」可以找到包含這兩個字的標題，但可能會漏掉像「照明和平面圖」這樣的標題。</p>
+<p><strong lang="en">Messages</strong> 將英文查詢拆分成單字。每個可搜尋的單字都必須在同一對話中出現。一個單字可以出現在標題中，另一個出現在你的開場問題中，第三個出現在後面的回覆中。它們出現的順序可以任意。</p>
+<p>選擇搜尋字詞時，一些細節至關重要。</p>
+<ul>
+<li><strong>從單字的開頭開始。 </strong> 搜尋 <strong>dimm</strong> 可以找到 <em>dimmer</em> 和 <em>dimmable</em>。單獨搜尋 <strong>mer</strong> 則找不到 <em>dimmer</em>。</li>
+<li><strong>英文詞條至少使用兩個字元。 </strong> 像 <strong>X</strong> 這樣的單獨字母會被忽略。像 <strong>X42</strong> 這樣的程式碼可以組成一個可用的詞條。</li>
+<li><strong>省略引號。 </strong>引號不會在「訊息」應用程式中啟用精確短語匹配。請核對原始對話中的措詞。</li>
+<li>保留檔案名稱中的有用部分。 搜尋「patio_mount_v3」會分別找出「patio」、「mount」和「v3」。如果您不確定版本號，請省略。</li>
+<li>嘗試使用純字母來搭配重音符號的單字。 例如，「cafe」可以匹配「café」。您也可以忽略大小寫。</li>
+</ul>
+<p>簡短的查詢通常更容易診斷問題。如果 <strong>dimmer</strong> 找到了正確的主題，但 <strong>dimmer replacement</strong> 沒有回傳任何結果，請嘗試 <strong>dimmer replac</strong>。回覆可能使用了 <em>replace</em> 或 <em>replacing</em>。如果措詞完全不同，請嘗試單獨使用其他字詞。</p>
+<h2 id="find-a-decision-in-an-old-design-discussion">在舊的設計討論中找出決策</h2>
+<p>假設您需要為一家餐廳重新訂購燈具。您記得曾寫過關於粉刷牆壁的內容，並在回覆中看過代碼 <strong>Luma42</strong>。您還記得在有人測量房間後，最初的建議發生了變化。</p>
+<p>從「訊息」中搜尋 <strong>Luma42</strong>。標題為 <em>Opening night checklist</em> 的結果可能看起來不對勁，直到其中提到了燈具。打開它，查看討論涉及哪個房間。在一個聊天中建議的購買方案在另一個聊天中可能已被否決。</p>
+<p>如果多個對話都提到了該裝置，請嘗試搜尋「<strong>Luma42 mural</strong>」。這樣可以找到一條對話，其中「<em>mural</em>」出現在你的提示中，而「<em>Luma42</em>」只出現在Claude的回覆中。預覽可能只顯示這兩個詞中的一個。如果兩個字都出現在正文中，請反轉這兩個字的順序，以便查看包含「<em>mural</em>」的段落。</p>
+<p>假設第一個符合項目包含一張草圖和一份臨時訂單。在開啟的對話中搜尋“<strong>clearance</strong>”或“<strong>ceiling</strong>”，並閱讀後面的測量資料。將原始對話連結與最終規格一起儲存。這樣，下一個查看你筆記的人（如果他們有權限訪問）就可以查看你採納了哪項建議。</p>
+<h2 id="narrow-results-with-dates-projects-and-folders">依日期、項目和資料夾縮小搜尋結果範圍</h2>
+<p>在「訊息」中，使用 <strong lang="en">Date</strong>、<strong lang="en">Model</strong>、<strong lang="en">Project</strong> 或 <strong lang="en">Folder</strong> 來縮小搜尋結果範圍。每個啟動的篩選器都會新增一個條件。您也可以將搜尋框留空，瀏覽符合這些條件的對話。</p>
+<p><strong lang="en">Date</strong> 使用對話的最後更新時間。例如，您在 3 月開始並在 7 月重新造訪的聊天記錄可能會從僅限 3 月的搜尋結果中消失。請先嘗試擴大結束日期範圍。預設範圍涵蓋過去 7 天、30 天或 365 天。如果您知道特定的周或月份，請選擇 <strong lang="en">Custom range…</strong>。</p>
+<p>當多個團隊使用相同的術語時，<strong lang="en">Project</strong> 非常有用。 <strong lang="en">Folder</strong> 與您在 Pik 中建立的類別配合使用。您可以將它們組合起來，例如，尋找您歸檔在「採購」類別下的「餐廳」專案中的聊天記錄。 <a href="/zh-hant/organize-claude-chats-in-folders/">Claude聊天記錄資料夾整理指南</a> 解釋如何設定這些類別。</p>
+<p>如果您認出聊天記錄對應的模特，請使用 <strong lang="en">Model</strong>。如果您不確定，請清除它。即使您使用了完全匹配的搜尋字詞，只保留一個不確定的篩選條件也可能隱藏正確的對話。</p>
+<h2 id="why-free-shows-only-20-matches">為什麼免費聊天只顯示 20 個匹配項</h2>
+<p>Pik Free 最多會顯示 20 個與已索引文字查詢相符的對話，並依最近更新時間排序。如果匹配的對話數量更多，庫中會顯示超出可見結果範圍的對話數量。 Pik Pro 可讓您使用 <strong lang="en">Show more</strong> 載入更多結果。</p>
+<p>此限制在 Pik 檢查您的搜尋字詞和篩選條件後生效。例如，假設搜尋字詞 <strong>lighting</strong> 會配對到 32 筆聊天記錄。您最近未更新的三月專案可能不在前 20 項結果之列。選擇該項目或添加一個獨特的第二個關鍵字來縮小範圍，然後查看新的計數。</p>
+<p>20 個結果的限制適用於在訊息索引中包含文字的搜尋。它不會限制 Pik 可以索引的聊天記錄數量、常規聊天清單或已清除查詢的資料夾瀏覽。請單獨查看進度訊息，以了解 Pik 已讀取多少歷史記錄。</p>
+<h2 id="what-to-check-when-a-search-misses-a-chat">搜尋未找到聊天記錄時需要檢查什麼</h2>
+<p>在更改任何設定之前，請先進行一次小測試。找到一個可以在 Claude 中開啟的常規聊天記錄，從其中一條回復中選擇一個特定的詞，然後在清除所有篩選條件的情況下，在「訊息」應用程式中搜尋該詞。</p>
+<ul>
+<li><strong>出現已知的聊天記錄。 </strong> 嘗試使用缺失對話中較短的字詞。檢查工作區並移除任何日期限制，然後再斷定該聊天記錄已消失。</li>
+<li><strong>Pik 正在準備搜尋。 </strong> 標題清單可能出現在訊息正文之前。 Pik 會在初始搜尋時優先顯示最近更新的聊天記錄。較早的匹配項可能會在稍後出現。</li>
+<li><strong>覆蓋範圍不完整。 </strong> Pik 可能會顯示它可以讀取的聊天記錄數量，或警告 Claude 限制了存取。檢查聊天記錄是否可以直接在 Claude 中開啟。 Pik 稍後會重試未讀的聊天記錄，並且存取限制可能會持續存在。</li>
+<li><strong>面板會提示您登入或開啟 Claude。 </strong> 請使用相同 Chrome 設定檔開啟 claude.ai 並檢查目前工作區。如果 Pik 報告連線問題，請等待連線恢復後再判斷結果。</li>
+<li><strong>僅缺少最新回應。 </strong> Pik 上次讀取後，對話內容可能會改變。請在本機索引更新期間查看原始聊天記錄。</li>
+</ul>
+<p>Pik 會索引每個聊天記錄擷取文字的前兩百萬個字元。如果聊天記錄過長，請直接查看末尾部分。索引也會省略思考過程和工具步驟。如果您記得某個圖像，請尋找其標題或相關對話中的短語。</p>
+<p>如果 Claude 中也缺少原始聊天記錄，請在清除任何本機資料之前，請依照 <a href="/zh-hant/claude-chat-history-missing/">缺少聊天記錄檢查清單</a> 進行操作。</p>
+<h2 id="where-pik-keeps-searchable-text">Pik 儲存可搜尋文字的位置</h2>
+<p>Pik 將搜尋索引儲存在您電腦上擴充功能的本機儲存中。每個 Claude 工作區都有自己的搜尋結果。開啟不同的瀏覽器設定檔或切換工作區可能會改變您看到的內容。</p>
+<p>在 Pik 中，打開 <strong lang="en">Settings</strong> 並找到 <strong lang="en">Library</strong>。 <strong lang="en">Search the text of messages</strong> 開關預設為開啟。關閉它會刪除本地索引的文本，但會保留您的 Pik 資料夾。此時，訊息只會搜尋標題。再次開啟它會需要 Pik 重新讀取聊天記錄。</p>
+<p>如果您需要單獨儲存某個對話，請在可以開啟它時儲存一份副本。索引會隨著 Pik 刷新您的庫而改變，而搜尋片段只會保留一小部分交流內容。</p>
+<h2 id="faq">Claude 聊天記錄搜尋常見問題解答</h2>
+<h3>我可以搜尋我在提示中寫的內容嗎？</h3>
+<p>可以。訊息包含您的提示和 Claude 的回覆。您可以分段搜尋某個特定的片語，然後開啟聊天記錄確認相關語句的作者。</p>
+<h3>為什麼搜尋結果有標題但沒有高亮文字？</h3>
+<p>標題本身可能滿足查詢條件。如果符合的字詞僅出現在標題中，則 Pik 沒有符合的正文段落可供顯示。此外，如果您關閉了訊息搜尋功能，則可能處於僅顯示標題的模式。</p>
+<h3>我可以在所有聊天記錄中搜尋確切的句子嗎？</h3>
+<p>Pik 的索引搜尋會檢查整個對話中的字詞。從句子中選擇兩個不常見的字詞來尋找可能的聊天記錄，然後在每個開啟的聊天記錄或已儲存的記錄中檢查完整的句子。</p>
+<h3>免費搜尋次數限制每天都會重置嗎？</h3>
+<p>搜尋次數限制是針對每個結果集的。更精確的查詢或新的篩選條件會立即產生不同的符合結果集。您無需等到第二天才能再次搜尋。</p>
+<h3>為什麼某個聊天記錄會排在搜尋結果的頂端？</h3>
+<p>訊息會根據聊天記錄的最新更新時間來對符合結果進行排序。即使相符的段落已有數年歷史，繼續先前的對話也可能使其排名高於您之後創建的聊天記錄。</p>
+<h3>我可以用這種方式搜尋 Cowork 或 Claude Code 會話嗎？</h3>
+<p>Pik 的訊息索引涵蓋了常規的 Claude 聊天記錄。對於會話，請切換到 <strong lang="en">Chats</strong> 並嘗試<strong>Cowork</strong>篩選器，該篩選器會將清單中可用的Cowork 和 Claude Code 工作階段分組。您可以在那裡搜尋它們的標題或摘要。</p>
+<h3>關閉 Claude 記憶體是否會停用 Pik 搜尋？</h3>
+<p>Pik 有自己的本地搜尋設定。 Claude 的記憶體控制會影響 Claude 記住的內容。保存在歷史記錄中的常規聊天記錄，只要 Pik 可以讀取，仍然可以被索引。 <a href="https://support.claude.com/en/articles/12260368-use-incognito-chats">隱身聊天</a> 不會出現在常規歷史記錄中。</p>
+<aside aria-label="相關教學" class="next"><p class="kicker">相關教學</p><ul><li><a href="/zh-hant/organize-claude-chats-in-folders/">如何用資料夾整理 Claude 對話</a></li><li><a href="/zh-hant/export-new-claude-chats/">如何只匯出新增或更新過的 Claude 對話</a></li></ul><a href="/zh-hant/guides/">所有 Pik 教學 →</a></aside>
+</article></main>
+<section aria-label="安裝" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>用 Pik 儲存你與 Claude 的下一段對話</h2>
+<p>選取需要的回覆，在 Chrome 中以 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 格式儲存。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-search-claude-chat-history" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> 加到 Chrome</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/zh-hant/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">把 Claude.ai 聊天下載成 PDF、Markdown、JSON、純文字、CSV、XML 或 PNG 的 Chrome 擴充功能。</p>
+    </div>
+    <div>
+      <h2>安裝</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=zh-hant-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome 擴充功能</a>
+    </div>
+    <div>
+      <h2>產品</h2>
+      <a href="/zh-hant/features/">功能</a>
+      <a href="/zh-hant/formats/">格式</a>
+      <a href="/zh-hant/bulk/">批次下載</a>
+      <a href="/zh-hant/how-it-works/">運作方式</a>
+    </div>
+    <div>
+      <h2>教學</h2>
+      <a href="/zh-hant/guides/">所有 Pik 教學</a>
+      <a href="/zh-hant/how-to-download-claude-chat/">如何下載 Claude 聊天</a>
+      <a href="/zh-hant/how-to-export-claude-chat/">如何匯出 Claude 聊天</a>
+      <a href="/zh-hant/export-claude-chat/">匯出 Claude 聊天</a>
+      <a href="/zh-hant/claude-conversation-extractor/">Claude 對話擷取工具</a>
+      <a href="/zh-hant/claude-code-export/">Claude Code 匯出</a>
+      <a href="/zh-hant/download-claude-chat-as-pdf/">Claude 聊天存成 PDF</a>
+      <a href="/zh-hant/export-claude-chat-to-pdf/">Claude 聊天匯出 PDF</a>
+      <a href="/zh-hant/export-claude-desktop-chat/">Claude Desktop 匯出</a>
+      <a href="/zh-hant/claude-export-conversation/">Claude 對話匯出</a>
+      <a href="/zh-hant/how-to-save-claude-conversation/">如何儲存 Claude 對話</a>
+      <a href="/zh-hant/download-claude-conversation/">下載 Claude 對話</a>
+    </div>
+    <div>
+      <h2>法律資訊</h2>
+      <a href="/zh-hant/about/">關於我們</a>
+      <a href="/zh-hant/about/#contact">聯絡我們</a>
+      <a href="/privacy/" hreflang="en">隱私權 （英文）</a>
+      <a href="/terms/" hreflang="en">條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. 保留所有權利。</div>
+    <div>
+      <a href="/privacy/" hreflang="en">隱私權政策 （英文）</a>
+      <a href="/terms/" hreflang="en">服務條款 （英文）</a>
+      <a href="/refund/" hreflang="en">退款 （英文）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/search-claude-chat-history/" hreflang="en" lang="en">English</a> <a href="/de/claude-verlauf-durchsuchen/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/rechercher-historique-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/buscar-historial-claude/" hreflang="es" lang="es">Español</a> <a href="/it/cercare-cronologia-claude/" hreflang="it" lang="it">Italiano</a> <a href="/pt/pesquisar-historico-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/claude-geschiedenis-doorzoeken/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/sok-claude-historik/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/soke-i-claude-historikk/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/soeg-i-claude-historik/" hreflang="da" lang="da">Dansk</a> <a href="/fi/haku-claude-keskusteluhistoriasta/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/wyszukiwanie-w-historii-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/vyhledavani-v-historii-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/vyhladavanie-v-historii-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/kereses-claude-elozmenyek/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/cautare-istoric-conversatii-claude/" hreflang="ro" lang="ro">Română</a> <a href="/el/search-claude-chat-history/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/claude-sohbet-gecmisinde-arama/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/search-claude-chat-history/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/search-claude-chat-history/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/search-claude-chat-history/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/search-claude-chat-history/" hreflang="he" lang="he">עברית</a> <a href="/ar/search-claude-chat-history/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">你可以自行選擇是否備份到 Google 雲端硬碟。Pik 是獨立開發的 Chrome 擴充功能。Claude 是 Anthropic, PBC 的商標。客服： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

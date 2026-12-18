@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudeで新規・更新済みのチャットだけをエクスポートする</title>
+<meta name="description" content="前回の出力以降に作成・更新された会話を探し、選択内容と履歴を確認しながら、保存したアーカイブに差分を追加する方法を解説します。">
+<link rel="canonical" href="https://chat-downloader.com/ja/export-new-claude-chats/">
+  <!-- i18n:head -->
+  <link rel="alternate" hreflang="en" href="https://chat-downloader.com/export-new-claude-chats/">
+  <link rel="alternate" hreflang="de" href="https://chat-downloader.com/de/neue-claude-chats-exportieren/">
+  <link rel="alternate" hreflang="fr" href="https://chat-downloader.com/fr/exporter-nouvelles-conversations-claude/">
+  <link rel="alternate" hreflang="es" href="https://chat-downloader.com/es/exportar-chats-nuevos-claude/">
+  <link rel="alternate" hreflang="it" href="https://chat-downloader.com/it/esportare-chat-claude-aggiornate/">
+  <link rel="alternate" hreflang="pt" href="https://chat-downloader.com/pt/exportar-conversas-novas-claude/">
+  <link rel="alternate" hreflang="nl" href="https://chat-downloader.com/nl/nieuwe-claude-chats-exporteren/">
+  <link rel="alternate" hreflang="sv" href="https://chat-downloader.com/sv/exportera-nya-claude-chattar/">
+  <link rel="alternate" hreflang="nb" href="https://chat-downloader.com/nb/eksportere-nye-claude-samtaler/">
+  <link rel="alternate" hreflang="da" href="https://chat-downloader.com/da/eksporter-nye-claude-chats/">
+  <link rel="alternate" hreflang="fi" href="https://chat-downloader.com/fi/uusien-claude-keskustelujen-vienti/">
+  <link rel="alternate" hreflang="pl" href="https://chat-downloader.com/pl/eksport-nowych-rozmow-claude/">
+  <link rel="alternate" hreflang="cs" href="https://chat-downloader.com/cs/export-novych-chatu-claude/">
+  <link rel="alternate" hreflang="sk" href="https://chat-downloader.com/sk/export-novych-chatov-claude/">
+  <link rel="alternate" hreflang="hu" href="https://chat-downloader.com/hu/uj-claude-csevegesek-exportalasa/">
+  <link rel="alternate" hreflang="ro" href="https://chat-downloader.com/ro/export-conversatii-claude-noi/">
+  <link rel="alternate" hreflang="el" href="https://chat-downloader.com/el/export-new-claude-chats/">
+  <link rel="alternate" hreflang="tr" href="https://chat-downloader.com/tr/yeni-claude-sohbetlerini-disa-aktarma/">
+  <link rel="alternate" hreflang="ja" href="https://chat-downloader.com/ja/export-new-claude-chats/">
+  <link rel="alternate" hreflang="ko" href="https://chat-downloader.com/ko/export-new-claude-chats/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chat-downloader.com/zh-hant/export-new-claude-chats/">
+  <link rel="alternate" hreflang="he" href="https://chat-downloader.com/he/export-new-claude-chats/">
+  <link rel="alternate" hreflang="ar" href="https://chat-downloader.com/ar/export-new-claude-chats/">
+  <link rel="alternate" hreflang="x-default" href="https://chat-downloader.com/export-new-claude-chats/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AE">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <!-- /i18n:head -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pik">
+<meta property="og:title" content="Claudeで新規・更新済みのチャットだけをエクスポートする">
+<meta property="og:description" content="前回の出力以降に作成・更新された会話を探し、選択内容と履歴を確認しながら、保存したアーカイブに差分を追加する方法を解説します。">
+<meta property="og:url" content="https://chat-downloader.com/ja/export-new-claude-chats/">
+  <meta property="og:image" content="https://chat-downloader.com/assets/pik/ja/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Pik — Claude · チャットとプロジェクトをエクスポート · PDF, ZIP, Google Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claudeで新規・更新済みのチャットだけをエクスポートする">
+<meta name="twitter:description" content="前回の出力以降に作成・更新された会話を探し、選択内容と履歴を確認しながら、保存したアーカイブに差分を追加する方法を解説します。">
+  <meta name="twitter:image" content="https://chat-downloader.com/assets/pik/ja/share.png">
+  <meta name="twitter:image:alt" content="Pik — Claude · チャットとプロジェクトをエクスポート · PDF, ZIP, Google Drive">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/pik/favicon-96.png">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 96x96 128x128" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/pik/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GME1YXGZKR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GME1YXGZKR');
+  </script>
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claudeで新規・更新済みのチャットだけをエクスポートする","description":"前回の出力以降に作成・更新された会話を探し、選択内容と履歴を確認しながら、保存したアーカイブに差分を追加する方法を解説します。","inLanguage":"ja","articleSection":"ライブラリとトラブル対処","mainEntityOfPage":"https://chat-downloader.com/ja/export-new-claude-chats/","url":"https://chat-downloader.com/ja/export-new-claude-chats/","dateModified":"2026-12-18T00:00:00+01:00","image":"https://chat-downloader.com/assets/pik/ja/share.png","author":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ja/"},"publisher":{"@type":"Organization","name":"Chat Downloader","alternateName":"Pik","url":"https://chat-downloader.com/ja/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"昨日以降に追加されたメッセージのみをダウンロードできますか？","acceptedAnswer":{"@type":"Answer","text":"フィルタは会話に対して機能します。新しいやり取りがいくつかある場合は、個々のチャットを開き、メッセージを個別に選択…を使用して自分で該当するやり取りを選択してください。"}},{"@type":"Question","name":"更新されたチャットを除外して、新しいチャットのみをエクスポートできますか？","acceptedAnswer":{"@type":"Answer","text":"Pikは、新規 / 更新で両方の種類のチャットをグループ化します。作成日で並べ替えて、指定した期間後に開始された会話を選択してください。エクスポートする前に日付を確認してください。"}},{"@type":"Question","name":"古いチャットが新しいチャットとして表示されるのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"Pik には、このプロファイルでエクスポート日時が保存されていない可能性があります。また、Claude が最後のマークよりも後に更新を報告した場合も該当します。作成日は数年前でも構いません。"}},{"@type":"Question","name":"新しいチャットをプロジェクト名でフィルタリングできますか？","acceptedAnswer":{"@type":"Answer","text":"プロジェクトを検索と新規 / 更新は同じメニュー内の別々の選択肢です。プロジェクトの制限を維持するには、プロジェクトページからプロジェクトのチャットを開き、新規 / 更新を適用して非表示の選択項目を確認してください。"}},{"@type":"Question","name":"チャットを新規としてマークすると、既存のダウンロードは削除されますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。表示されている会話の最終エクスポート日がクリアされます。既存のファイルと元のClaudeチャットはそのまま残ります。"}},{"@type":"Question","name":"エクスポートしたチャットがフィルタリング後も選択されたままになるのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"エクスポートステータスとチェックボックスの選択は独立して機能します。完了したチャットは、チェックされたままフィルタリングリストから削除される場合があります。次のバッチを開始する前に、非表示の選択項目をクリアしてください。"}},{"@type":"Question","name":"Claudeアカウントのエクスポートを使用してPikのマークを復元できますか？","acceptedAnswer":{"@type":"Answer","text":"Pikのインポートは、独自の拡張機能バックアップを必要とします。Claudeアカウントのエクスポートには、アカウントと会話データが含まれています。チャットごとのエクスポート履歴を転送したい場合は、Pikのバックアップを別途作成してください。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://chat-downloader.com/ja/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://chat-downloader.com/ja/guides/"},{"@type":"ListItem","position":3,"name":"Claudeで新規・更新済みのチャットだけをエクスポートする","item":"https://chat-downloader.com/ja/export-new-claude-chats/"}]}</script>
+</head><body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/ja/">
+        <img src="/assets/icon.svg" alt="">
+        <span>Pik</span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="/ja/how-to-download-claude-chat/">ダウンロード方法</a><a href="/ja/how-to-export-claude-chat/">エクスポート</a><a href="/ja/bulk/">一括保存</a><a href="/ja/formats/">形式</a><a href="/ja/guides/">ガイド</a><a href="/ja/#faq">よくある質問</a>
+        <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-export-new-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chromeに追加</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <a class="btn-install" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-export-new-claude-chats" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chromeに追加</a>
+      <!-- i18n:switch --><details class="lang-switch"><summary aria-label="言語: 日本語"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-name">日本語</span><span class="lang-code" aria-hidden="true">ja</span></summary><ul><li><a href="/export-new-claude-chats/" hreflang="en" lang="en">English</a></li><li><a href="/de/neue-claude-chats-exportieren/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/exporter-nouvelles-conversations-claude/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/exportar-chats-nuevos-claude/" hreflang="es" lang="es">Español</a></li><li><a href="/it/esportare-chat-claude-aggiornate/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/exportar-conversas-novas-claude/" hreflang="pt" lang="pt">Português</a></li><li><a href="/nl/nieuwe-claude-chats-exporteren/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/sv/exportera-nya-claude-chattar/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/eksportere-nye-claude-samtaler/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/da/eksporter-nye-claude-chats/" hreflang="da" lang="da">Dansk</a></li><li><a href="/fi/uusien-claude-keskustelujen-vienti/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/pl/eksport-nowych-rozmow-claude/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/export-novych-chatu-claude/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sk/export-novych-chatov-claude/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/hu/uj-claude-csevegesek-exportalasa/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/ro/export-conversatii-claude-noi/" hreflang="ro" lang="ro">Română</a></li><li><a href="/el/export-new-claude-chats/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/tr/yeni-claude-sohbetlerini-disa-aktarma/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ja/export-new-claude-chats/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="/ko/export-new-claude-chats/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/export-new-claude-chats/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/he/export-new-claude-chats/" hreflang="he" lang="he">עברית</a></li><li><a href="/ar/export-new-claude-chats/" hreflang="ar" lang="ar">العربية</a></li></ul></details><!-- /i18n:switch -->
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">☰</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="パンくずリスト" class="crumbs"><a href="/ja/">ホーム</a> / <a href="/ja/guides/">ガイド</a> / Claudeで新規・更新済みのチャットだけをエクスポートする</nav><main id="main"><article class="band prose">
+<p class="article-meta">最終更新 <time datetime="2026-12-18">2026年12月</time> · ライブラリとトラブル対処 · 読了目安 約10分</p>
+<h1 class="page-h1">Claudeで新規・更新済みのチャットだけをエクスポートする</h1>
+<p class="lead">前回ダウンロード以降に変更されたClaudeのチャットをエクスポートするには、Pikの<strong>ライブラリ</strong> → <strong>チャット</strong>を開き、<strong>チャットを絞り込む</strong>から<strong>新規 / 更新</strong>を選択してください。ダウンロードする前に、行数とエクスポート数を確認してください。Pikは各会話を自身のエクスポート履歴と比較するため、新しい返信があった後でも古いチャットが復元されることがあります。</p>
+<aside aria-label="パソコン版Chrome向けPik 1.24.1" class="trust-badge"><img alt="" height="34" src="/assets/icon.svg" width="34"/><div><strong>パソコン版Chrome向けPik 1.24.1</strong><span>Download Claude conversations 1.16.2をお使いの場合、このガイドで紹介する一部の機能には新しいバージョンが必要です。バージョンはChromeの「拡張機能」→「拡張機能を管理」で確認できます。</span></div></aside>
+<nav aria-label="このページの内容" class="toc"><p>このページの内容</p><ol><li><a href="#what-counts-as-a-new-or-updated-chat">新規または更新されたチャットとはどのようなものですか？</a></li><li><a href="#set-a-starting-point-for-the-first-run">初回実行の開始点を設定します。</a></li><li><a href="#download-the-changes-since-your-last-export">前回のエクスポート以降の変更をダウンロードします。</a></li><li><a href="#read-the-export-button-before-you-click">エクスポートボタンをクリックする前に、説明をよく読んでください。</a></li><li><a href="#a-weekly-archive-with-one-returning-conversation">1つの会話が繰り返し表示される週次アーカイブ</a></li><li><a href="#why-an-export-mark-can-differ-from-your-files">エクスポートマークがファイルと異なる場合がある理由</a></li><li><a href="#how-to-reset-marks-and-undo-a-mistake">マークをリセットして間違いを取り消す方法</a></li><li><a href="#handle-skipped-chats-and-free-limits">スキップされたチャットと無料利用制限の処理</a></li><li><a href="#back-up-the-history-separately-from-the-chats">チャットとは別に履歴をバックアップしてください。</a></li><li><a href="#faq">新規および更新されたClaudeチャットに関するFAQ</a></li></ol></nav>
+<h2 id="what-counts-as-a-new-or-updated-chat">新規または更新されたチャットとはどのようなものですか？</h2>
+<p>Pikは、マークした各会話の最終エクスポート時刻を記録しています。ライブラリを開くと、その時刻とClaudeが報告する会話の最終更新時刻が比較されます。タイトルの横にあるドットは、新規または更新された項目であることを示します。</p>
+<table>
+<thead>
+<tr>
+<th>Pikが会話について知っていること</th>
+<th>出現場所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保存されたエクスポート時間はありません</td>
+<td>新規/更新</td>
+</tr>
+<tr>
+<td>Claudeが保存時間以降に変更を報告</td>
+<td>新規/更新</td>
+</tr>
+<tr>
+<td>最新の更新は保存時間以前または現在です</td>
+<td>以前にエクスポート済み</td>
+</tr>
+<tr>
+<td><strong>すべて新規にする</strong>でエクスポート時間をクリアしました</td>
+<td>新規/更新</td>
+</tr>
+<tr>
+<td><strong>すべてエクスポート済みにする</strong>を使用しました</td>
+<td>以前の更新までエクスポート済み</td>
+</tr>
+</tbody>
+</table>
+<p>これは会話レベルでの増分エクスポートです。チャットを保存した時点でメッセージが30件あり、その後さらに2件追加した場合、Pikはそのチャットをエクスポート対象としてマークします。両方のメッセージが含まれる新しいMarkdownトランスクリプトには、以前のメッセージを含む現在のやり取りがすべて記録されます。追加された2件のメッセージのみを含む別のファイルは作成されません。</p>
+<p>このチェックは会話の更新時刻を使用します。既存のファイルをClaudeと1行ずつ比較するわけではありません。ファイル名の変更、アーカイブの移動、古いダウンロードファイルの削除などを行うと、この点が重要になります。これらの操作を行っても、Pikのマークは変更されません。</p>
+<h2 id="set-a-starting-point-for-the-first-run">初回実行の開始点を設定します。</h2>
+<p>新しいChromeプロファイルでPikを開始すると、エクスポート履歴がない場合があります。数年前のチャットが、今日作成したチャットと並んで表示されることがあります。初回実行で対象とする範囲を設定してください。</p>
+<p><strong>新規アーカイブの場合</strong>、フィルターを使用する前に、まず保存したチャットセットを保存して検証してください。履歴が多い場合は、<a href="/ja/bulk/">一括エクスポートガイド</a>でチャットの選択方法と最初のダウンロードの整理方法をご確認ください。また、1つのフォルダから始めて、残りのフォルダを順次処理していくこともできます。</p>
+<p><strong>既存のアーカイブの場合</strong>、元のプロファイルからPik設定のバックアップがあるかどうか確認してください。バックアップをインポートすると、チャットごとの日付も引き継ぐことができます。ダウンロードファイルしかない場合は、エクスポート済みとしてマークする前に、少数の会話を検証してください。</p>
+<p>古いアーカイブの取り扱いには注意が必要です。例えば、4月にチャットセットを保存し、現在は6月だとします。今日これらのチャットをエクスポート済みとしてマークすると、6月の日付が記録されます。5月に加えられた変更が隠されてしまう可能性があります。アーカイブと照合できない会話は、必ず新しいコピーをエクスポートしてください。</p>
+<h2 id="download-the-changes-since-your-last-export">前回のエクスポート以降の変更をダウンロードします。</h2>
+<ol>
+<li>Chromeでclaude.aiを開き、アクティブなワークスペースを確認します。Pikを開き、<strong>ライブラリ</strong>を選択して、<strong>チャット</strong>に切り替えます。</li>
+<li>まず<strong>すべてのチャット</strong>と<strong>すべてのフォルダ</strong>から始めます。タイトル検索とプロジェクト制限は、保持する予定がない限りすべて解除します。以前の作業で選択された行を確認します。</li>
+<li><strong>チャットを絞り込む</strong>を開き、<strong>新規 / 更新</strong>を選択します。タイトルを確認し、最近の作業を最初に確認したい場合は<strong>更新日</strong>で並べ替えます。</li>
+<li>必要に応じて、フォルダメニューまたはタイトル検索を使用してセットを絞り込みます。表示されているリストをエクスポートするには、行のチェックを外したままにします。より小さなバッチを作成するには、特定の会話にチェックを入れます。</li>
+<li>アーカイブに使用する形式を選択します。読みやすいテキスト履歴には、<a href="/ja/formats/markdown/">Markdown</a>をお試しください。<strong>詳細オプション</strong>の下で、会話自体を含めるには<strong>チャット</strong>を有効にしたままにします。成果物をインラインで含めるか、個別のファイルとして含めるかを選択します。</li>
+<li>エクスポートボタンの説明をよく読み、カウントを確認してください。Pikが非表示の選択項目を報告した場合は、それらをクリアして目的の行を再度選択してから続行してください。</li>
+<li>エクスポートを開始し、完了するまで待ちます。複数の会話がある場合は、ダウンロードしたZIPファイルを開いて内容を確認してください。単一のチャットの場合は、通常の単一ファイルダウンロードパスを使用できます。</li>
+<li>スキップされたチャットを確認し、最近更新された会話を元の会話と比較してください。アーカイブを保存する前に、最新の返信がファイルに反映されていることを確認してください。</li>
+</ol>
+<p>各実行結果を日付付きのフォルダに保存してください。こうすることで、変更内容を確認している間、同じファイル名の会話のコピーを2つ共存させることができます。作業フォルダに最新バージョンのみが必要な場合は、ファイルを比較した後、以前のコピーを置き換えてください。</p>
+<h2 id="read-the-export-button-before-you-click">エクスポートボタンをクリックする前に、説明をよく読んでください。</h2>
+<p>ライブラリは、フィルターされたリストと明示的な選択を区別します。最初にいくつかのチェックボックスをオンにしてからフィルターを変更すると、この違いを見落としやすくなります。</p>
+<ul>
+<li><strong>Export shown</strong> リストが絞り込まれ、チェックされた行がない場合、表示されている結果が使用されます。表示されている結果が1つだけの場合にも表示されます。</li>
+<li><strong>すべてエクスポート</strong>は、読み込まれたすべての行が一致し、何もチェックされていない場合に表示されます。初回実行時には、すべての会話が新規として扱われる可能性があります。</li>
+<li><strong>Export Selected</strong>は、後続の検索やフィルターによって非表示にされたものも含め、チェックされたすべての行を使用します。ボタンに表示される数字は、その選択範囲のサイズです。</li>
+</ul>
+<p>特に<strong>このプロジェクトのすべてのチャット</strong>からライブラリにアクセスした場合は、この点に注意してください。Pikは、プロジェクトのチャットが選択された状態でこのビューを開始します。<strong>新規 / 更新</strong>に切り替えると、古い行はチェックされたまま非表示になる場合があります。警告が表示されたら<strong>選択を解除</strong>を使用し、表示されているセットを確認してください。</p>
+<p>ライブラリヘッダーに表示される新規または更新された会話の数は、読み込まれたリスト全体を対象としています。フォルダによって表示が2つのチャットに絞り込まれた場合は、ボタンのカウントと表示されている行数を使用して、次のダウンロードの範囲を確認してください。</p>
+<h2 id="a-weekly-archive-with-one-returning-conversation">1つの会話が繰り返し表示される週次アーカイブ</h2>
+<p>トレーニングコース用に「<strong>Workshop</strong>」というフォルダを作成しているとします。先週の金曜日、あなたは「<em>ルーム設定</em>」「<em>参加者メモ</em>」「<em>オープニング演習</em>」をエクスポートしました。3つのファイルすべてを確認し、日付入りのフォルダにZIPファイルを保存しました。</p>
+<p>月曜日、あなたは「<em>ルーム設定</em>」に改訂版の座席表を追加しました。水曜日、あなたは「<em>クロージング演習</em>」という新しいチャットを作成しました。他の2つの会話はそのままにしておきました。金曜日、あなたは「<strong>ワークショップ</strong>」と「<strong>新規 / 更新</strong>」を同時に選択してください。</p>
+<table>
+<thead>
+<tr>
+<th>会話</th>
+<th>今週の変更点</th>
+<th>予想される結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>会場設営</td>
+<td>座席に関する後日のやり取り</td>
+<td>再度追加</td>
+</tr>
+<tr>
+<td>参加者のメモ</td>
+<td>なし</td>
+<td>省略</td>
+</tr>
+<tr>
+<td>オープニング演習</td>
+<td>なし</td>
+<td>省略</td>
+</tr>
+<tr>
+<td>クロージング演習</td>
+<td>今週初めて作成</td>
+<td>付属</td>
+</tr>
+</tbody>
+</table>
+<p>以前の選択がないため、一致する2つのチャットを保存してください。金曜日に作成した「会場設営」の新しいコピーを以前のバージョンと一緒に保存してください。最初のファイルには会場が最初に同意した内容が記録され、2番目のファイルには修正後の内容が記録されます。</p>
+<p>木曜日に「クロージング演習」でPikの<strong>コピー</strong>ボタンを使用してメモに文章を貼り付けたとします。これにより、チャットのエクスポートマークが更新されます。会話内容に変更がない場合は、<strong>エクスポート済み</strong> を参照して、完全版を別途ダウンロードしてください。コピーした部分だけでは、ディスク上に文字起こしデータは保存されません。</p>
+<h2 id="why-an-export-mark-can-differ-from-your-files">エクスポートマークがファイルと異なる場合がある理由</h2>
+<p>Pik は、フォーマットを問わず、会話ごとに 1 つのマークを使用します。Markdown 形式でダウンロードしても、同じ会話が別の PDF キューで待機することはありません。両方の形式が必要な場合は、同じタイトルセットを手元に用意しておき、2 番目の形式を明示的にエクスポートしてください。</p>
+<p>Pik によるコピーや選択したメッセージのエクスポートが成功すると、会話のマークが更新されることがあります。保存済みのプロジェクト アーカイブに含まれるチャットにもマークが付与される場合があります。成果物のみの ZIP ファイルでは、アーカイブに文字起こしデータが含まれていなくても、ファイルを提供したチャットはエクスポート済みとしてカウントされます。</p>
+<p>定期的にアーカイブを作成する場合は、一貫した形式とオプションを選択してください。実行の合間にスニペットを頻繁にコピーする場合は、完全版のコピーが必要な会話のリストを短くまとめておいてください。 <strong>すべてのチャット</strong>または<strong>エクスポート済み</strong>で該当の会話を見つけて、直接ダウンロードしてください。</p>
+<p>2つ目のコピーを作成するためだけにエクスポート履歴をリセットする必要はありません。<strong>チャット</strong>を開き、会話を見つけて選択し、再度エクスポートしてください。既存のマークがあっても、手動ダウンロードは妨げられません。</p>
+<h2 id="how-to-reset-marks-and-undo-a-mistake">マークをリセットして間違いを取り消す方法</h2>
+<p>ライブラリの3点メニュー<strong>操作</strong>には、履歴を編集する2つの方法があります。どちらのコマンドも、<strong>現在表示されているすべての会話</strong>に適用されます。長いリストの1行を選択しても、コマンドはその行に絞り込まれるわけではありません。</p>
+<ol>
+<li><strong>チャット</strong>に切り替えて、タイトル検索、フォルダ、またはプロジェクトフィルタを使用して、変更したい会話のみを表示します。</li>
+<li>表示されているすべての行を確認してください。2つのタイトルが同じ場合は、リストをさらに絞り込むか、目的のチャットを直接ダウンロードしてください。</li>
+<li><strong>操作</strong>を開き、<strong>すべて新規にする</strong>を選択して表示されているチャットの日付をクリアします。<strong>すべてエクスポート済みにする</strong>を選択すると、何もダウンロードせずに現在時刻が記録されます。</li>
+<li>確認画面に表示される数字を確認してください。意図した数と異なる場合はキャンセルしてください。そうでない場合は<strong>マークする</strong>を選択してください。</li>
+<li>操作を間違えた場合は、短い通知の<strong>元に戻す</strong>をクリックしてください。通知は約10秒間表示されるので、すぐに使用してください。</li>
+</ol>
+<p>元に戻すと、直前に行った変更と一致するマークの以前の値が復元されます。後でエクスポートすると、手動でマークした値が上書きされる場合があります。通知が消えた後、反対のコマンドを実行しても、古い日付が混在した状態は復元されません。正確な日付が重要な場合は、大規模なリセットを行う前に設定のバックアップを保存してください。</p>
+<p><strong>すべて新規にする</strong>の後、Pikは現在のビューで新たに選択可能な行を選択できるようになります。アクティブなフィルタと選択を再度確認してください。<strong>エクスポート済み</strong>を表示中にリセットしたチャットは、そのビューから移動します。</p>
+<h2 id="handle-skipped-chats-and-free-limits">スキップされたチャットと無料利用制限の処理</h2>
+<p>マルチチャットZIPの場合、Pikは少なくとも1つのファイルを提供した会話にマークを付けます。一部の行が失敗した場合、ライブラリは保存された数と、省略されたタイトルとその理由を表示できます。次のバッチを開始する前、またはライブラリを閉じる前に、このレポートを確認してください。</p>
+<ul>
+<li><strong>Claude がアクセスを拒否しました</strong>は、アクティブなワークスペースで元のファイルが開くかどうかを確認する必要があることを意味します。</li>
+<li><strong>アーティファクトなし</strong>は、アーティファクトがないチャットからアーティファクトのみを要求した場合に表示されることがあります。トランスクリプトも必要な場合は、<strong>チャット</strong>を有効にしてください。</li>
+<li><strong>エクスポートに失敗しました</strong>は、元の会話を確認し、影響を受ける行を個別に試すように指示します。</li>
+</ul>
+<p>ZIPにファイルが作成されなかった場合、Pikはダウンロードをスキップし、そのバッチの新しいマークを記録しません。ファイルが届いたにもかかわらず、Pikが履歴更新の問題を報告する場合は、まず保存されたコピーを確認してください。次の実行時にチャットが新しいものとして表示される場合があります。</p>
+<p>Pik Freeでは、PDFおよび一括エクスポートの1日あたりの共有上限が3つです。マルチチャットZIPに含まれる各会話は、1つの容量を消費します。残りの容量を超えるバッチを作成すると、容量が残っている場合に選択を減らすよう促されます。Pikはバッチを自動的に短縮することはありません。容量は、次のローカルカレンダーの日付にリセットされます。通常のMarkdownダウンロードは、この容量を消費しません。</p>
+<h2 id="back-up-the-history-separately-from-the-chats">チャットとは別に履歴をバックアップしてください。</h2>
+<p>Chromeプロファイルを変更したり、Pikを再インストールしたりする前に、<strong>設定</strong> → <strong>バックアップと復元</strong> → <strong>バックアップをエクスポート</strong>を開いてください。生成されたJSONファイルは、プライベートレコードと一緒に保管してください。このファイルには、エクスポートマーク、フォルダ割り当て、および設定が含まれています。ダウンロードしたトランスクリプトとZIPファイルは別々に保存してください。</p>
+<p>保存先のプロファイルで、<strong>バックアップをインポート</strong>を選択してください。<strong>現在のデータと統合</strong>は、ファイルに異なる日付が含まれている場合でも、重複するローカルレコードを保持します。<strong>現在のデータをすべて置き換え</strong>は、受信バックアップに含まれていないローカルレコードを削除できます。そのオプションを選択する前に、宛先の現在の設定を保存してください。</p>
+<p>Pik ProのGoogleドライブプロジェクトバックアップは、プロジェクトの手順とファイルをバックアップします。<strong>チャットを含む完全バックアップ</strong>は、ライブラリの選択とフィルタを無視する別の手動操作です。<a href="/ja/organize-claude-chats-in-folders/">整理されたチャットフォルダ</a>のみを小規模に更新するには、ライブラリで<strong>新規 / 更新</strong>を自分で実行してください。</p>
+<h2 id="faq">新規および更新されたClaudeチャットに関するFAQ</h2>
+<h3>昨日以降に追加されたメッセージのみをダウンロードできますか？</h3>
+<p>フィルタは会話に対して機能します。新しいやり取りがいくつかある場合は、個々のチャットを開き、<strong>メッセージを個別に選択…</strong>を使用して自分で該当するやり取りを選択してください。</p>
+<h3>更新されたチャットを除外して、新しいチャットのみをエクスポートできますか？</h3>
+<p>Pikは、<strong>新規 / 更新</strong>で両方の種類のチャットをグループ化します。<strong>作成日</strong>で並べ替えて、指定した期間後に開始された会話を選択してください。エクスポートする前に日付を確認してください。</p>
+<h3>古いチャットが新しいチャットとして表示されるのはなぜですか？</h3>
+<p>Pik には、このプロファイルでエクスポート日時が保存されていない可能性があります。また、Claude が最後のマークよりも後に更新を報告した場合も該当します。作成日は数年前でも構いません。</p>
+<h3>新しいチャットをプロジェクト名でフィルタリングできますか？</h3>
+<p><strong>プロジェクトを検索</strong>と<strong>新規 / 更新</strong>は同じメニュー内の別々の選択肢です。プロジェクトの制限を維持するには、プロジェクトページからプロジェクトのチャットを開き、<strong>新規 / 更新</strong>を適用して非表示の選択項目を確認してください。</p>
+<h3>チャットを新規としてマークすると、既存のダウンロードは削除されますか？</h3>
+<p>いいえ。表示されている会話の最終エクスポート日がクリアされます。既存のファイルと元のClaudeチャットはそのまま残ります。</p>
+<h3>エクスポートしたチャットがフィルタリング後も選択されたままになるのはなぜですか？</h3>
+<p>エクスポートステータスとチェックボックスの選択は独立して機能します。完了したチャットは、チェックされたままフィルタリングリストから削除される場合があります。次のバッチを開始する前に、非表示の選択項目をクリアしてください。</p>
+<h3>Claudeアカウントのエクスポートを使用してPikのマークを復元できますか？</h3>
+<p>Pikのインポートは、独自の拡張機能バックアップを必要とします。<a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Claudeアカウントのエクスポート</a>には、アカウントと会話データが含まれています。チャットごとのエクスポート履歴を転送したい場合は、Pikのバックアップを別途作成してください。</p>
+<aside aria-label="関連ガイド" class="next"><p class="kicker">関連ガイド</p><ul><li><a href="/ja/claude-chat-too-long/">Claudeの会話が長すぎるときに新しいチャットに引き継ぐ方法</a></li><li><a href="/ja/claude-export-not-working/">ChromeでClaudeの会話を保存できないときの対処法</a></li></ul><a href="/ja/guides/">Pikのガイド一覧 →</a></aside>
+</article></main>
+<section aria-label="インストール" class="final-cta page-cta">
+<div class="wrap">
+<div class="final-cta-panel">
+<p class="final-kicker">Pik</p>
+<h2>次のClaudeの会話もPikで保存しましょう</h2>
+<p>必要な回答を選び、ChromeでPDF、Markdown、JSON、テキスト、CSV、XML、PNGのいずれかの形式で保存できます。</p>
+<a class="btn-install btn-install-lg" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-export-new-claude-chats" rel="noopener noreferrer" target="_blank"><img alt="" height="20" src="/assets/images/chrome.svg" width="20"/> Chromeに追加</a>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="/ja/"><img src="/assets/icon.svg" alt=""><span>Pik</span></a>
+      <p class="legal-note">Claude.aiのチャットをPDF、Markdown、JSON、プレーンテキスト、CSV、XML、PNGでダウンロードできるChrome拡張機能。</p>
+    </div>
+    <div>
+      <h2>インストール</h2>
+      <a class="install-link" href="https://chromewebstore.google.com/detail/download-claude-conversat/ljcgfcnobiealkonbknnfckhkdbodhak?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=ja-footer" target="_blank" rel="noopener noreferrer"><img src="/assets/images/chrome.svg" alt="" width="20" height="20"> Chrome拡張機能</a>
+    </div>
+    <div>
+      <h2>製品</h2>
+      <a href="/ja/features/">機能</a>
+      <a href="/ja/formats/">形式</a>
+      <a href="/ja/bulk/">一括ダウンロード</a>
+      <a href="/ja/how-it-works/">仕組み</a>
+    </div>
+    <div>
+      <h2>ガイド</h2>
+      <a href="/ja/guides/">Pikのガイド一覧</a>
+      <a href="/ja/how-to-download-claude-chat/">Claudeのチャットをダウンロードする方法</a>
+      <a href="/ja/how-to-export-claude-chat/">Claudeのチャットをエクスポートする方法</a>
+      <a href="/ja/export-claude-chat/">Claudeのチャットをエクスポート</a>
+      <a href="/ja/claude-conversation-extractor/">Claudeの会話抽出ツール</a>
+      <a href="/ja/claude-code-export/">Claude Codeのエクスポート</a>
+      <a href="/ja/download-claude-chat-as-pdf/">ClaudeのチャットをPDFで保存</a>
+      <a href="/ja/export-claude-chat-to-pdf/">ClaudeのチャットをPDFにエクスポート</a>
+      <a href="/ja/export-claude-desktop-chat/">Claude Desktopのエクスポート</a>
+      <a href="/ja/claude-export-conversation/">Claudeの会話エクスポート</a>
+      <a href="/ja/how-to-save-claude-conversation/">Claudeの会話を保存する方法</a>
+      <a href="/ja/download-claude-conversation/">Claudeの会話をダウンロード</a>
+    </div>
+    <div>
+      <h2>法的情報</h2>
+      <a href="/ja/about/">運営者情報</a>
+      <a href="/ja/about/#contact">お問い合わせ</a>
+      <a href="/privacy/" hreflang="en">プライバシー （英語）</a>
+      <a href="/terms/" hreflang="en">利用規約 （英語）</a>
+      <a href="/refund/" hreflang="en">返金 （英語）</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Pik. All rights reserved.</div>
+    <div>
+      <a href="/privacy/" hreflang="en">プライバシーポリシー （英語）</a>
+      <a href="/terms/" hreflang="en">利用規約 （英語）</a>
+      <a href="/refund/" hreflang="en">返金 （英語）</a>
+    </div>
+  </div>
+  <!-- i18n:langs --><nav class="footer-langs" aria-label="Language"><a href="/export-new-claude-chats/" hreflang="en" lang="en">English</a> <a href="/de/neue-claude-chats-exportieren/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/exporter-nouvelles-conversations-claude/" hreflang="fr" lang="fr">Français</a> <a href="/es/exportar-chats-nuevos-claude/" hreflang="es" lang="es">Español</a> <a href="/it/esportare-chat-claude-aggiornate/" hreflang="it" lang="it">Italiano</a> <a href="/pt/exportar-conversas-novas-claude/" hreflang="pt" lang="pt">Português</a> <a href="/nl/nieuwe-claude-chats-exporteren/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/exportera-nya-claude-chattar/" hreflang="sv" lang="sv">Svenska</a> <a href="/nb/eksportere-nye-claude-samtaler/" hreflang="nb" lang="nb">Norsk</a> <a href="/da/eksporter-nye-claude-chats/" hreflang="da" lang="da">Dansk</a> <a href="/fi/uusien-claude-keskustelujen-vienti/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/eksport-nowych-rozmow-claude/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/export-novych-chatu-claude/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/export-novych-chatov-claude/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/uj-claude-csevegesek-exportalasa/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/export-conversatii-claude-noi/" hreflang="ro" lang="ro">Română</a> <a href="/el/export-new-claude-chats/" hreflang="el" lang="el">Ελληνικά</a> <a href="/tr/yeni-claude-sohbetlerini-disa-aktarma/" hreflang="tr" lang="tr">Türkçe</a> <a href="/ja/export-new-claude-chats/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/export-new-claude-chats/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hant/export-new-claude-chats/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/he/export-new-claude-chats/" hreflang="he" lang="he">עברית</a> <a href="/ar/export-new-claude-chats/" hreflang="ar" lang="ar">العربية</a></nav><!-- /i18n:langs -->
+  <p class="disclaimer">Google ドライブへのバックアップは任意です。Pikは独立して開発されたChrome拡張機能です。ClaudeはAnthropic, PBCの商標です。サポート： <a href="mailto:smmfedorova@gmail.com">smmfedorova@gmail.com</a>.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
